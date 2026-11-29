@@ -1,6 +1,7 @@
 // Scripts to record the A2 lessons in Google AI Studio (Gemini speech), one folder per lesson:
 //   npx tsx scripts/audio/a2-scripts.ts            (all A2 lessons)
 //   npx tsx scripts/audio/a2-scripts.ts lesson-1   (one unit)
+//   SKIP_RECORDED=1 npx tsx scripts/audio/a2-scripts.ts lesson-2   (leave out the texts that already have a clip)
 // Writes docs/audio-replacement/a2-scripts/<unit>/ :
 //   words.txt                         every single word the lesson speaks (one per item, blank line between)
 //   sentences.txt                     every sentence / longer text that is not a dialogue line
@@ -12,7 +13,7 @@
 //   python3 scripts/audio/split_batch.py docs/audio-replacement/batches/_batch-a2l1.json docs/audio-replacement/audio-in/batch-a2l1.wav
 //   python3 scripts/audio/install_clips.py a2l1 a2l1s ;  python3 scripts/audio/install_dialogue_clips.py
 // The texts are exactly what the app shows and speaks (with harakat). Style: STYLE-gemini.md.
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { A2_LEVEL } from "../../src/data/a2";
@@ -20,6 +21,10 @@ import { a1LessonExercises, stepSpokenTexts } from "../../src/data/a1";
 
 const OUT = path.resolve(__dirname, "..", "..", "docs", "audio-replacement", "a2-scripts");
 const only = process.argv[2];
+/** Texts that already have a recorded clip (only with SKIP_RECORDED=1): they are not recorded a second time. */
+const recorded: Set<string> = process.env.SKIP_RECORDED
+  ? new Set(Object.keys((JSON.parse(readFileSync(path.resolve(__dirname, "..", "..", "src", "lib", "tts", "recorded-manifest.json"), "utf8")) as { clips: Record<string, string> }).clips))
+  : new Set();
 const ARABIC = /[؀-ۿ]/;
 const BATCHES = path.resolve(__dirname, "..", "..", "docs", "audio-replacement", "batches");
 const spec = (file: string, body: object) => writeFileSync(path.join(BATCHES, file), JSON.stringify(body, null, 1) + "\n");
@@ -27,7 +32,11 @@ const block = (items: string[]) => items.join("\n\n") + "\n";
 
 for (const unit of A2_LEVEL.units.filter((u) => !only || u.slug === only)) {
   const dir = path.join(OUT, unit.slug);
-  rmSync(dir, { recursive: true, force: true });
+  try {
+    rmSync(dir, { recursive: true, force: true });
+  } catch {
+    // a folder that cannot be emptied (no permission to delete) is simply written over
+  }
   mkdirSync(dir, { recursive: true });
   const readme: string[] = [`${unit.title} – ${unit.titleGerman}`, ""];
   const words: string[] = [];
@@ -36,16 +45,19 @@ for (const unit of A2_LEVEL.units.filter((u) => !only || u.slug === only)) {
 
   for (const lesson of unit.lessons) {
     const dialogueTexts = new Set(lesson.steps.flatMap((step) => (step.kind === "dialogue" ? step.dialogue.lines.map((line) => line.exercise.modelText.trim()) : [])));
+    // A text that is only read (a "phrases" step with `reading`) is neither spoken nor evaluated in the app: it is not recorded.
+    const readOnly = new Set(lesson.steps.flatMap((step) => (step.kind === "phrases" && step.reading ? step.groups.flatMap((group) => group.items.map((item) => item.exercise.modelText.trim())) : step.kind === "dialogue" && step.mode === "read" ? step.dialogue.lines.map((line) => line.exercise.modelText.trim()) : [])));
     const texts = [...a1LessonExercises(lesson).map((e) => e.modelText), ...lesson.steps.flatMap(stepSpokenTexts)].map((t) => t.trim());
     for (const text of texts) {
-      if (!ARABIC.test(text) || seen.has(text) || dialogueTexts.has(text)) continue;
+      if (!ARABIC.test(text) || seen.has(text) || dialogueTexts.has(text) || recorded.has(text) || readOnly.has(text)) continue;
       seen.add(text);
       (text.split(/\s+/).length > 1 ? sentences : words).push(text);
     }
 
     const done = new Set<string>();
     for (const step of lesson.steps) {
-      if (step.kind !== "dialogue" || done.has(step.dialogue.id)) continue;
+      // A dialogue that is only read (no sound, no microphone) needs no recording.
+      if (step.kind !== "dialogue" || step.mode === "read" || done.has(step.dialogue.id)) continue;
       done.add(step.dialogue.id);
       const { dialogue } = step;
       for (const speaker of dialogue.speakers) {

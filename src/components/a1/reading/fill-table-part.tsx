@@ -12,11 +12,12 @@ import { checkText, type CheckContext, type Verdict } from "./writing-check";
 // "Prüfen" looks at the rows that have something in them (Arabic letters, words of the lesson). The part
 // is done when one row is filled in completely and has no mistake.
 
-export function FillTablePart({ first, columns, rows, task, check, progressKey }: { first: string; columns: string[]; rows: number; task?: string; check: CheckContext; progressKey: string }) {
+export function FillTablePart({ first, columns, rows, rowLabels, example, task, check, progressKey }: { first: string; columns: string[]; rows: number; rowLabels?: string[]; example?: string[]; task?: string; check: CheckContext; progressKey: string }) {
+  const firstRow = example ? 1 : 0; // row 0 is the book's example: filled in, not checked
   const [cells, setCells] = useState<Record<string, string>>({});
   const [verdicts, setVerdicts] = useState<Record<number, Verdict>>({});
   const [busy, setBusy] = useState(false);
-  const filledRows = Array.from({ length: rows }, (_, r) => r).filter((r) => columns.every((_, c) => (cells[`${r}:${c}`] ?? "").trim().length > 0));
+  const filledRows = Array.from({ length: rows }, (_, r) => r).filter((r) => r >= firstRow).filter((r) => columns.every((_, c) => (cells[`${r}:${c}`] ?? "").trim().length > 0));
   const good = filledRows.filter((r) => verdicts[r] && verdicts[r]!.level !== "wrong").length;
   const done = good >= 1;
 
@@ -28,6 +29,7 @@ export function FillTablePart({ first, columns, rows, task, check, progressKey }
     setBusy(true);
     const entries = await Promise.all(
       Array.from({ length: rows }, (_, r) => r).map(async (r): Promise<[number, Verdict] | null> => {
+        if (r < firstRow) return null;
         const texts = columns.map((_, c) => (cells[`${r}:${c}`] ?? "").trim());
         if (texts.every((text) => text === "")) return null;
         const parts = texts.map((text) => checkText(text, check, { minWords: 1 }));
@@ -42,7 +44,7 @@ export function FillTablePart({ first, columns, rows, task, check, progressKey }
 
   return (
     <Sheet testId="fill-table-part">
-      <SheetHeader label={`${good} von ${rows} Zeilen geprüft (eine reicht)`} ratio={good / rows} done={done} testId="fill-table-count" />
+      <SheetHeader label={`${good} von ${rows - firstRow} Zeilen geprüft (eine reicht)`} ratio={good / (rows - firstRow)} done={done} testId="fill-table-count" />
       <div className="overflow-x-auto">
         <table dir="rtl" className="w-full min-w-[32rem] border-collapse text-center">
           <thead>
@@ -58,20 +60,21 @@ export function FillTablePart({ first, columns, rows, task, check, progressKey }
           <tbody>
             {Array.from({ length: rows }, (_, r) => (
               <tr key={r} className="border-b last:border-b-0" data-level={verdicts[r]?.level}>
-                <td className="px-3 py-2 font-arabic text-xl font-bold text-muted-foreground">{arabicNumber(r + 1)}</td>
+                <td className="px-3 py-2 font-arabic text-lg font-bold leading-[1.7] text-muted-foreground">{rowLabels?.[r] ?? arabicNumber(r + 1)}</td>
                 {columns.map((column, c) => (
                   <td key={column} className="border-s p-1.5">
                     <input
                       lang="ar"
                       dir="rtl"
-                      value={cells[`${r}:${c}`] ?? ""}
+                      readOnly={r < firstRow}
+                      value={r < firstRow ? (example?.[c] ?? "") : (cells[`${r}:${c}`] ?? "")}
                       onChange={(event) => {
                         setCells((all) => ({ ...all, [`${r}:${c}`]: event.target.value }));
                         setVerdicts((all) => Object.fromEntries(Object.entries(all).filter(([row]) => Number(row) !== r)));
                       }}
                       aria-label={`${first} ${r + 1}: ${column}`}
                       data-testid={`fill-cell-${r}-${c}`}
-                      className="min-h-11 w-full rounded-lg bg-background px-2 font-arabic text-xl font-bold transition focus-ring"
+                      className={`min-h-11 w-full rounded-lg px-2 font-arabic text-xl font-bold transition focus-ring ${r < firstRow ? "bg-primary-soft/40 text-muted-foreground" : "bg-background"}`}
                     />
                   </td>
                 ))}

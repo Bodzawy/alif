@@ -2,18 +2,20 @@ import type { A1Lesson, A1Unit, PronunciationExercise } from "@/data/types";
 import { a1LessonExercises, stepSpokenTexts } from "@/data/a1";
 
 import { a2Unit1 } from "./unit-1";
+import { a2Unit2 } from "./unit-2";
 
 // A2 – the book "لغتنا الفصحى 2", one presentation (تقديم) per lesson, built like A1 (src/data/a1/):
 // /a2 lists the lessons; a lesson's page (/a2/<unit>) lists its entries; every entry has its own
 // steps (/a2/<unit>/<entry>/<step>). The step components are the A1 ones.
 // Lektion 1: الوحدة الأولى · تقديم (١) "شَقَّتِي الْجَدِيدَةُ" (unit-1/).
+// Lektion 2: الوحدة الأولى · تقديم (٢) "عَائِلَةُ الدُّكْتُورِ سَمِير" (unit-2/).
 
 export const A2_LEVEL = {
   slug: "a2",
   code: "A2",
   title: "Lektionen",
   description: "Beschreibe Dinge, Orte und Menschen – Lektion für Lektion mit Hören, Lesen, Sprechen und Üben.",
-  units: [a2Unit1] as A1Unit[],
+  units: [a2Unit1, a2Unit2] as A1Unit[],
 } as const;
 
 export function getA2Unit(slug: string): A1Unit | undefined {

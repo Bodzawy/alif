@@ -1046,6 +1046,29 @@ const EXPECTED_TOKENS: Record<string, string[]> = {
   "هادئ": ["h","d"],
   "سيئ قبيح": ["s","y|yy","q","b","H"],
   "مرتفع": ["m","r|rr","t","f","E"],
+  "هذا منزل الدكتور سمير وهؤلاء عائلة الدكتور سمير هو طبيب في مستشفى الشفاء": ["h","m","n","z","l","d|dd","k","t","r|rr","s","w","E","T","b","f","$|$$"],
+  "عنده سيارة مرسيدس حمراء": ["E","n","d","s","y|yy","r|rr","m","H"],
+  "سمير عنده بيت جميل في الساحل الشمالي هو رجل غني": ["s|ss","m","r|rr","E","n","d","b","y","j","l","f","H","$|$$","h","w","g"],
+  "هذه السيدة نبيلة زوجته هي مديرة في مدرسة السلام": ["h","s|ss","y|yy","d","n","b","l","z","w","j","t","m","r|rr","f"],
+  "السيدة نبيلة عندها سيارة زرقاء هي لا تحب الكمبيوتر": ["s|ss","y|yy","d","n","b|bb","l","E","r|rr","z","q","h","t","H","k","m"],
+  "السيدة نبيلة ليس عندها كمبيوتر": ["s|ss","y|yy","d","n","b","l","E","k","m","t","r|rr"],
+  "الدكتور سمير له ابنان هذان هما الابنان في الصورة": ["d|dd","k","t","r|rr","s","m","l","h","b","n","f","S|SS"],
+  "حسام الابن الكبير يعمل موظفا في بنك وليس عنده سيارة": ["H","s","m","l","b","n","k","r|rr","y|yy","E","w","Z|ZZ","f","d"],
+  "ماجد الابن الثاني طالب في مدرسة أحمد عربي للغات حسام وماجد عندهما كمبيوتر لونه أسود وحديث": ["m","j","d","l|ll","b","n","T","f","r|rr","s","H","E","g","w","k","y","t"],
+  "الدكتور سمير والسيدة نبيلة لهما بنت واحدة أيضا هذه ابنتهم الصغيرة اسمها فاتن": ["d|dd","k","t","r|rr","s|ss","m","w","l","y|yy","n","b","h","H","D","S|SS","g","f"],
+  "فاتن طالبة في مدرسة آمون للغات هي عندها كلب أبيض صغير": ["f","t","n","T","l|ll","b","m","d","r|rr","s","g","h","y","E","k","D","S"],
+  "عمي سامي مهندس": ["E","m|mm","s","h","n","d"],
+  "بيت عمي سامي كبير وواسع": ["b","y","E","m|mm","s","k","r|rr","w"],
+  "في البيت ست حجرات": ["f","l","b","y","s","t|tt","H","j","r|rr"],
+  "حجرة النوم الرئيسية لونها أبيض وفيها حمام خاص": ["H","j","r|rr","n|nn","w","m|mm","s","y|yy","l","b","D","f","x","S|SS"],
+  "نادر ابنه الكبير": ["n","d","r|rr","b","l","k"],
+  "هذه حجرة ابن عمي نادر لونها أخضر وفيها مكتبة كبيرة ولكن ليس بها تليفزيون": ["h","H","j","r|rr","b","n","E","m|mm","d","l","w","x","D","f","k","t","y","s","z"],
+  "إيهاب ابن عمي الثاني حجرته فيها تليفزيون كبير وألعاب إلكترونية كثيرة ولونها أزرق": ["h","b","n","E","m|mm","H","j","r|rr","t","f","l","z","y|yy","k","w","q"],
+  "حجرة سلوى ابنة عمي ليست كبيرة": ["H","j","r|rr","s","l","w","b","n","E","m|mm","y","k"],
+  "لونها وردي وليس فيها تليفزيون ولكن بها تسريحة ومرآة كبيرة": ["l","w","n","r|rr","d","y","s","f","t","z","k","b","h","H","m"],
+  "وفيها أيضا عرائس كثيرة وبيت جميل للعرائس لونه أصفر مع ستارة سوداء": ["w","f","y","D","E","r|rr","s","k","b","j","m","l","n","S","t","d"],
+  "حجرات الطعام والمعيشة حجرات واسعة ومضيئة ولطيفة": ["H","j","r|rr","T|TT","E","m","w","l","$","s","D","f"],
+  "حول المنزل حديقة جميلة وفيها أشجار كثيرة وزهور ملونة": ["H","w|ww","l","m","n","z","d","q","j","f","$","r|rr","k","h"],
 };
 
 // IQRA's token inventory (sws_arabic.txt of the IqraEval phoneme model).
@@ -1110,8 +1133,9 @@ function spoken(tokens: string[], pick: (alternatives: string[]) => string = (al
 // Lektion 15 and 16 (Unit 8): 81 evaluated items – prepositions, places, directions, dialogues, texts.
 // Lektion 17 and 18 (Unit 9): 69 evaluated items – Basim's day, verb forms, texts, dialogues.
 // Lektion 19 and 20 (Unit 10): 72 evaluated items – family, jobs, weather, seasons, months, texts, dialogues.
-const WORD_COUNT = 365 + 123 + 65 + 49 + 115 + 134 + 81 + 69 + 72 + 80;
+const WORD_COUNT = 365 + 123 + 65 + 49 + 115 + 134 + 81 + 69 + 72 + 80 + 23;
 // Lektion 1 of A2 (Unit 1 · شَقَّتِي الْجَدِيدَةُ): 80 evaluated items – the book's picture pairs and adjective tables, Alaa's text, the two dialogues and Mark's letter.
+// Lektion 2 of A2 (Unit 1 · عَائِلَةُ الدُّكْتُورِ سَمِير): 23 evaluated items – the text about Doktor Samir's family and the text about uncle Sami's house.
 
 // A word that is also the name of a letter (Lektion 5: عَيْن "Auge" = the letter name عين) is
 // evaluated by the letter's own rule (same sounds: E, a, y) – it has no vocabulary rule.

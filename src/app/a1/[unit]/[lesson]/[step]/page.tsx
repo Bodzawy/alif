@@ -189,7 +189,7 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
       ) : step.kind === "worksheet" ? (
         <ReadingStep parts={step.parts} {...writing} progressKey={progressKey} />
       ) : step.kind === "sentences" ? (
-        <SentencesStep items={step.items} progressKey={progressKey} />
+        <SentencesStep items={step.items} progressKey={progressKey} image={step.image} />
       ) : (
         <GapsStep gaps={step.gaps} availableAudio={availableAudio(step.gaps.audioBase)} progressKey={progressKey} />
       )}

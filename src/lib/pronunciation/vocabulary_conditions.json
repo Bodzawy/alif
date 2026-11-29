@@ -28075,5 +28075,534 @@
       ],
       "message": "حاول مرة أخرى، نريد كلمة مرتفع"
     }
+  },
+  "هذا منزل الدكتور سمير وهؤلاء عائلة الدكتور سمير هو طبيب في مستشفى الشفاء": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['h','m','n','z','l','d|dd','k','t','r|rr','s','w','E','T','b','f','$|$$']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة هذا منزل الدكتور سمير وهؤلاء عائلة الدكتور سمير هو طبيب في مستشفى الشفاء بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['h','m','n','z','l','d|dd','k','t','r|rr','s','w','E','T','b','f','$|$$']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة هذا منزل الدكتور سمير وهؤلاء عائلة الدكتور سمير هو طبيب في مستشفى الشفاء"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة هذا منزل الدكتور سمير وهؤلاء عائلة الدكتور سمير هو طبيب في مستشفى الشفاء"
+    }
+  },
+  "عنده سيارة مرسيدس حمراء": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['E','n','d','s','y|yy','r|rr','m','H']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة عنده سيارة مرسيدس حمراء بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['E','n','d','s','y|yy','r|rr','m','H']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة عنده سيارة مرسيدس حمراء"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة عنده سيارة مرسيدس حمراء"
+    }
+  },
+  "سمير عنده بيت جميل في الساحل الشمالي هو رجل غني": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['s|ss','m','r|rr','E','n','d','b','y','j','l','f','H','$|$$','h','w','g']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة سمير عنده بيت جميل في الساحل الشمالي هو رجل غني بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['s|ss','m','r|rr','E','n','d','b','y','j','l','f','H','$|$$','h','w','g']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة سمير عنده بيت جميل في الساحل الشمالي هو رجل غني"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة سمير عنده بيت جميل في الساحل الشمالي هو رجل غني"
+    }
+  },
+  "هذه السيدة نبيلة زوجته هي مديرة في مدرسة السلام": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['h','s|ss','y|yy','d','n','b','l','z','w','j','t','m','r|rr','f']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة هذه السيدة نبيلة زوجته هي مديرة في مدرسة السلام بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['h','s|ss','y|yy','d','n','b','l','z','w','j','t','m','r|rr','f']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة هذه السيدة نبيلة زوجته هي مديرة في مدرسة السلام"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة هذه السيدة نبيلة زوجته هي مديرة في مدرسة السلام"
+    }
+  },
+  "السيدة نبيلة عندها سيارة زرقاء هي لا تحب الكمبيوتر": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['s|ss','y|yy','d','n','b|bb','l','E','r|rr','z','q','h','t','H','k','m']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة السيدة نبيلة عندها سيارة زرقاء هي لا تحب الكمبيوتر بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['s|ss','y|yy','d','n','b|bb','l','E','r|rr','z','q','h','t','H','k','m']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة السيدة نبيلة عندها سيارة زرقاء هي لا تحب الكمبيوتر"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة السيدة نبيلة عندها سيارة زرقاء هي لا تحب الكمبيوتر"
+    }
+  },
+  "السيدة نبيلة ليس عندها كمبيوتر": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['s|ss','y|yy','d','n','b','l','E','k','m','t','r|rr']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة السيدة نبيلة ليس عندها كمبيوتر بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['s|ss','y|yy','d','n','b','l','E','k','m','t','r|rr']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة السيدة نبيلة ليس عندها كمبيوتر"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة السيدة نبيلة ليس عندها كمبيوتر"
+    }
+  },
+  "الدكتور سمير له ابنان هذان هما الابنان في الصورة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['d|dd','k','t','r|rr','s','m','l','h','b','n','f','S|SS']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة الدكتور سمير له ابنان هذان هما الابنان في الصورة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['d|dd','k','t','r|rr','s','m','l','h','b','n','f','S|SS']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة الدكتور سمير له ابنان هذان هما الابنان في الصورة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة الدكتور سمير له ابنان هذان هما الابنان في الصورة"
+    }
+  },
+  "حسام الابن الكبير يعمل موظفا في بنك وليس عنده سيارة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['H','s','m','l','b','n','k','r|rr','y|yy','E','w','Z|ZZ','f','d']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة حسام الابن الكبير يعمل موظفا في بنك وليس عنده سيارة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['H','s','m','l','b','n','k','r|rr','y|yy','E','w','Z|ZZ','f','d']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة حسام الابن الكبير يعمل موظفا في بنك وليس عنده سيارة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة حسام الابن الكبير يعمل موظفا في بنك وليس عنده سيارة"
+    }
+  },
+  "ماجد الابن الثاني طالب في مدرسة أحمد عربي للغات حسام وماجد عندهما كمبيوتر لونه أسود وحديث": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['m','j','d','l|ll','b','n','T','f','r|rr','s','H','E','g','w','k','y','t']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة ماجد الابن الثاني طالب في مدرسة أحمد عربي للغات حسام وماجد عندهما كمبيوتر لونه أسود وحديث بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['m','j','d','l|ll','b','n','T','f','r|rr','s','H','E','g','w','k','y','t']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة ماجد الابن الثاني طالب في مدرسة أحمد عربي للغات حسام وماجد عندهما كمبيوتر لونه أسود وحديث"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة ماجد الابن الثاني طالب في مدرسة أحمد عربي للغات حسام وماجد عندهما كمبيوتر لونه أسود وحديث"
+    }
+  },
+  "الدكتور سمير والسيدة نبيلة لهما بنت واحدة أيضا هذه ابنتهم الصغيرة اسمها فاتن": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['d|dd','k','t','r|rr','s|ss','m','w','l','y|yy','n','b','h','H','D','S|SS','g','f']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة الدكتور سمير والسيدة نبيلة لهما بنت واحدة أيضا هذه ابنتهم الصغيرة اسمها فاتن بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['d|dd','k','t','r|rr','s|ss','m','w','l','y|yy','n','b','h','H','D','S|SS','g','f']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة الدكتور سمير والسيدة نبيلة لهما بنت واحدة أيضا هذه ابنتهم الصغيرة اسمها فاتن"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة الدكتور سمير والسيدة نبيلة لهما بنت واحدة أيضا هذه ابنتهم الصغيرة اسمها فاتن"
+    }
+  },
+  "فاتن طالبة في مدرسة آمون للغات هي عندها كلب أبيض صغير": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['f','t','n','T','l|ll','b','m','d','r|rr','s','g','h','y','E','k','D','S']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة فاتن طالبة في مدرسة آمون للغات هي عندها كلب أبيض صغير بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['f','t','n','T','l|ll','b','m','d','r|rr','s','g','h','y','E','k','D','S']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة فاتن طالبة في مدرسة آمون للغات هي عندها كلب أبيض صغير"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة فاتن طالبة في مدرسة آمون للغات هي عندها كلب أبيض صغير"
+    }
+  },
+  "عمي سامي مهندس": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['E','m|mm','s','h','n','d']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة عمي سامي مهندس بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['E','m|mm','s','h','n','d']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة عمي سامي مهندس"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة عمي سامي مهندس"
+    }
+  },
+  "بيت عمي سامي كبير وواسع": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['b','y','E','m|mm','s','k','r|rr','w']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة بيت عمي سامي كبير وواسع بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['b','y','E','m|mm','s','k','r|rr','w']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة بيت عمي سامي كبير وواسع"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة بيت عمي سامي كبير وواسع"
+    }
+  },
+  "في البيت ست حجرات": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['f','l','b','y','s','t|tt','H','j','r|rr']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة في البيت ست حجرات بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['f','l','b','y','s','t|tt','H','j','r|rr']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة في البيت ست حجرات"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة في البيت ست حجرات"
+    }
+  },
+  "حجرة النوم الرئيسية لونها أبيض وفيها حمام خاص": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['H','j','r|rr','n|nn','w','m|mm','s','y|yy','l','b','D','f','x','S|SS']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة حجرة النوم الرئيسية لونها أبيض وفيها حمام خاص بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['H','j','r|rr','n|nn','w','m|mm','s','y|yy','l','b','D','f','x','S|SS']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة حجرة النوم الرئيسية لونها أبيض وفيها حمام خاص"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة حجرة النوم الرئيسية لونها أبيض وفيها حمام خاص"
+    }
+  },
+  "نادر ابنه الكبير": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['n','d','r|rr','b','l','k']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة نادر ابنه الكبير بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['n','d','r|rr','b','l','k']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة نادر ابنه الكبير"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة نادر ابنه الكبير"
+    }
+  },
+  "هذه حجرة ابن عمي نادر لونها أخضر وفيها مكتبة كبيرة ولكن ليس بها تليفزيون": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['h','H','j','r|rr','b','n','E','m|mm','d','l','w','x','D','f','k','t','y','s','z']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة هذه حجرة ابن عمي نادر لونها أخضر وفيها مكتبة كبيرة ولكن ليس بها تليفزيون بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['h','H','j','r|rr','b','n','E','m|mm','d','l','w','x','D','f','k','t','y','s','z']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة هذه حجرة ابن عمي نادر لونها أخضر وفيها مكتبة كبيرة ولكن ليس بها تليفزيون"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة هذه حجرة ابن عمي نادر لونها أخضر وفيها مكتبة كبيرة ولكن ليس بها تليفزيون"
+    }
+  },
+  "إيهاب ابن عمي الثاني حجرته فيها تليفزيون كبير وألعاب إلكترونية كثيرة ولونها أزرق": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['h','b','n','E','m|mm','H','j','r|rr','t','f','l','z','y|yy','k','w','q']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة إيهاب ابن عمي الثاني حجرته فيها تليفزيون كبير وألعاب إلكترونية كثيرة ولونها أزرق بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['h','b','n','E','m|mm','H','j','r|rr','t','f','l','z','y|yy','k','w','q']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة إيهاب ابن عمي الثاني حجرته فيها تليفزيون كبير وألعاب إلكترونية كثيرة ولونها أزرق"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة إيهاب ابن عمي الثاني حجرته فيها تليفزيون كبير وألعاب إلكترونية كثيرة ولونها أزرق"
+    }
+  },
+  "حجرة سلوى ابنة عمي ليست كبيرة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['H','j','r|rr','s','l','w','b','n','E','m|mm','y','k']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة حجرة سلوى ابنة عمي ليست كبيرة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['H','j','r|rr','s','l','w','b','n','E','m|mm','y','k']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة حجرة سلوى ابنة عمي ليست كبيرة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة حجرة سلوى ابنة عمي ليست كبيرة"
+    }
+  },
+  "لونها وردي وليس فيها تليفزيون ولكن بها تسريحة ومرآة كبيرة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l','w','n','r|rr','d','y','s','f','t','z','k','b','h','H','m']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة لونها وردي وليس فيها تليفزيون ولكن بها تسريحة ومرآة كبيرة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l','w','n','r|rr','d','y','s','f','t','z','k','b','h','H','m']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة لونها وردي وليس فيها تليفزيون ولكن بها تسريحة ومرآة كبيرة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة لونها وردي وليس فيها تليفزيون ولكن بها تسريحة ومرآة كبيرة"
+    }
+  },
+  "وفيها أيضا عرائس كثيرة وبيت جميل للعرائس لونه أصفر مع ستارة سوداء": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['w','f','y','D','E','r|rr','s','k','b','j','m','l','n','S','t','d']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة وفيها أيضا عرائس كثيرة وبيت جميل للعرائس لونه أصفر مع ستارة سوداء بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['w','f','y','D','E','r|rr','s','k','b','j','m','l','n','S','t','d']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة وفيها أيضا عرائس كثيرة وبيت جميل للعرائس لونه أصفر مع ستارة سوداء"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة وفيها أيضا عرائس كثيرة وبيت جميل للعرائس لونه أصفر مع ستارة سوداء"
+    }
+  },
+  "حجرات الطعام والمعيشة حجرات واسعة ومضيئة ولطيفة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['H','j','r|rr','T|TT','E','m','w','l','$','s','D','f']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة حجرات الطعام والمعيشة حجرات واسعة ومضيئة ولطيفة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['H','j','r|rr','T|TT','E','m','w','l','$','s','D','f']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة حجرات الطعام والمعيشة حجرات واسعة ومضيئة ولطيفة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة حجرات الطعام والمعيشة حجرات واسعة ومضيئة ولطيفة"
+    }
+  },
+  "حول المنزل حديقة جميلة وفيها أشجار كثيرة وزهور ملونة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['H','w|ww','l','m','n','z','d','q','j','f','$','r|rr','k','h']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة حول المنزل حديقة جميلة وفيها أشجار كثيرة وزهور ملونة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['H','w|ww','l','m','n','z','d','q','j','f','$','r|rr','k','h']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة حول المنزل حديقة جميلة وفيها أشجار كثيرة وزهور ملونة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة حول المنزل حديقة جميلة وفيها أشجار كثيرة وزهور ملونة"
+    }
   }
 }

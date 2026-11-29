@@ -7,7 +7,7 @@ import type { FreeGapItem } from "@/data/types";
 import { markLessonCompleted } from "@/lib/progress";
 
 import { finalVerdict } from "./ai-check";
-import { checkGap, type CheckContext, type Verdict } from "./writing-check";
+import { checkAccepted, checkGap, type CheckContext, type Verdict } from "./writing-check";
 
 // "أكمل الجمل بكلمات من عندك": sentences with gaps the learner fills with his own words (typing). "Prüfen"
 // checks every gap (Arabic letters, a known word, an adjective that agrees with its noun) and shows a model
@@ -36,11 +36,17 @@ export function FreeGapsPart({ items, task, check, progressKey }: { items: FreeG
     setBusy(true);
     const entries = await Promise.all(
       items.map(async (item): Promise<[string, Result]> => {
-        const verdicts = gapKeys(item).map((key, g) => checkGap(values[key] ?? "", item.gaps?.[g]?.agrees, check));
+        const exact = item.gaps !== undefined && item.gaps.length > 0 && item.gaps.every((gap) => gap.accept);
+        const verdicts = gapKeys(item).map((key, g) => {
+          const gap = item.gaps?.[g];
+          return gap?.accept ? checkAccepted(values[key] ?? "", gap.accept, gap.hint) : checkGap(values[key] ?? "", gap?.agrees, check, gap?.begins);
+        });
         const local = verdicts.find((v) => v.level === "wrong") ?? verdicts.find((v) => v.level === "hint") ?? verdicts[0]!;
         let gap = 0;
         const filled = item.parts.map((part) => (part === null ? (values[gapKeys(item)[gap++]!] ?? "").trim() : part)).join(" ");
         const sentence = item.parts.map((part) => part ?? "___").join(" ");
+        // A gap with a fixed list of answers is decided here, exactly: no teacher is asked.
+        if (exact) return [item.id, { level: local.level, messages: local.messages, model: item.gaps ? modelOf(item) : undefined }];
         const final = await finalVerdict(local, { task, sentence, answer: filled, model: item.gaps ? modelOf(item) : undefined });
         return [item.id, { level: final.level, messages: final.messages, model: item.gaps ? modelOf(item) : undefined }];
       })
@@ -58,7 +64,7 @@ export function FreeGapsPart({ items, task, check, progressKey }: { items: FreeG
           return (
             <div key={item.id} role="listitem">
               <SheetRow number={item.number} state={result && result.level !== "wrong" ? "right" : "open"} ruled={i > 0} testId={`free-gaps-${item.id}`}>
-                <p lang="ar" className="flex flex-wrap items-baseline gap-x-2 gap-y-3 font-arabic text-2xl font-bold leading-[1.9] sm:text-3xl">
+                <p lang="ar" dir="rtl" className="flex flex-wrap items-baseline gap-x-2 gap-y-3 font-arabic text-2xl font-bold leading-[1.9] sm:text-3xl">
                   {item.parts.map((part, n) =>
                     part === null ? (
                       <input
@@ -72,7 +78,7 @@ export function FreeGapsPart({ items, task, check, progressKey }: { items: FreeG
                         }}
                         aria-label={`Satz ${item.number}, Lücke ${n + 1}`}
                         data-testid={`free-gap-${item.id}-${n}`}
-                        className="w-44 rounded-lg border-b-2 border-primary/40 bg-background px-2 text-center font-arabic text-2xl font-bold transition focus-ring focus:border-primary"
+                        className={`${item.gaps?.[gapKeys(item).indexOf(`${item.id}:${n}`)]?.wide ? "w-72 sm:w-96" : "w-44"} rounded-lg border-b-2 border-primary/40 bg-background px-2 text-center font-arabic text-2xl font-bold transition focus-ring focus:border-primary`}
                       />
                     ) : (
                       <span key={n}>{part}</span>

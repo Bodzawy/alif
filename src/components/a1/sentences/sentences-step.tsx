@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import Image from "next/image";
 import { RotateCcw } from "lucide-react";
 
 import { Sheet, SheetHeader, SheetRow, tileClass } from "@/components/a1/worksheet";
@@ -16,14 +17,16 @@ import { cn } from "@/lib/utils";
 
 const noop = () => () => undefined;
 
-export function SentencesStep({ items, progressKey }: { items: SentenceItem[]; progressKey: string }) {
+export function SentencesStep({ items, progressKey, image }: { items: SentenceItem[]; progressKey: string; /** The book's picture of the situation, above the exercises. */ image?: { src: string; alt: string } }) {
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const completedBefore = useSyncExternalStore(subscribeProgress, () => Boolean(getLessonProgress(progressKey).completedAt), () => false);
   /** Per exercise: the indexes of its words, in the order the learner put them. */
   const [placed, setPlaced] = useState<Record<string, number[]>>({});
 
+  /** What stands in the sentence: what the learner placed, or – for a sentence the book prints complete – the sentence itself. */
+  const placedOf = (all: Record<string, number[]>, item: SentenceItem) => all[item.id] ?? (item.given ? (item.solutions[0] ?? []) : []);
   const rightIn = (all: Record<string, number[]>, item: SentenceItem) => {
-    const mine = all[item.id] ?? [];
+    const mine = placedOf(all, item);
     return mine.length === item.words.length && item.solutions.some((solution) => solution.every((word, i) => mine[i] === word));
   };
   const rightCount = items.filter((item) => rightIn(placed, item)).length;
@@ -34,18 +37,32 @@ export function SentencesStep({ items, progressKey }: { items: SentenceItem[]; p
     if (items.every((other) => rightIn(all, other))) markLessonCompleted(progressKey);
   }
 
-  return (
+  const sheet = (
     <Sheet testId="sentences-step">
       <SheetHeader label={`${rightCount} von ${items.length} richtig`} ratio={rightCount / items.length} done={hydrated && (completedBefore || rightCount === items.length)} testId="sentences-count" />
       <div role="list">
         {items.map((item, i) => {
-          const mine = placed[item.id] ?? [];
+          const mine = placedOf(placed, item);
           const full = mine.length === item.words.length;
           const right = rightIn(placed, item);
           const left = item.words.map((_, w) => w).filter((w) => !mine.includes(w));
           return (
             <div key={item.id} role="listitem">
               <SheetRow number={item.number} state={right ? "right" : "open"} ruled={i > 0} testId={`sentence-${item.id}`} dataState={right ? "right" : full ? "wrong" : "open"}>
+                {item.lead && (
+                  <div className="mb-3 rounded-2xl bg-muted/60 px-3 py-2" data-testid={`sentence-lead-${item.id}`}>
+                    <p lang="ar" dir="rtl" className="font-arabic text-2xl font-bold leading-[1.9]">
+                      <span className="ml-2 text-primary">{item.lead.speaker}:</span>
+                      {item.lead.arabic}
+                    </p>
+                    <p dir="ltr" className="text-sm text-muted-foreground">{item.lead.german}</p>
+                  </div>
+                )}
+                {item.lead && (
+                  <p lang="ar" dir="rtl" className="mb-1 font-arabic text-xl font-bold text-primary">
+                    {item.lead.replySpeaker}:
+                  </p>
+                )}
                 <div
                   className={cn(
                     "flex min-h-16 flex-wrap items-center gap-2 rounded-2xl border-2 border-dashed px-3 py-2 transition",
@@ -65,6 +82,11 @@ export function SentencesStep({ items, progressKey }: { items: SentenceItem[]; p
                     </button>
                   ))}
                 </div>
+                {item.given && (
+                  <p dir="ltr" className="mt-2 text-sm text-muted-foreground" data-testid={`sentence-given-${item.id}`}>
+                    Dieser Satz steht im Buch schon vollständig da – lies ihn und geh weiter.
+                  </p>
+                )}
                 {full && !right && (
                   <p dir="ltr" className="mt-2 text-sm font-semibold text-destructive" role="status" data-testid={`sentence-wrong-${item.id}`}>
                     Nicht ganz – tippe ein Wort im Satz an, um es wieder herauszunehmen.
@@ -90,5 +112,13 @@ export function SentencesStep({ items, progressKey }: { items: SentenceItem[]; p
         })}
       </div>
     </Sheet>
+  );
+
+  if (!image) return sheet;
+  return (
+    <>
+      <Image src={image.src} alt={image.alt} width={1200} height={900} unoptimized className="mx-auto mb-6 h-auto w-full max-w-2xl rounded-3xl border bg-card" data-testid="sentences-image" />
+      {sheet}
+    </>
   );
 }

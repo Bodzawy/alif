@@ -61,6 +61,7 @@ export function ReadingStep({ group, parts, lexicon, adjectives, progressKey }: 
                 {group.titleArabic}
               </h2>
             )}
+            {group.image && <Image src={group.image.src} alt={group.image.alt} width={1200} height={900} unoptimized className="mx-auto mb-6 h-auto w-full max-w-2xl rounded-3xl border bg-card" data-testid="reading-text-image" />}
             {greeting && (
               <p lang="ar" dir="rtl" className="mb-2 font-arabic text-3xl font-bold leading-[2.1]">
                 {greeting.arabic}
@@ -91,7 +92,7 @@ export function ReadingStep({ group, parts, lexicon, adjectives, progressKey }: 
           ) : part.kind === "free-gaps" ? (
             <FreeGapsPart items={part.items} task={taskOf(part)} check={check} progressKey={partKey(progressKey, i)} />
           ) : part.kind === "fill-table" ? (
-            <FillTablePart first={part.first} columns={part.columns} rows={part.rows} task={taskOf(part)} check={check} progressKey={partKey(progressKey, i)} />
+            <FillTablePart first={part.first} columns={part.columns} rows={part.rows} rowLabels={part.rowLabels} example={part.example} task={taskOf(part)} check={check} progressKey={partKey(progressKey, i)} />
           ) : (
             <div className="grid gap-4 md:grid-cols-2" data-testid={`reading-blocks-${i}`}>
               {part.blocks.map((block, n) => (

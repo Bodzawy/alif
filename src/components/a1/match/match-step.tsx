@@ -121,7 +121,7 @@ export function MatchStep({ match, progressKey }: { match: MatchContent; progres
                     aria-pressed={active === p.id}
                     data-testid={`match-prompt-${p.id}`}
                     data-status={status}
-                    dir={match.pronouns ? "rtl" : undefined}
+                    dir={match.pronouns || match.rtl ? "rtl" : undefined}
                     className={cn(
                       "flex w-full items-center gap-2 rounded-2xl border bg-card px-3 py-2 text-right shadow-sm transition focus-ring disabled:cursor-default sm:gap-3",
                       active === p.id && "border-primary ring-2 ring-primary",

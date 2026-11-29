@@ -182,7 +182,7 @@ export default async function A2StepPage({ params }: { params: Promise<Params> }
       ) : step.kind === "word-pick" ? (
         <WordPickStep pick={step.pick} progressKey={progressKey} />
       ) : step.kind === "table" ? (
-        <TableStep tables={step.tables} quiz={step.quiz} progressKey={progressKey} />
+        <TableStep tables={step.tables} quiz={step.quiz} progressKey={progressKey} animation={step.animation} />
       ) : step.kind === "spell" ? (
         <SpellStep words={step.words} progressKey={progressKey} />
       ) : step.kind === "quiz" ? (
@@ -194,7 +194,7 @@ export default async function A2StepPage({ params }: { params: Promise<Params> }
       ) : step.kind === "worksheet" ? (
         <ReadingStep parts={step.parts} {...writing} progressKey={progressKey} />
       ) : step.kind === "sentences" ? (
-        <SentencesStep items={step.items} progressKey={progressKey} />
+        <SentencesStep items={step.items} progressKey={progressKey} image={step.image} />
       ) : (
         <GapsStep gaps={step.gaps} availableAudio={availableAudio(step.gaps.audioBase)} progressKey={progressKey} />
       )}

@@ -102,6 +102,11 @@ export function QuizList({ items, progressKey }: { items: QuizItem[]; progressKe
                     </div>
                   );
                 })}
+                {itemRight && item.note && (
+                  <p dir="ltr" role="status" className="mt-3 rounded-xl bg-success-soft px-3 py-2 text-sm text-success" data-testid={`quiz-note-${item.id}`}>
+                    {item.note}
+                  </p>
+                )}
               </SheetRow>
             </div>
           );

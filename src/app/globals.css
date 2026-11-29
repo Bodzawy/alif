@@ -136,7 +136,18 @@ html[dir="rtl"] :is(.lucide-arrow-left, .lucide-arrow-right) {
   animation: record-progress var(--record-ms, 3500ms) linear forwards;
 }
 
+/* A2 grammar "Zuschauen": a new piece of the sentence fades in, with a short glow around it. */
+@keyframes rule-seg-in {
+  0% { opacity: 0; box-shadow: 0 0 0 0.3em hsl(var(--accent) / 0.45); }
+  45% { opacity: 1; box-shadow: 0 0 0 0.3em hsl(var(--accent) / 0.45); }
+  100% { opacity: 1; box-shadow: 0 0 0 0.3em hsl(var(--accent) / 0); }
+}
+.rule-seg-new {
+  animation: rule-seg-in 900ms ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .rule-seg-new { animation: none !important; }
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

@@ -52,11 +52,33 @@ function unknownHint(tokens: string[], ctx: CheckContext): string | null {
   return unknown.length > 0 ? `Aus dieser Lektion kenne ich nicht: ${unknown.map((token) => `«${token}»`).join(" ")} – prüfe die Schreibung.` : null;
 }
 
+/** The letters of an answer only: no vowel signs, no tatweel, one form of alef and of yā', no punctuation – what a learner types without the vowel signs must count. */
+export const letters = (text: string) =>
+  text
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/[.,،؟?!:؛"«»()]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** A gap with a fixed list of right answers (the book's "اكتب ضميرا أو اسما مناسبا"): right or wrong, vowel signs ignored. */
+export function checkAccepted(value: string, accept: string[], hint?: string): Verdict {
+  if (!value.trim()) return { level: "wrong", messages: ["Hier fehlt noch etwas."] };
+  if (NOT_ARABIC.test(value) || !ARABIC_LETTER.test(value)) return { level: "wrong", messages: ["Bitte schreib auf Arabisch (mit der arabischen Tastatur)."] };
+  if (accept.some((answer) => letters(answer) === letters(value))) return { level: "ok", messages: ["Richtig!"] };
+  return { level: "wrong", messages: [hint ?? "Das passt hier nicht – schau noch einmal auf das Prädikat."] };
+}
+
 /** One gap of "أكمل الجمل": an adjective that must agree ("f" / "m") or any word. */
-export function checkGap(value: string, agrees: "f" | "m" | undefined, ctx: CheckContext): Verdict {
+export function checkGap(value: string, agrees: "f" | "m" | undefined, ctx: CheckContext, begins?: string[]): Verdict {
   const failed = basics(value, ctx, 1);
   if (failed) return failed;
   const tokens = tokensOf(value);
+  if (begins && begins.length > 0) {
+    if (!begins.map(stem).includes(stem(tokens[0]!))) return { level: "wrong", messages: [`Die Antwort beginnt hier mit ${begins.map((word) => `«${word}»`).join(" oder ")} – nimm die Form, die zum Pronomen passt (siehe Tabelle).`] };
+    if (tokens.length < 2) return { level: "wrong", messages: ["Gut begonnen – ergänze jetzt noch, was man besitzt (ein Wort nach dem Pronomen)."] };
+  }
   const messages: string[] = [];
   let level: Level = "ok";
   if (agrees) {

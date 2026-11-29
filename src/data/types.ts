@@ -249,12 +249,16 @@ export type A1Step =
       kind: "sentences";
       /** Several "put the words in order" exercises on one page. */
       items: SentenceItem[];
+      /** A picture shown above the exercises (the book's picture of the situation). */
+      image?: { src: string; alt: string };
     })
   | (A1StepBase & {
       kind: "table";
       tables: TableBlock[];
       /** A short check over the tables (German questions, Arabic answers); the step is done when every answer is right. */
       quiz: TableQuiz[];
+      /** "Zuschauen": the rule built up piece by piece, shown above the tables (no sound). */
+      animation?: RuleAnimation;
     })
 ;
 
@@ -355,6 +359,8 @@ export type MatchContent = {
   optionTitle: string;
   /** A third column to choose from (the book's "الحرف + الضمير"): every row gets a pronoun word AND an option. */
   pronouns?: { title: string; options: string[] };
+  /** Each row is laid out right to left, so the pair reads in Arabic order: the prompt first (on the right), the chosen answer after it (on the left). */
+  rtl?: boolean;
   prompts: MatchPrompt[];
   options: MatchOption[];
 };
@@ -454,8 +460,23 @@ export type FreeGapItem = {
   /** The book's number, e.g. "١". */
   number: string;
   parts: Array<string | null>;
-  /** Per gap, in order: a model answer (shown after the check) and, for an adjective, which form it must have ("f" = feminine, "m" = masculine). */
-  gaps?: Array<{ model: string; agrees?: "f" | "m" }>;
+  /**
+   * Per gap, in order: a model answer (shown after the check) and, for an adjective, which form it must have ("f" = feminine, "m" = masculine).
+   * `begins`: the answer must start with one of these words (e.g. the right form of عِنْدَ + pronoun) and then say more; `wide`: a longer answer, a wider box.
+   */
+  gaps?: Array<{
+    model: string;
+    agrees?: "f" | "m";
+    begins?: string[];
+    wide?: boolean;
+    /**
+     * Every answer that is right (e.g. all pronouns that fit). The check compares the letters only: vowel signs (تشكيل) and
+     * the form of the alef do not matter. With `accept` the check is exact – no teacher is asked – and a wrong answer shows `hint`.
+     */
+    accept?: string[];
+    /** German hint shown with a wrong answer (only with `accept`). */
+    hint?: string;
+  }>;
 };
 
 /** One task of a worksheet page: a heading (the book's task line) and a text, a quiz, a cloze, a match or a free task. */
@@ -473,7 +494,17 @@ export type ReadingPart = { heading?: { arabic: string; german: string } } & (
   | { kind: "mark"; lines: string[]; words: string[]; label: string }
   | { kind: "free-gaps"; items: FreeGapItem[] }
   /** A table to fill in (e.g. what the partner says): the first column is the row number, the others are `columns`. */
-  | { kind: "fill-table"; first: string; columns: string[]; rows: number }
+  | {
+      kind: "fill-table";
+      first: string;
+      columns: string[];
+      /** All rows shown, the example row included. */
+      rows: number;
+      /** What stands in the first column instead of the row number (the book's kinds of subject), one per row. */
+      rowLabels?: string[];
+      /** The book's model row (row 1): shown filled in, not edited, not counted. */
+      example?: string[];
+    }
 );
 
 // ---------------------------------------------------------------------------
@@ -734,6 +765,8 @@ export type QuizItem = {
   image?: { src: string; alt: string; wide?: boolean };
   /** Options may be pictures: an option starting with "/images/" is shown as an image. */
   questions: Array<{ prompt: string; options: string[]; answer: number }>;
+  /** A short German explanation, shown once every question of the item is answered right (why this is the answer). */
+  note?: string;
 };
 
 // ---------------------------------------------------------------------------
@@ -762,6 +795,10 @@ export type SentenceItem = {
   number: string;
   words: string[];
   solutions: number[][];
+  /** The book prints this sentence already complete: it is shown in place, counts as right and needs no tapping. */
+  given?: boolean;
+  /** A dialogue: what the other speaker says before this answer (shown above the row, with its German), and who answers. */
+  lead?: { speaker: string; arabic: string; german: string; replySpeaker: string };
 };
 
 export type OrderContent = {
@@ -779,4 +816,45 @@ export type WordGroup = {
   /** Two words after each other are a pair (opposites): both cards are open together, and the child says one after the other. */
   paired?: boolean;
   words: A1Word[];
+};
+
+// ---------------------------------------------------------------------------
+// "Zuschauen" for grammar rules (A2): a sentence or word is built up on screen,
+// piece by piece, every piece in the colour of its role. Pieces written without
+// a space between them stay joined (عِنْدَ + هُ → عِنْدَهُ). No sound.
+
+/** The role of a piece: decides its colour and its entry in the legend. */
+export type RuleRole = "subject" | "predicate" | "negation" | "pronoun" | "ending" | "preposition" | "plain";
+
+export type RuleSegment = {
+  /** The Arabic piece (with its vowels). A space inside the text separates words. */
+  t: string;
+  role: RuleRole;
+};
+
+export type RuleRow = {
+  /** The German meaning, shown under the Arabic. */
+  german?: string;
+  /** Pieces in reading order (the first piece is on the right). */
+  segs: RuleSegment[];
+};
+
+export type RuleFrame = {
+  /** German explanation of this step (Arabic words may be inside). */
+  caption: string;
+  /** All rows visible in this step; rows and pieces already shown in the step before stay still, new ones appear. */
+  rows: RuleRow[];
+};
+
+export type RuleScene = {
+  id: string;
+  /** Short German title of the tab. */
+  title: string;
+  /** German names of the roles used in this scene. */
+  legend: Partial<Record<RuleRole, string>>;
+  frames: RuleFrame[];
+};
+
+export type RuleAnimation = {
+  scenes: RuleScene[];
 };

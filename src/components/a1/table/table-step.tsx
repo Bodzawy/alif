@@ -4,9 +4,10 @@ import { useState, useSyncExternalStore } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 
 import { ListenButton } from "@/components/a1/listen-button";
+import { RuleAnimationPanel } from "@/components/a1/table/rule-animation";
 import { isArabicScript, tableStacking, type TableStacking } from "@/components/a1/table/layout";
 import { MixedText } from "@/components/ui/mixed-text";
-import type { TableBlock, TableCell, TableQuiz } from "@/data/types";
+import type { RuleAnimation, TableBlock, TableCell, TableQuiz } from "@/data/types";
 import { getLessonProgress, markLessonCompleted, subscribeProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 
@@ -91,7 +92,7 @@ function Listen({ cell, className }: { cell: TableCell; className?: string }) {
   return cell.listen !== false ? <ListenButton text={cell.arabic} compact label={`Anhören: ${cell.arabic}`} className={className} /> : null;
 }
 
-export function TableStep({ tables, quiz, progressKey }: { tables: TableBlock[]; quiz: TableQuiz[]; progressKey: string }) {
+export function TableStep({ tables, quiz, progressKey, animation }: { tables: TableBlock[]; quiz: TableQuiz[]; progressKey: string; animation?: RuleAnimation }) {
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const completedBefore = useSyncExternalStore(subscribeProgress, () => Boolean(getLessonProgress(progressKey).completedAt), () => false);
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -112,6 +113,7 @@ export function TableStep({ tables, quiz, progressKey }: { tables: TableBlock[];
 
   return (
     <div data-testid="table-step">
+      {animation && animation.scenes.length > 0 && <RuleAnimationPanel animation={animation} stepId={progressKey.replace(/[^a-z0-9]+/gi, "-")} />}
       <div className="flex flex-col gap-8">
         {tables.map((table) => {
           const stack = tableStacking(table);
