@@ -23,6 +23,10 @@ import type { Verdict } from "./evaluate";
 //   forward  – the block after the active one (in the page's order), at any time; the active
 //              block is marked "needs practice" unless it was passed
 //   restart  – every block from the first one, without any marks
+//
+// Start on a step passed before (every block "done"): a review round over all blocks – they play
+// again and are asked as usual, and the saved marks stay (nothing is reset, unlike restart). Before,
+// such a start jumped straight to "finished": no sound, and the child thought the audio was broken.
 
 /** `voice` / `line`: the speaker's voice and recording of the model audio (as in "Anhören"). */
 export type GuidedBlock = { id: string; text: string; target: string; voice?: SpeechVoice; line?: string };
@@ -122,7 +126,9 @@ function next(s: GuidedState): GuidedState {
 export function guidedReducer(s: GuidedState, a: Action): GuidedState {
   switch (a.type) {
     case "start": {
-      const queue = a.order.filter((id) => a.marks[id] !== "done");
+      // The open blocks; when none is left (the step was passed before), all of them again as a review.
+      const open = a.order.filter((id) => a.marks[id] !== "done");
+      const queue = open.length > 0 ? open : a.order;
       return { ...initialGuidedState, order: a.order, marks: a.marks, queue, stage: queue.length ? "focus" : "finished", run: s.run + 1 };
     }
     case "advance":

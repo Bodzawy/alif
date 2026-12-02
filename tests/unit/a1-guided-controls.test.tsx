@@ -180,6 +180,19 @@ describe("guided flow – skip, previous, restart (reducer)", () => {
     s = guidedReducer(s, { type: "restart" });
     expect([s.stage, s.queue, s.marks, s.failures, s.round]).toEqual(["focus", ["x", "y", "z"], {}, 0, 1]);
   });
+
+  it("start: only the open words; a step passed before is a review of every word, the marks stay", () => {
+    const some = guidedReducer(initialGuidedState, { type: "start", order: ["x", "y", "z"], marks: { x: "done", y: "practice" } });
+    expect([some.stage, some.queue]).toEqual(["focus", ["y", "z"]]);
+    const all = { x: "done", y: "done", z: "done" } as const;
+    let s = guidedReducer(initialGuidedState, { type: "start", order: ["x", "y", "z"], marks: all });
+    expect([s.stage, s.queue, s.marks]).toEqual(["focus", ["x", "y", "z"], all]);
+    s = right(right(right(s)));
+    expect([s.stage, s.marks]).toEqual(["finished", all]);
+    const review = wrong(wrong(guidedReducer(initialGuidedState, { type: "start", order: ["x", "y"], marks: { x: "done", y: "done" } })));
+    expect(guidedReducer(review, { type: "skip" }).marks).toEqual({ x: "done", y: "done" }); // a skip in the review loses nothing
+    expect(guidedReducer(initialGuidedState, { type: "start", order: [], marks: {} }).stage).toBe("finished");
+  });
 });
 
 describe("guided mode – the controls on the page", () => {
@@ -280,6 +293,20 @@ describe("guided mode – the controls on the page", () => {
     await until(() => active() === "ab");
     expect(getLessonProgress(KEY).passed).toEqual(["alif-fatha"]); // saved again after the reset
   }, 30_000);
+
+  it("a step passed before: Los geht's plays every word again from word 1, and the saved progress stays", async () => {
+    const saved = { passed: ORDER, completedAt: "2026-11-01T10:00:00.000Z" };
+    window.localStorage.setItem("alif:progress:v1", JSON.stringify({ [KEY]: saved }));
+    await startGuided();
+    expect([active(), stage()]).toEqual(["alif-fatha", "focus"]); // not straight to the end
+    await until(() => stage() === "listen");
+    expect(played[0]).toBe(guidedBlocks(groups)[0]!.text); // the first word is heard
+    expect(getLessonProgress(KEY)).toMatchObject(saved);
+    await until(() => active() === "ab" && played.includes(guidedBlocks(groups)[1]!.text)); // and the next one
+    await until(() => stage() === "finished", 60_000);
+    expect(getLessonProgress(KEY).passed).toEqual(ORDER);
+    expect(getLessonProgress(KEY).skipped ?? []).toEqual([]);
+  }, 60_000);
 
   it("Start over after the end opens the microphone again and starts at word 1", async () => {
     window.localStorage.setItem("alif:progress:v1", JSON.stringify({ [KEY]: { passed: ORDER.slice(0, 11) } }));
