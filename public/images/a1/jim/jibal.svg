@@ -1,35 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Berge">
-  <defs><radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#eaf6ff"/><stop offset="1" stop-color="#a9d6f5"/></radialGradient>
-    <linearGradient id="bgx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff3f7"/><stop offset="1" stop-color="#f4fbf2"/></linearGradient>
-  </defs>
+  <!-- Berge mit Schnee: a range of uneven, rocky peaks with snow, clouds and pine trees
+       (the former three identical grey triangles were taken for pyramids). -->
+  <defs><radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#eaf6ff"/><stop offset="1" stop-color="#a9d6f5"/></radialGradient></defs>
   <rect width="400" height="300" fill="url(#bg)"/><circle cx="64" cy="64" r="38" fill="#d4ecfc"/><circle cx="340" cy="236" r="50" fill="#d4ecfc"/>
-  
-<g transform="translate(150 40) scale(0.75)">
-  <g fill="#fff" opacity="0.9"><ellipse cx="80" cy="60" rx="38" ry="14"/><ellipse cx="106" cy="52" rx="24" ry="14"/><ellipse cx="318" cy="44" rx="34" ry="12"/><ellipse cx="296" cy="38" rx="20" ry="12"/></g>
-  <path d="M220 236 L300 120 L390 236 Z" fill="#9db7c9"/><path d="M300 120 L280 150 L292 146 L300 158 L310 146 L322 150 Z" fill="#fff"/>
-  <path d="M40 240 L180 64 L330 240 Z" fill="#7c93a8"/>
-  <path d="M180 64 L146 108 L162 102 L176 118 L192 102 L208 112 L214 106 Z" fill="#fff"/>
-  <path d="M180 64 L330 240 L220 240 Z" fill="#6a8096" opacity="0.6"/>
-  <path d="M0 240 C 90 220, 170 228, 230 224 C 300 220, 350 216, 400 228 L400 300 L0 300 Z" fill="#9fd68a"/>
-  <path d="M0 266 C 100 252, 190 260, 270 254 C 330 250, 370 250, 400 256 L400 300 L0 300 Z" fill="#7cc26a"/>
-  <g fill="#3f8f5a"><path d="M60 250 l14 -34 l14 34 z"/><path d="M84 254 l12 -28 l12 28 z"/><path d="M330 252 l14 -34 l14 34 z"/></g>
-</g><g transform="translate(-30 60) scale(0.75)">
-  <g fill="#fff" opacity="0.9"><ellipse cx="80" cy="60" rx="38" ry="14"/><ellipse cx="106" cy="52" rx="24" ry="14"/><ellipse cx="318" cy="44" rx="34" ry="12"/><ellipse cx="296" cy="38" rx="20" ry="12"/></g>
-  <path d="M220 236 L300 120 L390 236 Z" fill="#9db7c9"/><path d="M300 120 L280 150 L292 146 L300 158 L310 146 L322 150 Z" fill="#fff"/>
-  <path d="M40 240 L180 64 L330 240 Z" fill="#7c93a8"/>
-  <path d="M180 64 L146 108 L162 102 L176 118 L192 102 L208 112 L214 106 Z" fill="#fff"/>
-  <path d="M180 64 L330 240 L220 240 Z" fill="#6a8096" opacity="0.6"/>
-  <path d="M0 240 C 90 220, 170 228, 230 224 C 300 220, 350 216, 400 228 L400 300 L0 300 Z" fill="#9fd68a"/>
-  <path d="M0 266 C 100 252, 190 260, 270 254 C 330 250, 370 250, 400 256 L400 300 L0 300 Z" fill="#7cc26a"/>
-  <g fill="#3f8f5a"><path d="M60 250 l14 -34 l14 34 z"/><path d="M84 254 l12 -28 l12 28 z"/><path d="M330 252 l14 -34 l14 34 z"/></g>
-</g><g transform="translate(70 90) scale(0.7)">
-  <g fill="#fff" opacity="0.9"><ellipse cx="80" cy="60" rx="38" ry="14"/><ellipse cx="106" cy="52" rx="24" ry="14"/><ellipse cx="318" cy="44" rx="34" ry="12"/><ellipse cx="296" cy="38" rx="20" ry="12"/></g>
-  <path d="M220 236 L300 120 L390 236 Z" fill="#9db7c9"/><path d="M300 120 L280 150 L292 146 L300 158 L310 146 L322 150 Z" fill="#fff"/>
-  <path d="M40 240 L180 64 L330 240 Z" fill="#7c93a8"/>
-  <path d="M180 64 L146 108 L162 102 L176 118 L192 102 L208 112 L214 106 Z" fill="#fff"/>
-  <path d="M180 64 L330 240 L220 240 Z" fill="#6a8096" opacity="0.6"/>
-  <path d="M0 240 C 90 220, 170 228, 230 224 C 300 220, 350 216, 400 228 L400 300 L0 300 Z" fill="#9fd68a"/>
-  <path d="M0 266 C 100 252, 190 260, 270 254 C 330 250, 370 250, 400 256 L400 300 L0 300 Z" fill="#7cc26a"/>
-  <g fill="#3f8f5a"><path d="M60 250 l14 -34 l14 34 z"/><path d="M84 254 l12 -28 l12 28 z"/><path d="M330 252 l14 -34 l14 34 z"/></g>
-</g>
+
+  <!-- far range: many small jagged peaks -->
+  <path d="M0 178 L14 166 L24 170 L40 146 L52 156 L64 134 L76 148 L88 140 L100 156 L180 160 L196 150 L206 156 L222 130 L232 138 L244 122 L254 134 L330 132 L342 118 L352 126 L362 108 L374 120 L386 112 L400 126 L400 240 L0 240 Z" fill="#bcd2e3"/>
+
+  <!-- right mountain (behind) -->
+  <path d="M168 244 L186 216 L200 200 L212 182 L226 166 L240 146 L252 132 L262 114 L274 102 L282 88 L292 76 L300 86 L308 91 L318 108 L328 116 L340 136 L352 147 L366 168 L380 180 L400 194 L400 262 Z" fill="#8299ae"/>
+  <path d="M292 76 L300 86 L308 91 L318 108 L328 116 L340 136 L352 147 L366 168 L380 180 L400 194 L400 262 L326 262 L318 222 L310 192 L306 160 L300 132 L296 104 Z" fill="#647b92"/>
+  <path d="M292 76 L300 86 L308 91 L316 104 L307 101 L301 113 L295 100 L288 111 L283 99 L275 105 L282 88 Z" fill="#fff"/>
+  <path d="M292 76 L300 86 L308 91 L316 104 L307 101 L301 113 L296 96 Z" fill="#d8e6f2"/>
+  <g fill="none" stroke="#5a7088" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7">
+    <path d="M268 132 L276 150 L272 172"/><path d="M246 168 L256 184"/><path d="M336 160 L344 178 L340 196"/>
+  </g>
+
+  <!-- left mountain (front, highest) -->
+  <path d="M-10 252 L8 226 L26 206 L42 188 L56 174 L68 158 L80 138 L92 124 L102 102 L112 88 L120 70 L130 52 L138 61 L146 73 L156 79 L166 97 L176 109 L188 127 L200 139 L212 149 L224 165 L238 179 L252 195 L266 211 L280 231 L292 252 Z" fill="#8ea4b8"/>
+  <path d="M130 52 L138 61 L146 73 L156 79 L166 97 L176 109 L188 127 L200 139 L212 149 L224 165 L238 179 L252 195 L266 211 L280 231 L292 252 L172 252 L162 216 L152 182 L148 150 L142 120 L136 90 Z" fill="#6e8599"/>
+  <path d="M130 52 L138 61 L146 73 L156 79 L165 95 L155 92 L149 105 L143 93 L137 108 L131 95 L124 109 L119 97 L110 103 L114 86 L122 68 Z" fill="#fff"/>
+  <path d="M130 52 L138 61 L146 73 L156 79 L165 95 L155 92 L149 105 L143 93 L137 108 L135 80 Z" fill="#d8e6f2"/>
+  <path d="M143 93 L149 105 L152 124 L146 116 L144 134 L140 112 Z" fill="#e6eff7"/>
+  <g fill="none" stroke="#5f7489" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7">
+    <path d="M100 128 L110 146 L106 168"/><path d="M70 176 L82 192"/><path d="M122 150 L128 172 L124 196"/>
+    <path d="M190 160 L200 178 L196 200"/><path d="M226 196 L236 212"/>
+  </g>
+
+  <!-- clouds around the slopes -->
+  <g fill="#fff" opacity="0.9">
+    <ellipse cx="338" cy="132" rx="30" ry="10"/><ellipse cx="358" cy="126" rx="18" ry="9"/>
+    <ellipse cx="62" cy="112" rx="26" ry="9"/><ellipse cx="80" cy="106" rx="16" ry="8"/>
+  </g>
+
+  <!-- meadows -->
+  <path d="M0 238 C70 224 140 236 210 232 C280 226 340 228 400 238 L400 300 L0 300 Z" fill="#9fd68a"/>
+  <path d="M0 264 C90 252 200 262 290 256 C340 252 380 254 400 260 L400 300 L0 300 Z" fill="#7cc26a"/>
+
+  <!-- pine trees -->
+  <g fill="#3f8f5a">
+    <path d="M0 -42 L10 -27 L5 -27 L14 -13 L7 -13 L17 2 L-17 2 L-7 -13 L-14 -13 L-5 -27 L-10 -27 Z" transform="translate(40 252)"/>
+    <path d="M0 -42 L10 -27 L5 -27 L14 -13 L7 -13 L17 2 L-17 2 L-7 -13 L-14 -13 L-5 -27 L-10 -27 Z" transform="translate(66 262) scale(0.8)"/>
+    <path d="M0 -42 L10 -27 L5 -27 L14 -13 L7 -13 L17 2 L-17 2 L-7 -13 L-14 -13 L-5 -27 L-10 -27 Z" transform="translate(316 262) scale(0.75)"/>
+    <path d="M0 -42 L10 -27 L5 -27 L14 -13 L7 -13 L17 2 L-17 2 L-7 -13 L-14 -13 L-5 -27 L-10 -27 Z" transform="translate(346 254) scale(1.1)"/>
+    <path d="M0 -42 L10 -27 L5 -27 L14 -13 L7 -13 L17 2 L-17 2 L-7 -13 L-14 -13 L-5 -27 L-10 -27 Z" transform="translate(374 264) scale(0.8)"/>
+  </g>
+  <g fill="#7a5232">
+    <rect x="38" y="254" width="4" height="7"/><rect x="64.4" y="263.6" width="3.2" height="6"/><rect x="314.5" y="263.5" width="3" height="5"/>
+    <rect x="343.8" y="256.2" width="4.4" height="8"/><rect x="372.4" y="265.6" width="3.2" height="6"/>
+  </g>
 </svg>
