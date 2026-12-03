@@ -42,7 +42,7 @@
   "ثاء": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^']"
       ],
       "message": "ممتاز 👏 نطقت حرف الثاء بشكل صحيح"
     },
@@ -518,7 +518,7 @@
   "ثعلب": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','E|EE|<','l|ll','b|bb|p|pp']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','E|EE|<','l|ll','b|bb|p|pp']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثعلب بشكل صحيح"
     },
@@ -532,7 +532,7 @@
   "ثوم": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','m|mm']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','m|mm']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثوم بشكل صحيح"
     },
@@ -546,7 +546,7 @@
   "ثلج": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','l|ll','j|jj|g|gg']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','l|ll','j|jj|g|gg']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثلج بشكل صحيح"
     },
@@ -1834,7 +1834,7 @@
   "تمثال": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['t|tt|T|TT|s','m|mm','f|ff|v|vv|s|ss|t|tt','l|ll']"
+        "iqra_phonemes contains ['t|tt|T|TT|s','m|mm','f|ff|v|vv|s|ss|t|tt|^|^^','l|ll']"
       ],
       "message": "ممتاز 👏 نطقت كلمة تمثال بشكل صحيح"
     },
@@ -1890,7 +1890,7 @@
   "ثوب": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','w|ww','b|bb|p|pp']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','w|ww','b|bb|p|pp']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثوب بشكل صحيح"
     },
@@ -1904,7 +1904,7 @@
   "ثلاثة": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','l|ll']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','l|ll']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثلاثة بشكل صحيح"
     },
@@ -1918,7 +1918,7 @@
   "ثياب": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','y|yy','b|bb|p|pp']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','y|yy','b|bb|p|pp']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثياب بشكل صحيح"
     },
@@ -1932,7 +1932,7 @@
   "ثمار": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','m|mm','r|rr|g|gg|x|xx']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','m|mm','r|rr|g|gg|x|xx']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثمار بشكل صحيح"
     },
@@ -1946,7 +1946,7 @@
   "ثقاب": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','q|qq|k|kk|<|<<','b|bb|p|pp']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','q|qq|k|kk|<|<<','b|bb|p|pp']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثقاب بشكل صحيح"
     },
@@ -1960,7 +1960,7 @@
   "ثلث": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','l|ll']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','l|ll']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثلث بشكل صحيح"
     },
@@ -1974,7 +1974,7 @@
   "ثعبان": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','E|EE|<','b|bb|p|pp','n|nn']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','E|EE|<','b|bb|p|pp','n|nn']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثعبان بشكل صحيح"
     },
@@ -1988,7 +1988,7 @@
   "ثقب": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','q|qq|k|kk|<|<<','b|bb|p|pp']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','q|qq|k|kk|<|<<','b|bb|p|pp']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثقب بشكل صحيح"
     },
@@ -5362,7 +5362,7 @@
   "ثلاجة": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','l|ll','j|jj|g|gg']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','l|ll','j|jj|g|gg']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثلاجة بشكل صحيح"
     },
@@ -5614,7 +5614,7 @@
   "الثلاجة": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','l|ll','j|jj|g|gg']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','l|ll','j|jj|g|gg']"
       ],
       "message": "ممتاز 👏 نطقت كلمة الثلاجة بشكل صحيح"
     },
@@ -7504,7 +7504,7 @@
   "الدور الثالث": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['d|dd|D|DD','w|ww','r|rr|g|gg|x|xx','f|ff|v|vv|s|ss|t|tt','l|ll']"
+        "iqra_phonemes contains ['d|dd|D|DD','w|ww','r|rr|g|gg|x|xx','f|ff|v|vv|s|ss|t|tt|^|^^','l|ll']"
       ],
       "message": "ممتاز 👏 نطقت كلمة الدور الثالث بشكل صحيح"
     },
@@ -7602,7 +7602,7 @@
   "اثنان": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','n|nn']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','n|nn']"
       ],
       "message": "ممتاز 👏 نطقت كلمة اثنان بشكل صحيح"
     },
@@ -7658,7 +7658,7 @@
   "ثمانية": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','m|mm','n|nn','y|yy']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','m|mm','n|nn','y|yy']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثمانية بشكل صحيح"
     },
@@ -7714,7 +7714,7 @@
   "اثنا عشر": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','n|nn','E|EE|<','$|$$','r|rr|g|gg|x|xx']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','n|nn','E|EE|<','$|$$','r|rr|g|gg|x|xx']"
       ],
       "message": "ممتاز 👏 نطقت كلمة اثنا عشر بشكل صحيح"
     },
@@ -7728,7 +7728,7 @@
   "ثلاثة عشر": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','l|ll','E|EE|<','$|$$','r|rr|g|gg|x|xx']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','l|ll','E|EE|<','$|$$','r|rr|g|gg|x|xx']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثلاثة عشر بشكل صحيح"
     },
@@ -7798,7 +7798,7 @@
   "ثمانية عشر": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','m|mm','n|nn','y|yy','E|EE|<','$|$$','r|rr|g|gg|x|xx']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','m|mm','n|nn','y|yy','E|EE|<','$|$$','r|rr|g|gg|x|xx']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثمانية عشر بشكل صحيح"
     },
@@ -7854,7 +7854,7 @@
   "الثاني": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','n|nn']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','n|nn']"
       ],
       "message": "ممتاز 👏 نطقت كلمة الثاني بشكل صحيح"
     },
@@ -7868,7 +7868,7 @@
   "الثالث": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','l|ll']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','l|ll']"
       ],
       "message": "ممتاز 👏 نطقت كلمة الثالث بشكل صحيح"
     },
@@ -7938,7 +7938,7 @@
   "الثامن": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','m|mm','n|nn']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','m|mm','n|nn']"
       ],
       "message": "ممتاز 👏 نطقت كلمة الثامن بشكل صحيح"
     },
@@ -7994,7 +7994,7 @@
   "الثاني عشر": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','n|nn','y|yy','E|EE|<','$|$$','r|rr|g|gg|x|xx']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','n|nn','y|yy','E|EE|<','$|$$','r|rr|g|gg|x|xx']"
       ],
       "message": "ممتاز 👏 نطقت كلمة الثاني عشر بشكل صحيح"
     },
@@ -8050,7 +8050,7 @@
   "رقم تليفونه المحمول صفر واحد ثمانية ستة تسعة ثلاثة خمسة اثنان واحد أربعة": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['r|rr|g|gg|x|xx','q|qq|k|kk|<|<<','m|mm','t|tt|T|TT|s','l|ll','f|ff|v|vv','n|nn','h|hh|H|HH','H|HH|h|hh','S|SS|s|ss','w|ww','d|dd|D|DD','f|ff|v|vv|s|ss|t|tt','y|yy','s|ss|S|SS','E|EE|<','x|xx|H|HH|h|hh','b|bb|p|pp']"
+        "iqra_phonemes contains ['r|rr|g|gg|x|xx','q|qq|k|kk|<|<<','m|mm','t|tt|T|TT|s','l|ll','f|ff|v|vv','n|nn','h|hh|H|HH','H|HH|h|hh','S|SS|s|ss','w|ww','d|dd|D|DD','f|ff|v|vv|s|ss|t|tt|^|^^','y|yy','s|ss|S|SS','E|EE|<','x|xx|H|HH|h|hh','b|bb|p|pp']"
       ],
       "message": "ممتاز 👏 نطقت كلمة رقم تليفونه المحمول صفر واحد ثمانية ستة تسعة ثلاثة خمسة اثنان واحد أربعة بشكل صحيح"
     },
@@ -8064,7 +8064,7 @@
   "أربعة زائد أربعة يساوي ثمانية": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['r|rr|g|gg|x|xx','b|bb|p|pp','E|EE|<','z|zz|Z|ZZ','d|dd|D|DD','y|yy','s|ss|S|SS','w|ww','f|ff|v|vv|s|ss|t|tt','m|mm','n|nn']"
+        "iqra_phonemes contains ['r|rr|g|gg|x|xx','b|bb|p|pp','E|EE|<','z|zz|Z|ZZ','d|dd|D|DD','y|yy','s|ss|S|SS','w|ww','f|ff|v|vv|s|ss|t|tt|^|^^','m|mm','n|nn']"
       ],
       "message": "ممتاز 👏 نطقت كلمة أربعة زائد أربعة يساوي ثمانية بشكل صحيح"
     },
@@ -8092,7 +8092,7 @@
   "عشرون على اثنان يساوي عشرة": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['E|EE|<','$|$$','r|rr|g|gg|x|xx','n|nn','l|ll','f|ff|v|vv|s|ss|t|tt','y|yy','s|ss|S|SS','w|ww']"
+        "iqra_phonemes contains ['E|EE|<','$|$$','r|rr|g|gg|x|xx','n|nn','l|ll','f|ff|v|vv|s|ss|t|tt|^|^^','y|yy','s|ss|S|SS','w|ww']"
       ],
       "message": "ممتاز 👏 نطقت كلمة عشرون على اثنان يساوي عشرة بشكل صحيح"
     },
@@ -8106,7 +8106,7 @@
   "ستة على اثنان يساوي ثلاثة": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['s|ss|S|SS','t|tt|T|TT|s','E|EE|<','l|ll','f|ff|v|vv|s|ss|t|tt','n|nn','y|yy','w|ww']"
+        "iqra_phonemes contains ['s|ss|S|SS','t|tt|T|TT|s','E|EE|<','l|ll','f|ff|v|vv|s|ss|t|tt|^|^^','n|nn','y|yy','w|ww']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ستة على اثنان يساوي ثلاثة بشكل صحيح"
     },
@@ -8134,7 +8134,7 @@
   "أربعة عشر زائد أربعة يساوي ثمانية عشر": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['r|rr|g|gg|x|xx','b|bb|p|pp','E|EE|<','$|$$','z|zz|Z|ZZ','d|dd|D|DD','y|yy','s|ss|S|SS','w|ww','f|ff|v|vv|s|ss|t|tt','m|mm','n|nn']"
+        "iqra_phonemes contains ['r|rr|g|gg|x|xx','b|bb|p|pp','E|EE|<','$|$$','z|zz|Z|ZZ','d|dd|D|DD','y|yy','s|ss|S|SS','w|ww','f|ff|v|vv|s|ss|t|tt|^|^^','m|mm','n|nn']"
       ],
       "message": "ممتاز 👏 نطقت كلمة أربعة عشر زائد أربعة يساوي ثمانية عشر بشكل صحيح"
     },
@@ -8148,7 +8148,7 @@
   "ثلاثة في أربعة يساوي اثنا عشر": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','l|ll','f|ff|v|vv','r|rr|g|gg|x|xx','b|bb|p|pp','E|EE|<','y|yy','s|ss|S|SS','w|ww','n|nn','$|$$']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','l|ll','f|ff|v|vv','r|rr|g|gg|x|xx','b|bb|p|pp','E|EE|<','y|yy','s|ss|S|SS','w|ww','n|nn','$|$$']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثلاثة في أربعة يساوي اثنا عشر بشكل صحيح"
     },
@@ -8162,7 +8162,7 @@
   "خمسة عشر ناقص اثنان يساوي ثلاثة عشر": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['x|xx|H|HH|h|hh','m|mm','s|ss|S|SS','E|EE|<','$|$$','r|rr|g|gg|x|xx','n|nn','q|qq|k|kk|<|<<','S|SS|s|ss','f|ff|v|vv|s|ss|t|tt','y|yy','w|ww','l|ll']"
+        "iqra_phonemes contains ['x|xx|H|HH|h|hh','m|mm','s|ss|S|SS','E|EE|<','$|$$','r|rr|g|gg|x|xx','n|nn','q|qq|k|kk|<|<<','S|SS|s|ss','f|ff|v|vv|s|ss|t|tt|^|^^','y|yy','w|ww','l|ll']"
       ],
       "message": "ممتاز 👏 نطقت كلمة خمسة عشر ناقص اثنان يساوي ثلاثة عشر بشكل صحيح"
     },
@@ -8176,7 +8176,7 @@
   "خمسة زائد اثنان يساوي سبعة": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['x|xx|H|HH|h|hh','m|mm','s|ss|S|SS','z|zz|Z|ZZ','d|dd|D|DD','f|ff|v|vv|s|ss|t|tt','n|nn','y|yy','w|ww','b|bb|p|pp','E|EE|<']"
+        "iqra_phonemes contains ['x|xx|H|HH|h|hh','m|mm','s|ss|S|SS','z|zz|Z|ZZ','d|dd|D|DD','f|ff|v|vv|s|ss|t|tt|^|^^','n|nn','y|yy','w|ww','b|bb|p|pp','E|EE|<']"
       ],
       "message": "ممتاز 👏 نطقت كلمة خمسة زائد اثنان يساوي سبعة بشكل صحيح"
     },
@@ -8190,7 +8190,7 @@
   "اثنا عشر ناقص واحد يساوي أحد عشر": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','n|nn','E|EE|<','$|$$','r|rr|g|gg|x|xx','q|qq|k|kk|<|<<','S|SS|s|ss','w|ww','H|HH|h|hh','d|dd|D|DD','y|yy','s|ss|S|SS']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','n|nn','E|EE|<','$|$$','r|rr|g|gg|x|xx','q|qq|k|kk|<|<<','S|SS|s|ss','w|ww','H|HH|h|hh','d|dd|D|DD','y|yy','s|ss|S|SS']"
       ],
       "message": "ممتاز 👏 نطقت كلمة اثنا عشر ناقص واحد يساوي أحد عشر بشكل صحيح"
     },
@@ -8204,7 +8204,7 @@
   "تسعة في اثنان يساوي ثمانية عشر": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['t|tt|T|TT|s','s|ss|S|SS','E|EE|<','f|ff|v|vv','f|ff|v|vv|s|ss|t|tt','n|nn','y|yy','w|ww','m|mm','$|$$','r|rr|g|gg|x|xx']"
+        "iqra_phonemes contains ['t|tt|T|TT|s','s|ss|S|SS','E|EE|<','f|ff|v|vv','f|ff|v|vv|s|ss|t|tt|^|^^','n|nn','y|yy','w|ww','m|mm','$|$$','r|rr|g|gg|x|xx']"
       ],
       "message": "ممتاز 👏 نطقت كلمة تسعة في اثنان يساوي ثمانية عشر بشكل صحيح"
     },
@@ -8316,7 +8316,7 @@
   "رقم تليفونه صفر واحد اثنان أربعة خمسة ستة ثمانية تسعة واحد واحد": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['r|rr|g|gg|x|xx','q|qq|k|kk|<|<<','m|mm','t|tt|T|TT|s','l|ll','f|ff|v|vv','n|nn','h|hh|H|HH','S|SS|s|ss','w|ww','H|HH|h|hh','d|dd|D|DD','f|ff|v|vv|s|ss|t|tt','b|bb|p|pp','E|EE|<','x|xx|H|HH|h|hh','s|ss|S|SS','y|yy']"
+        "iqra_phonemes contains ['r|rr|g|gg|x|xx','q|qq|k|kk|<|<<','m|mm','t|tt|T|TT|s','l|ll','f|ff|v|vv','n|nn','h|hh|H|HH','S|SS|s|ss','w|ww','H|HH|h|hh','d|dd|D|DD','f|ff|v|vv|s|ss|t|tt|^|^^','b|bb|p|pp','E|EE|<','x|xx|H|HH|h|hh','s|ss|S|SS','y|yy']"
       ],
       "message": "ممتاز 👏 نطقت كلمة رقم تليفونه صفر واحد اثنان أربعة خمسة ستة ثمانية تسعة واحد واحد بشكل صحيح"
     },
@@ -8386,7 +8386,7 @@
   "رقم تليفونها اثنان ثلاثة أربعة ثمانية سبعة ستة خمسة اثنان": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['r|rr|g|gg|x|xx','q|qq|k|kk|<|<<','m|mm','t|tt|T|TT|s','l|ll','f|ff|v|vv','n|nn','h|hh|H|HH','f|ff|v|vv|s|ss|t|tt','b|bb|p|pp','E|EE|<','y|yy','s|ss|S|SS','x|xx|H|HH|h|hh']"
+        "iqra_phonemes contains ['r|rr|g|gg|x|xx','q|qq|k|kk|<|<<','m|mm','t|tt|T|TT|s','l|ll','f|ff|v|vv','n|nn','h|hh|H|HH','f|ff|v|vv|s|ss|t|tt|^|^^','b|bb|p|pp','E|EE|<','y|yy','s|ss|S|SS','x|xx|H|HH|h|hh']"
       ],
       "message": "ممتاز 👏 نطقت كلمة رقم تليفونها اثنان ثلاثة أربعة ثمانية سبعة ستة خمسة اثنان بشكل صحيح"
     },
@@ -8414,7 +8414,7 @@
   "رقم الفاكس ثلاثة اثنان خمسة ستة أربعة أربعة صفر واحد": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['r|rr|g|gg|x|xx','q|qq|k|kk|<|<<','m|mm','l|ll','f|ff|v|vv','k|kk|q|qq','s|ss|S|SS','f|ff|v|vv|s|ss|t|tt','n|nn','x|xx|H|HH|h|hh','t|tt|T|TT|s','b|bb|p|pp','E|EE|<','S|SS|s|ss','w|ww','H|HH|h|hh','d|dd|D|DD']"
+        "iqra_phonemes contains ['r|rr|g|gg|x|xx','q|qq|k|kk|<|<<','m|mm','l|ll','f|ff|v|vv','k|kk|q|qq','s|ss|S|SS','f|ff|v|vv|s|ss|t|tt|^|^^','n|nn','x|xx|H|HH|h|hh','t|tt|T|TT|s','b|bb|p|pp','E|EE|<','S|SS|s|ss','w|ww','H|HH|h|hh','d|dd|D|DD']"
       ],
       "message": "ممتاز 👏 نطقت كلمة رقم الفاكس ثلاثة اثنان خمسة ستة أربعة أربعة صفر واحد بشكل صحيح"
     },
@@ -8470,7 +8470,7 @@
   "أنا في فندق الوردة البيضاء الآن أنا في حجرة رقم اثنا عشر": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['n|nn','f|ff|v|vv','d|dd|D|DD','q|qq|k|kk|<|<<','l|ll','w|ww','r|rr|g|gg|x|xx','b|bb|p|pp','y|yy','D|DD|d|dd|Z|ZZ','H|HH|h|hh','j|jj|g|gg','m|mm','f|ff|v|vv|s|ss|t|tt','E|EE|<','$|$$']"
+        "iqra_phonemes contains ['n|nn','f|ff|v|vv','d|dd|D|DD','q|qq|k|kk|<|<<','l|ll','w|ww','r|rr|g|gg|x|xx','b|bb|p|pp','y|yy','D|DD|d|dd|Z|ZZ','H|HH|h|hh','j|jj|g|gg','m|mm','f|ff|v|vv|s|ss|t|tt|^|^^','E|EE|<','$|$$']"
       ],
       "message": "ممتاز 👏 نطقت كلمة أنا في فندق الوردة البيضاء الآن أنا في حجرة رقم اثنا عشر بشكل صحيح"
     },
@@ -8484,7 +8484,7 @@
   "رقم تليفون الفندق ثلاثة خمسة أربعة واحد ثلاثة سبعة اثنان ثمانية أو ثلاثة خمسة أربعة واحد ثلاثة سبعة اثنان تسعة": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['r|rr|g|gg|x|xx','q|qq|k|kk|<|<<','m|mm','t|tt|T|TT|s','l|ll','f|ff|v|vv','n|nn','d|dd|D|DD','f|ff|v|vv|s|ss|t|tt','x|xx|H|HH|h|hh','s|ss|S|SS','b|bb|p|pp','E|EE|<','w|ww','H|HH|h|hh','y|yy']"
+        "iqra_phonemes contains ['r|rr|g|gg|x|xx','q|qq|k|kk|<|<<','m|mm','t|tt|T|TT|s','l|ll','f|ff|v|vv','n|nn','d|dd|D|DD','f|ff|v|vv|s|ss|t|tt|^|^^','x|xx|H|HH|h|hh','s|ss|S|SS','b|bb|p|pp','E|EE|<','w|ww','H|HH|h|hh','y|yy']"
       ],
       "message": "ممتاز 👏 نطقت كلمة رقم تليفون الفندق ثلاثة خمسة أربعة واحد ثلاثة سبعة اثنان ثمانية أو ثلاثة خمسة أربعة واحد ثلاثة سبعة اثنان تسعة بشكل صحيح"
     },
@@ -8498,7 +8498,7 @@
   "ورقم تليفوني المحمول صفر واحد ثمانية ثمانية تسعة خمسة ثلاثة أربعة اثنان واحد": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['w|ww','r|rr|g|gg|x|xx','q|qq|k|kk|<|<<','m|mm','t|tt|T|TT|s','l|ll','f|ff|v|vv','n|nn','H|HH|h|hh','S|SS|s|ss','d|dd|D|DD','f|ff|v|vv|s|ss|t|tt','y|yy','s|ss|S|SS','E|EE|<','x|xx|H|HH|h|hh','b|bb|p|pp']"
+        "iqra_phonemes contains ['w|ww','r|rr|g|gg|x|xx','q|qq|k|kk|<|<<','m|mm','t|tt|T|TT|s','l|ll','f|ff|v|vv','n|nn','H|HH|h|hh','S|SS|s|ss','d|dd|D|DD','f|ff|v|vv|s|ss|t|tt|^|^^','y|yy','s|ss|S|SS','E|EE|<','x|xx|H|HH|h|hh','b|bb|p|pp']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ورقم تليفوني المحمول صفر واحد ثمانية ثمانية تسعة خمسة ثلاثة أربعة اثنان واحد بشكل صحيح"
     },
@@ -8512,7 +8512,7 @@
   "عنوان الفندق خمسة وعشرون شارع مكة وحجرتي في الدور الثاني": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['E|EE|<','n|nn','w|ww','l|ll','f|ff|v|vv','d|dd|D|DD','q|qq|k|kk|<|<<','x|xx|H|HH|h|hh','m|mm','s|ss|S|SS','$|$$','r|rr|g|gg|x|xx','k|kk|q|qq','H|HH|h|hh','j|jj|g|gg','t|tt|T|TT|s','f|ff|v|vv|s|ss|t|tt']"
+        "iqra_phonemes contains ['E|EE|<','n|nn','w|ww','l|ll','f|ff|v|vv','d|dd|D|DD','q|qq|k|kk|<|<<','x|xx|H|HH|h|hh','m|mm','s|ss|S|SS','$|$$','r|rr|g|gg|x|xx','k|kk|q|qq','H|HH|h|hh','j|jj|g|gg','t|tt|T|TT|s','f|ff|v|vv|s|ss|t|tt|^|^^']"
       ],
       "message": "ممتاز 👏 نطقت كلمة عنوان الفندق خمسة وعشرون شارع مكة وحجرتي في الدور الثاني بشكل صحيح"
     },
@@ -8554,7 +8554,7 @@
   "الاثنين": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['l|ll','f|ff|v|vv|s|ss|t|tt','n|nn','y|yy']"
+        "iqra_phonemes contains ['l|ll','f|ff|v|vv|s|ss|t|tt|^|^^','n|nn','y|yy']"
       ],
       "message": "ممتاز 👏 نطقت كلمة الاثنين بشكل صحيح"
     },
@@ -8568,7 +8568,7 @@
   "الثلاثاء": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','l|ll']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','l|ll']"
       ],
       "message": "ممتاز 👏 نطقت كلمة الثلاثاء بشكل صحيح"
     },
@@ -8778,7 +8778,7 @@
   "ثمانية وستون": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','m|mm','n|nn','y|yy','w|ww','s|ss|S|SS','t|tt|T|TT|s']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','m|mm','n|nn','y|yy','w|ww','s|ss|S|SS','t|tt|T|TT|s']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثمانية وستون بشكل صحيح"
     },
@@ -8820,7 +8820,7 @@
   "ثمانون": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','m|mm','n|nn']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','m|mm','n|nn']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثمانون بشكل صحيح"
     },
@@ -8834,7 +8834,7 @@
   "سبعة وثمانون": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['s|ss|S|SS','b|bb|p|pp','E|EE|<','w|ww','f|ff|v|vv|s|ss|t|tt','m|mm','n|nn']"
+        "iqra_phonemes contains ['s|ss|S|SS','b|bb|p|pp','E|EE|<','w|ww','f|ff|v|vv|s|ss|t|tt|^|^^','m|mm','n|nn']"
       ],
       "message": "ممتاز 👏 نطقت كلمة سبعة وثمانون بشكل صحيح"
     },
@@ -8876,7 +8876,7 @@
   "الساعة الثانية بالضبط": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['s|ss|S|SS','E|EE|<','f|ff|v|vv|s|ss|t|tt','n|nn','y|yy','b|bb|p|pp','D|DD|d|dd|Z|ZZ','T|TT|t|tt']"
+        "iqra_phonemes contains ['s|ss|S|SS','E|EE|<','f|ff|v|vv|s|ss|t|tt|^|^^','n|nn','y|yy','b|bb|p|pp','D|DD|d|dd|Z|ZZ','T|TT|t|tt']"
       ],
       "message": "ممتاز 👏 نطقت كلمة الساعة الثانية بالضبط بشكل صحيح"
     },
@@ -8932,7 +8932,7 @@
   "العاشرة والثلث": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['l|ll','E|EE|<','$|$$','r|rr|g|gg|x|xx','w|ww','f|ff|v|vv|s|ss|t|tt']"
+        "iqra_phonemes contains ['l|ll','E|EE|<','$|$$','r|rr|g|gg|x|xx','w|ww','f|ff|v|vv|s|ss|t|tt|^|^^']"
       ],
       "message": "ممتاز 👏 نطقت كلمة العاشرة والثلث بشكل صحيح"
     },
@@ -9086,7 +9086,7 @@
   "ثلاثة جنيهات": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','l|ll','j|jj|g|gg','n|nn','y|yy','h|hh|H|HH','t|tt|T|TT|s']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','l|ll','j|jj|g|gg','n|nn','y|yy','h|hh|H|HH','t|tt|T|TT|s']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثلاثة جنيهات بشكل صحيح"
     },
@@ -9156,7 +9156,7 @@
   "ثلاثمائة": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','l|ll','m|mm']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','l|ll','m|mm']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثلاثمائة بشكل صحيح"
     },
@@ -9184,7 +9184,7 @@
   "ثلاثة آلاف": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','l|ll','f|ff|v|vv']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','l|ll','f|ff|v|vv']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثلاثة آلاف بشكل صحيح"
     },
@@ -9226,7 +9226,7 @@
   "اثنا عشر ألفا": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','n|nn','E|EE|<','$|$$','r|rr|g|gg|x|xx','l|ll','f|ff|v|vv']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','n|nn','E|EE|<','$|$$','r|rr|g|gg|x|xx','l|ll','f|ff|v|vv']"
       ],
       "message": "ممتاز 👏 نطقت كلمة اثنا عشر ألفا بشكل صحيح"
     },
@@ -9240,7 +9240,7 @@
   "ثلاثة عشر ألفا": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','l|ll','E|EE|<','$|$$','r|rr|g|gg|x|xx','f|ff|v|vv']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','l|ll','E|EE|<','$|$$','r|rr|g|gg|x|xx','f|ff|v|vv']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثلاثة عشر ألفا بشكل صحيح"
     },
@@ -9338,7 +9338,7 @@
   "سعر هذه اللعبة ثلاثة جنيهات": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['s|ss|S|SS','E|EE|<','r|rr|g|gg|x|xx','h|hh|H|HH','*|z|Z','l|ll','b|bb|p|pp','f|ff|v|vv|s|ss|t|tt','j|jj|g|gg','n|nn','y|yy','t|tt|T|TT|s']"
+        "iqra_phonemes contains ['s|ss|S|SS','E|EE|<','r|rr|g|gg|x|xx','h|hh|H|HH','*|z|Z','l|ll','b|bb|p|pp','f|ff|v|vv|s|ss|t|tt|^|^^','j|jj|g|gg','n|nn','y|yy','t|tt|T|TT|s']"
       ],
       "message": "ممتاز 👏 نطقت كلمة سعر هذه اللعبة ثلاثة جنيهات بشكل صحيح"
     },
@@ -9464,7 +9464,7 @@
   "سعر القميص ثمانون جنيها": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['s|ss|S|SS','E|EE|<','r|rr|g|gg|x|xx','l|ll','q|qq|k|kk|<|<<','m|mm','S|SS|s|ss','f|ff|v|vv|s|ss|t|tt','n|nn','j|jj|g|gg','y|yy','h|hh|H|HH']"
+        "iqra_phonemes contains ['s|ss|S|SS','E|EE|<','r|rr|g|gg|x|xx','l|ll','q|qq|k|kk|<|<<','m|mm','S|SS|s|ss','f|ff|v|vv|s|ss|t|tt|^|^^','n|nn','j|jj|g|gg','y|yy','h|hh|H|HH']"
       ],
       "message": "ممتاز 👏 نطقت كلمة سعر القميص ثمانون جنيها بشكل صحيح"
     },
@@ -9534,7 +9534,7 @@
   "سعر اللعبة ثلاثة جنيهات": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['s|ss|S|SS','E|EE|<','r|rr|g|gg|x|xx','l|ll','b|bb|p|pp','f|ff|v|vv|s|ss|t|tt','j|jj|g|gg','n|nn','y|yy','h|hh|H|HH','t|tt|T|TT|s']"
+        "iqra_phonemes contains ['s|ss|S|SS','E|EE|<','r|rr|g|gg|x|xx','l|ll','b|bb|p|pp','f|ff|v|vv|s|ss|t|tt|^|^^','j|jj|g|gg','n|nn','y|yy','h|hh|H|HH','t|tt|T|TT|s']"
       ],
       "message": "ممتاز 👏 نطقت كلمة سعر اللعبة ثلاثة جنيهات بشكل صحيح"
     },
@@ -9576,7 +9576,7 @@
   "سعر الحذاء ثمانون جنيها": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['s|ss|S|SS','E|EE|<','r|rr|g|gg|x|xx','l|ll','H|HH|h|hh','*|z|Z','f|ff|v|vv|s|ss|t|tt','m|mm','n|nn','j|jj|g|gg','y|yy','h|hh|H|HH']"
+        "iqra_phonemes contains ['s|ss|S|SS','E|EE|<','r|rr|g|gg|x|xx','l|ll','H|HH|h|hh','*|z|Z','f|ff|v|vv|s|ss|t|tt|^|^^','m|mm','n|nn','j|jj|g|gg','y|yy','h|hh|H|HH']"
       ],
       "message": "ممتاز 👏 نطقت كلمة سعر الحذاء ثمانون جنيها بشكل صحيح"
     },
@@ -9590,7 +9590,7 @@
   "خمسة عشر ألفا وثلاثون جنيها": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['x|xx|H|HH|h|hh','m|mm','s|ss|S|SS','E|EE|<','$|$$','r|rr|g|gg|x|xx','l|ll','f|ff|v|vv','w|ww','f|ff|v|vv|s|ss|t|tt','n|nn','j|jj|g|gg','y|yy','h|hh|H|HH']"
+        "iqra_phonemes contains ['x|xx|H|HH|h|hh','m|mm','s|ss|S|SS','E|EE|<','$|$$','r|rr|g|gg|x|xx','l|ll','f|ff|v|vv','w|ww','f|ff|v|vv|s|ss|t|tt|^|^^','n|nn','j|jj|g|gg','y|yy','h|hh|H|HH']"
       ],
       "message": "ممتاز 👏 نطقت كلمة خمسة عشر ألفا وثلاثون جنيها بشكل صحيح"
     },
@@ -9604,7 +9604,7 @@
   "ثلاثمائة وتسعة وأربعون جنيها": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','l|ll','m|mm','w|ww','t|tt|T|TT|s','s|ss|S|SS','E|EE|<','r|rr|g|gg|x|xx','b|bb|p|pp','n|nn','j|jj|g|gg','y|yy','h|hh|H|HH']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','l|ll','m|mm','w|ww','t|tt|T|TT|s','s|ss|S|SS','E|EE|<','r|rr|g|gg|x|xx','b|bb|p|pp','n|nn','j|jj|g|gg','y|yy','h|hh|H|HH']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثلاثمائة وتسعة وأربعون جنيها بشكل صحيح"
     },
@@ -9646,7 +9646,7 @@
   "مائتان وثمانية وسبعون جنيها": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['m|mm','t|tt|T|TT|s','n|nn','w|ww','f|ff|v|vv|s|ss|t|tt','y|yy','s|ss|S|SS','b|bb|p|pp','E|EE|<','j|jj|g|gg','h|hh|H|HH']"
+        "iqra_phonemes contains ['m|mm','t|tt|T|TT|s','n|nn','w|ww','f|ff|v|vv|s|ss|t|tt|^|^^','y|yy','s|ss|S|SS','b|bb|p|pp','E|EE|<','j|jj|g|gg','h|hh|H|HH']"
       ],
       "message": "ممتاز 👏 نطقت كلمة مائتان وثمانية وسبعون جنيها بشكل صحيح"
     },
@@ -9744,7 +9744,7 @@
   "أريد ثلاثة جوارب من فضلك": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['u|uu|U|UU|o|oo|oh|<','r|rr|g|gg|x|xx','d|dd|D|DD','f|ff|v|vv|s|ss|t|tt','l|ll','j|jj|g|gg','w|ww','b|bb|p|pp','m|mm','n|nn','f|ff|v|vv','D|DD|d|dd|Z|ZZ','k|kk|q|qq']"
+        "iqra_phonemes contains ['u|uu|U|UU|o|oo|oh|<','r|rr|g|gg|x|xx','d|dd|D|DD','f|ff|v|vv|s|ss|t|tt|^|^^','l|ll','j|jj|g|gg','w|ww','b|bb|p|pp','m|mm','n|nn','f|ff|v|vv','D|DD|d|dd|Z|ZZ','k|kk|q|qq']"
       ],
       "message": "ممتاز 👏 نطقت كلمة أريد ثلاثة جوارب من فضلك بشكل صحيح"
     },
@@ -10934,7 +10934,7 @@
   "وأين قسم الثلاجات أمام المصعد": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['w|ww','y|yy','n|nn','q|qq|k|kk|<|<<','s|ss|S|SS','m|mm','f|ff|v|vv|s|ss|t|tt','l|ll','j|jj|g|gg','t|tt|T|TT|s','S|SS|s|ss','E|EE|<','d|dd|D|DD']"
+        "iqra_phonemes contains ['w|ww','y|yy','n|nn','q|qq|k|kk|<|<<','s|ss|S|SS','m|mm','f|ff|v|vv|s|ss|t|tt|^|^^','l|ll','j|jj|g|gg','t|tt|T|TT|s','S|SS|s|ss','E|EE|<','d|dd|D|DD']"
       ],
       "message": "ممتاز 👏 نطقت كلمة وأين قسم الثلاجات أمام المصعد بشكل صحيح"
     },
@@ -10948,7 +10948,7 @@
   "لا قسم الثلاجات ليس أمام المصعد قسم الثلاجات أمام حمام السيدات": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['l|ll','q|qq|k|kk|<|<<','s|ss|S|SS','m|mm','f|ff|v|vv|s|ss|t|tt','j|jj|g|gg','t|tt|T|TT|s','y|yy','S|SS|s|ss','E|EE|<','d|dd|D|DD','H|HH|h|hh']"
+        "iqra_phonemes contains ['l|ll','q|qq|k|kk|<|<<','s|ss|S|SS','m|mm','f|ff|v|vv|s|ss|t|tt|^|^^','j|jj|g|gg','t|tt|T|TT|s','y|yy','S|SS|s|ss','E|EE|<','d|dd|D|DD','H|HH|h|hh']"
       ],
       "message": "ممتاز 👏 نطقت كلمة لا قسم الثلاجات ليس أمام المصعد قسم الثلاجات أمام حمام السيدات بشكل صحيح"
     },
@@ -10976,7 +10976,7 @@
   "قسم التلفزيونات خلف قسم الثلاجات": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['q|qq|k|kk|<|<<','s|ss|S|SS','m|mm','t|tt|T|TT|s','l|ll','f|ff|v|vv','z|zz|Z|ZZ','y|yy','n|nn','x|xx|H|HH|h|hh','f|ff|v|vv|s|ss|t|tt','j|jj|g|gg']"
+        "iqra_phonemes contains ['q|qq|k|kk|<|<<','s|ss|S|SS','m|mm','t|tt|T|TT|s','l|ll','f|ff|v|vv','z|zz|Z|ZZ','y|yy','n|nn','x|xx|H|HH|h|hh','f|ff|v|vv|s|ss|t|tt|^|^^','j|jj|g|gg']"
       ],
       "message": "ممتاز 👏 نطقت كلمة قسم التلفزيونات خلف قسم الثلاجات بشكل صحيح"
     },
@@ -11354,7 +11354,7 @@
   "السوق الحرة في الدور الثالث أمام مكتب السياحة": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['s|ss|S|SS','q|qq|k|kk|<|<<','l|ll','H|HH|h|hh','r|rr|g|gg|x|xx','f|ff|v|vv','d|dd|D|DD','w|ww','f|ff|v|vv|s|ss|t|tt','m|mm','k|kk|q|qq','t|tt|T|TT|s','b|bb|p|pp','y|yy']"
+        "iqra_phonemes contains ['s|ss|S|SS','q|qq|k|kk|<|<<','l|ll','H|HH|h|hh','r|rr|g|gg|x|xx','f|ff|v|vv','d|dd|D|DD','w|ww','f|ff|v|vv|s|ss|t|tt|^|^^','m|mm','k|kk|q|qq','t|tt|T|TT|s','b|bb|p|pp','y|yy']"
       ],
       "message": "ممتاز 👏 نطقت كلمة السوق الحرة في الدور الثالث أمام مكتب السياحة بشكل صحيح"
     },
@@ -11676,7 +11676,7 @@
   "عنواني خمسة وستون شارع الثورة الدور الثالث شقة ستة وأربعون": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['E|EE|<','n|nn','w|ww','x|xx|H|HH|h|hh','m|mm','s|ss|S|SS','t|tt|T|TT|s','$|$$','r|rr|g|gg|x|xx','f|ff|v|vv|s|ss|t|tt','d|dd|D|DD','l|ll','q|qq|k|kk|<|<<','b|bb|p|pp']"
+        "iqra_phonemes contains ['E|EE|<','n|nn','w|ww','x|xx|H|HH|h|hh','m|mm','s|ss|S|SS','t|tt|T|TT|s','$|$$','r|rr|g|gg|x|xx','f|ff|v|vv|s|ss|t|tt|^|^^','d|dd|D|DD','l|ll','q|qq|k|kk|<|<<','b|bb|p|pp']"
       ],
       "message": "ممتاز 👏 نطقت كلمة عنواني خمسة وستون شارع الثورة الدور الثالث شقة ستة وأربعون بشكل صحيح"
     },
@@ -11816,7 +11816,7 @@
   "يذهب إلى العمل الساعة الثامنة إلا الربع": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['y|yy','*|z|Z','h|hh|H|HH','b|bb|p|pp','l|ll','E|EE|<','m|mm','s|ss|S|SS','f|ff|v|vv|s|ss|t|tt','n|nn','r|rr|g|gg|x|xx']"
+        "iqra_phonemes contains ['y|yy','*|z|Z','h|hh|H|HH','b|bb|p|pp','l|ll','E|EE|<','m|mm','s|ss|S|SS','f|ff|v|vv|s|ss|t|tt|^|^^','n|nn','r|rr|g|gg|x|xx']"
       ],
       "message": "ممتاز 👏 نطقت كلمة يذهب إلى العمل الساعة الثامنة إلا الربع بشكل صحيح"
     },
@@ -11872,7 +11872,7 @@
   "يشاهد التليفزيون الساعة الثامنة": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['y|yy','$|$$','h|hh|H|HH','d|dd|D|DD','t|tt|T|TT|s','l|ll','f|ff|v|vv','z|zz|Z|ZZ','n|nn','s|ss|S|SS','E|EE|<','f|ff|v|vv|s|ss|t|tt','m|mm']"
+        "iqra_phonemes contains ['y|yy','$|$$','h|hh|H|HH','d|dd|D|DD','t|tt|T|TT|s','l|ll','f|ff|v|vv','z|zz|Z|ZZ','n|nn','s|ss|S|SS','E|EE|<','f|ff|v|vv|s|ss|t|tt|^|^^','m|mm']"
       ],
       "message": "ممتاز 👏 نطقت كلمة يشاهد التليفزيون الساعة الثامنة بشكل صحيح"
     },
@@ -11886,7 +11886,7 @@
   "يتعشى الساعة الثامنة والنصف": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['y|yy','t|tt|T|TT|s','E|EE|<','$|$$','s|ss|S|SS','f|ff|v|vv|s|ss|t|tt','m|mm','n|nn','w|ww','S|SS|s|ss','f|ff|v|vv']"
+        "iqra_phonemes contains ['y|yy','t|tt|T|TT|s','E|EE|<','$|$$','s|ss|S|SS','f|ff|v|vv|s|ss|t|tt|^|^^','m|mm','n|nn','w|ww','S|SS|s|ss','f|ff|v|vv']"
       ],
       "message": "ممتاز 👏 نطقت كلمة يتعشى الساعة الثامنة والنصف بشكل صحيح"
     },
@@ -12404,7 +12404,7 @@
   "أتغدى ثم أشاهد التليفزيون وأقرأ الأخبار في الجريدة ثم أنام الساعة العاشرة مساء": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['t|tt|T|TT|s','g|gg|x|xx|j','d|dd|D|DD','f|ff|v|vv|s|ss|t|tt','m|mm','u|uu|U|UU|o|oo|oh|<','$|$$','h|hh|H|HH','l|ll','f|ff|v|vv','z|zz|Z|ZZ','y|yy','n|nn','w|ww','q|qq|k|kk|<|<<','r|rr|g|gg|x|xx','x|xx|H|HH|h|hh','b|bb|p|pp','j|jj|g|gg','s|ss|S|SS','E|EE|<']"
+        "iqra_phonemes contains ['t|tt|T|TT|s','g|gg|x|xx|j','d|dd|D|DD','f|ff|v|vv|s|ss|t|tt|^|^^','m|mm','u|uu|U|UU|o|oo|oh|<','$|$$','h|hh|H|HH','l|ll','f|ff|v|vv','z|zz|Z|ZZ','y|yy','n|nn','w|ww','q|qq|k|kk|<|<<','r|rr|g|gg|x|xx','x|xx|H|HH|h|hh','b|bb|p|pp','j|jj|g|gg','s|ss|S|SS','E|EE|<']"
       ],
       "message": "ممتاز 👏 نطقت كلمة أتغدى ثم أشاهد التليفزيون وأقرأ الأخبار في الجريدة ثم أنام الساعة العاشرة مساء بشكل صحيح"
     },
@@ -12446,7 +12446,7 @@
   "أستيقظ الساعة السابعة وأفطر الساعة السابعة والنصف وأشرب القهوة الساعة الثانية عشرة": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['s|ss|S|SS','t|tt|T|TT|s','y|yy','q|qq|k|kk|<|<<','Z|ZZ|z|zz|*|**|D|DD','E|EE|<','b|bb|p|pp','w|ww','u|uu|U|UU|o|oo|oh|<','f|ff|v|vv','T|TT|t|tt','r|rr|g|gg|x|xx','n|nn','S|SS|s|ss','$|$$','l|ll','h|hh|H|HH','f|ff|v|vv|s|ss|t|tt']"
+        "iqra_phonemes contains ['s|ss|S|SS','t|tt|T|TT|s','y|yy','q|qq|k|kk|<|<<','Z|ZZ|z|zz|*|**|D|DD','E|EE|<','b|bb|p|pp','w|ww','u|uu|U|UU|o|oo|oh|<','f|ff|v|vv','T|TT|t|tt','r|rr|g|gg|x|xx','n|nn','S|SS|s|ss','$|$$','l|ll','h|hh|H|HH','f|ff|v|vv|s|ss|t|tt|^|^^']"
       ],
       "message": "ممتاز 👏 نطقت كلمة أستيقظ الساعة السابعة وأفطر الساعة السابعة والنصف وأشرب القهوة الساعة الثانية عشرة بشكل صحيح"
     },
@@ -12474,7 +12474,7 @@
   "ثم أرجع إلى البيت الساعة الثالثة ثم أذهب إلى النادي وألعب التنس حتى الساعة الخامسة": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','m|mm','r|rr|g|gg|x|xx','j|jj|g|gg','E|EE|<','l|ll','b|bb|p|pp','y|yy','t|tt|T|TT|s','s|ss|S|SS','*|z|Z','h|hh|H|HH','n|nn','d|dd|D|DD','w|ww','H|HH|h|hh','x|xx|H|HH|h|hh']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','m|mm','r|rr|g|gg|x|xx','j|jj|g|gg','E|EE|<','l|ll','b|bb|p|pp','y|yy','t|tt|T|TT|s','s|ss|S|SS','*|z|Z','h|hh|H|HH','n|nn','d|dd|D|DD','w|ww','H|HH|h|hh','x|xx|H|HH|h|hh']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثم أرجع إلى البيت الساعة الثالثة ثم أذهب إلى النادي وألعب التنس حتى الساعة الخامسة بشكل صحيح"
     },
@@ -12502,7 +12502,7 @@
   "يوم الجمعة أنا أنظف البيت أقرأ كتابا أدرس قليلا ثم ألعب التنس بعد الظهر يوم السبت أنا أزور أبي وأمي": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['y|yy','w|ww','m|mm','l|ll','j|jj|g|gg','E|EE|<','n|nn','u|uu|U|UU|o|oo|oh|<','Z|ZZ|z|zz|*|**|D|DD','f|ff|v|vv','b|bb|p|pp','t|tt|T|TT|s','q|qq|k|kk|<|<<','r|rr|g|gg|x|xx','k|kk|q|qq','d|dd|D|DD','s|ss|S|SS','f|ff|v|vv|s|ss|t|tt','h|hh|H|HH','z|zz|Z|ZZ']"
+        "iqra_phonemes contains ['y|yy','w|ww','m|mm','l|ll','j|jj|g|gg','E|EE|<','n|nn','u|uu|U|UU|o|oo|oh|<','Z|ZZ|z|zz|*|**|D|DD','f|ff|v|vv','b|bb|p|pp','t|tt|T|TT|s','q|qq|k|kk|<|<<','r|rr|g|gg|x|xx','k|kk|q|qq','d|dd|D|DD','s|ss|S|SS','f|ff|v|vv|s|ss|t|tt|^|^^','h|hh|H|HH','z|zz|Z|ZZ']"
       ],
       "message": "ممتاز 👏 نطقت كلمة يوم الجمعة أنا أنظف البيت أقرأ كتابا أدرس قليلا ثم ألعب التنس بعد الظهر يوم السبت أنا أزور أبي وأمي بشكل صحيح"
     },
@@ -12530,7 +12530,7 @@
   "يوم الجمعة أنا لا أنظف البيت ولا أدرس ولكن أذهب إلى السينما وأسمع موسيقى ويوم السبت أتعشى في مطعم جميل ثم أشاهد التليفزيون في البيت": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['y|yy','w|ww','m|mm','l|ll','j|jj|g|gg','E|EE|<','n|nn','u|uu|U|UU|o|oo|oh|<','Z|ZZ|z|zz|*|**|D|DD','f|ff|v|vv','b|bb|p|pp','t|tt|T|TT|s','d|dd|D|DD','r|rr|g|gg|x|xx','s|ss|S|SS','k|kk|q|qq','*|z|Z','h|hh|H|HH','q|qq|k|kk|<|<<','$|$$','T|TT|t|tt','f|ff|v|vv|s|ss|t|tt','z|zz|Z|ZZ']"
+        "iqra_phonemes contains ['y|yy','w|ww','m|mm','l|ll','j|jj|g|gg','E|EE|<','n|nn','u|uu|U|UU|o|oo|oh|<','Z|ZZ|z|zz|*|**|D|DD','f|ff|v|vv','b|bb|p|pp','t|tt|T|TT|s','d|dd|D|DD','r|rr|g|gg|x|xx','s|ss|S|SS','k|kk|q|qq','*|z|Z','h|hh|H|HH','q|qq|k|kk|<|<<','$|$$','T|TT|t|tt','f|ff|v|vv|s|ss|t|tt|^|^^','z|zz|Z|ZZ']"
       ],
       "message": "ممتاز 👏 نطقت كلمة يوم الجمعة أنا لا أنظف البيت ولا أدرس ولكن أذهب إلى السينما وأسمع موسيقى ويوم السبت أتعشى في مطعم جميل ثم أشاهد التليفزيون في البيت بشكل صحيح"
     },
@@ -13062,7 +13062,7 @@
   "وأنا أعمل من الساعة التاسعة إلى الساعة الواحدة ظهرا ثم أعمل مساء من الساعة الرابعة وحتى الساعة السابعة مساء": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['w|ww','n|nn','E|EE|<','m|mm','l|ll','s|ss|S|SS','t|tt|T|TT|s','H|HH|h|hh','d|dd|D|DD','Z|ZZ|z|zz|*|**|D|DD','h|hh|H|HH','r|rr|g|gg|x|xx','f|ff|v|vv|s|ss|t|tt','b|bb|p|pp']"
+        "iqra_phonemes contains ['w|ww','n|nn','E|EE|<','m|mm','l|ll','s|ss|S|SS','t|tt|T|TT|s','H|HH|h|hh','d|dd|D|DD','Z|ZZ|z|zz|*|**|D|DD','h|hh|H|HH','r|rr|g|gg|x|xx','f|ff|v|vv|s|ss|t|tt|^|^^','b|bb|p|pp']"
       ],
       "message": "ممتاز 👏 نطقت كلمة وأنا أعمل من الساعة التاسعة إلى الساعة الواحدة ظهرا ثم أعمل مساء من الساعة الرابعة وحتى الساعة السابعة مساء بشكل صحيح"
     },
@@ -13258,7 +13258,7 @@
   "درجة الحرارة ثلاثون درجة مئوية": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['d|dd|D|DD','r|rr|g|gg|x|xx','j|jj|g|gg','l|ll','H|HH|h|hh','f|ff|v|vv|s|ss|t|tt','n|nn','m|mm','w|ww','y|yy']"
+        "iqra_phonemes contains ['d|dd|D|DD','r|rr|g|gg|x|xx','j|jj|g|gg','l|ll','H|HH|h|hh','f|ff|v|vv|s|ss|t|tt|^|^^','n|nn','m|mm','w|ww','y|yy']"
       ],
       "message": "ممتاز 👏 نطقت كلمة درجة الحرارة ثلاثون درجة مئوية بشكل صحيح"
     },
@@ -13636,7 +13636,7 @@
   "الشتاء في مصر جميل الطقس دافئ ومشمس ودرجة الحرارة بين اثنتي عشرة واثنتين وعشرين درجة مئوية": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['$|$$','t|tt|T|TT|s','f|ff|v|vv','m|mm','S|SS|s|ss','r|rr|g|gg|x|xx','j|jj|g|gg','l|ll','T|TT|t|tt','q|qq|k|kk|<|<<','s|ss|S|SS','d|dd|D|DD','w|ww','H|HH|h|hh','b|bb|p|pp','y|yy','n|nn','f|ff|v|vv|s|ss|t|tt','E|EE|<']"
+        "iqra_phonemes contains ['$|$$','t|tt|T|TT|s','f|ff|v|vv','m|mm','S|SS|s|ss','r|rr|g|gg|x|xx','j|jj|g|gg','l|ll','T|TT|t|tt','q|qq|k|kk|<|<<','s|ss|S|SS','d|dd|D|DD','w|ww','H|HH|h|hh','b|bb|p|pp','y|yy','n|nn','f|ff|v|vv|s|ss|t|tt|^|^^','E|EE|<']"
       ],
       "message": "ممتاز 👏 نطقت كلمة الشتاء في مصر جميل الطقس دافئ ومشمس ودرجة الحرارة بين اثنتي عشرة واثنتين وعشرين درجة مئوية بشكل صحيح"
     },
@@ -13804,7 +13804,7 @@
   "ثَ": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','a|aa|A|AA|aah|Aah']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','a|aa|A|AA|aah|Aah']"
       ],
       "message": "ممتاز 👏 نطقت ثَ بشكل صحيح"
     },
@@ -13818,7 +13818,7 @@
   "ثِ": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','i|ii|I|II|iey|Iey']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','i|ii|I|II|iey|Iey']"
       ],
       "message": "ممتاز 👏 نطقت ثِ بشكل صحيح"
     },
@@ -13832,7 +13832,7 @@
   "ثُ": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','u|uu|U|UU']"
+        "iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','u|uu|U|UU']"
       ],
       "message": "ممتاز 👏 نطقت ثُ بشكل صحيح"
     },
@@ -15106,7 +15106,7 @@
   "كثير": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['k|kk|q|qq','f|ff|v|vv|s|ss|t|tt','r|rr|g|gg|x|xx']"
+        "iqra_phonemes contains ['k|kk|q|qq','f|ff|v|vv|s|ss|t|tt|^|^^','r|rr|g|gg|x|xx']"
       ],
       "message": "ممتاز 👏 نطقت كلمة كثير بشكل صحيح"
     },
@@ -15260,7 +15260,7 @@
   "الشقة بها ثلاث حجرات وهي واسعة نظيفة ومضيئة": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['$|$$','q|qq|k|kk|<|<<','b|bb|p|pp','h|hh|H|HH','f|ff|v|vv|s|ss|t|tt','l|ll','H|HH|h|hh','j|jj|g|gg','r|rr|g|gg|x|xx','t|tt|T|TT|s','w|ww','y|yy','s|ss|S|SS','E|EE|<','n|nn','Z|ZZ|z|zz|*|**|D|DD','f|ff|v|vv','m|mm','D|DD|d|dd|Z|ZZ']"
+        "iqra_phonemes contains ['$|$$','q|qq|k|kk|<|<<','b|bb|p|pp','h|hh|H|HH','f|ff|v|vv|s|ss|t|tt|^|^^','l|ll','H|HH|h|hh','j|jj|g|gg','r|rr|g|gg|x|xx','t|tt|T|TT|s','w|ww','y|yy','s|ss|S|SS','E|EE|<','n|nn','Z|ZZ|z|zz|*|**|D|DD','f|ff|v|vv','m|mm','D|DD|d|dd|Z|ZZ']"
       ],
       "message": "ممتاز 👏 نطقت الشقة بها ثلاث حجرات وهي واسعة نظيفة ومضيئة بشكل صحيح"
     },
@@ -15330,7 +15330,7 @@
   "المطبخ فيه دولاب به أدوات مطبخ كثيرة": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['l|ll','m|mm','T|TT|t|tt','b|bb|p|pp','x|xx|H|HH|h|hh','f|ff|v|vv','h|hh|H|HH','d|dd|D|DD','w|ww','t|tt|T|TT|s','k|kk|q|qq','f|ff|v|vv|s|ss|t|tt','r|rr|g|gg|x|xx']"
+        "iqra_phonemes contains ['l|ll','m|mm','T|TT|t|tt','b|bb|p|pp','x|xx|H|HH|h|hh','f|ff|v|vv','h|hh|H|HH','d|dd|D|DD','w|ww','t|tt|T|TT|s','k|kk|q|qq','f|ff|v|vv|s|ss|t|tt|^|^^','r|rr|g|gg|x|xx']"
       ],
       "message": "ممتاز 👏 نطقت المطبخ فيه دولاب به أدوات مطبخ كثيرة بشكل صحيح"
     },
@@ -15344,7 +15344,7 @@
   "المطبخ به ثلاجة جديدة أيضا": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['l|ll','m|mm','T|TT|t|tt','b|bb|p|pp','x|xx|H|HH|h|hh','h|hh|H|HH','f|ff|v|vv|s|ss|t|tt','j|jj|g|gg','d|dd|D|DD','y|yy','D|DD|d|dd|Z|ZZ']"
+        "iqra_phonemes contains ['l|ll','m|mm','T|TT|t|tt','b|bb|p|pp','x|xx|H|HH|h|hh','h|hh|H|HH','f|ff|v|vv|s|ss|t|tt|^|^^','j|jj|g|gg','d|dd|D|DD','y|yy','D|DD|d|dd|Z|ZZ']"
       ],
       "message": "ممتاز 👏 نطقت المطبخ به ثلاجة جديدة أيضا بشكل صحيح"
     },
@@ -15652,7 +15652,7 @@
   "بها مناطق كثيرة مثل المهندسين وشبرا ومصر الجديدة والنزهة والدقي وغيرها": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['b|bb|p|pp','h|hh|H|HH','m|mm','n|nn','T|TT|t|tt','q|qq|k|kk|<|<<','k|kk|q|qq','f|ff|v|vv|s|ss|t|tt','r|rr|g|gg|x|xx','l|ll','d|dd|D|DD','s|ss|S|SS','w|ww','$|$$','S|SS|s|ss','j|jj|g|gg','z|zz|Z|ZZ','g|gg|x|xx|j','y|yy']"
+        "iqra_phonemes contains ['b|bb|p|pp','h|hh|H|HH','m|mm','n|nn','T|TT|t|tt','q|qq|k|kk|<|<<','k|kk|q|qq','f|ff|v|vv|s|ss|t|tt|^|^^','r|rr|g|gg|x|xx','l|ll','d|dd|D|DD','s|ss|S|SS','w|ww','$|$$','S|SS|s|ss','j|jj|g|gg','z|zz|Z|ZZ','g|gg|x|xx|j','y|yy']"
       ],
       "message": "ممتاز 👏 نطقت بها مناطق كثيرة مثل المهندسين وشبرا ومصر الجديدة والنزهة والدقي وغيرها بشكل صحيح"
     },
@@ -15680,7 +15680,7 @@
   "القاهرة فيها آثار فرعونية مثل الأهرام وأبي الهول في منطقة الجيزة والمتحف المصري في ميدان التحرير": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['l|ll','q|qq|k|kk|<|<<','h|hh|H|HH','r|rr|g|gg|x|xx','f|ff|v|vv','f|ff|v|vv|s|ss|t|tt','E|EE|<','w|ww','n|nn','y|yy','m|mm','b|bb|p|pp','T|TT|t|tt','j|jj|g|gg','z|zz|Z|ZZ','t|tt|T|TT|s','H|HH|h|hh','S|SS|s|ss','d|dd|D|DD']"
+        "iqra_phonemes contains ['l|ll','q|qq|k|kk|<|<<','h|hh|H|HH','r|rr|g|gg|x|xx','f|ff|v|vv','f|ff|v|vv|s|ss|t|tt|^|^^','E|EE|<','w|ww','n|nn','y|yy','m|mm','b|bb|p|pp','T|TT|t|tt','j|jj|g|gg','z|zz|Z|ZZ','t|tt|T|TT|s','H|HH|h|hh','S|SS|s|ss','d|dd|D|DD']"
       ],
       "message": "ممتاز 👏 نطقت القاهرة فيها آثار فرعونية مثل الأهرام وأبي الهول في منطقة الجيزة والمتحف المصري في ميدان التحرير بشكل صحيح"
     },
@@ -15694,7 +15694,7 @@
   "القاهرة بها آثار إسلامية رائعة في منطقة الأزهر وخان الخليلي": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['l|ll','q|qq|k|kk|<|<<','h|hh|H|HH','r|rr|g|gg|x|xx','b|bb|p|pp','f|ff|v|vv|s|ss|t|tt','s|ss|S|SS','m|mm','y|yy','E|EE|<','f|ff|v|vv','n|nn','T|TT|t|tt','z|zz|Z|ZZ','w|ww','x|xx|H|HH|h|hh']"
+        "iqra_phonemes contains ['l|ll','q|qq|k|kk|<|<<','h|hh|H|HH','r|rr|g|gg|x|xx','b|bb|p|pp','f|ff|v|vv|s|ss|t|tt|^|^^','s|ss|S|SS','m|mm','y|yy','E|EE|<','f|ff|v|vv','n|nn','T|TT|t|tt','z|zz|Z|ZZ','w|ww','x|xx|H|HH|h|hh']"
       ],
       "message": "ممتاز 👏 نطقت القاهرة بها آثار إسلامية رائعة في منطقة الأزهر وخان الخليلي بشكل صحيح"
     },
@@ -15708,7 +15708,7 @@
   "منطقة مصر القديمة بها آثار قبطية مثل الكنيسة المعلقة والمتحف القبطي": {
     "excellent": {
       "conditions": [
-        "iqra_phonemes contains ['m|mm','n|nn','T|TT|t|tt','q|qq|k|kk|<|<<','S|SS|s|ss','r|rr|g|gg|x|xx','l|ll','d|dd|D|DD','b|bb|p|pp','h|hh|H|HH','f|ff|v|vv|s|ss|t|tt','y|yy','k|kk|q|qq','s|ss|S|SS','E|EE|<','w|ww','t|tt|T|TT|s','H|HH|h|hh','f|ff|v|vv']"
+        "iqra_phonemes contains ['m|mm','n|nn','T|TT|t|tt','q|qq|k|kk|<|<<','S|SS|s|ss','r|rr|g|gg|x|xx','l|ll','d|dd|D|DD','b|bb|p|pp','h|hh|H|HH','f|ff|v|vv|s|ss|t|tt|^|^^','y|yy','k|kk|q|qq','s|ss|S|SS','E|EE|<','w|ww','t|tt|T|TT|s','H|HH|h|hh','f|ff|v|vv']"
       ],
       "message": "ممتاز 👏 نطقت منطقة مصر القديمة بها آثار قبطية مثل الكنيسة المعلقة والمتحف القبطي بشكل صحيح"
     },

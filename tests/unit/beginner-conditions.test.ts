@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { allExercises } from "@/data/curriculum";
 import { beginnerLetterTokens, spokenLetters, syllableVowel, type RuleFile } from "@/lib/pronunciation/beginner-letters";
+import { evaluateLetterConditions } from "@/lib/pronunciation/condition-engine";
 import { ARABIC_LETTERS } from "@/lib/pronunciation/letters";
 import { BEGINNER_RULES, CONDITION_RULES } from "@/lib/pronunciation/rules";
 
@@ -57,7 +58,7 @@ describe("beginner_conditions.json", () => {
     expect(spokenLetters("أَمِيرٌ")).toEqual(["م", "ر"]);
     expect(spokenLetters("الشَّمْسُ")).toEqual(["ش", "م", "س"]);
     expect(spokenLetters("صَبَاحُ الْخَيْرِ")).toEqual(["ص", "ب", "ح", "ل", "خ", "ي", "ر"]);
-    expect(BEGINNER_RULES["ثلاثة آلاف"]!.excellent!.conditions).toEqual(["iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt','l|ll','f|ff|v|vv']"]);
+    expect(BEGINNER_RULES["ثلاثة آلاف"]!.excellent!.conditions).toEqual(["iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^','l|ll','f|ff|v|vv']"]);
     // The letters: the sounds a beginner says instead count too (ب p, ت s, ج g, ذ z, ر g / x, غ j).
     const letter = (name: string) => BEGINNER_RULES[name]!.excellent!.conditions;
     expect(letter("باء")).toEqual(["iqra_phonemes contains ['b|bb|p|pp']"]);
@@ -66,6 +67,29 @@ describe("beginner_conditions.json", () => {
     expect(letter("ذال")).toEqual(["iqra_phonemes contains ['*|z|Z']"]);
     expect(letter("راء")).toEqual(["iqra_phonemes contains ['r|rr|g|gg|x|xx']"]);
     expect(letter("غين")).toEqual(["iqra_phonemes contains ['g|gg|x|xx|j','y|yy']"]);
+  });
+
+  it("ث: IQRA writes it ^ – a correct ث passes, as do the sounds a beginner says instead (ف س ت)", () => {
+    // IQRA's own token for ث is "^" (never "v"). The rule had only f / v / s / t, so the app's own
+    // recordings of ثَوْمٌ, ثُعْبَانٌ, ثُقْبٌ … failed (IQRA heard them right); a learner who said س passed.
+    expect(BEGINNER_RULES["ثاء"]!.excellent!.conditions).toEqual(["iqra_phonemes contains ['f|ff|v|vv|s|ss|t|tt|^|^^']"]);
+    const withTha = Object.entries(BEGINNER_RULES).filter(([target]) => target.includes("ث"));
+    expect(withTha.length).toBeGreaterThan(80);
+    for (const [target, rule] of withTha) expect(rule.excellent!.conditions.join(), target).toContain("|^|^^");
+    // IQRA's phonemes for the recordings the app plays (A1 · Lektion 1 · ث, 2026-12-03).
+    const heard: Array<[target: string, phonemes: string]> = [
+      ["ثوم", "^ a w m u n"],
+      ["ثياب", "^ i y aa b u n"],
+      ["ثمار", "^ i m aa r u n"],
+      ["ثقاب", "^ I q AA b u n"],
+      ["ثعبان", "^ u E b aa n u n"],
+      ["ثقب", "^ U q b u n"],
+      ["ثلث", "s u l u s u n"],
+    ];
+    for (const [target, phonemes] of heard) {
+      const result = evaluateLetterConditions({ target, azureAccuracy: 100, azureRecognized: target, iqraPhonemes: phonemes.split(" ") }, BEGINNER_RULES);
+      expect(result?.rule, target).toBe("excellent");
+    }
   });
 
   it("every target: excellent first, then needs_improvement; only gentle conditions the engine knows", () => {
