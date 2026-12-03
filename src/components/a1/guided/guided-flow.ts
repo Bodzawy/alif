@@ -16,6 +16,8 @@ import type { Verdict } from "./evaluate";
 //                      │          └──▶ wrong / no answer ─▶ play again (no limit: until it is right)
 //                      └── no speech in 5 s = no answer (no evaluation call)
 //   after the last block: one extra round for the "needs practice" blocks, then finished.
+//   the microphone stops while listening (a call, another app, the lock screen) ─▶ fallback (the
+//   buttons and a note) – before, the page kept "listening" for ever and the sound simply stopped.
 //
 // The child's own controls (A1 "Wörter", see guided-sound-words.tsx):
 //   skip     – after two wrong answers on the block: marked "needs practice", next block
@@ -66,7 +68,11 @@ export type GuidedState = {
   errors: number;
   /** Bumped whenever a stage must run again. */
   run: number;
+  /** Why the flow fell back to the buttons: the evaluation kept failing, or the microphone stopped. */
+  fallbackReason: FallbackReason | null;
 };
+
+export type FallbackReason = "service" | "microphone";
 
 type Action =
   | { type: "start"; order: string[]; marks: Record<string, BlockMark> }
@@ -78,12 +84,13 @@ type Action =
   | { type: "resume" }
   | { type: "replay" }
   | { type: "fallback" }
+  | { type: "micLost" }
   | { type: "skip" }
   | { type: "previous" }
   | { type: "forward" }
   | { type: "restart" };
 
-export const initialGuidedState: GuidedState = { stage: "idle", order: [], queue: [], round: 1, attempts: 0, failures: 0, retry: false, marks: {}, practice: [], errors: 0, run: 0 };
+export const initialGuidedState: GuidedState = { stage: "idle", order: [], queue: [], round: 1, attempts: 0, failures: 0, retry: false, marks: {}, practice: [], errors: 0, run: 0, fallbackReason: null };
 
 /** Stages in which a block is being worked on (the child's controls act only then). */
 const WORKING: Stage[] = ["focus", "play", "listen", "check", "right", "paused"];
@@ -139,7 +146,7 @@ export function guidedReducer(s: GuidedState, a: Action): GuidedState {
       if (a.verdict === "right") return { ...s, stage: "right", errors: 0, marks: { ...s.marks, [s.queue[0]!]: "done" } };
       if (a.verdict === "wrong") return fail({ ...s, errors: 0, failures: s.failures + 1 });
       // Service error: not the child's fault – listen again, unless it keeps failing.
-      return s.errors + 1 >= GUIDED_TIMING.maxErrors ? { ...s, stage: "fallback", errors: s.errors + 1 } : { ...s, stage: "play", errors: s.errors + 1, run: s.run + 1 };
+      return s.errors + 1 >= GUIDED_TIMING.maxErrors ? { ...s, stage: "fallback", errors: s.errors + 1, fallbackReason: "service" } : { ...s, stage: "play", errors: s.errors + 1, run: s.run + 1 };
     case "next":
       return next(s);
     case "pause":
@@ -150,7 +157,10 @@ export function guidedReducer(s: GuidedState, a: Action): GuidedState {
       // "Nochmal anhören": stop listening (the model must not be recorded) and play the block again – no attempt is counted.
       return ["focus", "play", "listen"].includes(s.stage) ? { ...s, stage: "play", run: s.run + 1 } : s;
     case "fallback":
-      return { ...s, stage: "fallback" };
+      return { ...s, stage: "fallback", fallbackReason: "service" };
+    case "micLost":
+      // The microphone stopped while listening: the buttons and a note, not a page that waits for ever.
+      return s.stage === "listen" ? { ...s, stage: "fallback", fallbackReason: "microphone" } : s;
     case "skip": {
       // Never "right": the block is marked "needs practice" (a block passed earlier keeps "done").
       // It is not asked again in this run; it stays open for the next visit to the step.
@@ -186,7 +196,11 @@ export type GuidedDeps = {
   praise?: (signal: AbortSignal) => Promise<void>;
 };
 
-export function useGuidedFlow(blocks: GuidedBlock[], deps: GuidedDeps, callbacks: { onMark: (id: string, mark: BlockMark) => void; onFinished: () => void; onFallback: () => void }) {
+export function useGuidedFlow(
+  blocks: GuidedBlock[],
+  deps: GuidedDeps,
+  callbacks: { onMark: (id: string, mark: BlockMark) => void; onFinished: () => void; onFallback: (reason: FallbackReason) => void }
+) {
   const [state, dispatch] = useReducer(guidedReducer, initialGuidedState);
   const depsRef = useRef(deps);
   depsRef.current = deps;
@@ -213,11 +227,16 @@ export function useGuidedFlow(blocks: GuidedBlock[], deps: GuidedDeps, callbacks
         })();
         break;
       case "listen":
-        void d.record(signal).then((result) => {
-          if (!live() || !result) return;
-          if (result.kind === "speech") utterance.current = result;
-          dispatch({ type: "heard", silence: result.kind === "silence" });
-        });
+        void d
+          .record(signal)
+          .catch(() => ({ kind: "unavailable" }) as const)
+          .then((result) => {
+            if (!live()) return;
+            // No utterance although nothing cancelled the recording: the microphone is gone (released, its track ended, the recorder failed).
+            if (!result || result.kind === "unavailable") return dispatch({ type: "micLost" });
+            if (result.kind === "speech") utterance.current = result;
+            dispatch({ type: "heard", silence: result.kind === "silence" });
+          });
         break;
       case "check":
         if (!utterance.current) break;
@@ -243,8 +262,10 @@ export function useGuidedFlow(blocks: GuidedBlock[], deps: GuidedDeps, callbacks
 
   useEffect(() => {
     if (state.stage === "finished") callbacksRef.current.onFinished();
-    if (state.stage === "fallback") callbacksRef.current.onFallback();
   }, [state.stage]);
+  useEffect(() => {
+    if (state.stage === "fallback") callbacksRef.current.onFallback(state.fallbackReason ?? "service");
+  }, [state.stage, state.fallbackReason]);
 
   // Background tab / app: stop sound and recording; on return, restart the active block from "play".
   useEffect(() => {

@@ -3,7 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // --- mocks: microphone, text-to-speech, WAV conversion (the evaluation is a mocked fetch) ---
 const mic = vi.hoisted(() => ({
-  script: [] as Array<"speech" | "silence">,
+  /** "unavailable": the microphone stopped (track ended …); "reject": record() throws; "gone": resolves null without an abort. */
+  script: [] as Array<"speech" | "silence" | "unavailable" | "reject" | "gone">,
   records: 0,
   released: 0,
   aborted: 0,
@@ -15,10 +16,14 @@ vi.mock("@/lib/audio/guided-mic", () => ({
     if (mic.deny) throw new Error("NotAllowedError");
     return {
       record: (signal: AbortSignal) =>
-        new Promise((resolve) => {
+        new Promise((resolve, reject) => {
           mic.records += 1;
           const kind = mic.script.shift() ?? "speech";
-          const timer = setTimeout(() => resolve(kind === "speech" ? { kind, blob: new Blob(["voice"]), mimeType: "audio/webm" } : { kind }), 50);
+          const timer = setTimeout(() => {
+            if (kind === "reject") reject(new Error("InvalidStateError: the stream is inactive"));
+            else if (kind === "gone") resolve(null);
+            else resolve(kind === "speech" ? { kind, blob: new Blob(["voice"]), mimeType: "audio/webm" } : { kind });
+          }, 50);
           signal.addEventListener("abort", () => {
             clearTimeout(timer);
             mic.aborted += 1;
@@ -249,6 +254,35 @@ describe("Schritt 2 guided mode", () => {
     expect(screen.getByTestId("guided-note")).toHaveTextContent("Die Auswertung ist gerade nicht erreichbar.");
     expect(getLessonProgress(KEY).passed).toEqual(["alif-fatha"]);
     expect(mic.released).toBe(1);
+  });
+
+  // Tester, 2026-12-03 (A1 · ح): "the sound stopped after حَفْلَة". When the phone's microphone stops (a call,
+  // another app, the lock screen), the page kept "listening" for ever. Now: the buttons and the microphone note.
+  for (const lost of ["unavailable", "reject", "gone"] as const) {
+    it(`the microphone stops while listening (${lost}) → buttons and the microphone note, the progress is kept`, async () => {
+      mic.script = ["speech", lost];
+      await startGuided();
+      await until(() => active() === "ab");
+      await until(() => screen.queryByTestId("guided-note") !== null, 5_000);
+      expect(screen.getByTestId("guided-note")).toHaveTextContent("Das Mikrofon ist nicht verfügbar. Du kannst die Knöpfe benutzen.");
+      expect(screen.getAllByText("Aufnehmen").length).toBe(12);
+      expect(getLessonProgress(KEY).passed).toEqual(["alif-fatha"]);
+      expect(mic.released).toBe(1);
+      expect(fetchMock).toHaveBeenCalledTimes(1); // nothing was sent for the lost attempt
+    });
+  }
+
+  it("micLost (reducer): only while listening; it is not a wrong answer", () => {
+    let s = guidedReducer(initialGuidedState, { type: "start", order: ["x", "y"], marks: {} });
+    expect(guidedReducer(s, { type: "micLost" })).toBe(s); // focus: ignored
+    s = guidedReducer(guidedReducer(s, { type: "advance" }), { type: "advance" });
+    expect(s.stage).toBe("listen");
+    const lost = guidedReducer(s, { type: "micLost" });
+    expect([lost.stage, lost.fallbackReason, lost.failures, lost.marks]).toEqual(["fallback", "microphone", 0, {}]);
+    // Two evaluation errors: the other reason.
+    const check = guidedReducer(s, { type: "heard", silence: false });
+    const errors = guidedReducer(guidedReducer(guidedReducer(check, { type: "verdict", verdict: "error" }), { type: "heard", silence: false }), { type: "verdict", verdict: "error" });
+    expect([errors.stage, errors.fallbackReason]).toEqual(["fallback", "service"]);
   });
 
   it("background tab: stops listening; back: restarts the block from 'play'", async () => {

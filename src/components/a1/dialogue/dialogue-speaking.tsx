@@ -170,9 +170,9 @@ export function DialogueSpeaking({ dialogue, mode, progressKey, translation = tr
       if (closingLines.length > 0) setClosing("playing");
       else completeStep();
     },
-    onFallback: () => {
+    onFallback: (reason) => {
       releaseMic();
-      setNote(NOTE.service);
+      setNote(reason === "microphone" ? NOTE.mic : NOTE.service);
       setStageMode("fallback");
     },
   });

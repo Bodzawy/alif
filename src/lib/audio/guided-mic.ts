@@ -37,10 +37,15 @@ export const GUIDED_VAD = {
   pollMs: 30,
 } as const;
 
-export type Utterance = { kind: "speech"; blob: Blob; mimeType: string } | { kind: "silence" };
+/**
+ * `unavailable`: the microphone stopped working while the page was open – its track ended (a phone
+ * call, another app took it, the lock screen), the recorder failed, or the audio context stayed
+ * stopped so nothing could be heard. The flow must not wait for it (it waited for ever before).
+ */
+export type Utterance = { kind: "speech"; blob: Blob; mimeType: string } | { kind: "silence" } | { kind: "unavailable" };
 
 export type GuidedMic = {
-  /** Records one utterance; resolves null when cancelled through `signal`. */
+  /** Records one utterance; resolves null when cancelled through `signal`. Never rejects. */
   record: (signal: AbortSignal) => Promise<Utterance | null>;
   /** Stops the tracks (the browser's microphone indicator turns off) and closes the audio context. */
   release: () => void;
@@ -82,14 +87,24 @@ export async function openGuidedMic(): Promise<GuidedMic> {
     return Math.sqrt(sum / samples.length);
   };
 
+  const tracks = stream.getAudioTracks();
+
   return {
     record(signal) {
       return new Promise((resolve) => {
         if (released || signal.aborted) return resolve(null);
-        const recorder = new MediaRecorder(stream);
+        if (!tracks.some((track) => track.readyState === "live")) return resolve({ kind: "unavailable" });
+        // A phone suspends the context after a call or the lock screen ("interrupted"): run it again.
+        if (context.state !== "running") void context.resume().catch(() => undefined);
+        let recorder: MediaRecorder;
+        try {
+          recorder = new MediaRecorder(stream);
+        } catch {
+          return resolve({ kind: "unavailable" });
+        }
         const chunks: Blob[] = [];
         const gate = createSpeechGate({ endSilenceMs: GUIDED_VAD.endSilenceMs, minSpeechMs: GUIDED_VAD.minSpeechMs, minLevel: GUIDED_VAD.minLevel, noiseFactor: GUIDED_VAD.noiseFactor });
-        let outcome: "speech" | "silence" | "aborted" | null = null;
+        let outcome: "speech" | "silence" | "aborted" | "unavailable" | null = null;
         let maxTimer: ReturnType<typeof setTimeout> | null = null;
         const noSpeechTimer = setTimeout(() => finish("silence"), GUIDED_VAD.noSpeechMs);
         const poll = setInterval(() => {
@@ -100,28 +115,45 @@ export async function openGuidedMic(): Promise<GuidedMic> {
           } else if (event === "speech-end") finish("speech");
         }, GUIDED_VAD.pollMs);
         const onAbort = () => finish("aborted");
+        const onEnded = () => finish("unavailable");
         signal.addEventListener("abort", onAbort);
+        tracks.forEach((track) => track.addEventListener("ended", onEnded));
 
-        function finish(kind: "speech" | "silence" | "aborted") {
+        function finish(kind: "speech" | "silence" | "aborted" | "unavailable") {
           if (outcome) return;
-          outcome = kind;
+          // Silence from a context that never ran again is not the child's silence: nothing could be heard.
+          outcome = kind === "silence" && context.state !== "running" ? "unavailable" : kind;
           clearTimeout(noSpeechTimer);
           if (maxTimer) clearTimeout(maxTimer);
           clearInterval(poll);
           signal.removeEventListener("abort", onAbort);
-          if (recorder.state === "recording") recorder.stop();
-          else settle();
+          tracks.forEach((track) => track.removeEventListener("ended", onEnded));
+          if (recorder.state === "recording") {
+            try {
+              recorder.stop();
+              return;
+            } catch {
+              // fall through: settle now
+            }
+          }
+          settle();
         }
         function settle() {
           if (outcome === "speech" && chunks.length > 0) resolve({ kind: "speech", blob: new Blob(chunks, { type: recorder.mimeType || "audio/webm" }), mimeType: recorder.mimeType });
           else if (outcome === "aborted") resolve(null);
+          else if (outcome === "unavailable") resolve({ kind: "unavailable" });
           else resolve({ kind: "silence" });
         }
         recorder.ondataavailable = (event) => {
           if (event.data.size > 0) chunks.push(event.data);
         };
         recorder.onstop = settle;
-        recorder.start();
+        recorder.onerror = () => finish("unavailable");
+        try {
+          recorder.start();
+        } catch {
+          finish("unavailable");
+        }
       });
     },
     release() {

@@ -169,9 +169,9 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
       markLessonCompleted(progressKey);
       releaseMic(); // the browser's microphone indicator turns off
     },
-    onFallback: () => {
+    onFallback: (reason) => {
       releaseMic();
-      setNote(NOTE.service);
+      setNote(reason === "microphone" ? NOTE.mic : NOTE.service);
       setMode("fallback");
     },
   });
