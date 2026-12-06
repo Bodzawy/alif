@@ -22,7 +22,8 @@
    "voice": "male-1",
    "text": "كَيْفَ حَالُكَ؟",
    "lines": [
-    "m-kayfa-haluka"
+    "m-kayfa-haluka",
+    "e-m-kayfa-haluka"
    ]
   },
   {
@@ -31,7 +32,8 @@
    "voice": "male-1",
    "text": "مَا اسْمُكَ؟",
    "lines": [
-    "m-ma-smuka"
+    "m-ma-smuka",
+    "e-m-ma-smuka"
    ]
   },
   {

@@ -19,6 +19,8 @@
 "a2-1-d2-9": {"voice": "female-1", "text": "وَمَا شَكْلُ نَادِيَةَ أُخْتِ هَنَاء؟", "file": "a2d-safaa-a2-1-safaa-nawal-05.40f27713"},
 "e-m-bi-khayr": {"voice": "male-2", "text": "بِخَيْرٍ، الْحَمْدُ لِلَّهِ.", "file": "d2-m2-002.8055ed6b"},
 "e-m-ismi-khalid": {"voice": "male-2", "text": "اسْمِي خَالِد، وَأَنْتَ؟", "file": "d2-m2-003.f43cda68"},
+"e-m-kayfa-haluka": {"voice": "male-1", "text": "كَيْفَ حَالُكَ؟", "file": "d-m1-02.f681bbd7"},
+"e-m-ma-smuka": {"voice": "male-1", "text": "مَا اسْمُكَ؟", "file": "d-m1-03.832bb3bd"},
 "e-m-masa-an-nur": {"voice": "male-2", "text": "مَسَاءُ النُّورِ.", "file": "d2-m2-001.078de1ca"},
 "e-w-bi-khayr": {"voice": "female-2", "text": "بِخَيْرٍ، الْحَمْدُ لِلَّهِ.", "file": "d2-f2-002.020b557f"},
 "e-w-ismi-dina": {"voice": "female-2", "text": "اسْمِي دِينَا، وَأَنْتِ؟", "file": "d2-f2-003.3d308125"},
