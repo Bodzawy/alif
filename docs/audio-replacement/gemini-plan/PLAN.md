@@ -61,12 +61,23 @@ Styles: see STYLE-gemini.md (words: pause 1 s; sentences and dialogues: pause 3 
 | 51 | `51-batch-a2l2.txt` | 41 | 1.7 | male teacher (Charon), words style | `audio-in/batch-a2l2.mp3` |
 | 52 | `52-batch-a2l2s-01.txt` | 45 | 3.8 | male teacher (Charon), sentences style (3 s pause) | `audio-in/batch-a2l2s-01.mp3` |
 | 53 | `53-batch-a2l2s-02.txt` | 24 | 2.5 | male teacher (Charon), sentences style (3 s pause) | `audio-in/batch-a2l2s-02.mp3` |
+| 54 | `54-batch-a2l3.txt` | 35 | 1.5 | male teacher (Charon), words style | `audio-in/batch-a2l3.mp3` |
+| 55 | `55-batch-a2l3s-01.txt` | 45 | 3.5 | male teacher (Charon), sentences style (3 s pause) | `audio-in/batch-a2l3s-01.mp3` |
+| 56 | `56-batch-a2l3s-02.txt` | 45 | 3.8 | male teacher (Charon), sentences style (3 s pause) | `audio-in/batch-a2l3s-02.mp3` |
+| 57 | `57-batch-a2l3s-03.txt` | 39 | 3.9 | male teacher (Charon), sentences style (3 s pause) | `audio-in/batch-a2l3s-03.mp3` |
+| 58 | `58-batch-a2l3s-04.txt` | 35 | 3.9 | male teacher (Charon), sentences style (3 s pause) | `audio-in/batch-a2l3s-04.mp3` |
+| 59 | `59-batch-a2l3s-05.txt` | 4 | 0.6 | male teacher (Charon), sentences style (3 s pause) | `audio-in/batch-a2l3s-05.mp3` |
+| 60 | `60-dialogue-a2l3-male-1.txt` | 10 | 1.2 | Achird – dialogue style | `audio-in/dialogue-a2l3-male-1.mp3` |
+| 61 | `61-dialogue-a2l3-male-2.txt` | 8 | 1.1 | Algieba – dialogue style | `audio-in/dialogue-a2l3-male-2.mp3` |
+| 62 | `62-dialogue-a2l3-female-1.txt` | 5 | 0.6 | Sulafat – dialogue style | `audio-in/dialogue-a2l3-female-1.mp3` |
+| 63 | `63-dialogue-a2l3-female-2.txt` | 4 | 0.4 | Leda – dialogue style | `audio-in/dialogue-a2l3-female-2.mp3` |
+| 64 | `64-batch-a2l3s-06.txt` | 1 | 0.1 | male teacher (Charon), sentences style (3 s pause) | `audio-in/batch-a2l3s-06.mp3` |
 
 After a recording (Claude does this):
 
 ```bash
 python3 scripts/audio/split_batch.py docs/audio-replacement/gemini-plan/NN-<part>.json docs/audio-replacement/audio-in/<name>.mp3
 # listen in docs/audio-replacement/audio-out/<name>/review.html; bad ids -> rejected.txt
-python3 scripts/audio/install_clips.py <key>        # words / sentences, e.g. review, l1, l2, l2s, a2l1q, a2l2, a2l2s
+python3 scripts/audio/install_clips.py <key>        # words / sentences, e.g. review, l1, l2, l2s, a2l1q, a2l2, a2l2s, a2l3, a2l3s
 python3 scripts/audio/install_dialogue_clips.py   # dialogue parts
 ```

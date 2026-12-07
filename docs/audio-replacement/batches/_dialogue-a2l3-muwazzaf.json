@@ -1,0 +1,36 @@
+{
+ "batch": "_dialogue-a2l3-muwazzaf",
+ "voice": "male-2",
+ "speakers": [
+  "Der Angestellte (a2-3-airport)"
+ ],
+ "items": [
+  {
+   "id": "a2d-muwazzaf-a2-3-airport-01",
+   "kind": "dialogue",
+   "voice": "male-2",
+   "text": "بَنْكُ الْمَطَارِ فِي الطَّابِقِ الْأَوَّلِ أَمَامَ السُّوقِ الْحُرَّةِ.",
+   "lines": [
+    "a2-3-d3-2"
+   ]
+  },
+  {
+   "id": "a2d-muwazzaf-a2-3-airport-02",
+   "kind": "dialogue",
+   "voice": "male-2",
+   "text": "فِي الطَّابِقِ الْأَرْضِيِّ كُلُّ أَنْوَاعِ الْمُوَاصَلَاتِ.",
+   "lines": [
+    "a2-3-d3-4"
+   ]
+  },
+  {
+   "id": "a2d-muwazzaf-a2-3-airport-03",
+   "kind": "dialogue",
+   "voice": "male-2",
+   "text": "خَلْفَ هَذَا الْمَطْعَمِ يَا سَيِّدَتِي.",
+   "lines": [
+    "a2-3-d3-6"
+   ]
+  }
+ ]
+}

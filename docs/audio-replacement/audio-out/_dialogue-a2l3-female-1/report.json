@@ -1,0 +1,64 @@
+{
+ "batch": "_dialogue-a2l3-female-1",
+ "texts": 5,
+ "audio_seconds": 22.73,
+ "detect": [
+  "-40",
+  "prose"
+ ],
+ "min_border_gap": 0.34,
+ "speed_scale": 1.0,
+ "warnings": [],
+ "clips": [
+  {
+   "id": "a2d-sayyida-a2-3-taxi-01",
+   "text": "مِنْ فَضْلِكَ، هَلْ هُنَا مَوْقِفُ التَّاكْسِي؟",
+   "start": 0.0,
+   "end": 2.48,
+   "speech": 2.36,
+   "expected": 3.08,
+   "gain_db": -6.0,
+   "flag": ""
+  },
+  {
+   "id": "a2d-sayyida-a2-3-taxi-02",
+   "text": "وَأَيْنَ بَابُ الْبَنْكِ؟",
+   "start": 3.52,
+   "end": 5.1,
+   "speech": 1.4,
+   "expected": 1.54,
+   "gain_db": -6.0,
+   "flag": ""
+  },
+  {
+   "id": "a2d-sayyida-a2-3-taxi-03",
+   "text": "خَلْفَ سَاحَةِ الِانْتِظَارِ. إِمْ .. وَهَلْ مَحَطَّةُ الْقِطَارِ قَرِيبَةٌ مِنْ هُنَا؟",
+   "start": 5.88,
+   "end": 11.68,
+   "speech": 5.62,
+   "expected": 5.88,
+   "gain_db": -5.5,
+   "flag": ""
+  },
+  {
+   "id": "a2d-sayyida-a2-3-taxi-04",
+   "text": "آه .. الْجَوُّ مُمْطِرٌ وَبَارِدٌ .. وَحَقِيبَتِي ثَقِيلَةٌ .. أَيْنَ مِتْرُو الْأَنْفَاقِ؟",
+   "start": 11.85,
+   "end": 18.38,
+   "speech": 6.36,
+   "expected": 6.74,
+   "gain_db": -5.4,
+   "flag": ""
+  },
+  {
+   "id": "a2d-sayyida-a2-3-taxi-05",
+   "text": "أَمَامَ إِشَارَةِ الْمُرُورِ .. شُكْرًا جَزِيلًا.",
+   "start": 19.18,
+   "end": 22.5,
+   "speech": 3.13,
+   "expected": 3.58,
+   "gain_db": -5.0,
+   "flag": ""
+  }
+ ]
+}

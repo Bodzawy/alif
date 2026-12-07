@@ -1,0 +1,54 @@
+{
+ "batch": "_dialogue-a2l3-female-2",
+ "texts": 4,
+ "audio_seconds": 13.47,
+ "detect": [
+  "-40",
+  "prose"
+ ],
+ "min_border_gap": 0.89,
+ "speed_scale": 1.0,
+ "warnings": [],
+ "clips": [
+  {
+   "id": "a2d-ihsan-a2-3-airport-01",
+   "text": "أَيْنَ بَنْكُ الْمَطَارِ مِنْ فَضْلِكَ؟",
+   "start": 0.0,
+   "end": 1.87,
+   "speech": 1.75,
+   "expected": 2.32,
+   "gain_db": -6.0,
+   "flag": ""
+  },
+  {
+   "id": "a2d-ihsan-a2-3-airport-02",
+   "text": "آه .. شُكْرًا. وَأَيْنَ مَحَطَّةُ أُوتُوبِيسِ وَسَطِ الْمَدِينَةِ؟",
+   "start": 2.82,
+   "end": 6.89,
+   "speech": 3.89,
+   "expected": 4.3,
+   "gain_db": -6.0,
+   "flag": ""
+  },
+  {
+   "id": "a2d-ihsan-a2-3-airport-03",
+   "text": "شُكْرًا. وَأَيْنَ حَمَّامُ السَّيِّدَاتِ مِنْ فَضْلِكَ؟",
+   "start": 7.97,
+   "end": 11.36,
+   "speech": 3.21,
+   "expected": 3.33,
+   "gain_db": -6.0,
+   "flag": ""
+  },
+  {
+   "id": "a2d-ihsan-a2-3-airport-04",
+   "text": "شُكْرًا يَا سَيِّدِي.",
+   "start": 12.07,
+   "end": 13.28,
+   "speech": 1.03,
+   "expected": 1.29,
+   "gain_db": -6.0,
+   "flag": ""
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "batch": "_dialogue-a2l3-basil",
+ "voice": "male-1",
+ "speakers": [
+  "Basil (a2-3-am-hassan)"
+ ],
+ "items": [
+  {
+   "id": "a2d-basil-a2-3-am-hassan-01",
+   "kind": "dialogue",
+   "voice": "male-1",
+   "text": "مَنْ هَؤُلَاءِ يَا فُؤَاد؟",
+   "lines": [
+    "a2-3-d2-1"
+   ]
+  },
+  {
+   "id": "a2d-basil-a2-3-am-hassan-02",
+   "kind": "dialogue",
+   "voice": "male-1",
+   "text": "وَمَنْ هُمَا الطِّفْلَانِ؟",
+   "lines": [
+    "a2-3-d2-3"
+   ]
+  },
+  {
+   "id": "a2d-basil-a2-3-am-hassan-03",
+   "kind": "dialogue",
+   "voice": "male-1",
+   "text": "شَكْلُهُمْ لَيْسُوا أَغْنِيَاءَ .. شَكْلُهُمْ فُقَرَاءُ جِدًّا.",
+   "lines": [
+    "a2-3-d2-5"
+   ]
+  },
+  {
+   "id": "a2d-basil-a2-3-am-hassan-04",
+   "kind": "dialogue",
+   "voice": "male-1",
+   "text": "إِمْ .. حِذَاءُ الْوَلَدِ قَدِيمٌ جِدًّا وَيَأْكُلُ قِطْعَةَ خُبْزٍ صَغِيرَةً، وَأُخْتُهُ لَيْسَ عِنْدَهَا خُبْزٌ. وَهَلْ وَالِدَتُكَ تُسَاعِدُ الْأُسْرَةَ؟",
+   "lines": [
+    "a2-3-d2-7"
+   ]
+  },
+  {
+   "id": "a2d-basil-a2-3-am-hassan-05",
+   "kind": "dialogue",
+   "voice": "male-1",
+   "text": "هَذَا عَظِيمٌ. تَفَضَّلْ يَا فُؤَاد، هَذِهِ نُقُودٌ لِأُسْرَةِ عَمِّ حَسَن.",
+   "lines": [
+    "a2-3-d2-9"
+   ]
+  }
+ ]
+}

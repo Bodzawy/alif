@@ -1,0 +1,364 @@
+{
+ "batch": "batch-a2l3",
+ "texts": 35,
+ "audio_seconds": 45.04,
+ "detect": [
+  -40,
+  0.25
+ ],
+ "min_border_gap": 0.26,
+ "speed_scale": 0.85,
+ "warnings": [],
+ "clips": [
+  {
+   "id": "a2l3w001",
+   "text": "اسْتَيْقَظَتْ",
+   "start": 0.0,
+   "end": 1.22,
+   "speech": 1.12,
+   "expected": 0.87,
+   "gain_db": -3.9,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w002",
+   "text": "اشْتَرَتْ",
+   "start": 1.85,
+   "end": 2.74,
+   "speech": 0.68,
+   "expected": 0.69,
+   "gain_db": 0.8,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w003",
+   "text": "طَبَخَتْ",
+   "start": 3.2,
+   "end": 4.08,
+   "speech": 0.67,
+   "expected": 0.6,
+   "gain_db": -1.8,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w004",
+   "text": "نَظَّفَتْ",
+   "start": 4.38,
+   "end": 5.43,
+   "speech": 0.84,
+   "expected": 0.6,
+   "gain_db": -2.9,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w005",
+   "text": "ذَاكَرَتْ",
+   "start": 5.49,
+   "end": 6.84,
+   "speech": 1.13,
+   "expected": 0.69,
+   "gain_db": -5.0,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w006",
+   "text": "رَقَصَ",
+   "start": 7.11,
+   "end": 7.88,
+   "speech": 0.58,
+   "expected": 0.5,
+   "gain_db": -4.4,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w007",
+   "text": "نَامَتْ",
+   "start": 8.54,
+   "end": 9.52,
+   "speech": 0.74,
+   "expected": 0.6,
+   "gain_db": -2.3,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w008",
+   "text": "أَمْسِ",
+   "start": 9.86,
+   "end": 10.48,
+   "speech": 0.43,
+   "expected": 0.5,
+   "gain_db": -1.5,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w009",
+   "text": "الْقِطَارُ",
+   "start": 11.03,
+   "end": 11.95,
+   "speech": 0.71,
+   "expected": 0.78,
+   "gain_db": -5.3,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w010",
+   "text": "الطَّائِرَةُ",
+   "start": 12.42,
+   "end": 13.52,
+   "speech": 0.86,
+   "expected": 0.87,
+   "gain_db": -3.2,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w011",
+   "text": "الْأُوتُوبِيسُ",
+   "start": 13.85,
+   "end": 14.88,
+   "speech": 0.85,
+   "expected": 1.06,
+   "gain_db": -2.2,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w012",
+   "text": "التَّاكْسِي",
+   "start": 15.27,
+   "end": 16.16,
+   "speech": 0.67,
+   "expected": 0.87,
+   "gain_db": 1.5,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w013",
+   "text": "الْمُوتُوسِيكْل",
+   "start": 16.52,
+   "end": 17.57,
+   "speech": 0.86,
+   "expected": 1.15,
+   "gain_db": -2.6,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w014",
+   "text": "الْبَاخِرَةُ",
+   "start": 18.0,
+   "end": 19.07,
+   "speech": 0.87,
+   "expected": 0.87,
+   "gain_db": -5.4,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w015",
+   "text": "الْمِيكْرُوبَاص",
+   "start": 19.42,
+   "end": 20.44,
+   "speech": 0.84,
+   "expected": 1.15,
+   "gain_db": -3.6,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w016",
+   "text": "تْرَام",
+   "start": 20.8,
+   "end": 21.4,
+   "speech": 0.4,
+   "expected": 0.6,
+   "gain_db": -3.4,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w017",
+   "text": "جُنْدُول",
+   "start": 21.86,
+   "end": 22.81,
+   "speech": 0.72,
+   "expected": 0.69,
+   "gain_db": -3.8,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w018",
+   "text": "فِيرِي",
+   "start": 23.01,
+   "end": 23.71,
+   "speech": 0.51,
+   "expected": 0.6,
+   "gain_db": -4.9,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w019",
+   "text": "حَقِيبَتِي",
+   "start": 24.11,
+   "end": 25.06,
+   "speech": 0.75,
+   "expected": 0.78,
+   "gain_db": -2.8,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w020",
+   "text": "بَابُ",
+   "start": 25.44,
+   "end": 26.07,
+   "speech": 0.43,
+   "expected": 0.5,
+   "gain_db": -6.0,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w021",
+   "text": "مَحْفَظَتُهُ",
+   "start": 26.54,
+   "end": 27.6,
+   "speech": 0.86,
+   "expected": 0.78,
+   "gain_db": -2.8,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w022",
+   "text": "كُتُبُهُمْ",
+   "start": 27.87,
+   "end": 28.76,
+   "speech": 0.71,
+   "expected": 0.69,
+   "gain_db": -2.3,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w023",
+   "text": "لَبِسْتُ",
+   "start": 29.19,
+   "end": 29.92,
+   "speech": 0.47,
+   "expected": 0.6,
+   "gain_db": -4.6,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w024",
+   "text": "لَبِسْنَا",
+   "start": 30.33,
+   "end": 31.17,
+   "speech": 0.65,
+   "expected": 0.69,
+   "gain_db": -0.5,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w025",
+   "text": "لَبِسْتَ",
+   "start": 31.6,
+   "end": 32.29,
+   "speech": 0.51,
+   "expected": 0.6,
+   "gain_db": -4.8,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w026",
+   "text": "لَبِسْتِ",
+   "start": 32.76,
+   "end": 33.5,
+   "speech": 0.55,
+   "expected": 0.6,
+   "gain_db": -2.1,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w027",
+   "text": "لَبِسْتُمَا",
+   "start": 33.89,
+   "end": 34.82,
+   "speech": 0.73,
+   "expected": 0.78,
+   "gain_db": -3.4,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w028",
+   "text": "لَبِسْتُمْ",
+   "start": 35.18,
+   "end": 36.22,
+   "speech": 0.83,
+   "expected": 0.69,
+   "gain_db": -1.5,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w029",
+   "text": "لَبِسْتُنَّ",
+   "start": 36.45,
+   "end": 37.38,
+   "speech": 0.73,
+   "expected": 0.69,
+   "gain_db": -4.2,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w030",
+   "text": "لَبِسَ",
+   "start": 37.86,
+   "end": 38.59,
+   "speech": 0.52,
+   "expected": 0.5,
+   "gain_db": -1.6,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w031",
+   "text": "لَبِسَتْ",
+   "start": 38.96,
+   "end": 39.83,
+   "speech": 0.68,
+   "expected": 0.6,
+   "gain_db": -2.3,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w032",
+   "text": "لَبِسَا",
+   "start": 40.17,
+   "end": 41.09,
+   "speech": 0.72,
+   "expected": 0.6,
+   "gain_db": -1.9,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w033",
+   "text": "لَبِسَتَا",
+   "start": 41.43,
+   "end": 42.45,
+   "speech": 0.83,
+   "expected": 0.69,
+   "gain_db": -4.6,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w034",
+   "text": "لَبِسُوا",
+   "start": 42.93,
+   "end": 43.85,
+   "speech": 0.72,
+   "expected": 0.69,
+   "gain_db": -5.4,
+   "flag": ""
+  },
+  {
+   "id": "a2l3w035",
+   "text": "لَبِسْنَ",
+   "start": 44.22,
+   "end": 45.04,
+   "speech": 0.73,
+   "expected": 0.6,
+   "gain_db": 0.4,
+   "flag": ""
+  }
+ ]
+}

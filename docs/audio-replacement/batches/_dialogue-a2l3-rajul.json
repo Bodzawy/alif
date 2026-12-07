@@ -1,0 +1,54 @@
+{
+ "batch": "_dialogue-a2l3-rajul",
+ "voice": "male-1",
+ "speakers": [
+  "Der Mann (a2-3-taxi)"
+ ],
+ "items": [
+  {
+   "id": "a2d-rajul-a2-3-taxi-01",
+   "kind": "dialogue",
+   "voice": "male-1",
+   "text": "لَا، هُنَا لَيْسَ مَوْقِفَ التَّاكْسِي. هَذِهِ مَحَطَّةُ أُوتُوبِيسٍ، مَوْقِفُ التَّاكْسِي بِجَانِبِ بَابِ الْبَنْكِ.",
+   "lines": [
+    "a2-3-d1-2"
+   ]
+  },
+  {
+   "id": "a2d-rajul-a2-3-taxi-02",
+   "kind": "dialogue",
+   "voice": "male-1",
+   "text": "بَابُ الْبَنْكِ خَلْفَ سَاحَةِ الِانْتِظَارِ.",
+   "lines": [
+    "a2-3-d1-4"
+   ]
+  },
+  {
+   "id": "a2d-rajul-a2-3-taxi-03",
+   "kind": "dialogue",
+   "voice": "male-1",
+   "text": "لَا، لَا، مَحَطَّةُ الْقِطَارِ بَعِيدَةٌ مِنْ هُنَا. مَحَطَّةُ الْقِطَارِ فِي شَارِعِ رَمْسِيس.",
+   "lines": [
+    "a2-3-d1-6"
+   ]
+  },
+  {
+   "id": "a2d-rajul-a2-3-taxi-04",
+   "kind": "dialogue",
+   "voice": "male-1",
+   "text": "مِتْرُو الْأَنْفَاقِ أَمَامَ إِشَارَةِ الْمُرُورِ.",
+   "lines": [
+    "a2-3-d1-8"
+   ]
+  },
+  {
+   "id": "a2d-rajul-a2-3-taxi-05",
+   "kind": "dialogue",
+   "voice": "male-1",
+   "text": "عَفْوًا.",
+   "lines": [
+    "a2-3-d1-10"
+   ]
+  }
+ ]
+}

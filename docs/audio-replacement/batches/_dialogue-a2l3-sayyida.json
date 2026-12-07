@@ -1,0 +1,54 @@
+{
+ "batch": "_dialogue-a2l3-sayyida",
+ "voice": "female-1",
+ "speakers": [
+  "Die Dame (a2-3-taxi)"
+ ],
+ "items": [
+  {
+   "id": "a2d-sayyida-a2-3-taxi-01",
+   "kind": "dialogue",
+   "voice": "female-1",
+   "text": "مِنْ فَضْلِكَ، هَلْ هُنَا مَوْقِفُ التَّاكْسِي؟",
+   "lines": [
+    "a2-3-d1-1"
+   ]
+  },
+  {
+   "id": "a2d-sayyida-a2-3-taxi-02",
+   "kind": "dialogue",
+   "voice": "female-1",
+   "text": "وَأَيْنَ بَابُ الْبَنْكِ؟",
+   "lines": [
+    "a2-3-d1-3"
+   ]
+  },
+  {
+   "id": "a2d-sayyida-a2-3-taxi-03",
+   "kind": "dialogue",
+   "voice": "female-1",
+   "text": "خَلْفَ سَاحَةِ الِانْتِظَارِ. إِمْ .. وَهَلْ مَحَطَّةُ الْقِطَارِ قَرِيبَةٌ مِنْ هُنَا؟",
+   "lines": [
+    "a2-3-d1-5"
+   ]
+  },
+  {
+   "id": "a2d-sayyida-a2-3-taxi-04",
+   "kind": "dialogue",
+   "voice": "female-1",
+   "text": "آه .. الْجَوُّ مُمْطِرٌ وَبَارِدٌ .. وَحَقِيبَتِي ثَقِيلَةٌ .. أَيْنَ مِتْرُو الْأَنْفَاقِ؟",
+   "lines": [
+    "a2-3-d1-7"
+   ]
+  },
+  {
+   "id": "a2d-sayyida-a2-3-taxi-05",
+   "kind": "dialogue",
+   "voice": "female-1",
+   "text": "أَمَامَ إِشَارَةِ الْمُرُورِ .. شُكْرًا جَزِيلًا.",
+   "lines": [
+    "a2-3-d1-9"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "batch": "_dialogue-a2l3-female-2",
+ "items": [
+  {
+   "id": "a2d-ihsan-a2-3-airport-01",
+   "kind": "dialogue",
+   "voice": "female-2",
+   "text": "أَيْنَ بَنْكُ الْمَطَارِ مِنْ فَضْلِكَ؟",
+   "lines": [
+    "a2-3-d3-1"
+   ]
+  },
+  {
+   "id": "a2d-ihsan-a2-3-airport-02",
+   "kind": "dialogue",
+   "voice": "female-2",
+   "text": "آه .. شُكْرًا. وَأَيْنَ مَحَطَّةُ أُوتُوبِيسِ وَسَطِ الْمَدِينَةِ؟",
+   "lines": [
+    "a2-3-d3-3"
+   ]
+  },
+  {
+   "id": "a2d-ihsan-a2-3-airport-03",
+   "kind": "dialogue",
+   "voice": "female-2",
+   "text": "شُكْرًا. وَأَيْنَ حَمَّامُ السَّيِّدَاتِ مِنْ فَضْلِكَ؟",
+   "lines": [
+    "a2-3-d3-5"
+   ]
+  },
+  {
+   "id": "a2d-ihsan-a2-3-airport-04",
+   "kind": "dialogue",
+   "voice": "female-2",
+   "text": "شُكْرًا يَا سَيِّدِي.",
+   "lines": [
+    "a2-3-d3-7"
+   ]
+  }
+ ]
+}

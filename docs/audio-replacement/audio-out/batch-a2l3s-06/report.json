@@ -1,0 +1,24 @@
+{
+ "batch": "batch-a2l3s-06",
+ "texts": 1,
+ "audio_seconds": 1.73,
+ "detect": [
+  "-40",
+  "prose"
+ ],
+ "min_border_gap": null,
+ "speed_scale": 1.0,
+ "warnings": [],
+ "clips": [
+  {
+   "id": "a2l3s110",
+   "text": "لَمْ يَلْبَسَا",
+   "start": 0.0,
+   "end": 1.53,
+   "speech": 1.41,
+   "expected": 1.41,
+   "gain_db": -5.7,
+   "flag": ""
+  }
+ ]
+}
