@@ -112,7 +112,10 @@ if (process.argv.includes("--write")) {
   const test = `${ROOT}/tests/unit/vocabulary-iqra-gates.test.ts`;
   let src = readFileSync(test, "utf8");
   const lines = [...newVocab].map(([t, tok]) => `  ${JSON.stringify(t)}: [${tok.map((x) => JSON.stringify(x)).join(",")}],`).join("\n");
-  src = src.replace(/\n};\n\n\/\/ IQRA's token inventory/, () => `\n${lines}\n};\n\n// IQRA's token inventory`);
+  // \r?\n: a Windows checkout has CRLF line endings; without it the list silently stayed unchanged.
+  const marker = /\r?\n};\r?\n\r?\n\/\/ IQRA's token inventory/;
+  if (lines && !marker.test(src)) throw new Error(`EXPECTED_TOKENS not found in ${test}`);
+  src = src.replace(marker, (found) => `\n${lines}${found}`);
   writeFileSync(test, src);
   console.log("written");
 }
