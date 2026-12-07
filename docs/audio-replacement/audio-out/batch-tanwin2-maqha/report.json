@@ -1,0 +1,24 @@
+{
+ "batch": "batch-tanwin2-maqha",
+ "texts": 1,
+ "audio_seconds": 1.27,
+ "detect": [
+  -50,
+  0.3
+ ],
+ "min_border_gap": null,
+ "speed_scale": 1.81,
+ "warnings": [],
+ "clips": [
+  {
+   "id": "w0627",
+   "text": "مَقْهًى",
+   "start": 0.0,
+   "end": 1.27,
+   "speech": 1.27,
+   "expected": 1.27,
+   "gain_db": -3.9,
+   "flag": ""
+  }
+ ]
+}

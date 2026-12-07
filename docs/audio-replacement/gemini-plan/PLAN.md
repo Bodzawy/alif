@@ -72,12 +72,13 @@ Styles: see STYLE-gemini.md (words: pause 1 s; sentences and dialogues: pause 3 
 | 62 | `62-dialogue-a2l3-female-1.txt` | 5 | 0.6 | Sulafat – dialogue style | `audio-in/dialogue-a2l3-female-1.mp3` |
 | 63 | `63-dialogue-a2l3-female-2.txt` | 4 | 0.4 | Leda – dialogue style | `audio-in/dialogue-a2l3-female-2.mp3` |
 | 64 | `64-batch-a2l3s-06.txt` | 1 | 0.1 | male teacher (Charon), sentences style (3 s pause) | `audio-in/batch-a2l3s-06.mp3` |
+| 65 | `65-batch-tanwin2.txt` | 30 | 1.2 | male teacher (Charon), words style – every Tanwin said | `audio-in/batch-tanwin2.mp3` |
 
 After a recording (Claude does this):
 
 ```bash
 python3 scripts/audio/split_batch.py docs/audio-replacement/gemini-plan/NN-<part>.json docs/audio-replacement/audio-in/<name>.mp3
 # listen in docs/audio-replacement/audio-out/<name>/review.html; bad ids -> rejected.txt
-python3 scripts/audio/install_clips.py <key>        # words / sentences, e.g. review, l1, l2, l2s, a2l1q, a2l2, a2l2s, a2l3, a2l3s
+python3 scripts/audio/install_clips.py <key>        # words / sentences, e.g. review, l1, l2, l2s, a2l1q, a2l2, a2l2s, a2l3, a2l3s, tanwin2
 python3 scripts/audio/install_dialogue_clips.py   # dialogue parts
 ```
