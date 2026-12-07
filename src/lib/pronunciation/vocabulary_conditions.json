@@ -28604,5 +28604,1901 @@
       ],
       "message": "حاول مرة أخرى، نريد كلمة حول المنزل حديقة جميلة وفيها أشجار كثيرة وزهور ملونة"
     }
+  },
+
+  "من فضلك هل هنا موقف التاكسي": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['m','n','f','D','l','h','w','q','t|tt','k','s']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة من فضلك هل هنا موقف التاكسي بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['m','n','f','D','l','h','w','q','t|tt','k','s']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة من فضلك هل هنا موقف التاكسي"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة من فضلك هل هنا موقف التاكسي"
+    }
+  },
+
+  "لا هنا ليس موقف التاكسي هذه محطة أوتوبيس موقف التاكسي بجانب باب البنك": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l','h','n','y','s','m','w','q','f','t|tt','k','H','T|TT','b','j']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة لا هنا ليس موقف التاكسي هذه محطة أوتوبيس موقف التاكسي بجانب باب البنك بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l','h','n','y','s','m','w','q','f','t|tt','k','H','T|TT','b','j']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة لا هنا ليس موقف التاكسي هذه محطة أوتوبيس موقف التاكسي بجانب باب البنك"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة لا هنا ليس موقف التاكسي هذه محطة أوتوبيس موقف التاكسي بجانب باب البنك"
+    }
+  },
+
+  "وأين باب البنك": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['w','y','n','b','l']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة وأين باب البنك بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['w','y','n','b','l']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة وأين باب البنك"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة وأين باب البنك"
+    }
+  },
+
+  "باب البنك خلف ساحة الانتظار": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['b','l','n','x','f','s','H','t','Z','r|rr']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة باب البنك خلف ساحة الانتظار بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['b','l','n','x','f','s','H','t','Z','r|rr']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة باب البنك خلف ساحة الانتظار"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة باب البنك خلف ساحة الانتظار"
+    }
+  },
+
+  "خلف ساحة الانتظار إم وهل محطة القطار قريبة من هنا": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['x','l','f','s','H','n','t','Z','r|rr','m','w','h','T|TT','q','b']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة خلف ساحة الانتظار إم وهل محطة القطار قريبة من هنا بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['x','l','f','s','H','n','t','Z','r|rr','m','w','h','T|TT','q','b']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة خلف ساحة الانتظار إم وهل محطة القطار قريبة من هنا"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة خلف ساحة الانتظار إم وهل محطة القطار قريبة من هنا"
+    }
+  },
+
+  "لا لا محطة القطار بعيدة من هنا محطة القطار في شارع رمسيس": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l','m','H','T|TT','q','r|rr','b','E','d','n','h','f','$','s']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة لا لا محطة القطار بعيدة من هنا محطة القطار في شارع رمسيس بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l','m','H','T|TT','q','r|rr','b','E','d','n','h','f','$','s']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة لا لا محطة القطار بعيدة من هنا محطة القطار في شارع رمسيس"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة لا لا محطة القطار بعيدة من هنا محطة القطار في شارع رمسيس"
+    }
+  },
+
+  "آه الجو ممطر وبارد وحقيبتي ثقيلة أين مترو الأنفاق": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['h','l','j','w|ww','m','T','r|rr','b','d','H','q','t','y','n','f']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة آه الجو ممطر وبارد وحقيبتي ثقيلة أين مترو الأنفاق بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['h','l','j','w|ww','m','T','r|rr','b','d','H','q','t','y','n','f']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة آه الجو ممطر وبارد وحقيبتي ثقيلة أين مترو الأنفاق"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة آه الجو ممطر وبارد وحقيبتي ثقيلة أين مترو الأنفاق"
+    }
+  },
+
+  "مترو الأنفاق أمام إشارة المرور": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['m','t','r|rr','l','n','f','q','$']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة مترو الأنفاق أمام إشارة المرور بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['m','t','r|rr','l','n','f','q','$']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة مترو الأنفاق أمام إشارة المرور"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة مترو الأنفاق أمام إشارة المرور"
+    }
+  },
+
+  "أمام إشارة المرور شكرا جزيلا": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['m','$','r|rr','l','k','j','z']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة أمام إشارة المرور شكرا جزيلا بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['m','$','r|rr','l','k','j','z']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة أمام إشارة المرور شكرا جزيلا"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة أمام إشارة المرور شكرا جزيلا"
+    }
+  },
+
+  "استيقظت": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['s','t','y','q','Z']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة استيقظت بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['s','t','y','q','Z']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة استيقظت"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة استيقظت"
+    }
+  },
+
+  "أخذت دشا": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['x','d','$|$$']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة أخذت دشا بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['x','d','$|$$']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة أخذت دشا"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة أخذت دشا"
+    }
+  },
+
+  "حضرت الإفطار": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['H','D|DD','r|rr','l','f','T']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة حضرت الإفطار بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['H','D|DD','r|rr','l','f','T']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة حضرت الإفطار"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة حضرت الإفطار"
+    }
+  },
+
+  "اشترت": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['$','t','r|rr']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة اشترت بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['$','t','r|rr']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة اشترت"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة اشترت"
+    }
+  },
+
+  "طبخت": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['T','b','x']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة طبخت بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['T','b','x']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة طبخت"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة طبخت"
+    }
+  },
+
+  "نظفت": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['n','Z|ZZ','f']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة نظفت بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['n','Z|ZZ','f']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة نظفت"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة نظفت"
+    }
+  },
+
+  "أكلت الغداء": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['k','l','g','d']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة أكلت الغداء بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['k','l','g','d']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة أكلت الغداء"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة أكلت الغداء"
+    }
+  },
+
+  "شاهدوا فيلما": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['$','h','d','f','l','m']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة شاهدوا فيلما بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['$','h','d','f','l','m']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة شاهدوا فيلما"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة شاهدوا فيلما"
+    }
+  },
+
+  "غسلت الأطباق": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['g','s','l','T','b','q']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة غسلت الأطباق بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['g','s','l','T','b','q']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة غسلت الأطباق"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة غسلت الأطباق"
+    }
+  },
+
+  "ذاكرت": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['k','r|rr']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة ذاكرت بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['k','r|rr']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة ذاكرت"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة ذاكرت"
+    }
+  },
+
+  "رقص": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['r|rr','q','S']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة رقص بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['r|rr','q','S']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة رقص"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة رقص"
+    }
+  },
+
+  "نامت": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['n','m']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة نامت بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['n','m']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة نامت"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة نامت"
+    }
+  },
+
+  "أمس": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['m','s']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة أمس بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['m','s']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة أمس"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة أمس"
+    }
+  },
+
+  "أول أمس": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['w|ww','l','m','s']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة أول أمس بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['w|ww','l','m','s']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة أول أمس"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة أول أمس"
+    }
+  },
+
+  "منذ أسبوع": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['m','n','s','b','E']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة منذ أسبوع بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['m','n','s','b','E']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة منذ أسبوع"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة منذ أسبوع"
+    }
+  },
+
+  "الأسبوع الماضي": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l','s','b','E','m','D','y']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة الأسبوع الماضي بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l','s','b','E','m','D','y']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة الأسبوع الماضي"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة الأسبوع الماضي"
+    }
+  },
+
+  "في الصباح استيقظت وفاء مبكرا ثم أخذت دشا ولبست ملابسها": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['f','S|SS','b','H','s','t','y','q','Z','w','m|mm','k|kk','r|rr','x','d','$|$$','l']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة في الصباح استيقظت وفاء مبكرا ثم أخذت دشا ولبست ملابسها بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['f','S|SS','b','H','s','t','y','q','Z','w','m|mm','k|kk','r|rr','x','d','$|$$','l']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة في الصباح استيقظت وفاء مبكرا ثم أخذت دشا ولبست ملابسها"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة في الصباح استيقظت وفاء مبكرا ثم أخذت دشا ولبست ملابسها"
+    }
+  },
+
+  "حضرت وفاء طعام الإفطار لأسرتها": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['H','D|DD','r|rr','w','f','T','E','m','l','s','t']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة حضرت وفاء طعام الإفطار لأسرتها بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['H','D|DD','r|rr','w','f','T','E','m','l','s','t']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة حضرت وفاء طعام الإفطار لأسرتها"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة حضرت وفاء طعام الإفطار لأسرتها"
+    }
+  },
+
+  "لبس الأولاد ملابس المدرسة ثم جلسوا في المطبخ وتناولوا إفطارهم بسرعة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l','b','s','w','d','m|mm','r|rr','j','f','T','x','t','n','E']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة لبس الأولاد ملابس المدرسة ثم جلسوا في المطبخ وتناولوا إفطارهم بسرعة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l','b','s','w','d','m|mm','r|rr','j','f','T','x','t','n','E']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة لبس الأولاد ملابس المدرسة ثم جلسوا في المطبخ وتناولوا إفطارهم بسرعة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة لبس الأولاد ملابس المدرسة ثم جلسوا في المطبخ وتناولوا إفطارهم بسرعة"
+    }
+  },
+
+  "ذهبت وفاء إلى السوبر ماركت واشترت طلبات المنزل والطعام مثل الخضار والفاكهة والخبز": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['h','b','w','f','l','s|ss','r|rr','m','k','$','t','T|TT','n','z','E','x','D']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة ذهبت وفاء إلى السوبر ماركت واشترت طلبات المنزل والطعام مثل الخضار والفاكهة والخبز بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['h','b','w','f','l','s|ss','r|rr','m','k','$','t','T|TT','n','z','E','x','D']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة ذهبت وفاء إلى السوبر ماركت واشترت طلبات المنزل والطعام مثل الخضار والفاكهة والخبز"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة ذهبت وفاء إلى السوبر ماركت واشترت طلبات المنزل والطعام مثل الخضار والفاكهة والخبز"
+    }
+  },
+
+  "رجعت إلى البيت بسرعة وطبخت طعام الغداء ونظفت المنزل": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['r|rr','j','E','l','b','y','s','w','T','x','m','g','d','n','Z|ZZ','f','z']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة رجعت إلى البيت بسرعة وطبخت طعام الغداء ونظفت المنزل بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['r|rr','j','E','l','b','y','s','w','T','x','m','g','d','n','Z|ZZ','f','z']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة رجعت إلى البيت بسرعة وطبخت طعام الغداء ونظفت المنزل"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة رجعت إلى البيت بسرعة وطبخت طعام الغداء ونظفت المنزل"
+    }
+  },
+
+  "بعد الظهر في الساعة السادسة رجع سمير زوجها من العمل": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['b','E','d','Z|ZZ','h','r|rr','f','s|ss','j','m','z','w','n','l']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة بعد الظهر في الساعة السادسة رجع سمير زوجها من العمل بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['b','E','d','Z|ZZ','h','r|rr','f','s|ss','j','m','z','w','n','l']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة بعد الظهر في الساعة السادسة رجع سمير زوجها من العمل"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة بعد الظهر في الساعة السادسة رجع سمير زوجها من العمل"
+    }
+  },
+
+  "أكلت وفاء وزوجها طعام الغداء ثم جلس سمير أمام التليفزيون مع أولاده وشاهدوا فيلما لمدة نصف ساعة وغسلت وفاء الأطباق": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['k','l','w','f','z','j','T','E','m|mm','g','d|dd','s','r|rr','t|tt','y','n','$','h','S','b','q']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة أكلت وفاء وزوجها طعام الغداء ثم جلس سمير أمام التليفزيون مع أولاده وشاهدوا فيلما لمدة نصف ساعة وغسلت وفاء الأطباق بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['k','l','w','f','z','j','T','E','m|mm','g','d|dd','s','r|rr','t|tt','y','n','$','h','S','b','q']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة أكلت وفاء وزوجها طعام الغداء ثم جلس سمير أمام التليفزيون مع أولاده وشاهدوا فيلما لمدة نصف ساعة وغسلت وفاء الأطباق"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة أكلت وفاء وزوجها طعام الغداء ثم جلس سمير أمام التليفزيون مع أولاده وشاهدوا فيلما لمدة نصف ساعة وغسلت وفاء الأطباق"
+    }
+  },
+
+  "في المساء في الساعة السابعة بدأت نادية ابنة وفاء المذاكرة وذاكرت اللغة العربية ودرست وفاء معها اللغة الإنجليزية": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['f','l|ll','m','s|ss','E','b','d','n','y|yy','w','k','r|rr','g','j','z']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة في المساء في الساعة السابعة بدأت نادية ابنة وفاء المذاكرة وذاكرت اللغة العربية ودرست وفاء معها اللغة الإنجليزية بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['f','l|ll','m','s|ss','E','b','d','n','y|yy','w','k','r|rr','g','j','z']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة في المساء في الساعة السابعة بدأت نادية ابنة وفاء المذاكرة وذاكرت اللغة العربية ودرست وفاء معها اللغة الإنجليزية"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة في المساء في الساعة السابعة بدأت نادية ابنة وفاء المذاكرة وذاكرت اللغة العربية ودرست وفاء معها اللغة الإنجليزية"
+    }
+  },
+
+  "ولكن محمود ابن وفاء الكبير ذهب إلى حفلة عيد ميلاد ولعب ورقص كثيرا": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['w','l','k','n|nn','m','H','d','b','f','r|rr','h','E','q','S']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة ولكن محمود ابن وفاء الكبير ذهب إلى حفلة عيد ميلاد ولعب ورقص كثيرا بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['w','l','k','n|nn','m','H','d','b','f','r|rr','h','E','q','S']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة ولكن محمود ابن وفاء الكبير ذهب إلى حفلة عيد ميلاد ولعب ورقص كثيرا"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة ولكن محمود ابن وفاء الكبير ذهب إلى حفلة عيد ميلاد ولعب ورقص كثيرا"
+    }
+  },
+
+  "الساعة العاشرة تعبت وفاء ولم تفعل شيئا آخر ودخلت سريرها ونامت": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['s|ss','E','l','$','r|rr','t','b','w','f','m','y','x','d','n']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة الساعة العاشرة تعبت وفاء ولم تفعل شيئا آخر ودخلت سريرها ونامت بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['s|ss','E','l','$','r|rr','t','b','w','f','m','y','x','d','n']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة الساعة العاشرة تعبت وفاء ولم تفعل شيئا آخر ودخلت سريرها ونامت"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة الساعة العاشرة تعبت وفاء ولم تفعل شيئا آخر ودخلت سريرها ونامت"
+    }
+  },
+
+  "من هؤلاء يا فؤاد": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['m','n','h','l','y','f','d']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة من هؤلاء يا فؤاد بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['m','n','h','l','y','f','d']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة من هؤلاء يا فؤاد"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة من هؤلاء يا فؤاد"
+    }
+  },
+
+  "هؤلاء هم عائلة عم حسن البواب": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['h','l','m|mm','E','H','s','n','b','w|ww']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة هؤلاء هم عائلة عم حسن البواب بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['h','l','m|mm','E','H','s','n','b','w|ww']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة هؤلاء هم عائلة عم حسن البواب"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة هؤلاء هم عائلة عم حسن البواب"
+    }
+  },
+
+  "ومن هما الطفلان": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['w','m','n','h','T|TT','f','l']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة ومن هما الطفلان بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['w','m','n','h','T|TT','f','l']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة ومن هما الطفلان"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة ومن هما الطفلان"
+    }
+  },
+
+  "الطفلان هما دعاء وهيثم ولداهما": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['T|TT','f','l','n','h','m','d','E','w','y']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة الطفلان هما دعاء وهيثم ولداهما بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['T|TT','f','l','n','h','m','d','E','w','y']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة الطفلان هما دعاء وهيثم ولداهما"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة الطفلان هما دعاء وهيثم ولداهما"
+    }
+  },
+
+  "شكلهم ليسوا أغنياء شكلهم فقراء جدا": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['$','k','l','y','s','g','n','f','q','r|rr','j','d|dd']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة شكلهم ليسوا أغنياء شكلهم فقراء جدا بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['$','k','l','y','s','g','n','f','q','r|rr','j','d|dd']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة شكلهم ليسوا أغنياء شكلهم فقراء جدا"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة شكلهم ليسوا أغنياء شكلهم فقراء جدا"
+    }
+  },
+
+  "نعم هم فقراء حسن هو بواب المبنى وزوجته حارسة الجراج هم ليس عندهم بيت واسع ولكن عندهم حجرة صغيرة ضيقة تحت السلم": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['n','E','m','h','f','q','r|rr','H','s|ss','w|ww','b','l|ll','z','j','t','y|yy','d','k','S','g','D']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة نعم هم فقراء حسن هو بواب المبنى وزوجته حارسة الجراج هم ليس عندهم بيت واسع ولكن عندهم حجرة صغيرة ضيقة تحت السلم بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['n','E','m','h','f','q','r|rr','H','s|ss','w|ww','b','l|ll','z','j','t','y|yy','d','k','S','g','D']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة نعم هم فقراء حسن هو بواب المبنى وزوجته حارسة الجراج هم ليس عندهم بيت واسع ولكن عندهم حجرة صغيرة ضيقة تحت السلم"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة نعم هم فقراء حسن هو بواب المبنى وزوجته حارسة الجراج هم ليس عندهم بيت واسع ولكن عندهم حجرة صغيرة ضيقة تحت السلم"
+    }
+  },
+
+  "إم حذاء الولد قديم جدا ويأكل قطعة خبز صغيرة وأخته ليس عندها خبز وهل والدتك تساعد الأسرة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['m','H','l','w','d|dd','q','j','y','k','T','E','x','b','z','S','g','r|rr','t','s','n','h']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة إم حذاء الولد قديم جدا ويأكل قطعة خبز صغيرة وأخته ليس عندها خبز وهل والدتك تساعد الأسرة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['m','H','l','w','d|dd','q','j','y','k','T','E','x','b','z','S','g','r|rr','t','s','n','h']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة إم حذاء الولد قديم جدا ويأكل قطعة خبز صغيرة وأخته ليس عندها خبز وهل والدتك تساعد الأسرة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة إم حذاء الولد قديم جدا ويأكل قطعة خبز صغيرة وأخته ليس عندها خبز وهل والدتك تساعد الأسرة"
+    }
+  },
+
+  "نعم والدتي تساعد أم الأولاد كثيرا": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['n','E','m|mm','w','l','d','t','s','k','r|rr']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة نعم والدتي تساعد أم الأولاد كثيرا بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['n','E','m|mm','w','l','d','t','s','k','r|rr']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة نعم والدتي تساعد أم الأولاد كثيرا"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة نعم والدتي تساعد أم الأولاد كثيرا"
+    }
+  },
+
+  "هذا عظيم تفضل يا فؤاد هذه نقود لأسرة عم حسن": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['h','E','Z','m|mm','t','f','D|DD','l','y','d','n','q','s','r|rr','H']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة هذا عظيم تفضل يا فؤاد هذه نقود لأسرة عم حسن بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['h','E','Z','m|mm','t','f','D|DD','l','y','d','n','q','s','r|rr','H']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة هذا عظيم تفضل يا فؤاد هذه نقود لأسرة عم حسن"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة هذا عظيم تفضل يا فؤاد هذه نقود لأسرة عم حسن"
+    }
+  },
+
+  "شكرا يا باسل هذه نقود كثيرة وكافية لمساعدة عم حسن شهر أكتوبر ونوفمبر": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['$','k','r|rr','y','b','s','l','h','n','q','d','w','f','m|mm','E','H','t']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة شكرا يا باسل هذه نقود كثيرة وكافية لمساعدة عم حسن شهر أكتوبر ونوفمبر بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['$','k','r|rr','y','b','s','l','h','n','q','d','w','f','m|mm','E','H','t']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة شكرا يا باسل هذه نقود كثيرة وكافية لمساعدة عم حسن شهر أكتوبر ونوفمبر"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة شكرا يا باسل هذه نقود كثيرة وكافية لمساعدة عم حسن شهر أكتوبر ونوفمبر"
+    }
+  },
+
+  "تتكون العائلة العربية من البيت الكبير والأسرة الرئيسية": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['t','k','w|ww','n','l','E','r|rr','b','y|yy','m','s']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة تتكون العائلة العربية من البيت الكبير والأسرة الرئيسية بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['t','k','w|ww','n','l','E','r|rr','b','y|yy','m','s']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة تتكون العائلة العربية من البيت الكبير والأسرة الرئيسية"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة تتكون العائلة العربية من البيت الكبير والأسرة الرئيسية"
+    }
+  },
+
+  "تسكن العائلة الكبيرة في بيت واسع": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['t','s','k','n','l','E','b','r|rr','f','y','w']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة تسكن العائلة الكبيرة في بيت واسع بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['t','s','k','n','l','E','b','r|rr','f','y','w']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة تسكن العائلة الكبيرة في بيت واسع"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة تسكن العائلة الكبيرة في بيت واسع"
+    }
+  },
+
+  "يسكن الجد والجدة مع الأب والأم والأولاد": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['y','s','k','n','l','j','d|dd','w','m|mm','E','b']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة يسكن الجد والجدة مع الأب والأم والأولاد بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['y','s','k','n','l','j','d|dd','w','m|mm','E','b']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة يسكن الجد والجدة مع الأب والأم والأولاد"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة يسكن الجد والجدة مع الأب والأم والأولاد"
+    }
+  },
+
+  "الأسرة الرئيسية تتكون من الأب والأم والأولاد": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l','s','r|rr','y|yy','t','k','w|ww','n','m|mm','b','d']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة الأسرة الرئيسية تتكون من الأب والأم والأولاد بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l','s','r|rr','y|yy','t','k','w|ww','n','m|mm','b','d']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة الأسرة الرئيسية تتكون من الأب والأم والأولاد"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة الأسرة الرئيسية تتكون من الأب والأم والأولاد"
+    }
+  },
+
+  "العائلة الكبيرة تتكون من أخ وأخت الأب العم والعمة وأخ وأخت الأم الخال والخالة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l','E','k','b','r|rr','t','w|ww','n','m|mm','x']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة العائلة الكبيرة تتكون من أخ وأخت الأب العم والعمة وأخ وأخت الأم الخال والخالة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l','E','k','b','r|rr','t','w|ww','n','m|mm','x']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة العائلة الكبيرة تتكون من أخ وأخت الأب العم والعمة وأخ وأخت الأم الخال والخالة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة العائلة الكبيرة تتكون من أخ وأخت الأب العم والعمة وأخ وأخت الأم الخال والخالة"
+    }
+  },
+
+  "حليم بركات عالم اجتماع أستاذ جامعي وروائي سوري": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['H','l','m','b','r|rr','k','E','j','t','s','w']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة حليم بركات عالم اجتماع أستاذ جامعي وروائي سوري بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['H','l','m','b','r|rr','k','E','j','t','s','w']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة حليم بركات عالم اجتماع أستاذ جامعي وروائي سوري"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة حليم بركات عالم اجتماع أستاذ جامعي وروائي سوري"
+    }
+  },
+
+  "ولد في الكفرون في سوريا عام ١٩٣٣": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['w','l','d','f','k','r|rr','n','s','y','E','m']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة ولد في الكفرون في سوريا عام ١٩٣٣ بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['w','l','d','f','k','r|rr','n','s','y','E','m']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة ولد في الكفرون في سوريا عام ١٩٣٣"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة ولد في الكفرون في سوريا عام ١٩٣٣"
+    }
+  },
+
+  "توفي والده وحليم بسن العاشرة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['t','w','f|ff','y','l','d','H','m','b','s','n|nn','E','$','r|rr']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة توفي والده وحليم بسن العاشرة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['t','w','f|ff','y','l','d','H','m','b','s','n|nn','E','$','r|rr']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة توفي والده وحليم بسن العاشرة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة توفي والده وحليم بسن العاشرة"
+    }
+  },
+
+  "رجعت عائلته إلى بيروت إلى البيت الكبير": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['r|rr','j','E','l','t','b','y','k']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة رجعت عائلته إلى بيروت إلى البيت الكبير بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['r|rr','j','E','l','t','b','y','k']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة رجعت عائلته إلى بيروت إلى البيت الكبير"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة رجعت عائلته إلى بيروت إلى البيت الكبير"
+    }
+  },
+
+  "عملت أمه لتساعد العائلة وتعلم أبناءها": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['E','m|mm','l|ll','t','s','d','w','b','n']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة عملت أمه لتساعد العائلة وتعلم أبناءها بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['E','m|mm','l|ll','t','s','d','w','b','n']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة عملت أمه لتساعد العائلة وتعلم أبناءها"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة عملت أمه لتساعد العائلة وتعلم أبناءها"
+    }
+  },
+
+  "حصل على شهادتي البكالوريوس والماجستير في علم الاجتماع من الجامعة الأمريكية في بيروت": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['H','S','l','E','$','h','d','t','y|yy','b','k','r|rr','s','w','m','j','f','n']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة حصل على شهادتي البكالوريوس والماجستير في علم الاجتماع من الجامعة الأمريكية في بيروت بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['H','S','l','E','$','h','d','t','y|yy','b','k','r|rr','s','w','m','j','f','n']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة حصل على شهادتي البكالوريوس والماجستير في علم الاجتماع من الجامعة الأمريكية في بيروت"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة حصل على شهادتي البكالوريوس والماجستير في علم الاجتماع من الجامعة الأمريكية في بيروت"
+    }
+  },
+
+  "ثم دكتوراه في علم النفس الاجتماعي من جامعة متشجن في الولايات المتحدة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['m|mm','d','k','t|tt','r|rr','f','E','l','n|nn','s','j','$','w','y','H']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة ثم دكتوراه في علم النفس الاجتماعي من جامعة متشجن في الولايات المتحدة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['m|mm','d','k','t|tt','r|rr','f','E','l','n|nn','s','j','$','w','y','H']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة ثم دكتوراه في علم النفس الاجتماعي من جامعة متشجن في الولايات المتحدة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة ثم دكتوراه في علم النفس الاجتماعي من جامعة متشجن في الولايات المتحدة"
+    }
+  },
+
+  "له كتب ومقالات كثيرة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l','h','k','t','b','w','m','q','r|rr']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة له كتب ومقالات كثيرة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l','h','k','t','b','w','m','q','r|rr']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة له كتب ومقالات كثيرة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة له كتب ومقالات كثيرة"
+    }
+  },
+
+  "القطار": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l','q','T','r|rr']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة القطار بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l','q','T','r|rr']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة القطار"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة القطار"
+    }
+  },
+
+  "الطائرة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['T|TT','r|rr']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة الطائرة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['T|TT','r|rr']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة الطائرة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة الطائرة"
+    }
+  },
+
+  "الأوتوبيس": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l','t','b','s']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة الأوتوبيس بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l','t','b','s']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة الأوتوبيس"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة الأوتوبيس"
+    }
+  },
+
+  "التاكسي": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['t|tt','k','s']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة التاكسي بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['t|tt','k','s']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة التاكسي"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة التاكسي"
+    }
+  },
+
+  "الموتوسيكل": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l','m','t','s','k']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة الموتوسيكل بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l','m','t','s','k']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة الموتوسيكل"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة الموتوسيكل"
+    }
+  },
+
+  "مترو الأنفاق": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['m','t','r|rr','l','n','f','q']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة مترو الأنفاق بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['m','t','r|rr','l','n','f','q']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة مترو الأنفاق"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة مترو الأنفاق"
+    }
+  },
+
+  "الباخرة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l','b','x','r|rr']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة الباخرة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l','b','x','r|rr']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة الباخرة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة الباخرة"
+    }
+  },
+
+  "السيارات الخاصة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['s|ss','y|yy','r|rr','l','x','S|SS']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة السيارات الخاصة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['s|ss','y|yy','r|rr','l','x','S|SS']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة السيارات الخاصة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة السيارات الخاصة"
+    }
+  },
+
+  "الميكروباص": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l','m','k','r|rr','b','S']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة الميكروباص بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l','m','k','r|rr','b','S']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة الميكروباص"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة الميكروباص"
+    }
+  },
+
+  "ترام": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['t','r|rr','m']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة ترام بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['t','r|rr','m']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة ترام"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة ترام"
+    }
+  },
+
+  "توك توك": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['t']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة توك توك بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['t']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة توك توك"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة توك توك"
+    }
+  },
+
+  "جندول": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['j','n','d','l']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة جندول بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['j','n','d','l']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة جندول"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة جندول"
+    }
+  },
+
+  "قطار مغناطيسي": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['q','T','r|rr','m','g','n','s']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة قطار مغناطيسي بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['q','T','r|rr','m','g','n','s']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة قطار مغناطيسي"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة قطار مغناطيسي"
+    }
+  },
+
+  "فيري": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['f','r|rr']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة فيري بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['f','r|rr']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة فيري"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة فيري"
+    }
+  },
+
+  "أين بنك المطار من فضلك": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['y','n','b','l','m','T','r|rr','f','D']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة أين بنك المطار من فضلك بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['y','n','b','l','m','T','r|rr','f','D']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة أين بنك المطار من فضلك"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة أين بنك المطار من فضلك"
+    }
+  },
+
+  "بنك المطار في الطابق الأول أمام السوق الحرة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['b','n','l','m','T|TT','r|rr','f','q','w|ww','s|ss','H']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة بنك المطار في الطابق الأول أمام السوق الحرة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['b','n','l','m','T|TT','r|rr','f','q','w|ww','s|ss','H']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة بنك المطار في الطابق الأول أمام السوق الحرة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة بنك المطار في الطابق الأول أمام السوق الحرة"
+    }
+  },
+
+  "آه شكرا وأين محطة أوتوبيس وسط المدينة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['h','$','k','r|rr','w','y','n','m','H','T|TT','t','b','s','l','d']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة آه شكرا وأين محطة أوتوبيس وسط المدينة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['h','$','k','r|rr','w','y','n','m','H','T|TT','t','b','s','l','d']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة آه شكرا وأين محطة أوتوبيس وسط المدينة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة آه شكرا وأين محطة أوتوبيس وسط المدينة"
+    }
+  },
+
+  "في الطابق الأرضي كل أنواع المواصلات": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['f','T|TT','b','q','l|ll','r|rr','D','k','n','w','E','m','S']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة في الطابق الأرضي كل أنواع المواصلات بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['f','T|TT','b','q','l|ll','r|rr','D','k','n','w','E','m','S']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة في الطابق الأرضي كل أنواع المواصلات"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة في الطابق الأرضي كل أنواع المواصلات"
+    }
+  },
+
+  "شكرا وأين حمام السيدات من فضلك": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['$','k','r|rr','w','y|yy','n','H','m|mm','s|ss','d','f','D','l']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة شكرا وأين حمام السيدات من فضلك بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['$','k','r|rr','w','y|yy','n','H','m|mm','s|ss','d','f','D','l']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة شكرا وأين حمام السيدات من فضلك"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة شكرا وأين حمام السيدات من فضلك"
+    }
+  },
+
+  "خلف هذا المطعم يا سيدتي": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['x','l','f','h','m','T','E','y|yy','s','d','t']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة خلف هذا المطعم يا سيدتي بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['x','l','f','h','m','T','E','y|yy','s','d','t']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة خلف هذا المطعم يا سيدتي"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة خلف هذا المطعم يا سيدتي"
+    }
+  },
+
+  "شكرا يا سيدي": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['$','k','r|rr','y|yy','s','d']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة شكرا يا سيدي بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['$','k','r|rr','y|yy','s','d']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة شكرا يا سيدي"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة شكرا يا سيدي"
+    }
   }
 }
