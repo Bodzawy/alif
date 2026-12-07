@@ -3,12 +3,14 @@
 // Not required: vowels, Hamza, ث / ذ, a long و / ي, a final ك / ت / ه, a final
 // ـِيّ, pronoun suffixes (ـهُ، ـهَا، ـهُمْ …, ـكَ، ـكُمْ …) and the ل of the
 // article before a sun letter (that letter is then "X|XX"); ر is "r|rr", a
-// letter with Shadda "X|XX". Existing rules are never changed; new ones are
+// letter with Shadda "X|XX". A single word spoken only with Tanwin -un / -an also
+// needs its n at the end (ALIF Pronunciation, see tanwinEnd). Existing rules are never changed; new ones are
 // appended to vocabulary_conditions.json / sound_conditions.json and to
 // EXPECTED_TOKENS in tests/unit/vocabulary-iqra-gates.test.ts.
 // usage (from the repo root): npx tsx scripts/a1-rules.ts [--write]
 import { readFileSync, writeFileSync } from "node:fs";
 import { a1Entries } from "@/data/a1";
+import { allExercises } from "@/data/curriculum";
 import { VOCABULARY_RULES, SOUND_RULES, LETTER_RULES } from "@/lib/pronunciation/rules";
 import { a1Words, a2Words } from "../tests/support/a1-words";
 
@@ -78,9 +80,27 @@ function soundRule(glyph: string) {
   const others = Object.entries(vowelToken).filter(([k]) => k !== mark).map(([, v]) => v);
   return { excellent: { conditions: [`iqra_phonemes contains ['${MAP[base]}']`, `iqra_phonemes contains ['${vowelToken[mark]}']`, ...others.map((o) => `iqra_phonemes does not contain ['${o}']`)], message: `ممتاز 👏 نطقت ${glyph} بشكل صحيح` }, needs_improvement: { conditions: ["iqra_phonemes is not empty"], message: `حاول مرة أخرى، نريد ${glyph}` } };
 }
+// ALIF Pronunciation (Advanced) checks the Tanwin at the end of a single word that the app speaks ONLY with
+// Tanwin -un / -an (the policy of tests/unit/vocabulary-iqra-gates.test.ts, TANWIN_END): IQRA must end in n;
+// a word ending in ن needs a second n after its own. Not for a word that is also spoken without Tanwin or in a phrase.
+const spokenAs = new Map<string, Set<string>>();
+for (const e of allExercises()) (spokenAs.get(e.target) ?? spokenAs.set(e.target, new Set()).get(e.target)!).add(e.modelText);
+function tanwinEnd(target: string): string | undefined {
+  const list = [...(spokenAs.get(target) ?? [])];
+  if (!list.length || list.some((t) => t.trim().split(/\s+/).length > 1)) return undefined;
+  const ends = new Set(list.map((t) => (/ٌّ?[.،؟!]?$/.test(t) ? "un" : /ًّ?[اى]?[.،؟!]?$/.test(t) ? "an" : /ٍّ?[.،؟!]?$/.test(t) ? "in" : "none")));
+  if (ends.size !== 1 || !(ends.has("un") || ends.has("an"))) return undefined;
+  return target.endsWith("ن") ? "['n|nn','u|U','n|nn'] or ['n|nn','n|nn'] or ['nn']" : "['n|nn']";
+}
 function vocabRule(target: string, tokens: string[]) {
   const list = `[${tokens.map((t) => `'${t}'`).join(",")}]`;
-  return { excellent: { conditions: ["azure_accuracy >= 70", `iqra_phonemes contains ${list}`], message: `ممتاز 👏 نطقت كلمة ${target} بشكل صحيح` }, said_wrong_sound: { conditions: ["azure_accuracy >= 70", "iqra_phonemes is not empty", `iqra_phonemes does not contain ${list}`], message: `حاول مرة أخرى، انتبه لأصوات كلمة ${target}` }, needs_improvement: { conditions: ["azure_accuracy < 70"], message: `حاول مرة أخرى، نريد كلمة ${target}` } };
+  const ending = tanwinEnd(target);
+  return {
+    excellent: { conditions: ["azure_accuracy >= 70", `iqra_phonemes contains ${list}`, ...(ending ? [`iqra_phonemes ends with ${ending}`] : [])], message: `ممتاز 👏 نطقت كلمة ${target} بشكل صحيح` },
+    said_wrong_sound: { conditions: ["azure_accuracy >= 70", "iqra_phonemes is not empty", `iqra_phonemes does not contain ${list}`], message: `حاول مرة أخرى، انتبه لأصوات كلمة ${target}` },
+    ...(ending ? { said_without_tanwin: { conditions: ["azure_accuracy >= 70", "iqra_phonemes is not empty", `iqra_phonemes does not end with ${ending}`], message: `حاول مرة أخرى، لا تنسَ التنوين في آخر كلمة ${target}` } } : {}),
+    needs_improvement: { conditions: ["azure_accuracy < 70"], message: `حاول مرة أخرى، نريد كلمة ${target}` },
+  };
 }
 
 const newVocab = new Map<string, string[]>();

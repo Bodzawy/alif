@@ -28057,7 +28057,8 @@
     "excellent": {
       "conditions": [
         "azure_accuracy >= 70",
-        "iqra_phonemes contains ['m','r|rr','t','f','E']"
+        "iqra_phonemes contains ['m','r|rr','t','f','E']",
+        "iqra_phonemes ends with ['n|nn']"
       ],
       "message": "ممتاز 👏 نطقت كلمة مرتفع بشكل صحيح"
     },
@@ -28068,6 +28069,14 @@
         "iqra_phonemes does not contain ['m','r|rr','t','f','E']"
       ],
       "message": "حاول مرة أخرى، انتبه لأصوات كلمة مرتفع"
+    },
+    "said_without_tanwin": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not end with ['n|nn']"
+      ],
+      "message": "حاول مرة أخرى، لا تنسَ التنوين في آخر كلمة مرتفع"
     },
     "needs_improvement": {
       "conditions": [
