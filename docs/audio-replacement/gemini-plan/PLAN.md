@@ -57,12 +57,16 @@ Styles: see STYLE-gemini.md (words: pause 1 s; sentences and dialogues: pause 3 
 | 47 | `47-dialogue-l2-female-1.txt` | 56 | 5.6 | Sulafat – dialogue style | `audio-in/dialogue-l2-female-1.mp3` |
 | 48 | `48-dialogue-l2-female-2.txt` | 26 | 2.4 | Leda – dialogue style | `audio-in/dialogue-l2-female-2.mp3` |
 | 49 | `49-batch-extras.txt` | 34 | 2.7 | male teacher (Charon), sentences style (3 s pause) | `audio-in/batch-extras.mp3` |
+| 50 | `50-batch-a2l1q.txt` | 11 | 1.0 | male teacher (Charon), sentences style (3 s pause) | `audio-in/batch-a2l1q.mp3` |
+| 51 | `51-batch-a2l2.txt` | 41 | 1.7 | male teacher (Charon), words style | `audio-in/batch-a2l2.mp3` |
+| 52 | `52-batch-a2l2s-01.txt` | 45 | 3.8 | male teacher (Charon), sentences style (3 s pause) | `audio-in/batch-a2l2s-01.mp3` |
+| 53 | `53-batch-a2l2s-02.txt` | 24 | 2.5 | male teacher (Charon), sentences style (3 s pause) | `audio-in/batch-a2l2s-02.mp3` |
 
 After a recording (Claude does this):
 
 ```bash
 python3 scripts/audio/split_batch.py docs/audio-replacement/gemini-plan/NN-<part>.json docs/audio-replacement/audio-in/<name>.mp3
 # listen in docs/audio-replacement/audio-out/<name>/review.html; bad ids -> rejected.txt
-python3 scripts/audio/install_clips.py <key>        # words / sentences, e.g. review, l1, l2, l2s
+python3 scripts/audio/install_clips.py <key>        # words / sentences, e.g. review, l1, l2, l2s, a2l1q, a2l2, a2l2s
 python3 scripts/audio/install_dialogue_clips.py   # dialogue parts
 ```
