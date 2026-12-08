@@ -9,6 +9,7 @@ import { openGuidedMic, type GuidedMic } from "@/lib/audio/guided-mic";
 import { sleep } from "@/lib/audio/narrate";
 import { createNarrator, readMuted, type Narrator } from "@/lib/audio/narration";
 import { getLessonProgress, markExercisePassed, markExerciseSkipped, markLessonCompleted, resetLessonProgress, subscribeProgress } from "@/lib/progress";
+import type { StudentFeedback } from "@/lib/pronunciation/client";
 import { GERMAN_CUES } from "@/lib/pronunciation/cues";
 import { T, useT } from "@/i18n/use-locale";
 import { localSpeechUrl, speechUrl } from "@/lib/tts/player";
@@ -29,6 +30,9 @@ import { useGuidedFlow, type BlockMark, type GuidedBlock, type GuidedDeps } from
 // "Vorheriges Wort", "Von vorn" (after a small inline question) and, once a
 // word was answered wrong twice, "Überspringen" – the child may also keep trying.
 // A skipped word is saved as skipped, never as passed.
+// After a wrong answer the reason (headline and tip, as in the dialogues) stays
+// above these controls until the word is right or another word starts, so the
+// learner knows why the word is played again.
 // On the active block itself: arrows to the block before (right, RTL) and after
 // (left) at any time; jumping on saves the word as skipped, like "Überspringen".
 
@@ -104,6 +108,8 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
   const [note, setNote] = useState<string | null>(null);
   const [muted, setMuted] = useState(false);
   const [confirmRestart, setConfirmRestart] = useState(false);
+  /** Why the last answer of a block was wrong (shown while that block is active). */
+  const [feedback, setFeedback] = useState<{ id: string; feedback: StudentFeedback } | null>(null);
   const narrator = useRef<Narrator | null>(null);
   const mic = useRef<GuidedMic | null>(null);
   const frames = useRef(new Map<string, HTMLDivElement>());
@@ -158,7 +164,7 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
         const next = blocks[blocks.findIndex((b) => b.id === block.id) + 1];
         void localSpeechUrl(GERMAN_CUES.super).catch(() => undefined);
         if (next) void speechUrl(next.text, next.voice, next.line).catch(() => undefined);
-        return evaluateUtterance(utterance, block.target, signal);
+        return evaluateUtterance(utterance, block.target, signal, (result) => setFeedback(result.passed ? null : { id: block.id, feedback: result }));
       },
     };
   }, [blocks]);
@@ -245,6 +251,11 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
   const active = mode === "guided" ? flow.active : null;
   const stage = flow.state.stage;
   const finished = mode === "guided" && stage === "finished";
+
+  // Clear the reason of a wrong answer once the word is right or another word starts.
+  useEffect(() => {
+    if (feedback && (feedback.id !== active || stage === "right")) setFeedback(null);
+  }, [active, stage, feedback]);
 
   // Bring the active block into view – smoothly, and only when it is not fully visible.
   useEffect(() => {
@@ -406,6 +417,12 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
         // Stays at the bottom of the screen while the words scroll. "Überspringen" (only after two
         // wrong answers) above the quiet controls; RTL like the words, so "previous" is on the right.
         <div dir="rtl" data-testid="guided-controls" className="pointer-events-none sticky bottom-3 z-20 mt-6 flex flex-col items-center gap-2">
+          {feedback && feedback.id === active && !confirmRestart && (
+            <div dir="ltr" role="status" data-testid="guided-feedback" className="max-w-sm animate-fade-in rounded-2xl border border-warning/30 bg-warning-soft px-3 py-2 text-center text-sm shadow-sm">
+              <p className="font-semibold">{feedback.feedback.analysisUnavailable ? t("Nicht eindeutig") : t(feedback.feedback.headline)}</p>
+              <p>{feedback.feedback.analysisUnavailable ? t("Deine Aussprache konnte gerade nicht bewertet werden. Versuch es gleich noch einmal.") : t(feedback.feedback.tip)}</p>
+            </div>
+          )}
           {flow.canSkip && !confirmRestart && (
             <Button variant="secondary" onClick={flow.skip} data-testid="guided-skip" className="pointer-events-auto animate-fade-in">
               <span>{t("Überspringen")}</span>

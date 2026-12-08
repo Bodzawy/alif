@@ -159,6 +159,26 @@ describe("Schritt 2 guided mode", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
+  it("wrong: the reason stays above the controls while the word is repeated; gone once it is right", async () => {
+    const wrong = (rule: string) => ({ ok: true, status: 200, json: async () => ({ passed: false, scores: { accuracy: 100 }, feedback: { rule, message: "" }, conditionEvaluation: { azureAccuracy: 100, iqraPhonemes: ["q"], matchedRule: rule, message: "حاول مرة أخرى" } }) });
+    fetchMock
+      .mockImplementationOnce(async () => wrong("said_without_tanwin"))
+      .mockImplementationOnce(async () => ({ ok: false, status: 422, json: async () => ({ code: "unclear_audio" }) }));
+    await startGuided();
+    expect(screen.queryByTestId("guided-feedback")).toBeNull();
+    await until(() => fetchMock.mock.calls.length === 1);
+    await until(() => screen.queryByTestId("guided-feedback") !== null);
+    expect(screen.getByTestId("guided-feedback")).toHaveTextContent("Das Ende fehlt");
+    // Azure heard nothing clear (422): that reason replaces the first one.
+    await until(() => fetchMock.mock.calls.length === 2);
+    await until(() => /nicht deutlich hören/.test(screen.queryByTestId("guided-feedback")?.textContent ?? ""));
+    expect(screen.getByTestId("guided-feedback")).toHaveTextContent("Nicht eindeutig");
+    expect(active()).toBe("alif-fatha");
+    // The third answer is right: the reason disappears and the next word starts.
+    await until(() => active() === "ab");
+    expect(screen.queryByTestId("guided-feedback")).toBeNull();
+  });
+
   it("a stalled player does not stop the flow: after 8 s the child is asked anyway", async () => {
     audioStalls = true;
     await startGuided();
