@@ -1,0 +1,268 @@
+1. EVERY LETTER IN A CORRECT CLIP: how often IQRA heard it right, and what it heard instead
+   (907 correct clips: 677 human recordings, the rest Azure voices)
+   ء            299  right  80%   instead: — 17%, ن 1%, غ 1%, ه 0%
+   ب            243  right  98%   instead: د 2%, م 0%, ض 0%
+   ت            319  right  79%   instead: — 19%, د 1%, ف 0%, ء 0%
+   ث             57  right  67%   instead: س 21%, ف 11%, — 2%
+   ج             92  right 100%   instead: 
+   ح             74  right  92%   instead: ه 4%, — 3%, ف 1%
+   خ             52  right  87%   instead: غ 6%, س 2%, ل 2%, ه 2%
+   د            131  right  98%   instead: ت 1%, ل 1%, ذ 1%
+   ذ             39  right  92%   instead: ز 5%, ل 3%
+   ر            289  right  99%   instead: — 0%, س 0%, ب 0%
+   ز             37  right  97%   instead: — 3%
+   س            158  right  94%   instead: ص 3%, — 2%, ش 1%, ء 1%
+   ش             46  right  98%   instead: — 2%
+   ص             69  right  91%   instead: س 6%, ع 1%, — 1%
+   ض             46  right  93%   instead: د 4%, ظ 2%
+   ط             85  right  92%   instead: ق 4%, ت 1%, ه 1%, — 1%
+   ظ             45  right  89%   instead: ه 4%, ز 4%, ض 2%
+   ع            101  right  98%   instead: ه 1%, — 1%
+   غ             26  right  88%   instead: ه 8%, ظ 4%
+   ف            122  right  95%   instead: ث 2%, ص 2%, — 1%, س 1%
+   ق            100  right  95%   instead: ه 1%, — 1%, غ 1%, ع 1%
+   ك             73  right 100%   instead: 
+   ل            258  right  99%   instead: — 1%
+   م            257  right  96%   instead: ن 2%, — 1%, ج 0%, ل 0%
+   ن            253  right  81%   instead: — 13%, ه 2%, م 1%, ل 1%
+   ه            102  right  81%   instead: — 14%, ح 2%, خ 2%, ف 1%
+   ن (tanwin)   616  right  63%   instead: — 34%, ك 1%, ق 0%, م 0%
+
+2. THE HAMZA in single words, by place (— = IQRA wrote nothing there)
+   article ال · human           62  heard < 100%   instead: 
+   end · Azure voice             8  heard < 100%   instead: 
+   end · human                  29  heard <  86%   instead: — 10%, ه 3%
+   middle · Azure voice         22  heard <  95%   instead: — 5%
+   middle · human               24  heard < 100%   instead: 
+   start · Azure voice          28  heard <  86%   instead: غ 7%, — 7%
+   start · human                42  heard <  79%   instead: — 17%, ق 2%, ر 2%
+   probe words with a middle/final hamza, correct        : IQRA wrote < in 96% of 28
+   probe words with a middle/final hamza, hamza left out : IQRA wrote < in 7% of 28
+     correct         male-1    رَأْسٌ     → r a < s
+     correct         female-1  رَأْسٌ     → r a < s d
+     hamza left out  female-1  رَاسٌ      → r aa s m n
+     hamza left out  male-1    رَاسٌ      → r aa s n
+     correct         female-1  فَأْرٌ     → f a < r
+     correct         male-1    فَأْرٌ     → f aa < r u n
+     hamza left out  female-1  فَارٌ      → f a rr
+     hamza left out  male-1    فَارٌ      → f a rr uu n
+     correct         male-1    كَأْسٌ     → k a < s u n
+     hamza left out  female-1  كَاسٌ      → k aa s a n
+     hamza left out  male-1    كَاسٌ      → k aa s
+     correct         female-1  بِئْرٌ     → b i < r
+     correct         male-1    بِئْرٌ     → b i < r
+     hamza left out  female-1  بِيرٌ      → b ii r
+     hamza left out  male-1    بِيرٌ      → b ii r
+     correct         female-1  ذِئْبٌ     → * aa < b
+     correct         female-1  كَأْسٌ     → k aa < s
+     correct         male-1    ذِئْبٌ     → * i < b
+     hamza left out  female-1  ذِيبٌ      → * ii b
+     hamza left out  male-1    ذِيبٌ      → z ii b u n
+     correct         female-1  سُؤَالٌ    → s u < aa l
+     correct         male-1    سُؤَالٌ    → s u < aa l
+     hamza left out  female-1  سُوَالٌ    → s u ww aa l
+     hamza left out  male-1    سُوَالٌ    → s u w aa l u n
+     correct         female-1  مُؤْمِنٌ   → m u < m i n
+     correct         male-1    مُؤْمِنٌ   → m u < m i n
+     hamza left out  female-1  مُومِنٌ    → m u < m i n
+     hamza left out  male-1    مُومِنٌ    → m u < m i n
+     correct         female-1  طَائِرَةٌ  → T AA < i r a
+     correct         male-1    طَائِرَةٌ  → T AA < i r a t u n
+     hamza left out  female-1  طَايِرَةٌ  → S AA y i r a
+     hamza left out  male-1    طَايِرَةٌ  → T AA y i r a t u n
+     correct         male-1    سَأَلَ     → s a < a l
+     correct         female-1  سَأَلَ     → s a l
+     hamza left out  female-1  سَالَ      → s aa l ii
+     hamza left out  male-1    سَالَ      → s a l
+     correct         female-1  يَأْكُلُ   → y a < k u l
+     correct         male-1    يَأْكُلُ   → l i y a < k u l
+     hamza left out  female-1  يَاكُلُ    → y aa k u l
+     correct         female-1  سَمَاءٌ    → ss a m aa < u n k
+     correct         male-1    سَمَاءٌ    → s a m aa < u n
+     hamza left out  female-1  سَمَا      → s a m aa
+     hamza left out  male-1    سَمَا      → s a m a
+     correct         female-1  مَاءٌ      → m aa < u n k aa
+     correct         male-1    مَاءٌ      → m aa < u n
+     hamza left out  male-1    يَاكُلُ    → y a k u l
+     hamza left out  male-1    مَا        → m aa
+     correct         female-1  دَوَاءٌ    → d a w aa <
+     correct         male-1    دَوَاءٌ    → d a w aa < u n
+     hamza left out  female-1  دَوَا      → d a w aa
+     hamza left out  male-1    دَوَا      → d a w aa
+     correct         female-1  هَوَاءٌ    → h a w aa <
+     hamza left out  female-1  هَوَا      → h a w aa
+     hamza left out  female-1  مَا        → m aa
+     correct         male-1    هَوَاءٌ    → h a w aa < u n
+     hamza left out  male-1    هَوَا      → h a w aa
+   probe words with a hamza at the start (Azure voices): IQRA began with < in 88% of 16
+     female-1  أُسْرَةٌ   → < u s r a
+     female-1  أَسَدٌ     → < a s a d a
+     male-1    أَسَدٌ     → < a s a d u n
+     male-1    أُسْرَةٌ   → < u s r a
+     male-1    إِبْرَةٌ   → < i d r a t u n
+     female-1  إِبْرَةٌ   → < i b r a t q
+     female-1  أُمٌّ      → < a m
+     female-1  أَرْنَبٌ   → < a r n aa b
+     male-1    أُمٌّ      → < u m n
+     male-1    أَرْنَبٌ   → r nn a b u n
+     female-1  أَبٌ       → < aa b n
+     female-1  إِصْبَعٌ   → < S b i E n
+     male-1    أَبٌ       → < A b u n
+     female-1  أُذُنٌ     → < u * n
+     male-1    إِصْبَعٌ   → < S b i E
+     male-1    أُذُنٌ     → g U * u n
+
+1b. BEGINNER and the similar letters: share ACCEPTED (Beginner should accept them all)
+   Beginner today
+     recorded words (correct)            94% accepted (530)
+     recorded letters, sounds (correct)  66% accepted (114)
+     recorded sentences (correct)        97% accepted (36)
+     probe correct                       92% accepted (114)
+     probe learner errors (all)          87% accepted (108)
+       error ث→س                         90% accepted (10)
+       error ح→ه                         90% accepted (10)
+       error خ→ح                         80% accepted (10)
+       error ذ→ز                         75% accepted (8)
+       error ص→س                        100% accepted (14)
+       error ض→د                         92% accepted (12)
+       error ط→ت                         75% accepted (12)
+       error ظ→ز                         90% accepted (10)
+       error ع→أ                         75% accepted (12)
+       error ق→ك                        100% accepted (10)
+   Beginner today, letters matched fairly
+     recorded words (correct)            94% accepted (530)
+     recorded letters, sounds (correct)  66% accepted (114)
+     recorded sentences (correct)        97% accepted (36)
+     probe correct                       92% accepted (114)
+     probe learner errors (all)          87% accepted (108)
+       error ث→س                         90% accepted (10)
+       error ح→ه                         90% accepted (10)
+       error خ→ح                         80% accepted (10)
+       error ذ→ز                         75% accepted (8)
+       error ص→س                        100% accepted (14)
+       error ض→د                         92% accepted (12)
+       error ط→ت                         75% accepted (12)
+       error ظ→ز                         90% accepted (10)
+       error ع→أ                         75% accepted (12)
+       error ق→ك                        100% accepted (10)
+   Beginner, groups by makhraj, matched fairly
+     recorded words (correct)            94% accepted (530)
+     recorded letters, sounds (correct)  66% accepted (114)
+     recorded sentences (correct)        97% accepted (36)
+     probe correct                       92% accepted (114)
+     probe learner errors (all)          87% accepted (108)
+       error ث→س                         90% accepted (10)
+       error ح→ه                         90% accepted (10)
+       error خ→ح                         80% accepted (10)
+       error ذ→ز                         75% accepted (8)
+       error ص→س                        100% accepted (14)
+       error ض→د                         92% accepted (12)
+       error ط→ت                         75% accepted (12)
+       error ظ→ز                         90% accepted (10)
+       error ع→أ                         75% accepted (12)
+       error ق→ك                        100% accepted (10)
+   still rejected with the groups (14):
+     error ض→د  male-1    دَبُعٌ       azure 100 → d a d uu E
+     error ع→أ  female-1  ضَبُأٌ       azure 96 → b A b <
+     error ع→أ  male-1    ضَبُأٌ       azure 100 → b a b uu < u n
+     error ح→ه  male-1    تِمْسَاهٌ    azure 98 → t i n s aa h u n
+     error خ→ح  male-1    حُبْزٌ       azure 100 → H u D z
+     error ع→أ  female-1  أُصْفُورٌ    azure 100 → g U S f uu r k
+     error خ→ح  female-1  حُضَارٌ      azure 100 → f u d aa r
+     error ط→ت  male-1    ضَابِتٌ      azure 100 → b AA b I t u n
+     error ط→ت  female-1  تَائِرَةٌ    azure 100 → k aa < i r a k
+     error ط→ت  male-1    تَاوُوسٌ     azure 100 → t a r uu s u l
+     error ظ→ز  male-1    زُفْرٌ       azure 95 → S I f r
+     error ث→س  male-1    تِمْسَالٌ    azure 100 → t i n s aa l u n
+     error ذ→ز  female-1  زُرَةٌ       azure 100 → z u
+     error ذ→ز  female-1  أُزُنٌ       azure 97 → < u z l
+   (check: clips today's Beginner accepts but the fair copy rejects – should be 0: 0)
+   correct clips rejected today only because of the first-fit matching (0): 
+
+3. THE TANWIN: IQRA's last symbol is n, words in the Quran and words not in it
+   human recordings, tanwin said                in the Quran  74% of 180 · not in it  77% of 209
+   Azure voices, tanwin said (all probes)       in the Quran  27% of  70 · not in it  39% of 116
+   Azure voices, tanwin left out (all probes)   in the Quran   0% of  70 · not in it   9% of 116
+   new probes only, tanwin said                 in the Quran  25% of  32 · not in it  45% of 40
+   new probe words in the Quran: كتاب قلم بيت رجل جديد قديم عظيم كريم نور شجرة طعام قميص كرسي مصباح سيارة هدية
+   new probe words NOT in the Quran: اختراع طب هاتف حاسوب مطار قطار فندق مكتب طبيب شارع مطعم تلفاز مفتاح فستان حليب جبن ثلاجة حقيبة منشفة دكان
+     new   female-1  اِخْتِرَاعٌ  → g t i r aa E
+     new   male-1    اِخْتِرَاعٌ  → x t i r aa h u n
+     new   female-1  طِبٌّ        → s i y b k
+     new   female-1  هَاتِفٌ      → h aa t i f
+     new   male-1    هَاتِفٌ      → h aa t i f
+     new   male-1    طِبٌّ        → q I b u n
+     new   female-1  حَاسُوبٌ     → H aa s uu b
+     new   male-1    حَاسُوبٌ     → H a s uu b u n
+     new   female-1  مَطَارٌ      → m a T AA r
+     new   male-1    مَطَارٌ      → m A T AA r n
+     new   female-1  قِطَارٌ      → q I T AA r
+     new   male-1    قِطَارٌ      → q I T AA r
+     new   female-1  مَكْتَبٌ     → m a k t a b <
+     new   male-1    مَكْتَبٌ     → m a k t a b n
+     new   female-1  فُنْدُقٌ     → f u n d U q
+     new   male-1    فُنْدُقٌ     → f u n d U q
+     new   female-1  طَبِيبٌ      → T A b ii b
+     new   male-1    طَبِيبٌ      → T A b ii b u n
+     new   female-1  شَارِعٌ      → $ aa r i E
+     new   male-1    شَارِعٌ      → $ aa r i E
+     new   female-1  مَطْعَمٌ     → m U T m u <
+     new   male-1    مَطْعَمٌ     → m A T E a m u n
+     new   female-1  تِلْفَازٌ    → t i l f z
+     new   male-1    تِلْفَازٌ    → t i l f aa z u n
+     new   female-1  مِفْتَاحٌ    → m i f t aa H
+     new   male-1    مِفْتَاحٌ    → m i ^ t aa H u n
+     new   female-1  فُسْتَانٌ    → f u s t aa n
+     new   male-1    فُسْتَانٌ    → f u s t aa n
+     new   male-1    حَلِيبٌ      → H a l ii b u n
+     new   female-1  حَلِيبٌ      → H a l ii b
+     new   female-1  جُبْنٌ       → j aa b n A
+     new   female-1  ثَلَّاجَةٌ   → ^ a l aa j a
+     new   male-1    ثَلَّاجَةٌ   → ^ a l aa j a t u n
+     new   female-1  حَقِيبَةٌ    → H A q II b a t
+     new   male-1    حَقِيبَةٌ    → H A q II b a t u n
+     new   female-1  مِنْشَفَةٌ   → m i n $ a f a k
+     new   male-1    مِنْشَفَةٌ   → m i n $ a f a n
+     new   male-1    جُبْنٌ       → j u b n n
+     new   female-1  دُكَّانٌ     → * u kk aa n
+     new   male-1    دُكَّانٌ     → d u kk aa n
+     Quran female-1  كِتَابٌ      → k i t aa b
+     Quran female-1  قَلَمٌ       → q A l a m
+     Quran male-1    قَلَمٌ       → q A l a m uu n *
+     Quran female-1  بَيْتٌ       → b a y t
+     Quran male-1    كِتَابٌ      → k i t aa b u n
+     Quran male-1    بَيْتٌ       → b a y t u n
+     Quran female-1  رَجُلٌ       → < a r a j u l
+     Quran male-1    رَجُلٌ       → r a j u l
+     Quran female-1  جَدِيدٌ      → j a d ii d
+     Quran male-1    جَدِيدٌ      → j a d ii d
+     Quran female-1  قَدِيمٌ      → q A d ii m
+     Quran male-1    قَدِيمٌ      → q A d ii m u n
+     Quran female-1  عَظِيمٌ      → E A Z II m
+     Quran male-1    عَظِيمٌ      → E A Z II m
+     Quran female-1  كَرِيمٌ      → k a r ii m
+     Quran male-1    كَرِيمٌ      → k a r ii m u n
+     Quran male-1    نُورٌ        → n uu r
+     Quran male-1    شَجَرَةٌ     → $ a j a r a
+     Quran female-1  نُورٌ        → n a w r
+     Quran female-1  طَعَامٌ      → T A E aa m
+     Quran male-1    طَعَامٌ      → T A E aa m u n
+     Quran female-1  شَجَرَةٌ     → $ a j a r t
+     Quran female-1  قَمِيصٌ      → q A m ii S
+     Quran male-1    قَمِيصٌ      → q A m II S U n
+     Quran female-1  كُرْسِيٌّ    → k u r s ii y
+     Quran male-1    كُرْسِيٌّ    → k u r s ii
+     Quran female-1  مِصْبَاحٌ    → m I S b aa H
+     Quran male-1    مِصْبَاحٌ    → m I S b aa H u n
+     Quran female-1  سَيَّارَةٌ   → s a yy aa r a t
+     Quran male-1    سَيَّارَةٌ   → s a yy aa r a t u n
+     Quran female-1  هَدِيَّةٌ    → h a d ii y a k
+     Quran male-1    هَدِيَّةٌ    → h a d ii y a
+   recorded words NOT in the Quran (206): أسد أرنب أناناس بطة تفاحة تمساح تاج ثوم ثلج جزرة ثعلب حصان حليب خروف خيار دجاجة دراجة دب ذبابة رمانة ريشة زرافة شاي صقر صندوق صابون ضفدع ضرس ضبع طبل طاووس ظرف ظبي عصفور غيمة غسالة فراشة فراولة قطة ليمونة لقلق موزة مفتاح مظلة نمر نجمة هلال هاتف هرم وسادة يمامة أمير إبرة إصبع إبريق بنت بطاقة بندقية برتقال برج تليفون تمثال تونة ثمار ثقاب ثقب جرس جلباب جندي جريدة جبن حقيبة حفلة حديقة حذاء حجرة حبوب خضار دواء دقيق ديك خوذة دولاب ذقن ذيل ذئاب ورود وصول يوسفي زميل زراعة رخصة زمرد زهور سيجارة سنارة ستارة شارع شراع شرطي شباك شجيرة صاروخ صيني صفحة صينية ضابط ضلع ضباط ضروس ضيوف فرس فلفل فلوس فرشاة قصة قرود قنفذ كيس قماش كوب ليمون لعبة لبان مكتب لصوص ممحاة مدير مقلمة مستشفى مشط ميكانيكي نمرة نسناس هندي هلب هنود هشام طيور طبول طوربيد ظلف ظروف ظريف ظباء عظمة عمارات عود علبة غزلان غربان غزال غصن غيوم سبورة نظارة ثلاجة غراء تباطؤ أسئلة بدء بطيء ضوء هناء سرير نافذة كراسة مكتبة طاولة سجادة محمول أسبوع جنيه بنطلون جورب جاكت فستان برتقالي ذهبي فضي كنبة مدفأة حوض دش سخان بوابة مغسلة مقهى كنيسة مطعم صيدلية مسرح ميدان مشمس دافئ معتدل غائم مرتفع منخفض مضيء قذر نظيف قصير مريح متعب مزدحم
+
+4. AZURE WITH THE N WRITTEN AS A LETTER (جديدن): Azure's score of that last letter
+   human recordings, tanwin said     389 clips: min 0 · 25% 28 · median 65 · 75% 99 · max 100
+   Azure voices, tanwin said         186 clips: min 0 · 25% 70 · median 93 · 75% 100 · max 100
+   Azure voices, tanwin left out     186 clips: min 0 · 25% 25 · median 57 · 75% 90 · max 100
+   best line: a score ≥ 62 counts as "tanwin said" → 64% of the spoken tanwins accepted, 54% of the left-out ones caught
+   Azure's recognised text = the reference with ن, although the tanwin was left out: 61%

@@ -72,7 +72,7 @@ export type Job = {
 };
 
 const TANWIN_END = /[ًٌٍ]ّ?[اى]?$/;
-const hasTanwinEnd = (text: string) => !isSentence(text) && TANWIN_END.test(text.trim());
+export const hasTanwinEnd = (text: string) => !isSentence(text) && TANWIN_END.test(text.trim());
 const VOCALISED = process.argv.includes("--vocalised");
 
 /** The pausal word without its tanwin: قَدِيمٌ → قَدِيم, كِتَابًا → كِتَاب. */
@@ -84,7 +84,7 @@ export function withoutTanwin(text: string): string {
  * Errors German-speaking learners make (the sound they say instead). Not غ → ر: the German r is
  * already close to غ, and Azure's rolled ر is not what a learner says.
  */
-const LEARNER_ERRORS: Record<string, string> = { ق: "ك", ع: "أ", ح: "ه", خ: "ح", ص: "س", ض: "د", ط: "ت", ظ: "ز", ث: "س", ذ: "ز" };
+export const LEARNER_ERRORS: Record<string, string> = { ق: "ك", ع: "أ", ح: "ه", خ: "ح", ص: "س", ض: "د", ط: "ت", ظ: "ز", ث: "س", ذ: "ز" };
 
 export function errorVariants(text: string, max = 2): Array<{ variant: string; text: string }> {
   const us = units(text);
@@ -169,7 +169,7 @@ const iqraBase = env("IQRA_URL")?.replace(/\/+$/, "");
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** Any MP3/WAV → 16 kHz mono 16-bit PCM WAV with 0.35 s of silence before and after (what trimSilence keeps). */
-function toWav(audio: Buffer): Buffer {
+export function toWav(audio: Buffer): Buffer {
   const out = spawnSync(
     "ffmpeg",
     ["-loglevel", "error", "-i", "pipe:0", "-af", "adelay=350:all=1,apad=pad_dur=0.35", "-ar", "16000", "-ac", "1", "-sample_fmt", "s16", "-f", "wav", "pipe:1"],
@@ -179,7 +179,7 @@ function toWav(audio: Buffer): Buffer {
   return out.stdout;
 }
 
-async function synthesize(text: string, voice: TtsVoiceKey): Promise<Buffer> {
+export async function synthesize(text: string, voice: TtsVoiceKey): Promise<Buffer> {
   const ssml = buildSsml(text, voice);
   if (ssml.includes(`mark="${TANWIN_CUT_MARK}"`)) return synthesizeTanwinWord(ssml, { key: azureKey!, region: azureRegion! });
   for (let attempt = 0; ; attempt++) {
@@ -194,7 +194,7 @@ async function synthesize(text: string, voice: TtsVoiceKey): Promise<Buffer> {
   }
 }
 
-async function clipFor(job: Job): Promise<Buffer> {
+export async function clipFor(job: Job): Promise<Buffer> {
   if (job.file) return toWav(readFileSync(path.join(AUDIO, `${job.file}.mp3`)));
   const key = createHash("sha1").update(`eval|${job.voice}|${job.text}`).digest("hex").slice(0, 16);
   const file = path.join(CLIPS, `${key}.wav`);
@@ -204,7 +204,7 @@ async function clipFor(job: Job): Promise<Buffer> {
   return wav;
 }
 
-async function iqra(wav: Buffer): Promise<string[] | null> {
+export async function iqra(wav: Buffer): Promise<string[] | null> {
   const key = env("INTERNAL_API_KEY");
   // Gentle on IQRA (it may be the production instance): back off 2, 4, 8, 16 s.
   for (let attempt = 0; attempt < 5; attempt++) {
@@ -226,7 +226,7 @@ async function iqra(wav: Buffer): Promise<string[] | null> {
 
 export type AzureLite = Pick<AzureAssessment, "accuracy" | "pronunciation" | "fluency" | "completeness" | "firstSoundScore" | "recognized" | "words">;
 
-async function azure(wav: Buffer, reference: string): Promise<AzureLite> {
+export async function azure(wav: Buffer, reference: string): Promise<AzureLite> {
   for (let attempt = 0; ; attempt++) {
     try {
       const { accuracy, pronunciation, fluency, completeness, firstSoundScore, recognized, words } = await assessWithAzure(wav, reference, { key: azureKey!, region: azureRegion! });
@@ -266,7 +266,7 @@ export function readRows(): Row[] {
   return [...rows.values()];
 }
 
-async function pool<T>(items: T[], size: number, work: (item: T) => Promise<void>) {
+export async function pool<T>(items: T[], size: number, work: (item: T) => Promise<void>) {
   let next = 0;
   await Promise.all(Array.from({ length: size }, async () => {
     while (next < items.length) await work(items[next++]!);
@@ -353,12 +353,12 @@ function report(rows: Row[]) {
 // ---------------------------------------------------------------------------
 // --analyse: other ways to judge the same answers (docs/evaluation-exam.md).
 
-type Verdict = { passed: boolean; rule: string };
-type Usable = AzureLite & { accuracy: number; pronunciation: number };
-const usable = (a: AzureLite | null): a is Usable => !!a && a.accuracy !== null && a.pronunciation !== null;
+export type Verdict = { passed: boolean; rule: string };
+export type Usable = AzureLite & { accuracy: number; pronunciation: number };
+export const usable = (a: AzureLite | null): a is Usable => !!a && a.accuracy !== null && a.pronunciation !== null;
 
 /** The vocalised CORRECT text of a row's target (a probe error clip speaks another text). */
-const modelOf = (row: Row) => (row.source === "probe" ? probeModels.get(row.target) ?? row.text : row.text);
+export const modelOf = (row: Row) => (row.source === "probe" ? probeModels.get(row.target) ?? row.text : row.text);
 
 const VOWEL = /^(a|i|u|aa|ii|uu|A|I|U|AA|II|UU)$/;
 /** IQRA tokens → consonants only, a doubled token single; و ي (often a long vowel) and unknown tokens left out. */
@@ -419,11 +419,11 @@ export function azureHardLetterScore(a: AzureLite, target: string): number | nul
 }
 
 /** Rule sets changed for one target. */
-type Tables = Record<string, RuleSet>;
-const listOf = (condition: string) => condition.match(/^iqra_phonemes\s*(?:does not contain|contains)\s*\[(.*)\]$/)?.[1]?.replace(/['\s]/g, "").split(",").filter(Boolean) ?? null;
-const withList = (condition: string, list: string[]) => condition.replace(/\[.*\]$/, `[${list.map((t) => `'${t}'`).join(",")}]`);
+export type Tables = Record<string, RuleSet>;
+export const listOf = (condition: string) => condition.match(/^iqra_phonemes\s*(?:does not contain|contains)\s*\[(.*)\]$/)?.[1]?.replace(/['\s]/g, "").split(",").filter(Boolean) ?? null;
+export const withList = (condition: string, list: string[]) => condition.replace(/\[.*\]$/, `[${list.map((t) => `'${t}'`).join(",")}]`);
 
-function changed(base: Tables, target: string, change: (rules: RuleSet) => RuleSet): Tables {
+export function changed(base: Tables, target: string, change: (rules: RuleSet) => RuleSet): Tables {
   return base[target] ? { [target]: change(base[target]!) } : {};
 }
 const noTanwinCheck = (rules: RuleSet): RuleSet =>
@@ -444,12 +444,12 @@ const DHA_GROUP = "Z|ZZ|z|zz|*|**|D|DD";
 const dhaAlsoSad = (rules: RuleSet): RuleSet =>
   Object.fromEntries(Object.entries(rules).map(([name, r]) => [name, { ...r, conditions: r.conditions.map((c) => c.replace(DHA_GROUP, `${DHA_GROUP}|S|SS|s|ss`)) }]));
 
-function advancedWith(rules: Tables, row: Row, a: Usable): Verdict {
+export function advancedWith(rules: Tables, row: Row, a: Usable): Verdict {
   const azureOk = a.accuracy >= MIN_ACCURACY && (a.firstSoundScore === null || a.firstSoundScore >= MIN_FIRST_SOUND_SCORE);
   const ev = evaluateLetterConditions({ target: row.target, azureAccuracy: a.accuracy, azureRecognized: a.recognized, iqraPhonemes: row.iqra ?? [] }, { ...CONDITION_RULES, ...rules });
   return { passed: ev?.rule === "excellent" && azureOk, rule: ev?.rule ?? "no_matching_rule" };
 }
-function beginnerWith(rules: Tables, row: Row, a: Usable): Verdict {
+export function beginnerWith(rules: Tables, row: Row, a: Usable): Verdict {
   if (!speakingAzurePassed(a, row.target)) return { passed: false, rule: "azure" };
   const phonemes = row.iqra ?? [];
   if (!phonemes.length || !BEGINNER_RULES[row.target]) return { passed: true, rule: "azure only" };
@@ -616,8 +616,8 @@ async function main() {
   report(readRows());
 }
 
-// Run directly (vite-node), not when a test imports the helpers.
-if (!process.env.VITEST) {
+// Run directly (vite-node), not when a test or another script (scripts/measure-as-library.ts) imports the helpers.
+if (!process.env.VITEST && !process.env.MEASURE_AS_LIBRARY) {
   main().catch((error: unknown) => {
     console.error(error);
     process.exit(2);
