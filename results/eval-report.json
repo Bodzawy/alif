@@ -1,0 +1,8272 @@
+{
+ "generated": "2026-12-08T00:55:27.515Z",
+ "rows": 1016,
+ "errors": 0,
+ "recorded-words-speaking": {
+  "clips": 644,
+  "accepted": 572,
+  "rejectedBy": {
+   "needs_improvement": 72
+  },
+  "rejected": [
+   {
+    "target": "خاء",
+    "text": "خَاء",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "خاء.",
+    "iqra": "s aa <"
+   },
+   {
+    "target": "طاء",
+    "text": "طَاء",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "طاء.",
+    "iqra": "q AA <"
+   },
+   {
+    "target": "طبل",
+    "text": "طَبْلٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "طبل.",
+    "iqra": "q A b l u n"
+   },
+   {
+    "target": "غيمة",
+    "text": "غَيْمَةٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "غيمة.",
+    "iqra": "g A m a t u n"
+   },
+   {
+    "target": "ليمونة",
+    "text": "لَيْمُونَةٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "ليمونة.",
+    "iqra": "l ii m uu n a t u n"
+   },
+   {
+    "target": "موزة",
+    "text": "مَوْزَةٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "موزة.",
+    "iqra": "m aa z a t u n"
+   },
+   {
+    "target": "بُ",
+    "text": "بُ",
+    "rule": "needs_improvement",
+    "azure": 86,
+    "recognized": "بُ.",
+    "iqra": "b a"
+   },
+   {
+    "target": "تِ",
+    "text": "تِ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "تِ",
+    "iqra": "f ii"
+   },
+   {
+    "target": "خَ",
+    "text": "خَ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "خَ خَ.",
+    "iqra": "g AA"
+   },
+   {
+    "target": "حِ",
+    "text": "حِ",
+    "rule": "needs_improvement",
+    "azure": 38,
+    "recognized": "حِ، حِ.",
+    "iqra": "h h"
+   },
+   {
+    "target": "خِ",
+    "text": "خِ",
+    "rule": "needs_improvement",
+    "azure": 68,
+    "recognized": "خِ خِ.",
+    "iqra": "l ii"
+   },
+   {
+    "target": "خُ",
+    "text": "خُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "خُ خُ.",
+    "iqra": "H h ii"
+   },
+   {
+    "target": "ذَ",
+    "text": "ذَ",
+    "rule": "needs_improvement",
+    "azure": 74,
+    "recognized": "ذَ. ذَ.",
+    "iqra": "*"
+   },
+   {
+    "target": "ذُ",
+    "text": "ذُ",
+    "rule": "needs_improvement",
+    "azure": 86,
+    "recognized": "ذُ. ذُ.",
+    "iqra": "l"
+   },
+   {
+    "target": "وَ",
+    "text": "وَ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "وَ.",
+    "iqra": "w"
+   },
+   {
+    "target": "وُ",
+    "text": "وُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "وُ. وُ.",
+    "iqra": "h"
+   },
+   {
+    "target": "يمين",
+    "text": "يَمِينٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "يمين؟",
+    "iqra": "j a m ii n"
+   },
+   {
+    "target": "يِ",
+    "text": "يِ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "يِ. يِ.",
+    "iqra": "h"
+   },
+   {
+    "target": "يُ",
+    "text": "يُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "يُ. يُ.",
+    "iqra": "y a"
+   },
+   {
+    "target": "راديو",
+    "text": "رَادْيُو",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "راديو.",
+    "iqra": "r aa d i"
+   },
+   {
+    "target": "زُ",
+    "text": "زُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "زُ. زُ.",
+    "iqra": "z"
+   },
+   {
+    "target": "رخصة",
+    "text": "رُخْصَةٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "رخصة.",
+    "iqra": "r u g S A"
+   },
+   {
+    "target": "سُ",
+    "text": "سُ",
+    "rule": "needs_improvement",
+    "azure": 72,
+    "recognized": "سُ. سُ.",
+    "iqra": "s"
+   },
+   {
+    "target": "سور",
+    "text": "سُورٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "سور.",
+    "iqra": "s uu"
+   },
+   {
+    "target": "شُ",
+    "text": "شُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "شُ شُ.",
+    "iqra": "w"
+   },
+   {
+    "target": "شجيرة",
+    "text": "شُجَيْرَةٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "شجيرة؟",
+    "iqra": "$ j r a"
+   },
+   {
+    "target": "صورة",
+    "text": "صُورَةٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "صورة.",
+    "iqra": "s a t u n"
+   },
+   {
+    "target": "صُ",
+    "text": "صُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "صُ.",
+    "iqra": "s"
+   },
+   {
+    "target": "فِ",
+    "text": "فِ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "فِ.",
+    "iqra": "f"
+   },
+   {
+    "target": "فلفل",
+    "text": "فِلْفِلٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "فلفل.",
+    "iqra": "^ i l S i l u n"
+   },
+   {
+    "target": "فُ",
+    "text": "فُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "فُ.",
+    "iqra": "f"
+   },
+   {
+    "target": "قَ",
+    "text": "قَ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "قَ قَ، قَ",
+    "iqra": "h"
+   },
+   {
+    "target": "قِ",
+    "text": "قِ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "قِ قِ.",
+    "iqra": "I"
+   },
+   {
+    "target": "قرد",
+    "text": "قِرْدٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "قرد؟",
+    "iqra": "g I r d u n"
+   },
+   {
+    "target": "كِ",
+    "text": "كِ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "كِ. كِ.",
+    "iqra": "k"
+   },
+   {
+    "target": "موز",
+    "text": "مَوْزٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "موز؟",
+    "iqra": "m a uu z u n"
+   },
+   {
+    "target": "مُ",
+    "text": "مُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "مُ. مُ",
+    "iqra": "m a"
+   },
+   {
+    "target": "نَ",
+    "text": "نَ",
+    "rule": "needs_improvement",
+    "azure": 88,
+    "recognized": "نَ. نَ.",
+    "iqra": "l a h"
+   },
+   {
+    "target": "نِ",
+    "text": "نِ",
+    "rule": "needs_improvement",
+    "azure": 74,
+    "recognized": "نِ. نِ.",
+    "iqra": "m a h"
+   },
+   {
+    "target": "نُ",
+    "text": "نُ",
+    "rule": "needs_improvement",
+    "azure": 96,
+    "recognized": "نُ.",
+    "iqra": "n"
+   },
+   {
+    "target": "هَ",
+    "text": "هَ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "هَ هَ.",
+    "iqra": "h"
+   },
+   {
+    "target": "هِ",
+    "text": "هِ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "هِ.",
+    "iqra": "f ii"
+   },
+   {
+    "target": "همزة",
+    "text": "هَمْزَةٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "همزة؟",
+    "iqra": "h < u n"
+   },
+   {
+    "target": "هُ",
+    "text": "هُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "هُ هُ.",
+    "iqra": "h"
+   },
+   {
+    "target": "هنود",
+    "text": "هُنُودٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "هنود.",
+    "iqra": "x U n uu d"
+   },
+   {
+    "target": "قصره",
+    "text": "قَصْرُهُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "قصره.",
+    "iqra": "q I S b i h"
+   },
+   {
+    "target": "طَ",
+    "text": "طَ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "طَ.",
+    "iqra": "q A h"
+   },
+   {
+    "target": "ظُ",
+    "text": "ظُ",
+    "rule": "needs_improvement",
+    "azure": 81,
+    "recognized": "ظُ. ظُ.",
+    "iqra": "h"
+   },
+   {
+    "target": "ظهر",
+    "text": "ظُهْرٌ",
+    "rule": "needs_improvement",
+    "azure": 95,
+    "recognized": "ظهر.",
+    "iqra": "Z U x r"
+   },
+   {
+    "target": "عَ",
+    "text": "عَ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "عَ.",
+    "iqra": "E h"
+   },
+   {
+    "target": "عين",
+    "text": "عَيْنٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "عين.",
+    "iqra": "E ii n u n"
+   },
+   {
+    "target": "عِ",
+    "text": "عِ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "عِ.",
+    "iqra": "E E"
+   },
+   {
+    "target": "عُ",
+    "text": "عُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "عُ.",
+    "iqra": "E"
+   },
+   {
+    "target": "علبة",
+    "text": "عُلْبَةٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "علبة.",
+    "iqra": "E u b a t u n"
+   },
+   {
+    "target": "غَ",
+    "text": "غَ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "غَ غَ.",
+    "iqra": "h A h"
+   },
+   {
+    "target": "غِ",
+    "text": "غِ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "غِ.",
+    "iqra": "g"
+   },
+   {
+    "target": "غُ",
+    "text": "غُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "غُ غُ.",
+    "iqra": "h"
+   },
+   {
+    "target": "غرفة",
+    "text": "غُرْفَةٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "غرفة.",
+    "iqra": "Z U r f a t u n"
+   },
+   {
+    "target": "الذبابة",
+    "text": "الذُّبَابَة",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "الذبابة.",
+    "iqra": "< a l ^ ** u b aa b a"
+   },
+   {
+    "target": "الكرسي",
+    "text": "الْكُرْسِيّ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "الكرسي.",
+    "iqra": "< a l k u r s ii"
+   },
+   {
+    "target": "تباطؤ",
+    "text": "تَبَاطُؤٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "تباطؤ؟",
+    "iqra": "q A b aa T U < u n"
+   },
+   {
+    "target": "أسود",
+    "text": "أَسْوَد",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "أسود؟",
+    "iqra": "< a w a d"
+   },
+   {
+    "target": "مدفأة",
+    "text": "مِدْفَأَةٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "مدفأة؟",
+    "iqra": "m i t f a < a n"
+   },
+   {
+    "target": "حوض",
+    "text": "حَوْضٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "حوض.",
+    "iqra": "H a D n"
+   },
+   {
+    "target": "بانيو",
+    "text": "بَانْيُو",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "بانيو.",
+    "iqra": "b aa n ii u h"
+   },
+   {
+    "target": "مقهى",
+    "text": "مَقْهًى",
+    "rule": "needs_improvement",
+    "azure": 94,
+    "recognized": "مقهى.",
+    "iqra": "l l A q H a n"
+   },
+   {
+    "target": "ميدان",
+    "text": "مَيْدَانٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "ميدان.",
+    "iqra": "m a d aa n n"
+   },
+   {
+    "target": "فبراير",
+    "text": "فِبْرَايِر",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "فبراير.",
+    "iqra": "s i b r aa < i r"
+   },
+   {
+    "target": "سبتمبر",
+    "text": "سِبْتَمْبِر",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "سبتمبر.",
+    "iqra": "s i b t a n b a r"
+   },
+   {
+    "target": "نوفمبر",
+    "text": "نُوفَمْبِر",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "نوفمبر.",
+    "iqra": "n uu f n b i r"
+   },
+   {
+    "target": "ديسمبر",
+    "text": "دِيسَمْبِر",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "ديسمبر.",
+    "iqra": "d ii s a n b a r"
+   },
+   {
+    "target": "فظ",
+    "text": "فَظٌّ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "فظ.",
+    "iqra": "S A Z U n"
+   }
+  ]
+ },
+ "recorded-words-pronunciation": {
+  "clips": 644,
+  "accepted": 442,
+  "rejectedBy": {
+   "said_without_tanwin": 93,
+   "said_sin": 1,
+   "said_haa": 1,
+   "needs_improvement": 46,
+   "said_wrong_sound": 46,
+   "no_matching_rule": 5,
+   "said_wrong_vowel": 2,
+   "excellent": 7,
+   "said_wrong_sound_n": 1
+  },
+  "rejected": [
+   {
+    "target": "بيت",
+    "text": "بَيْتٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "بيت.",
+    "iqra": "b a y t"
+   },
+   {
+    "target": "ثاء",
+    "text": "ثَاء",
+    "rule": "said_sin",
+    "azure": 100,
+    "recognized": "ثاء.",
+    "iqra": "s aa <"
+   },
+   {
+    "target": "حاء",
+    "text": "حَاء",
+    "rule": "said_haa",
+    "azure": 100,
+    "recognized": "حاء.",
+    "iqra": "h aa"
+   },
+   {
+    "target": "خاء",
+    "text": "خَاء",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "خاء.",
+    "iqra": "s aa <"
+   },
+   {
+    "target": "خيار",
+    "text": "خِيَارٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "خيار.",
+    "iqra": "x I y aa r"
+   },
+   {
+    "target": "دب",
+    "text": "دُبٌّ",
+    "rule": "said_without_tanwin",
+    "azure": 95,
+    "recognized": "دب.",
+    "iqra": "d a bb"
+   },
+   {
+    "target": "ذئب",
+    "text": "ذِئْبٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "ذئب.",
+    "iqra": "* i < b"
+   },
+   {
+    "target": "زهرة",
+    "text": "زَهْرَةٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "زهرة.",
+    "iqra": "z a h r a"
+   },
+   {
+    "target": "ساعة",
+    "text": "سَاعَةٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "ساعة.",
+    "iqra": "s aa E a"
+   },
+   {
+    "target": "شمس",
+    "text": "شَمْسٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "شمس.",
+    "iqra": "$ a m s"
+   },
+   {
+    "target": "شجرة",
+    "text": "شَجَرَةٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "شجرة.",
+    "iqra": "$ a j r a"
+   },
+   {
+    "target": "صقر",
+    "text": "صَقْرٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "صقر.",
+    "iqra": "s A q r u n"
+   },
+   {
+    "target": "صندوق",
+    "text": "صُنْدُوقٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "صندوق؟",
+    "iqra": "S U n d uu q"
+   },
+   {
+    "target": "ضاد",
+    "text": "ضَاد",
+    "rule": "no_matching_rule",
+    "azure": 100,
+    "recognized": "ضاد.",
+    "iqra": "D a E d"
+   },
+   {
+    "target": "طاء",
+    "text": "طَاء",
+    "rule": "no_matching_rule",
+    "azure": 100,
+    "recognized": "طاء.",
+    "iqra": "q AA <"
+   },
+   {
+    "target": "ضبع",
+    "text": "ضَبُعٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "ضبع.",
+    "iqra": "D A b E u"
+   },
+   {
+    "target": "طبل",
+    "text": "طَبْلٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "طبل.",
+    "iqra": "q A b l u n"
+   },
+   {
+    "target": "ظرف",
+    "text": "ظَرْفٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "ظرف.",
+    "iqra": "D A r f u n"
+   },
+   {
+    "target": "ظفر",
+    "text": "ظُفْرٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "ظفر.",
+    "iqra": "Z A f r"
+   },
+   {
+    "target": "ظبي",
+    "text": "ظَبْيٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "ظبي.",
+    "iqra": "Z A bb y u n"
+   },
+   {
+    "target": "عصفور",
+    "text": "عُصْفُورٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "عصفور.",
+    "iqra": "E U S f uu r"
+   },
+   {
+    "target": "غيمة",
+    "text": "غَيْمَةٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "غيمة.",
+    "iqra": "g A m a t u n"
+   },
+   {
+    "target": "غين",
+    "text": "غَيْن",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "غين.",
+    "iqra": "g II y n"
+   },
+   {
+    "target": "ليمونة",
+    "text": "لَيْمُونَةٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "ليمونة.",
+    "iqra": "l ii m uu n a t u n"
+   },
+   {
+    "target": "موزة",
+    "text": "مَوْزَةٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "موزة.",
+    "iqra": "m aa z a t u n"
+   },
+   {
+    "target": "ولد",
+    "text": "وَلَدٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "ولد.",
+    "iqra": "w a l a d"
+   },
+   {
+    "target": "وسادة",
+    "text": "وِسَادَةٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "وسادة.",
+    "iqra": "w i s aa d a"
+   },
+   {
+    "target": "يد",
+    "text": "يَدٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "يد.",
+    "iqra": "y a d"
+   },
+   {
+    "target": "أمير",
+    "text": "أَمِيرٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "أمير.",
+    "iqra": "< a m ii r"
+   },
+   {
+    "target": "إبريق",
+    "text": "إِبْرِيقٌ",
+    "rule": "said_wrong_vowel",
+    "azure": 100,
+    "recognized": "إبريق.",
+    "iqra": "< b r ii q"
+   },
+   {
+    "target": "أُ",
+    "text": "ؤُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "أُ أُ",
+    "iqra": "<"
+   },
+   {
+    "target": "أم",
+    "text": "أُمٌّ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "أم.",
+    "iqra": "< u mm"
+   },
+   {
+    "target": "أسرة",
+    "text": "أُسْرَةٌ",
+    "rule": "said_wrong_vowel",
+    "azure": 100,
+    "recognized": "أسرة.",
+    "iqra": "q U s r a t u n"
+   },
+   {
+    "target": "بنات",
+    "text": "بَنَاتٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "بنات.",
+    "iqra": "b a n aa t"
+   },
+   {
+    "target": "بئر",
+    "text": "بِئْرٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "بئر.",
+    "iqra": "b i < r"
+   },
+   {
+    "target": "بطاقة",
+    "text": "بِطَاقَةٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "بطاقة.",
+    "iqra": "b I T AA q A"
+   },
+   {
+    "target": "بُ",
+    "text": "بُ",
+    "rule": "needs_improvement",
+    "azure": 86,
+    "recognized": "بُ.",
+    "iqra": "b a"
+   },
+   {
+    "target": "تل",
+    "text": "تَلٌّ",
+    "rule": "needs_improvement",
+    "azure": 65,
+    "recognized": "تل.",
+    "iqra": "t a ll u n"
+   },
+   {
+    "target": "تِ",
+    "text": "تِ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "تِ",
+    "iqra": "f ii"
+   },
+   {
+    "target": "تليفون",
+    "text": "تِلِيفُونٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "تليفون؟",
+    "iqra": "t i l i f uu n"
+   },
+   {
+    "target": "ثلاثة",
+    "text": "ثَلَاثَةٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "ثلاثة.",
+    "iqra": "^ a l aa ^ a"
+   },
+   {
+    "target": "ثِ",
+    "text": "ثِ",
+    "rule": "excellent",
+    "azure": 39,
+    "recognized": "ثِ. ثِ.",
+    "iqra": "f ii"
+   },
+   {
+    "target": "ثُ",
+    "text": "ثُ",
+    "rule": "excellent",
+    "azure": 52,
+    "recognized": "ثُ. ثُ.",
+    "iqra": "s uu"
+   },
+   {
+    "target": "ثلث",
+    "text": "ثُلُثٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "ثلث.",
+    "iqra": "s u l a s"
+   },
+   {
+    "target": "ثعبان",
+    "text": "ثُعْبَانٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "ثعبان.",
+    "iqra": "^ u E b aa n"
+   },
+   {
+    "target": "جندي",
+    "text": "جُنْدِيٌّ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "جندي.",
+    "iqra": "j u n d ii y"
+   },
+   {
+    "target": "حَ",
+    "text": "حَ",
+    "rule": "needs_improvement",
+    "azure": 98,
+    "recognized": "حَ.",
+    "iqra": "h aa"
+   },
+   {
+    "target": "حقيبة",
+    "text": "حَقِيبَةٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "حقيبة؟",
+    "iqra": "H A q II b a"
+   },
+   {
+    "target": "حفلة",
+    "text": "حَفْلَةٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "حفلة؟",
+    "iqra": "H a f l a"
+   },
+   {
+    "target": "حديقة",
+    "text": "حَدِيقَةٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "حديقة.",
+    "iqra": "H a d ii q A"
+   },
+   {
+    "target": "حبوب",
+    "text": "حُبُوبٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "حبوب؟",
+    "iqra": "H u b uu b"
+   },
+   {
+    "target": "حُ",
+    "text": "حُ",
+    "rule": "excellent",
+    "azure": 0,
+    "recognized": "حُ، حُ.",
+    "iqra": "H uu n"
+   },
+   {
+    "target": "خَ",
+    "text": "خَ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "خَ خَ.",
+    "iqra": "g AA"
+   },
+   {
+    "target": "حِ",
+    "text": "حِ",
+    "rule": "needs_improvement",
+    "azure": 38,
+    "recognized": "حِ، حِ.",
+    "iqra": "h h"
+   },
+   {
+    "target": "خس",
+    "text": "خَسٌّ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "خس.",
+    "iqra": "x A s"
+   },
+   {
+    "target": "خِ",
+    "text": "خِ",
+    "rule": "needs_improvement",
+    "azure": 68,
+    "recognized": "خِ خِ.",
+    "iqra": "l ii"
+   },
+   {
+    "target": "خيام",
+    "text": "خِيَامٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "خيام.",
+    "iqra": "x I y aa m"
+   },
+   {
+    "target": "خُ",
+    "text": "خُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "خُ خُ.",
+    "iqra": "H h ii"
+   },
+   {
+    "target": "خضار",
+    "text": "خُضَارٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "خضار.",
+    "iqra": "x U D aa r"
+   },
+   {
+    "target": "دواء",
+    "text": "دَوَاءٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "دواء؟",
+    "iqra": "d a w aa <"
+   },
+   {
+    "target": "دِ",
+    "text": "دِ",
+    "rule": "excellent",
+    "azure": 10,
+    "recognized": "دِ. دِ",
+    "iqra": "d ii"
+   },
+   {
+    "target": "ذَ",
+    "text": "ذَ",
+    "rule": "needs_improvement",
+    "azure": 74,
+    "recognized": "ذَ. ذَ.",
+    "iqra": "*"
+   },
+   {
+    "target": "ذقن",
+    "text": "ذَقْنٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "ذقن.",
+    "iqra": "* A q n a n"
+   },
+   {
+    "target": "ذيل",
+    "text": "ذَيْلٌ",
+    "rule": "said_without_tanwin",
+    "azure": 99,
+    "recognized": "ذيل.",
+    "iqra": "* a y l"
+   },
+   {
+    "target": "ذِ",
+    "text": "ذِ",
+    "rule": "excellent",
+    "azure": 58,
+    "recognized": "ذِ. ذِ.",
+    "iqra": "* ii"
+   },
+   {
+    "target": "ذُ",
+    "text": "ذُ",
+    "rule": "needs_improvement",
+    "azure": 86,
+    "recognized": "ذُ. ذُ.",
+    "iqra": "l"
+   },
+   {
+    "target": "وَ",
+    "text": "وَ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "وَ.",
+    "iqra": "w"
+   },
+   {
+    "target": "وئام",
+    "text": "وِئَام",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "وئام.",
+    "iqra": "w a < aa mm"
+   },
+   {
+    "target": "وعاء",
+    "text": "وِعَاءٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "وعاء.",
+    "iqra": "w i E aa < u"
+   },
+   {
+    "target": "وُ",
+    "text": "وُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "وُ. وُ.",
+    "iqra": "h"
+   },
+   {
+    "target": "ورود",
+    "text": "وُرُودٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "ورود.",
+    "iqra": "w u r uu d"
+   },
+   {
+    "target": "وصول",
+    "text": "وُصُولٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "وصول.",
+    "iqra": "w U S UU l"
+   },
+   {
+    "target": "وجوه",
+    "text": "وُجُوهٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "وجوه.",
+    "iqra": "w u j uu h"
+   },
+   {
+    "target": "يمين",
+    "text": "يَمِينٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "يمين؟",
+    "iqra": "j a m ii n"
+   },
+   {
+    "target": "يوم",
+    "text": "يَوْمٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "يوم.",
+    "iqra": "y a w m"
+   },
+   {
+    "target": "يِ",
+    "text": "يِ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "يِ. يِ.",
+    "iqra": "h"
+   },
+   {
+    "target": "يُ",
+    "text": "يُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "يُ. يُ.",
+    "iqra": "y a"
+   },
+   {
+    "target": "يوسفي",
+    "text": "يُوسُفِيٌّ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "يوسفي.",
+    "iqra": "y uu s u f ii y"
+   },
+   {
+    "target": "رأس",
+    "text": "رَأْسٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "رأس.",
+    "iqra": "r a < s"
+   },
+   {
+    "target": "راديو",
+    "text": "رَادْيُو",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "راديو.",
+    "iqra": "r aa d i"
+   },
+   {
+    "target": "رسالة",
+    "text": "رِسَالَةٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "رسالة.",
+    "iqra": "r i s aa l a"
+   },
+   {
+    "target": "رئة",
+    "text": "رِئَةٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "رئة.",
+    "iqra": "r ii < a"
+   },
+   {
+    "target": "ربع",
+    "text": "رُبْعٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "ربع.",
+    "iqra": "r u b E aa"
+   },
+   {
+    "target": "زيت",
+    "text": "زَيْتٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "زيت.",
+    "iqra": "z a y t"
+   },
+   {
+    "target": "زميل",
+    "text": "زَمِيلٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "زميل.",
+    "iqra": "z a m ii l"
+   },
+   {
+    "target": "زِ",
+    "text": "زِ",
+    "rule": "excellent",
+    "azure": 62,
+    "recognized": "زِ. زِ.",
+    "iqra": "z ii"
+   },
+   {
+    "target": "رُ",
+    "text": "رُ",
+    "rule": "no_matching_rule",
+    "azure": 60,
+    "recognized": "رُ. رُ.",
+    "iqra": ""
+   },
+   {
+    "target": "زر",
+    "text": "زِرٌّ",
+    "rule": "said_without_tanwin",
+    "azure": 78,
+    "recognized": "زر.",
+    "iqra": "z i rr"
+   },
+   {
+    "target": "زُ",
+    "text": "زُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "زُ. زُ.",
+    "iqra": "z"
+   },
+   {
+    "target": "رخصة",
+    "text": "رُخْصَةٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "رخصة.",
+    "iqra": "r u g S A"
+   },
+   {
+    "target": "زهور",
+    "text": "زُهُورٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "زهور؟",
+    "iqra": "z u h uu r"
+   },
+   {
+    "target": "سيدة",
+    "text": "سَيِّدَةٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "سيدة؟",
+    "iqra": "s a yy i d a"
+   },
+   {
+    "target": "سيجارة",
+    "text": "سِيجَارَةٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "سيجارة؟",
+    "iqra": "s a j aa r a"
+   },
+   {
+    "target": "ستارة",
+    "text": "سِتَارَةٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "ستارة؟",
+    "iqra": "s i t aa r a"
+   },
+   {
+    "target": "سُ",
+    "text": "سُ",
+    "rule": "needs_improvement",
+    "azure": 72,
+    "recognized": "سُ. سُ.",
+    "iqra": "s"
+   },
+   {
+    "target": "سوق",
+    "text": "سُوقٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "سوق.",
+    "iqra": "s uu q"
+   },
+   {
+    "target": "سلم",
+    "text": "سُلَّمٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "سلم.",
+    "iqra": "s a ll a m"
+   },
+   {
+    "target": "سور",
+    "text": "سُورٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "سور.",
+    "iqra": "s uu"
+   },
+   {
+    "target": "شَ",
+    "text": "شَ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "شَ شَ.",
+    "iqra": "$$ aa h"
+   },
+   {
+    "target": "شتاء",
+    "text": "شِتَاءٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "شتاء.",
+    "iqra": "$ i t aa <"
+   },
+   {
+    "target": "شراع",
+    "text": "شِرَاعٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "شراع.",
+    "iqra": "$ i r aa E"
+   },
+   {
+    "target": "شرطي",
+    "text": "شُرْطِيٌّ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "شرطي؟",
+    "iqra": "$ a r T II y"
+   },
+   {
+    "target": "شُ",
+    "text": "شُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "شُ شُ.",
+    "iqra": "w"
+   },
+   {
+    "target": "شباك",
+    "text": "شُبَّاكٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "شباك.",
+    "iqra": "$ u bb aa k"
+   },
+   {
+    "target": "شجيرة",
+    "text": "شُجَيْرَةٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "شجيرة؟",
+    "iqra": "$ j r a"
+   },
+   {
+    "target": "صاروخ",
+    "text": "صَارُوخٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "صاروخ.",
+    "iqra": "S AA r uu x"
+   },
+   {
+    "target": "صَ",
+    "text": "صَ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "صَ.",
+    "iqra": "s aa E"
+   },
+   {
+    "target": "صيني",
+    "text": "صِينِيٌّ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "صيني.",
+    "iqra": "S II n ii y"
+   },
+   {
+    "target": "صفحة",
+    "text": "صَفْحَةٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "صفحة.",
+    "iqra": "S A f H a"
+   },
+   {
+    "target": "صورة",
+    "text": "صُورَةٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "صورة.",
+    "iqra": "s a t u n"
+   },
+   {
+    "target": "ضابط",
+    "text": "ضَابِطٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "ضابط.",
+    "iqra": "D AA b i t u n"
+   },
+   {
+    "target": "صُ",
+    "text": "صُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "صُ.",
+    "iqra": "s"
+   },
+   {
+    "target": "ضِ",
+    "text": "ضِ",
+    "rule": "excellent",
+    "azure": 4,
+    "recognized": "ضِ. ضِ.",
+    "iqra": "D II"
+   },
+   {
+    "target": "ضُ",
+    "text": "ضُ",
+    "rule": "needs_improvement",
+    "azure": 67,
+    "recognized": "ضُ. ضُ.",
+    "iqra": "d uu"
+   },
+   {
+    "target": "فِ",
+    "text": "فِ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "فِ.",
+    "iqra": "f"
+   },
+   {
+    "target": "فلفل",
+    "text": "فِلْفِلٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "فلفل.",
+    "iqra": "^ i l S i l u n"
+   },
+   {
+    "target": "فُ",
+    "text": "فُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "فُ.",
+    "iqra": "f"
+   },
+   {
+    "target": "فلوس",
+    "text": "فُلُوسٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "فلوس؟",
+    "iqra": "f u l uu s"
+   },
+   {
+    "target": "قَ",
+    "text": "قَ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "قَ قَ، قَ",
+    "iqra": "h"
+   },
+   {
+    "target": "قصر",
+    "text": "قَصْرٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "قصر.",
+    "iqra": "q A S r"
+   },
+   {
+    "target": "قِ",
+    "text": "قِ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "قِ قِ.",
+    "iqra": "I"
+   },
+   {
+    "target": "قرد",
+    "text": "قِرْدٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "قرد؟",
+    "iqra": "g I r d u n"
+   },
+   {
+    "target": "قُ",
+    "text": "قُ",
+    "rule": "no_matching_rule",
+    "azure": 100,
+    "recognized": "قُ قُ.",
+    "iqra": ""
+   },
+   {
+    "target": "قرود",
+    "text": "قُرُودٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "قرود.",
+    "iqra": "q U r uu d"
+   },
+   {
+    "target": "كأس",
+    "text": "كَأْسٌ",
+    "rule": "said_without_tanwin",
+    "azure": 99,
+    "recognized": "كأس.",
+    "iqra": "k a < s"
+   },
+   {
+    "target": "كِ",
+    "text": "كِ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "كِ. كِ.",
+    "iqra": "k"
+   },
+   {
+    "target": "كوب",
+    "text": "كُوبٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "كوب.",
+    "iqra": "k uu b"
+   },
+   {
+    "target": "كرسي",
+    "text": "كُرْسِيٌّ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "كرسي.",
+    "iqra": "k u r s ii y"
+   },
+   {
+    "target": "لُ",
+    "text": "لُ",
+    "rule": "no_matching_rule",
+    "azure": 82,
+    "recognized": "لُ.",
+    "iqra": ""
+   },
+   {
+    "target": "موز",
+    "text": "مَوْزٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "موز؟",
+    "iqra": "m a uu z u n"
+   },
+   {
+    "target": "لصوص",
+    "text": "لُصُوصٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "لصوص.",
+    "iqra": "l U S S"
+   },
+   {
+    "target": "مُ",
+    "text": "مُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "مُ. مُ",
+    "iqra": "m a"
+   },
+   {
+    "target": "مقلمة",
+    "text": "مَقْلَمَةٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "مقلمة.",
+    "iqra": "m A q ll a m a t u n"
+   },
+   {
+    "target": "نَ",
+    "text": "نَ",
+    "rule": "needs_improvement",
+    "azure": 88,
+    "recognized": "نَ. نَ.",
+    "iqra": "l a h"
+   },
+   {
+    "target": "ناس",
+    "text": "نَاسٌ",
+    "rule": "said_wrong_sound_n",
+    "azure": 100,
+    "recognized": "ناس.",
+    "iqra": "l aa s u n"
+   },
+   {
+    "target": "نِ",
+    "text": "نِ",
+    "rule": "needs_improvement",
+    "azure": 74,
+    "recognized": "نِ. نِ.",
+    "iqra": "m a h"
+   },
+   {
+    "target": "نُ",
+    "text": "نُ",
+    "rule": "needs_improvement",
+    "azure": 96,
+    "recognized": "نُ.",
+    "iqra": "n"
+   },
+   {
+    "target": "هَ",
+    "text": "هَ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "هَ هَ.",
+    "iqra": "h"
+   },
+   {
+    "target": "هِ",
+    "text": "هِ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "هِ.",
+    "iqra": "f ii"
+   },
+   {
+    "target": "همزة",
+    "text": "هَمْزَةٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "همزة؟",
+    "iqra": "h < u n"
+   },
+   {
+    "target": "هلب",
+    "text": "هِلْبٌ",
+    "rule": "said_wrong_sound",
+    "azure": 98,
+    "recognized": "هلب؟",
+    "iqra": "H a l b"
+   },
+   {
+    "target": "هُ",
+    "text": "هُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "هُ هُ.",
+    "iqra": "h"
+   },
+   {
+    "target": "هنود",
+    "text": "هُنُودٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "هنود.",
+    "iqra": "x U n uu d"
+   },
+   {
+    "target": "هدهد",
+    "text": "هُدْهُدٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "هدهد.",
+    "iqra": "h u d h u d"
+   },
+   {
+    "target": "قصره",
+    "text": "قَصْرُهُ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "قصره.",
+    "iqra": "q I S b i h"
+   },
+   {
+    "target": "طَ",
+    "text": "طَ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "طَ.",
+    "iqra": "q A h"
+   },
+   {
+    "target": "طشت",
+    "text": "طِشْتٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "طشت.",
+    "iqra": "T I $ T U"
+   },
+   {
+    "target": "طيور",
+    "text": "طُيُورٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "طيور.",
+    "iqra": "T U y uu r"
+   },
+   {
+    "target": "ظَ",
+    "text": "ظَ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "ظَ.",
+    "iqra": "D A h"
+   },
+   {
+    "target": "ظهر",
+    "text": "ظَهْرٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "ظهر.",
+    "iqra": "Z h r"
+   },
+   {
+    "target": "ظلال",
+    "text": "ظِلَالٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "ظلال.",
+    "iqra": "Z I l aa l"
+   },
+   {
+    "target": "ظُ",
+    "text": "ظُ",
+    "rule": "needs_improvement",
+    "azure": 81,
+    "recognized": "ظُ. ظُ.",
+    "iqra": "h"
+   },
+   {
+    "target": "ظهر",
+    "text": "ظُهْرٌ",
+    "rule": "said_wrong_sound",
+    "azure": 95,
+    "recognized": "ظهر.",
+    "iqra": "Z U x r"
+   },
+   {
+    "target": "ظهور",
+    "text": "ظُهُورٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "ظهور.",
+    "iqra": "Z A H uu h r"
+   },
+   {
+    "target": "ظريف",
+    "text": "ظَرِيفٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "ظريف.",
+    "iqra": "Z A r ii f"
+   },
+   {
+    "target": "عَ",
+    "text": "عَ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "عَ.",
+    "iqra": "E h"
+   },
+   {
+    "target": "عين",
+    "text": "عَيْنٌ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "عين.",
+    "iqra": "E ii n u n"
+   },
+   {
+    "target": "عِ",
+    "text": "عِ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "عِ.",
+    "iqra": "E E"
+   },
+   {
+    "target": "عُ",
+    "text": "عُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "عُ.",
+    "iqra": "E"
+   },
+   {
+    "target": "علبة",
+    "text": "عُلْبَةٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "علبة.",
+    "iqra": "E u b a t u n"
+   },
+   {
+    "target": "غَ",
+    "text": "غَ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "غَ غَ.",
+    "iqra": "h A h"
+   },
+   {
+    "target": "غِ",
+    "text": "غِ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "غِ.",
+    "iqra": "g"
+   },
+   {
+    "target": "غُ",
+    "text": "غُ",
+    "rule": "needs_improvement",
+    "azure": 100,
+    "recognized": "غُ غُ.",
+    "iqra": "h"
+   },
+   {
+    "target": "غصن",
+    "text": "غُصْنٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "غصن.",
+    "iqra": "g U S n"
+   },
+   {
+    "target": "غيوم",
+    "text": "غُيُومٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "غيوم.",
+    "iqra": "g U y uu m"
+   },
+   {
+    "target": "غرفة",
+    "text": "غُرْفَةٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "غرفة.",
+    "iqra": "Z U r f a t u n"
+   },
+   {
+    "target": "سكر",
+    "text": "سُكَّرٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "سكر.",
+    "iqra": "s u k a r a n aa"
+   },
+   {
+    "target": "سؤال",
+    "text": "سُؤَالٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "سؤال؟",
+    "iqra": "s u < aa l"
+   },
+   {
+    "target": "تباطؤ",
+    "text": "تَبَاطُؤٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "تباطؤ؟",
+    "iqra": "q A b aa T U < u n"
+   },
+   {
+    "target": "قرآن",
+    "text": "قُرْآنٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "قرآن.",
+    "iqra": "q U r < aa n"
+   },
+   {
+    "target": "بدء",
+    "text": "بَدْءٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "بدء.",
+    "iqra": "b a d < u"
+   },
+   {
+    "target": "ضوء",
+    "text": "ضَوْءٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "ضوء.",
+    "iqra": "D A w <"
+   },
+   {
+    "target": "عفوا",
+    "text": "عَفْوًا.",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "عفوا.",
+    "iqra": "E a f w n aa"
+   },
+   {
+    "target": "العاشر",
+    "text": "الْعَاشِر",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "العاشر.",
+    "iqra": "< a ll E aa $ i r"
+   },
+   {
+    "target": "أسبوع",
+    "text": "أُسْبُوعٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "أسبوع؟",
+    "iqra": "< u S b uu E"
+   },
+   {
+    "target": "الخميس",
+    "text": "الْخَمِيس",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "الخميس.",
+    "iqra": "< a l x A m ii S"
+   },
+   {
+    "target": "تسعون",
+    "text": "تِسْعُون",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "90.",
+    "iqra": "t I S E uu n"
+   },
+   {
+    "target": "قميص",
+    "text": "قَمِيصٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "قميص؟",
+    "iqra": "q A m ii s u n"
+   },
+   {
+    "target": "بنطلون",
+    "text": "بَنْطَلُونٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "بنطلون.",
+    "iqra": "b a n T A l uu n"
+   },
+   {
+    "target": "جورب",
+    "text": "جَوْرَبٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "جورب؟",
+    "iqra": "j a w r a b uu"
+   },
+   {
+    "target": "أسود",
+    "text": "أَسْوَد",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "أسود؟",
+    "iqra": "< a w a d"
+   },
+   {
+    "target": "مدفأة",
+    "text": "مِدْفَأَةٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "مدفأة؟",
+    "iqra": "m i t f a < a n"
+   },
+   {
+    "target": "حوض",
+    "text": "حَوْضٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "حوض.",
+    "iqra": "H a D n"
+   },
+   {
+    "target": "دش",
+    "text": "دُشٌّ",
+    "rule": "said_without_tanwin",
+    "azure": 92,
+    "recognized": "دش.",
+    "iqra": "d u $"
+   },
+   {
+    "target": "بانيو",
+    "text": "بَانْيُو",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "بانيو.",
+    "iqra": "b aa n ii u h"
+   },
+   {
+    "target": "مقهى",
+    "text": "مَقْهًى",
+    "rule": "said_wrong_sound",
+    "azure": 94,
+    "recognized": "مقهى.",
+    "iqra": "l l A q H a n"
+   },
+   {
+    "target": "ميدان",
+    "text": "مَيْدَانٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "ميدان.",
+    "iqra": "m a d aa n n"
+   },
+   {
+    "target": "ممطر",
+    "text": "مُمْطِرٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "ممطر.",
+    "iqra": "m u m T I r a n aa"
+   },
+   {
+    "target": "مترب",
+    "text": "مُتْرِبٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "مترب.",
+    "iqra": "m u t r i b"
+   },
+   {
+    "target": "حار",
+    "text": "حَارٌّ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "حار.",
+    "iqra": "H aa rr"
+   },
+   {
+    "target": "فبراير",
+    "text": "فِبْرَايِر",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "فبراير.",
+    "iqra": "s i b r aa < i r"
+   },
+   {
+    "target": "أغسطس",
+    "text": "أُغُسْطُس",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "أغسطس.",
+    "iqra": "g U $ T U S"
+   },
+   {
+    "target": "سبتمبر",
+    "text": "سِبْتَمْبِر",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "سبتمبر.",
+    "iqra": "s i b t a n b a r"
+   },
+   {
+    "target": "نوفمبر",
+    "text": "نُوفَمْبِر",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "نوفمبر.",
+    "iqra": "n uu f n b i r"
+   },
+   {
+    "target": "ديسمبر",
+    "text": "دِيسَمْبِر",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "ديسمبر.",
+    "iqra": "d ii s a n b a r"
+   },
+   {
+    "target": "منخفض",
+    "text": "مُنْخَفِضٌ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "منخفض.",
+    "iqra": "m u n x A f I Z U n"
+   },
+   {
+    "target": "طويل",
+    "text": "طَوِيلٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "طويل.",
+    "iqra": "T A w ii l u"
+   },
+   {
+    "target": "مريح",
+    "text": "مُرِيحٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "مريح.",
+    "iqra": "m u r ii H"
+   },
+   {
+    "target": "متعب",
+    "text": "مُتْعِبٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "متعب.",
+    "iqra": "m u t E i b u"
+   },
+   {
+    "target": "فظ",
+    "text": "فَظٌّ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "فظ.",
+    "iqra": "S A Z U n"
+   },
+   {
+    "target": "هادئ",
+    "text": "هَادِئٌ",
+    "rule": "said_without_tanwin",
+    "azure": 100,
+    "recognized": "هادئ.",
+    "iqra": "h aa d i < u"
+   },
+   {
+    "target": "رقص",
+    "text": "رَقَصَ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "رقص.",
+    "iqra": "r A q A SS A h"
+   }
+  ]
+ },
+ "recorded-sentences-speaking": {
+  "clips": 36,
+  "accepted": 35,
+  "rejectedBy": {
+   "needs_improvement": 1
+  },
+  "rejected": [
+   {
+    "target": "سيئ قبيح",
+    "text": "سَيِّئٌ - قَبِيحٌ",
+    "rule": "needs_improvement",
+    "azure": 50,
+    "recognized": "قبيح.",
+    "iqra": "q A b ii H u n"
+   }
+  ]
+ },
+ "recorded-sentences-pronunciation": {
+  "clips": 36,
+  "accepted": 31,
+  "rejectedBy": {
+   "needs_improvement": 1,
+   "said_wrong_sound": 4
+  },
+  "rejected": [
+   {
+    "target": "سيئ قبيح",
+    "text": "سَيِّئٌ - قَبِيحٌ",
+    "rule": "needs_improvement",
+    "azure": 50,
+    "recognized": "قبيح.",
+    "iqra": "q A b ii H u n"
+   },
+   {
+    "target": "بها مناطق كثيرة مثل المهندسين وشبرا ومصر الجديدة والنزهة والدقي وغيرها",
+    "text": "بِهَا مَنَاطِقُ كَثِيرَةٌ مِثْلُ الْمُهَنْدِسِينَ وَشُبْرَا وَمِصْرَ الْجَدِيدَةِ وَالنُّزْهَةِ وَالدُّقِّي وَغَيْرِهَا.",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "بها مناطق كثيرة مثل المهندسين وشبرا ومصر الجديدة والنزهة والدقي وغيرها.",
+    "iqra": "b i h aa m a n AA T I q U k a ^ ii r a h m i ^ l u l m u h a n d i s ii n a w a $$ u b r aa w a m I S r a l j a d ii d a t i w a l nn u z h a t i w a dd U q ii w a g A y r i h aa"
+   },
+   {
+    "target": "غسلت الأطباق",
+    "text": "غَسَلَتِ الْأَطْبَاقَ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "غسلت الأطباق.",
+    "iqra": "g a s a l a t l < A T m a E"
+   },
+   {
+    "target": "الأسبوع الماضي",
+    "text": "الْأُسْبُوعَ الْمَاضِيَ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "الأسبوع الماضي.",
+    "iqra": "< a l < u s b u E a l m AA D I"
+   },
+   {
+    "target": "قطار مغناطيسي",
+    "text": "قِطَارٌ مِغْنَاطِيسِيٌّ",
+    "rule": "said_wrong_sound",
+    "azure": 100,
+    "recognized": "قطار مغناطيسي.",
+    "iqra": "q I T AA r m i g n A T II S ii"
+   }
+  ]
+ },
+ "probe": {
+  "correct": {
+   "speaking": {
+    "clips": 114,
+    "accepted": 105
+   },
+   "pronunciation": {
+    "clips": 114,
+    "accepted": 29
+   }
+  },
+  "error ث→س": {
+   "speaking": {
+    "clips": 10,
+    "accepted": 9
+   },
+   "pronunciation": {
+    "clips": 10,
+    "accepted": 3
+   }
+  },
+  "error ح→ه": {
+   "speaking": {
+    "clips": 10,
+    "accepted": 9
+   },
+   "pronunciation": {
+    "clips": 10,
+    "accepted": 0
+   }
+  },
+  "error خ→ح": {
+   "speaking": {
+    "clips": 10,
+    "accepted": 8
+   },
+   "pronunciation": {
+    "clips": 10,
+    "accepted": 0
+   }
+  },
+  "error ذ→ز": {
+   "speaking": {
+    "clips": 8,
+    "accepted": 6
+   },
+   "pronunciation": {
+    "clips": 8,
+    "accepted": 2
+   }
+  },
+  "error ص→س": {
+   "speaking": {
+    "clips": 14,
+    "accepted": 14
+   },
+   "pronunciation": {
+    "clips": 14,
+    "accepted": 0
+   }
+  },
+  "error ض→د": {
+   "speaking": {
+    "clips": 12,
+    "accepted": 11
+   },
+   "pronunciation": {
+    "clips": 12,
+    "accepted": 0
+   }
+  },
+  "error ط→ت": {
+   "speaking": {
+    "clips": 12,
+    "accepted": 9
+   },
+   "pronunciation": {
+    "clips": 12,
+    "accepted": 0
+   }
+  },
+  "error ظ→ز": {
+   "speaking": {
+    "clips": 10,
+    "accepted": 9
+   },
+   "pronunciation": {
+    "clips": 10,
+    "accepted": 0
+   }
+  },
+  "error ع→أ": {
+   "speaking": {
+    "clips": 12,
+    "accepted": 9
+   },
+   "pronunciation": {
+    "clips": 12,
+    "accepted": 0
+   }
+  },
+  "error ق→ك": {
+   "speaking": {
+    "clips": 10,
+    "accepted": 10
+   },
+   "pronunciation": {
+    "clips": 10,
+    "accepted": 0
+   }
+  },
+  "tanwin left out": {
+   "speaking": {
+    "clips": 114,
+    "accepted": 89
+   },
+   "pronunciation": {
+    "clips": 114,
+    "accepted": 0
+   }
+  }
+ },
+ "probeRows": [
+  {
+   "target": "قديم",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "قَدِيمٌ",
+   "azure": 100,
+   "recognized": "قديم.",
+   "iqra": "q A d ii m u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "قديم",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "قَدِيمٌ",
+   "azure": 100,
+   "recognized": "قديم.",
+   "iqra": "q A d ii m",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "قديم",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "قَدِيم",
+   "azure": 100,
+   "recognized": "قديم.",
+   "iqra": "q A d ii m",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "قديم",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "قَدِيم",
+   "azure": 100,
+   "recognized": "قديم.",
+   "iqra": "q A d ii m",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "قديم",
+   "variant": "error ق→ك",
+   "voice": "female-1",
+   "text": "كَدِيمٌ",
+   "azure": 100,
+   "recognized": "قديم.",
+   "iqra": "k a d ii m A",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "جديد",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "جَدِيدٌ",
+   "azure": 100,
+   "recognized": "جديد.",
+   "iqra": "j a d ii d",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "قديم",
+   "variant": "error ق→ك",
+   "voice": "male-1",
+   "text": "كَدِيمٌ",
+   "azure": 100,
+   "recognized": "قديم.",
+   "iqra": "k a d ii m u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "جديد",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "جَدِيدٌ",
+   "azure": 100,
+   "recognized": "جديد.",
+   "iqra": "j a d ii d",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "جديد",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "جَدِيد",
+   "azure": 100,
+   "recognized": "جديد.",
+   "iqra": "j a d ii d",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "جديد",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "جَدِيد",
+   "azure": 100,
+   "recognized": "جديد.",
+   "iqra": "j a d ii d",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "مظلم",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "مُظْلِمٌ",
+   "azure": 100,
+   "recognized": "مظلم.",
+   "iqra": "m u Z l i m",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "مظلم",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "مُظْلِم",
+   "azure": 100,
+   "recognized": "مظلم.",
+   "iqra": "m u Z l i m",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "مظلم",
+   "variant": "error ظ→ز",
+   "voice": "female-1",
+   "text": "مُزْلِمٌ",
+   "azure": 100,
+   "recognized": "مظلم.",
+   "iqra": "m u z l i m",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "مظلم",
+   "variant": "error ظ→ز",
+   "voice": "male-1",
+   "text": "مُزْلِمٌ",
+   "azure": 100,
+   "recognized": "مظلم.",
+   "iqra": "m u z l i m",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "مظلم",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "مُظْلِمٌ",
+   "azure": 100,
+   "recognized": "مظلم.",
+   "iqra": "m U Z l i m",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "صقر",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "صَقْرٌ",
+   "azure": 100,
+   "recognized": "صقر.",
+   "iqra": "s A q r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "صقر",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "صَقْرٌ",
+   "azure": 100,
+   "recognized": "صقر.",
+   "iqra": "S A q r n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "مظلم",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "مُظْلِم",
+   "azure": 100,
+   "recognized": "مظلم.",
+   "iqra": "m U Z l i m",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "صقر",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "صَقْر",
+   "azure": 100,
+   "recognized": "صقر.",
+   "iqra": "s A q r h",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "صقر",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "صَقْر",
+   "azure": 100,
+   "recognized": "صقر.",
+   "iqra": "s A q r u h",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "صقر",
+   "variant": "error ص→س",
+   "voice": "female-1",
+   "text": "سَقْرٌ",
+   "azure": 100,
+   "recognized": "صقر.",
+   "iqra": "s A q r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "صقر",
+   "variant": "error ص→س",
+   "voice": "male-1",
+   "text": "سَقْرٌ",
+   "azure": 100,
+   "recognized": "صقر.",
+   "iqra": "s A q r u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "صقر",
+   "variant": "error ق→ك",
+   "voice": "female-1",
+   "text": "صَكْرٌ",
+   "azure": 100,
+   "recognized": "صقر.",
+   "iqra": "s a k r a",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "صقر",
+   "variant": "error ق→ك",
+   "voice": "male-1",
+   "text": "صَكْرٌ",
+   "azure": 100,
+   "recognized": "صقر.",
+   "iqra": "s a k r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "صندوق",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "صُنْدُوقٌ",
+   "azure": 100,
+   "recognized": "صندوق؟",
+   "iqra": "S U n d uu q",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "صندوق",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "صُنْدُوقٌ",
+   "azure": 100,
+   "recognized": "صندوق؟",
+   "iqra": "S U n d uu q",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "صندوق",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "صُنْدُوق",
+   "azure": 100,
+   "recognized": "صندوق؟",
+   "iqra": "S U n d uu q h",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "صندوق",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "صُنْدُوق",
+   "azure": 100,
+   "recognized": "صندوق؟",
+   "iqra": "S U n d uu q",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "صندوق",
+   "variant": "error ص→س",
+   "voice": "female-1",
+   "text": "سُنْدُوقٌ",
+   "azure": 100,
+   "recognized": "صندوق؟",
+   "iqra": "S U n d uu q",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "صندوق",
+   "variant": "error ص→س",
+   "voice": "male-1",
+   "text": "سُنْدُوقٌ",
+   "azure": 100,
+   "recognized": "صندوق؟",
+   "iqra": "S U n d uu q",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "صندوق",
+   "variant": "error ق→ك",
+   "voice": "female-1",
+   "text": "صُنْدُوكٌ",
+   "azure": 100,
+   "recognized": "صندوق؟",
+   "iqra": "S U n d uu k u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "صندوق",
+   "variant": "error ق→ك",
+   "voice": "male-1",
+   "text": "صُنْدُوكٌ",
+   "azure": 100,
+   "recognized": "صندوق؟",
+   "iqra": "S U n d uu k u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "قطة",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "قِطَّةٌ",
+   "azure": 100,
+   "recognized": "قطة؟",
+   "iqra": "x A TT A t",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "قطة",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "قِطَّةٌ",
+   "azure": 100,
+   "recognized": "قطة؟",
+   "iqra": "q I T A",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "قطة",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "قِطَّة",
+   "azure": 100,
+   "recognized": "قطة؟",
+   "iqra": "q I TT A",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "قطة",
+   "variant": "error ق→ك",
+   "voice": "female-1",
+   "text": "كِطَّةٌ",
+   "azure": 100,
+   "recognized": "قطة؟",
+   "iqra": "q I TT A t",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "قطة",
+   "variant": "error ق→ك",
+   "voice": "male-1",
+   "text": "كِطَّةٌ",
+   "azure": 100,
+   "recognized": "قطة؟",
+   "iqra": "k i TT A",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "قطة",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "قِطَّة",
+   "azure": 100,
+   "recognized": "قطة؟",
+   "iqra": "q A TT",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "قطة",
+   "variant": "error ط→ت",
+   "voice": "male-1",
+   "text": "قِتَّةٌ",
+   "azure": 86,
+   "recognized": "قطة، قطة؟",
+   "iqra": "q I tt a t u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "قطة",
+   "variant": "error ط→ت",
+   "voice": "female-1",
+   "text": "قِتَّةٌ",
+   "azure": 100,
+   "recognized": "قطة؟",
+   "iqra": "q I TT A",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "قمر",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "قَمَرٌ",
+   "azure": 100,
+   "recognized": "قمر.",
+   "iqra": "q A m a r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "قمر",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "قَمَر",
+   "azure": 100,
+   "recognized": "قمر.",
+   "iqra": "T A m a r",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "قمر",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "قَمَرٌ",
+   "azure": 100,
+   "recognized": "قمر.",
+   "iqra": "q A m a r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "قمر",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "قَمَر",
+   "azure": 100,
+   "recognized": "قمر.",
+   "iqra": "q A m a r r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "قمر",
+   "variant": "error ق→ك",
+   "voice": "male-1",
+   "text": "كَمَرٌ",
+   "azure": 98,
+   "recognized": "قمر.",
+   "iqra": "k a m a r u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ثعلب",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "ثَعْلَبٌ",
+   "azure": 100,
+   "recognized": "ثعلب.",
+   "iqra": "s a E l a b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ثعلب",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "ثَعْلَبٌ",
+   "azure": 100,
+   "recognized": "ثعلب.",
+   "iqra": "f a E l a b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ثعلب",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "ثَعْلَب",
+   "azure": 100,
+   "recognized": "ثعلب.",
+   "iqra": "s a E l a b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ثعلب",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "ثَعْلَب",
+   "azure": 100,
+   "recognized": "ثعلب.",
+   "iqra": "f AA l a b t",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ثعلب",
+   "variant": "error ث→س",
+   "voice": "female-1",
+   "text": "سَعْلَبٌ",
+   "azure": 98,
+   "recognized": "ثعلب.",
+   "iqra": "s a E l a b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "قمر",
+   "variant": "error ق→ك",
+   "voice": "female-1",
+   "text": "كَمَرٌ",
+   "azure": 100,
+   "recognized": "قمر.",
+   "iqra": "k aa m a r n q",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ثعلب",
+   "variant": "error ث→س",
+   "voice": "male-1",
+   "text": "سَعْلَبٌ",
+   "azure": 100,
+   "recognized": "ثعلب.",
+   "iqra": "s a E l a b u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "ثعلب",
+   "variant": "error ع→أ",
+   "voice": "female-1",
+   "text": "ثَأْلَبٌ",
+   "azure": 97,
+   "recognized": "ثعلب.",
+   "iqra": "s a < l a b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ساعة",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "سَاعَةٌ",
+   "azure": 100,
+   "recognized": "ساعة.",
+   "iqra": "s aa E a",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ثعلب",
+   "variant": "error ع→أ",
+   "voice": "male-1",
+   "text": "ثَأْلَبٌ",
+   "azure": 100,
+   "recognized": "ثعلب.",
+   "iqra": "s a < l a b n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ساعة",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "سَاعَة",
+   "azure": 100,
+   "recognized": "ساعة.",
+   "iqra": "s aa E a",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ساعة",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "سَاعَة",
+   "azure": 100,
+   "recognized": "ساعة.",
+   "iqra": "s aa E a",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ساعة",
+   "variant": "error ع→أ",
+   "voice": "female-1",
+   "text": "سَاأَةٌ",
+   "azure": 100,
+   "recognized": "ساعة.",
+   "iqra": "s aa < a t u m k",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ساعة",
+   "variant": "error ع→أ",
+   "voice": "male-1",
+   "text": "سَاأَةٌ",
+   "azure": 100,
+   "recognized": "ساعة.",
+   "iqra": "s aa < a",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضفدع",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "ضِفْدَعٌ",
+   "azure": 100,
+   "recognized": "ضفدع.",
+   "iqra": "D I f d a E n d",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ضفدع",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "ضِفْدَعٌ",
+   "azure": 100,
+   "recognized": "ضفدع.",
+   "iqra": "D I f d aa E u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "ساعة",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "سَاعَةٌ",
+   "azure": 100,
+   "recognized": "ساعة.",
+   "iqra": "s aa E a",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ضفدع",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "ضِفْدَع",
+   "azure": 100,
+   "recognized": "ضفدع.",
+   "iqra": "D I f d a E h",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ضفدع",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "ضِفْدَع",
+   "azure": 100,
+   "recognized": "ضفدع.",
+   "iqra": "D I f d E",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ضفدع",
+   "variant": "error ض→د",
+   "voice": "female-1",
+   "text": "دِفْدَعٌ",
+   "azure": 100,
+   "recognized": "ضفدع.",
+   "iqra": "d i f d E u n q",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضفدع",
+   "variant": "error ض→د",
+   "voice": "male-1",
+   "text": "دِفْدَعٌ",
+   "azure": 100,
+   "recognized": "ضفدع.",
+   "iqra": "d i f d a E",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضفدع",
+   "variant": "error ع→أ",
+   "voice": "female-1",
+   "text": "ضِفْدَأٌ",
+   "azure": 96,
+   "recognized": "ضفدع.",
+   "iqra": "D I f d aa < u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضفدع",
+   "variant": "error ع→أ",
+   "voice": "male-1",
+   "text": "ضِفْدَأٌ",
+   "azure": 100,
+   "recognized": "ضفدع.",
+   "iqra": "D I f d a < u n t",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضبع",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "ضَبُعٌ",
+   "azure": 100,
+   "recognized": "ضبع.",
+   "iqra": "D A b E",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ضبع",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "ضَبُعٌ",
+   "azure": 100,
+   "recognized": "ضبع.",
+   "iqra": "D A d uu E",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضبع",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "ضَبُع",
+   "azure": 100,
+   "recognized": "ضبع.",
+   "iqra": "D A b E a",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ضبع",
+   "variant": "error ض→د",
+   "voice": "female-1",
+   "text": "دَبُعٌ",
+   "azure": 100,
+   "recognized": "ضبع.",
+   "iqra": "d a b uu E",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضبع",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "ضَبُع",
+   "azure": 100,
+   "recognized": "ضبع.",
+   "iqra": "D A d uu E",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضبع",
+   "variant": "error ض→د",
+   "voice": "male-1",
+   "text": "دَبُعٌ",
+   "azure": 100,
+   "recognized": "ضبع.",
+   "iqra": "d a d uu E",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضبع",
+   "variant": "error ع→أ",
+   "voice": "female-1",
+   "text": "ضَبُأٌ",
+   "azure": 96,
+   "recognized": "ضبع.",
+   "iqra": "b A b <",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضبع",
+   "variant": "error ع→أ",
+   "voice": "male-1",
+   "text": "ضَبُأٌ",
+   "azure": 100,
+   "recognized": "ضبع.",
+   "iqra": "b a b uu < u n",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "تفاحة",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "تُفَّاحَةٌ",
+   "azure": 100,
+   "recognized": "تفاحة.",
+   "iqra": "t u ff aa H a q",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "تفاحة",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "تُفَّاحَة",
+   "azure": 100,
+   "recognized": "تفاحة.",
+   "iqra": "t u ff aa H a",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "تفاحة",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "تُفَّاحَة",
+   "azure": 95,
+   "recognized": "تفاحة.",
+   "iqra": "t u ff aa H",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "تفاحة",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "تُفَّاحَةٌ",
+   "azure": 100,
+   "recognized": "تفاحة.",
+   "iqra": "t u ff aa H a t u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "تفاحة",
+   "variant": "error ح→ه",
+   "voice": "female-1",
+   "text": "تُفَّاهَةٌ",
+   "azure": 100,
+   "recognized": "تفاحة.",
+   "iqra": "t u ff aa h a",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "تفاحة",
+   "variant": "error ح→ه",
+   "voice": "male-1",
+   "text": "تُفَّاهَةٌ",
+   "azure": 100,
+   "recognized": "تفاحة.",
+   "iqra": "t u ff aa h a t u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "تمساح",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "تِمْسَاحٌ",
+   "azure": 100,
+   "recognized": "تمساح؟",
+   "iqra": "t i m s aa H u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "تمساح",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "تِمْسَاح",
+   "azure": 100,
+   "recognized": "تمساح؟",
+   "iqra": "t i m s aa H",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "تمساح",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "تِمْسَاحٌ",
+   "azure": 100,
+   "recognized": "تمساح؟",
+   "iqra": "t i m s aa H",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "تمساح",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "تِمْسَاح",
+   "azure": 100,
+   "recognized": "تمساح؟",
+   "iqra": "t i m s aa H",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "تمساح",
+   "variant": "error ح→ه",
+   "voice": "male-1",
+   "text": "تِمْسَاهٌ",
+   "azure": 98,
+   "recognized": "تمساح؟",
+   "iqra": "t i n s aa h u n",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "تمساح",
+   "variant": "error ح→ه",
+   "voice": "female-1",
+   "text": "تِمْسَاهٌ",
+   "azure": 98,
+   "recognized": "تمساح؟",
+   "iqra": "t i m s aa h u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "حصان",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "حِصَانٌ",
+   "azure": 100,
+   "recognized": "حصان؟",
+   "iqra": "H a y S aa n u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "حصان",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "حِصَان",
+   "azure": 100,
+   "recognized": "حصان؟",
+   "iqra": "H I S AA n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "حصان",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "حِصَان",
+   "azure": 100,
+   "recognized": "حصان؟",
+   "iqra": "H I S AA n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "حصان",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "حِصَانٌ",
+   "azure": 100,
+   "recognized": "حصان؟",
+   "iqra": "H I S AA n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "حصان",
+   "variant": "error ح→ه",
+   "voice": "male-1",
+   "text": "هِصَانٌ",
+   "azure": 100,
+   "recognized": "حصان؟",
+   "iqra": "H i S AA n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "حصان",
+   "variant": "error ص→س",
+   "voice": "female-1",
+   "text": "حِسَانٌ",
+   "azure": 90,
+   "recognized": "حصان؟",
+   "iqra": "H i s aa n k",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "حصان",
+   "variant": "error ص→س",
+   "voice": "male-1",
+   "text": "حِسَانٌ",
+   "azure": 92,
+   "recognized": "حصان؟",
+   "iqra": "H a ss aa n aa",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "حصان",
+   "variant": "error ح→ه",
+   "voice": "female-1",
+   "text": "هِصَانٌ",
+   "azure": 98,
+   "recognized": "حصان؟",
+   "iqra": "H I S AA n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "حوت",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "حُوتٌ",
+   "azure": 100,
+   "recognized": "حوت.",
+   "iqra": "f uu t",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "حوت",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "حُوتٌ",
+   "azure": 100,
+   "recognized": "حوت.",
+   "iqra": "h a t",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "حوت",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "حُوت",
+   "azure": 100,
+   "recognized": "حوت.",
+   "iqra": "x UU t a",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "حوت",
+   "variant": "error ح→ه",
+   "voice": "female-1",
+   "text": "هُوتٌ",
+   "azure": 100,
+   "recognized": "حوت.",
+   "iqra": "h u t u m mm",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "حوت",
+   "variant": "error ح→ه",
+   "voice": "male-1",
+   "text": "هُوتٌ",
+   "azure": 100,
+   "recognized": "حوت.",
+   "iqra": "h u t n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "خبز",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "خُبْزٌ",
+   "azure": 100,
+   "recognized": "خبز.",
+   "iqra": "x A b z",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "خبز",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "خُبْزٌ",
+   "azure": 100,
+   "recognized": "خبز.",
+   "iqra": "x U D z",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "خبز",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "خُبْز",
+   "azure": 100,
+   "recognized": "خبز.",
+   "iqra": "x U * z",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "خبز",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "خُبْز",
+   "azure": 100,
+   "recognized": "خبز.",
+   "iqra": "x U b z",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "خبز",
+   "variant": "error خ→ح",
+   "voice": "female-1",
+   "text": "حُبْزٌ",
+   "azure": 100,
+   "recognized": "خبز.",
+   "iqra": "H u b z",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "خبز",
+   "variant": "error خ→ح",
+   "voice": "male-1",
+   "text": "حُبْزٌ",
+   "azure": 100,
+   "recognized": "خبز.",
+   "iqra": "H u D z",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "خروف",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "خَرُوفٌ",
+   "azure": 100,
+   "recognized": "خروف؟",
+   "iqra": "x A r uu f",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "خروف",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "خَرُوفٌ",
+   "azure": 100,
+   "recognized": "خروف؟",
+   "iqra": "x A r uu f u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "خروف",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "خَرُوف",
+   "azure": 100,
+   "recognized": "خروف؟",
+   "iqra": "x A r uu f",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "خروف",
+   "variant": "error خ→ح",
+   "voice": "female-1",
+   "text": "حَرُوفٌ",
+   "azure": 100,
+   "recognized": "خروف؟",
+   "iqra": "H a r a f",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "خروف",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "خَرُوف",
+   "azure": 100,
+   "recognized": "خروف؟",
+   "iqra": "x A r uu f",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "خروف",
+   "variant": "error خ→ح",
+   "voice": "male-1",
+   "text": "حَرُوفٌ",
+   "azure": 100,
+   "recognized": "خروف؟",
+   "iqra": "H aa r uu f",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "حوت",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "حُوت",
+   "azure": 100,
+   "recognized": "حوت.",
+   "iqra": "H uu t",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "خيار",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "خِيَارٌ",
+   "azure": 100,
+   "recognized": "خيار.",
+   "iqra": "x I y aa r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "خيار",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "خِيَار",
+   "azure": 100,
+   "recognized": "خيار.",
+   "iqra": "x i y aa r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "خيار",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "خِيَار",
+   "azure": 100,
+   "recognized": "خيار.",
+   "iqra": "x a y aa r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "خيار",
+   "variant": "error خ→ح",
+   "voice": "female-1",
+   "text": "حِيَارٌ",
+   "azure": 100,
+   "recognized": "خيار.",
+   "iqra": "H i yy aa r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "خيار",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "خِيَارٌ",
+   "azure": 100,
+   "recognized": "خيار.",
+   "iqra": "x a y aa r u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "خس",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "خَسٌّ",
+   "azure": 92,
+   "recognized": "خس.",
+   "iqra": "x AA S s I l q",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "خس",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "خَسٌّ",
+   "azure": 100,
+   "recognized": "خس.",
+   "iqra": "f a s u n n",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "خيار",
+   "variant": "error خ→ح",
+   "voice": "male-1",
+   "text": "حِيَارٌ",
+   "azure": 100,
+   "recognized": "خيار.",
+   "iqra": "H a yy aa r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "خس",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "خَسّ",
+   "azure": 99,
+   "recognized": "خس.",
+   "iqra": "H a s",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "خس",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "خَسّ",
+   "azure": 100,
+   "recognized": "خس.",
+   "iqra": "x A s",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "خس",
+   "variant": "error خ→ح",
+   "voice": "male-1",
+   "text": "حَسٌّ",
+   "azure": 87,
+   "recognized": "خس.",
+   "iqra": "H a s n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "خس",
+   "variant": "error خ→ح",
+   "voice": "female-1",
+   "text": "حَسٌّ",
+   "azure": 83,
+   "recognized": "خس.",
+   "iqra": "H a s a n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "صابون",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "صَابُونٌ",
+   "azure": 100,
+   "recognized": "صابون.",
+   "iqra": "S AA b uu n u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "صابون",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "صَابُون",
+   "azure": 100,
+   "recognized": "صابون.",
+   "iqra": "S A b mm",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "صابون",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "صَابُون",
+   "azure": 93,
+   "recognized": "صابون.",
+   "iqra": "S AA b",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "صابون",
+   "variant": "error ص→س",
+   "voice": "female-1",
+   "text": "سَابُونٌ",
+   "azure": 100,
+   "recognized": "صابون.",
+   "iqra": "s aa b uu n k",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "صابون",
+   "variant": "error ص→س",
+   "voice": "male-1",
+   "text": "سَابُونٌ",
+   "azure": 100,
+   "recognized": "صابون.",
+   "iqra": "s a b uu n u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "عصفور",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "عُصْفُورٌ",
+   "azure": 100,
+   "recognized": "عصفور.",
+   "iqra": "E U S f uu r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "صابون",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "صَابُونٌ",
+   "azure": 100,
+   "recognized": "صابون.",
+   "iqra": "S A b uu n k",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "عصفور",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "عُصْفُورٌ",
+   "azure": 100,
+   "recognized": "عصفور.",
+   "iqra": "E U S f uu r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "عصفور",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "عُصْفُور",
+   "azure": 100,
+   "recognized": "عصفور.",
+   "iqra": "E U S f uu r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "عصفور",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "عُصْفُور",
+   "azure": 100,
+   "recognized": "عصفور.",
+   "iqra": "< U S f uu",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "عصفور",
+   "variant": "error ع→أ",
+   "voice": "female-1",
+   "text": "أُصْفُورٌ",
+   "azure": 100,
+   "recognized": "عصفور.",
+   "iqra": "g U S f uu r k",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "عصفور",
+   "variant": "error ع→أ",
+   "voice": "male-1",
+   "text": "أُصْفُورٌ",
+   "azure": 100,
+   "recognized": "عصفور.",
+   "iqra": "E U S f uu r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "عصفور",
+   "variant": "error ص→س",
+   "voice": "female-1",
+   "text": "عُسْفُورٌ",
+   "azure": 100,
+   "recognized": "عصفور.",
+   "iqra": "E U S f uu r k",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "عصفور",
+   "variant": "error ص→س",
+   "voice": "male-1",
+   "text": "عُسْفُورٌ",
+   "azure": 100,
+   "recognized": "عصفور.",
+   "iqra": "E U S f uu r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "إصبع",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "إِصْبَعٌ",
+   "azure": 100,
+   "recognized": "إصبع.",
+   "iqra": "< S b i E",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_vowel"
+   }
+  },
+  {
+   "target": "إصبع",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "إِصْبَع",
+   "azure": 100,
+   "recognized": "إصبع.",
+   "iqra": "< i S b a E",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "إصبع",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "إِصْبَع",
+   "azure": 100,
+   "recognized": "إصبع.",
+   "iqra": "S b i E aa",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_vowel"
+   }
+  },
+  {
+   "target": "إصبع",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "إِصْبَعٌ",
+   "azure": 100,
+   "recognized": "إصبع.",
+   "iqra": "< S b i E n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_vowel"
+   }
+  },
+  {
+   "target": "إصبع",
+   "variant": "error ص→س",
+   "voice": "male-1",
+   "text": "إِسْبَعٌ",
+   "azure": 100,
+   "recognized": "إصبع.",
+   "iqra": "S b i E",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_vowel"
+   }
+  },
+  {
+   "target": "إصبع",
+   "variant": "error ع→أ",
+   "voice": "female-1",
+   "text": "إِصْبَأٌ",
+   "azure": 98,
+   "recognized": "إصبع.",
+   "iqra": "< I S b a < u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "إصبع",
+   "variant": "error ع→أ",
+   "voice": "male-1",
+   "text": "إِصْبَأٌ",
+   "azure": 98,
+   "recognized": "إصبع.",
+   "iqra": "S b a < u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "إصبع",
+   "variant": "error ص→س",
+   "voice": "female-1",
+   "text": "إِسْبَعٌ",
+   "azure": 100,
+   "recognized": "إصبع.",
+   "iqra": "< i s b i E n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "وصول",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "وُصُولٌ",
+   "azure": 100,
+   "recognized": "وصول.",
+   "iqra": "w U S UU l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "وصول",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "وُصُول",
+   "azure": 100,
+   "recognized": "وصول.",
+   "iqra": "w U S UU l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "وصول",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "وُصُول",
+   "azure": 100,
+   "recognized": "وصول.",
+   "iqra": "w U S UU l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "وصول",
+   "variant": "error ص→س",
+   "voice": "female-1",
+   "text": "وُسُولٌ",
+   "azure": 100,
+   "recognized": "وصول.",
+   "iqra": "w a s a w l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "وصول",
+   "variant": "error ص→س",
+   "voice": "male-1",
+   "text": "وُسُولٌ",
+   "azure": 100,
+   "recognized": "وصول.",
+   "iqra": "w u s UU l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضرس",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "ضِرْسٌ",
+   "azure": 100,
+   "recognized": "ضرس.",
+   "iqra": "d i r s",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضرس",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "ضِرْسٌ",
+   "azure": 100,
+   "recognized": "ضرس.",
+   "iqra": "D I r s",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "وصول",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "وُصُولٌ",
+   "azure": 100,
+   "recognized": "وصول.",
+   "iqra": "w a S UU l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ضرس",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "ضِرْس",
+   "azure": 98,
+   "recognized": "ضرس.",
+   "iqra": "d i r s",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضرس",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "ضِرْس",
+   "azure": 100,
+   "recognized": "ضرس.",
+   "iqra": "D I r s",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ضرس",
+   "variant": "error ض→د",
+   "voice": "male-1",
+   "text": "دِرْسٌ",
+   "azure": 100,
+   "recognized": "ضرس.",
+   "iqra": "d i r s",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "خضار",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "خُضَارٌ",
+   "azure": 100,
+   "recognized": "خضار.",
+   "iqra": "x U D a r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "خضار",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "خُضَارٌ",
+   "azure": 100,
+   "recognized": "خضار.",
+   "iqra": "x U D AA r n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "خضار",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "خُضَار",
+   "azure": 100,
+   "recognized": "خضار.",
+   "iqra": "x U D aa r u h",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "خضار",
+   "variant": "error خ→ح",
+   "voice": "female-1",
+   "text": "حُضَارٌ",
+   "azure": 100,
+   "recognized": "خضار.",
+   "iqra": "f u d aa r",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضرس",
+   "variant": "error ض→د",
+   "voice": "female-1",
+   "text": "دِرْسٌ",
+   "azure": 100,
+   "recognized": "ضرس.",
+   "iqra": "d i r s",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "خضار",
+   "variant": "error خ→ح",
+   "voice": "male-1",
+   "text": "حُضَارٌ",
+   "azure": 100,
+   "recognized": "خضار.",
+   "iqra": "H U D AA r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "خضار",
+   "variant": "error ض→د",
+   "voice": "female-1",
+   "text": "خُدَارٌ",
+   "azure": 98,
+   "recognized": "خضار.",
+   "iqra": "x U d aa r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "خضار",
+   "variant": "error ض→د",
+   "voice": "male-1",
+   "text": "خُدَارٌ",
+   "azure": 100,
+   "recognized": "خضار.",
+   "iqra": "x U d aa r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضابط",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "ضَابِطٌ",
+   "azure": 100,
+   "recognized": "ضابط.",
+   "iqra": "D AA d i T U n",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضابط",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "ضَابِط",
+   "azure": 100,
+   "recognized": "ضابط.",
+   "iqra": "D A b a T",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ضابط",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "ضَابِطٌ",
+   "azure": 100,
+   "recognized": "ضابط.",
+   "iqra": "D AA b i T m i",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ضابط",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "ضَابِط",
+   "azure": 100,
+   "recognized": "ضابط.",
+   "iqra": "D AA b i t",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "خضار",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "خُضَار",
+   "azure": 100,
+   "recognized": "خضار.",
+   "iqra": "x U D AA r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ضابط",
+   "variant": "error ض→د",
+   "voice": "female-1",
+   "text": "دَابِطٌ",
+   "azure": 93,
+   "recognized": "ضابط.",
+   "iqra": "d aa b i t j",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضابط",
+   "variant": "error ض→د",
+   "voice": "male-1",
+   "text": "دَابِطٌ",
+   "azure": 100,
+   "recognized": "ضابط.",
+   "iqra": "d aa b i t uu n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضابط",
+   "variant": "error ط→ت",
+   "voice": "female-1",
+   "text": "ضَابِتٌ",
+   "azure": 100,
+   "recognized": "ضابط.",
+   "iqra": "D AA b i t",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضيف",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "ضَيْفٌ",
+   "azure": 100,
+   "recognized": "ضيف.",
+   "iqra": "D A y f",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ضيف",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "ضَيْفٌ",
+   "azure": 100,
+   "recognized": "ضيف.",
+   "iqra": "D A y f u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "ضيف",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "ضَيْف",
+   "azure": 100,
+   "recognized": "ضيف.",
+   "iqra": "D A y f",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ضيف",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "ضَيْف",
+   "azure": 100,
+   "recognized": "ضيف.",
+   "iqra": "D A y f",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ضيف",
+   "variant": "error ض→د",
+   "voice": "female-1",
+   "text": "دَيْفٌ",
+   "azure": 100,
+   "recognized": "ضيف.",
+   "iqra": "d a y f",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ضيف",
+   "variant": "error ض→د",
+   "voice": "male-1",
+   "text": "دَيْفٌ",
+   "azure": 100,
+   "recognized": "ضيف.",
+   "iqra": "d ii y f",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "بطة",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "بَطَّةٌ",
+   "azure": 100,
+   "recognized": "بطة.",
+   "iqra": "b I TT A t",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "بطة",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "بَطَّة",
+   "azure": 100,
+   "recognized": "بطة.",
+   "iqra": "D A TT A",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "بطة",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "بَطَّة",
+   "azure": 100,
+   "recognized": "بطة.",
+   "iqra": "b A T",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ضابط",
+   "variant": "error ط→ت",
+   "voice": "male-1",
+   "text": "ضَابِتٌ",
+   "azure": 100,
+   "recognized": "ضابط.",
+   "iqra": "b AA b I t u n",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "بطة",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "بَطَّةٌ",
+   "azure": 100,
+   "recognized": "بطة.",
+   "iqra": "b I TT A T",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "بطة",
+   "variant": "error ط→ت",
+   "voice": "female-1",
+   "text": "بَتَّةٌ",
+   "azure": 100,
+   "recognized": "بطة.",
+   "iqra": "b a tt a",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "بطة",
+   "variant": "error ط→ت",
+   "voice": "male-1",
+   "text": "بَتَّةٌ",
+   "azure": 100,
+   "recognized": "بطة.",
+   "iqra": "b a tt a",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "طائرة",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "طَائِرَةٌ",
+   "azure": 100,
+   "recognized": "طائرة.",
+   "iqra": "T AA < i r a",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "طائرة",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "طَائِرَة",
+   "azure": 100,
+   "recognized": "طائرة.",
+   "iqra": "S AA < i r",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "طائرة",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "طَائِرَة",
+   "azure": 95,
+   "recognized": "طائرة.",
+   "iqra": "T AA < i r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "طائرة",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "طَائِرَةٌ",
+   "azure": 100,
+   "recognized": "طائرة.",
+   "iqra": "T AA < i r a t u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "طائرة",
+   "variant": "error ط→ت",
+   "voice": "female-1",
+   "text": "تَائِرَةٌ",
+   "azure": 100,
+   "recognized": "طائرة.",
+   "iqra": "k aa < i r a k",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "طائرة",
+   "variant": "error ط→ت",
+   "voice": "male-1",
+   "text": "تَائِرَةٌ",
+   "azure": 100,
+   "recognized": "طائرة.",
+   "iqra": "j aa < i r a t u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "طبل",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "طَبْلٌ",
+   "azure": 100,
+   "recognized": "طبل.",
+   "iqra": "T A b l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "طبل",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "طَبْلٌ",
+   "azure": 99,
+   "recognized": "طبل.",
+   "iqra": "T A b l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "طبل",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "طَبْل",
+   "azure": 100,
+   "recognized": "طبل.",
+   "iqra": "T A b ii",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "طبل",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "طَبْل",
+   "azure": 92,
+   "recognized": "طبل.",
+   "iqra": "T A l",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "طبل",
+   "variant": "error ط→ت",
+   "voice": "female-1",
+   "text": "تَبْلٌ",
+   "azure": 96,
+   "recognized": "طبل.",
+   "iqra": "t aa b l uu m m u",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "طبل",
+   "variant": "error ط→ت",
+   "voice": "male-1",
+   "text": "تَبْلٌ",
+   "azure": 91,
+   "recognized": "طبل.",
+   "iqra": "t a b l u",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "طاووس",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "طَاوُوسٌ",
+   "azure": 96,
+   "recognized": "طاووس.",
+   "iqra": "< A w uu S",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "طاووس",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "طَاوُوسٌ",
+   "azure": 100,
+   "recognized": "طاووس.",
+   "iqra": "T A w uu s u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "طاووس",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "طَاوُوس",
+   "azure": 100,
+   "recognized": "طاووس.",
+   "iqra": "T uu w uu s",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "طاووس",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "طَاوُوس",
+   "azure": 100,
+   "recognized": "طاووس.",
+   "iqra": "T UU w s",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "طاووس",
+   "variant": "error ط→ت",
+   "voice": "female-1",
+   "text": "تَاوُوسٌ",
+   "azure": 100,
+   "recognized": "طاووس.",
+   "iqra": "t a w s",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ظرف",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "ظَرْفٌ",
+   "azure": 100,
+   "recognized": "ظرف.",
+   "iqra": "Z A r f",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ظرف",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "ظَرْف",
+   "azure": 100,
+   "recognized": "ظرف.",
+   "iqra": "Z A r f",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ظرف",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "ظَرْفٌ",
+   "azure": 100,
+   "recognized": "ظرف.",
+   "iqra": "z A r f u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ظرف",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "ظَرْف",
+   "azure": 100,
+   "recognized": "ظرف.",
+   "iqra": "g A r f",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ظرف",
+   "variant": "error ظ→ز",
+   "voice": "female-1",
+   "text": "زَرْفٌ",
+   "azure": 100,
+   "recognized": "ظرف.",
+   "iqra": "z a r f",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "طاووس",
+   "variant": "error ط→ت",
+   "voice": "male-1",
+   "text": "تَاوُوسٌ",
+   "azure": 100,
+   "recognized": "طاووس.",
+   "iqra": "t a r uu s u l",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ظرف",
+   "variant": "error ظ→ز",
+   "voice": "male-1",
+   "text": "زَرْفٌ",
+   "azure": 100,
+   "recognized": "ظرف.",
+   "iqra": "z a r f u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ظفر",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "ظُفْرٌ",
+   "azure": 100,
+   "recognized": "ظفر.",
+   "iqra": "Z A f r k",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ظفر",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "ظُفْرٌ",
+   "azure": 100,
+   "recognized": "ظفر.",
+   "iqra": "z u f r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ظفر",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "ظُفْر",
+   "azure": 100,
+   "recognized": "ظفر.",
+   "iqra": "Z A f r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ظفر",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "ظُفْر",
+   "azure": 96,
+   "recognized": "ظفر.",
+   "iqra": "S U f r",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ظفر",
+   "variant": "error ظ→ز",
+   "voice": "female-1",
+   "text": "زُفْرٌ",
+   "azure": 100,
+   "recognized": "ظفر.",
+   "iqra": "z u f r k",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ظفر",
+   "variant": "error ظ→ز",
+   "voice": "male-1",
+   "text": "زُفْرٌ",
+   "azure": 95,
+   "recognized": "ظفر.",
+   "iqra": "S I f r",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ظبي",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "ظَبْيٌ",
+   "azure": 100,
+   "recognized": "ظبي.",
+   "iqra": "Z A b y uu m",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ظبي",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "ظَبْيٌ",
+   "azure": 100,
+   "recognized": "ظبي.",
+   "iqra": "Z A b y",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ظبي",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "ظَبْي",
+   "azure": 100,
+   "recognized": "ظبي.",
+   "iqra": "D A b ii",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ظبي",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "ظَبْي",
+   "azure": 84,
+   "recognized": "ظبي.",
+   "iqra": "* a b ii",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ظبي",
+   "variant": "error ظ→ز",
+   "voice": "female-1",
+   "text": "زَبْيٌ",
+   "azure": 92,
+   "recognized": "ظبي.",
+   "iqra": "z aa b y uu n n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ظبي",
+   "variant": "error ظ→ز",
+   "voice": "male-1",
+   "text": "زَبْيٌ",
+   "azure": 98,
+   "recognized": "ظبي.",
+   "iqra": "z a b y n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "مظلة",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "مِظَلَّةٌ",
+   "azure": 100,
+   "recognized": "مظلة؟",
+   "iqra": "m I Z A ll a t",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "مظلة",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "مِظَلَّةٌ",
+   "azure": 100,
+   "recognized": "مظلة؟",
+   "iqra": "m I Z A ll a t u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "مظلة",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "مِظَلَّة",
+   "azure": 100,
+   "recognized": "مظلة؟",
+   "iqra": "m I Z A l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "مظلة",
+   "variant": "error ظ→ز",
+   "voice": "female-1",
+   "text": "مِزَلَّةٌ",
+   "azure": 100,
+   "recognized": "مظلة؟",
+   "iqra": "m i z a ll a k",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "مظلة",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "مِظَلَّة",
+   "azure": 79,
+   "recognized": "مظلة؟",
+   "iqra": "m A Z A l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "مظلة",
+   "variant": "error ظ→ز",
+   "voice": "male-1",
+   "text": "مِزَلَّةٌ",
+   "azure": 100,
+   "recognized": "مظلة؟",
+   "iqra": "m i z a ll a t u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ثوم",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "ثُومٌ",
+   "azure": 100,
+   "recognized": "ثوم.",
+   "iqra": "s a m",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ثوم",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "ثُومٌ",
+   "azure": 100,
+   "recognized": "ثوم.",
+   "iqra": "^ uu m",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ثوم",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "ثُوم",
+   "azure": 99,
+   "recognized": "ثوم.",
+   "iqra": "^ u mm",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ثوم",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "ثُوم",
+   "azure": 98,
+   "recognized": "ثوم.",
+   "iqra": "l a w m",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ثوم",
+   "variant": "error ث→س",
+   "voice": "female-1",
+   "text": "سُومٌ",
+   "azure": 100,
+   "recognized": "ثوم.",
+   "iqra": "s a w m",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ثوم",
+   "variant": "error ث→س",
+   "voice": "male-1",
+   "text": "سُومٌ",
+   "azure": 100,
+   "recognized": "ثوم.",
+   "iqra": "s uu m",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ثلج",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "ثَلْجٌ",
+   "azure": 100,
+   "recognized": "ثلج؟",
+   "iqra": "s a l j a n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "ثلج",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "ثَلْجٌ",
+   "azure": 100,
+   "recognized": "ثلج؟",
+   "iqra": "f a l j u n d",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ثلج",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "ثَلْج",
+   "azure": 100,
+   "recognized": "ثلج؟",
+   "iqra": "f a l j a <",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ثلج",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "ثَلْج",
+   "azure": 100,
+   "recognized": "ثلج؟",
+   "iqra": "f a l j i l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ثلج",
+   "variant": "error ث→س",
+   "voice": "female-1",
+   "text": "سَلْجٌ",
+   "azure": 100,
+   "recognized": "ثلج؟",
+   "iqra": "s a l j a n d",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ثلج",
+   "variant": "error ث→س",
+   "voice": "male-1",
+   "text": "سَلْجٌ",
+   "azure": 100,
+   "recognized": "ثلج؟",
+   "iqra": "s a l j u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "تمثال",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "تِمْثَالٌ",
+   "azure": 100,
+   "recognized": "تمثال.",
+   "iqra": "t i m ^ aa l u",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "تمثال",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "تِمْثَالٌ",
+   "azure": 100,
+   "recognized": "تمثال.",
+   "iqra": "t i n ^ aa l u n",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "تمثال",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "تِمْثَال",
+   "azure": 100,
+   "recognized": "تمثال.",
+   "iqra": "t i m f aa l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "تمثال",
+   "variant": "error ث→س",
+   "voice": "female-1",
+   "text": "تِمْسَالٌ",
+   "azure": 100,
+   "recognized": "تمثال.",
+   "iqra": "t i m s aa l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "تمثال",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "تِمْثَال",
+   "azure": 100,
+   "recognized": "تمثال.",
+   "iqra": "t i m ^ i l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "تمثال",
+   "variant": "error ث→س",
+   "voice": "male-1",
+   "text": "تِمْسَالٌ",
+   "azure": 100,
+   "recognized": "تمثال.",
+   "iqra": "t i n s aa l u n",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ثوب",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "ثَوْبٌ",
+   "azure": 100,
+   "recognized": "ثوب.",
+   "iqra": "s a w b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ثوب",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "ثَوْبٌ",
+   "azure": 100,
+   "recognized": "ثوب.",
+   "iqra": "f a w b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ثوب",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "ثَوْب",
+   "azure": 100,
+   "recognized": "ثوب.",
+   "iqra": "s a w b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ثوب",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "ثَوْب",
+   "azure": 100,
+   "recognized": "ثوب.",
+   "iqra": "f A w d",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ثوب",
+   "variant": "error ث→س",
+   "voice": "female-1",
+   "text": "سَوْبٌ",
+   "azure": 100,
+   "recognized": "ثوب.",
+   "iqra": "s a w b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ثوب",
+   "variant": "error ث→س",
+   "voice": "male-1",
+   "text": "سَوْبٌ",
+   "azure": 100,
+   "recognized": "ثوب.",
+   "iqra": "s a w u b u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "ذئب",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "ذِئْبٌ",
+   "azure": 100,
+   "recognized": "ذئب.",
+   "iqra": "* i < b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ذئب",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "ذِئْبٌ",
+   "azure": 99,
+   "recognized": "ذئب.",
+   "iqra": "* aa < b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ذئب",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "ذِئْب",
+   "azure": 86,
+   "recognized": "ذئب.",
+   "iqra": "* i l d",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ذئب",
+   "variant": "error ذ→ز",
+   "voice": "female-1",
+   "text": "زِئْبٌ",
+   "azure": 100,
+   "recognized": "ذئب.",
+   "iqra": "z aa b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ذئب",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "ذِئْب",
+   "azure": 98,
+   "recognized": "ذئب.",
+   "iqra": "* i b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ذئب",
+   "variant": "error ذ→ز",
+   "voice": "male-1",
+   "text": "زِئْبٌ",
+   "azure": 100,
+   "recognized": "ذئب.",
+   "iqra": "z i < b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ذرة",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "ذُرَةٌ",
+   "azure": 100,
+   "recognized": "ذرة.",
+   "iqra": "* u r a t n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "ذرة",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "ذُرَة",
+   "azure": 100,
+   "recognized": "ذرة.",
+   "iqra": "* a r aa",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ذرة",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "ذُرَةٌ",
+   "azure": 100,
+   "recognized": "ذرة.",
+   "iqra": "* u r a n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "ذرة",
+   "variant": "error ذ→ز",
+   "voice": "female-1",
+   "text": "زُرَةٌ",
+   "azure": 100,
+   "recognized": "ذرة.",
+   "iqra": "z u",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "ذبابة",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "ذُبَابَةٌ",
+   "azure": 100,
+   "recognized": "ذبابة.",
+   "iqra": "* u b aa b a",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ذبابة",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "ذُبَابَةٌ",
+   "azure": 100,
+   "recognized": "ذبابة.",
+   "iqra": "* u b aa b a t u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "ذبابة",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "ذُبَابَة",
+   "azure": 100,
+   "recognized": "ذبابة.",
+   "iqra": "* u b aa b a",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ذبابة",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "ذُبَابَة",
+   "azure": 94,
+   "recognized": "ذبابة.",
+   "iqra": "* u b aa d",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ذبابة",
+   "variant": "error ذ→ز",
+   "voice": "female-1",
+   "text": "زُبَابَةٌ",
+   "azure": 100,
+   "recognized": "ذبابة.",
+   "iqra": "z u b aa b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ذرة",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "ذُرَة",
+   "azure": 96,
+   "recognized": "ذرة.",
+   "iqra": "z u r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "ذبابة",
+   "variant": "error ذ→ز",
+   "voice": "male-1",
+   "text": "زُبَابَةٌ",
+   "azure": 100,
+   "recognized": "ذبابة.",
+   "iqra": "z u bb aa b a t u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "أذن",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "أُذُنٌ",
+   "azure": 100,
+   "recognized": "أذن؟",
+   "iqra": "< u * n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "أذن",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "أُذُنٌ",
+   "azure": 100,
+   "recognized": "أذن؟",
+   "iqra": "g U * u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_vowel"
+   }
+  },
+  {
+   "target": "ذرة",
+   "variant": "error ذ→ز",
+   "voice": "male-1",
+   "text": "زُرَةٌ",
+   "azure": 100,
+   "recognized": "ذرة.",
+   "iqra": "z u rr a n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "أذن",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "أُذُن",
+   "azure": 100,
+   "recognized": "أذن؟",
+   "iqra": "< u * u n aa",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "أذن",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "أُذُن",
+   "azure": 100,
+   "recognized": "أذن؟",
+   "iqra": "< u ^",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "أذن",
+   "variant": "error ذ→ز",
+   "voice": "female-1",
+   "text": "أُزُنٌ",
+   "azure": 97,
+   "recognized": "أذن؟",
+   "iqra": "< u z l",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "أذن",
+   "variant": "error ذ→ز",
+   "voice": "male-1",
+   "text": "أُزُنٌ",
+   "azure": 100,
+   "recognized": "أذن؟",
+   "iqra": "g U z u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "أسد",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "أَسَدٌ",
+   "azure": 100,
+   "recognized": "أسد.",
+   "iqra": "< a s a d a",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "أسد",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "أَسَدٌ",
+   "azure": 100,
+   "recognized": "أسد.",
+   "iqra": "< a s a d u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "أرنب",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "أَرْنَبٌ",
+   "azure": 100,
+   "recognized": "أرنب؟",
+   "iqra": "< a r n aa b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "أسد",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "أَسَد",
+   "azure": 100,
+   "recognized": "أسد.",
+   "iqra": "< a s d",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "أسد",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "أَسَد",
+   "azure": 100,
+   "recognized": "أسد.",
+   "iqra": "< a s a d",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "أرنب",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "أَرْنَبٌ",
+   "azure": 100,
+   "recognized": "أرنب؟",
+   "iqra": "r nn a b u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "أرنب",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "أَرْنَب",
+   "azure": 100,
+   "recognized": "أرنب؟",
+   "iqra": "< a r n a b h",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "أرنب",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "أَرْنَب",
+   "azure": 100,
+   "recognized": "أرنب؟",
+   "iqra": "< a r n a d",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "أناناس",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "أَنَانَاسٌ",
+   "azure": 100,
+   "recognized": "أناناس.",
+   "iqra": "< a n aa n aa s",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "أناناس",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "أَنَانَاسٌ",
+   "azure": 100,
+   "recognized": "أناناس.",
+   "iqra": "< a n aa n aa s",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "أناناس",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "أَنَانَاس",
+   "azure": 100,
+   "recognized": "أناناس.",
+   "iqra": "< a n aa n aa s",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "أناناس",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "أَنَانَاس",
+   "azure": 100,
+   "recognized": "أناناس.",
+   "iqra": "< a n aa n a s",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "بيت",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "بَيْتٌ",
+   "azure": 100,
+   "recognized": "بيت.",
+   "iqra": "b a y t",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "بيت",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "بَيْت",
+   "azure": 100,
+   "recognized": "بيت.",
+   "iqra": "b a y t",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "بيت",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "بَيْت",
+   "azure": 100,
+   "recognized": "بيت.",
+   "iqra": "b a y t",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "باب",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "بَابٌ",
+   "azure": 97,
+   "recognized": "باب.",
+   "iqra": "b aa b n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "بيت",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "بَيْتٌ",
+   "azure": 100,
+   "recognized": "بيت.",
+   "iqra": "b a y t u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "باب",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "بَابٌ",
+   "azure": 100,
+   "recognized": "باب.",
+   "iqra": "b aa d i n k",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "باب",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "بَاب",
+   "azure": 100,
+   "recognized": "باب.",
+   "iqra": "b a d",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "تاج",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "تَاجٌ",
+   "azure": 100,
+   "recognized": "تاج.",
+   "iqra": "t a j m",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "باب",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "بَاب",
+   "azure": 100,
+   "recognized": "باب.",
+   "iqra": "b i b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "تاج",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "تَاجٌ",
+   "azure": 100,
+   "recognized": "تاج.",
+   "iqra": "t aa j u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "تاج",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "تَاج",
+   "azure": 100,
+   "recognized": "تاج.",
+   "iqra": "b a j i h",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "تاج",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "تَاج",
+   "azure": 100,
+   "recognized": "تاج.",
+   "iqra": "t aa j",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "جمل",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "جَمَلٌ",
+   "azure": 100,
+   "recognized": "جمل.",
+   "iqra": "j a m a l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "جمل",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "جَمَلٌ",
+   "azure": 100,
+   "recognized": "جمل.",
+   "iqra": "j a m a l u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "جمل",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "جَمَل",
+   "azure": 100,
+   "recognized": "جمل.",
+   "iqra": "j a m a l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "جمل",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "جَمَل",
+   "azure": 100,
+   "recognized": "جمل.",
+   "iqra": "j a m a l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "جزرة",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "جَزَرَةٌ",
+   "azure": 100,
+   "recognized": "جزرة.",
+   "iqra": "j a z a r t",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "جزرة",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "جَزَرَةٌ",
+   "azure": 100,
+   "recognized": "جزرة.",
+   "iqra": "j a z a r a t u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "جزرة",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "جَزَرَة",
+   "azure": 94,
+   "recognized": "جزرة.",
+   "iqra": "j a z a r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "جزرة",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "جَزَرَة",
+   "azure": 94,
+   "recognized": "جزرة.",
+   "iqra": "j a z a r",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "جبل",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "جَبَلٌ",
+   "azure": 100,
+   "recognized": "جبل.",
+   "iqra": "j a b a l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "جبل",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "جَبَلٌ",
+   "azure": 100,
+   "recognized": "جبل.",
+   "iqra": "j a b a l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "جبل",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "جَبَل",
+   "azure": 100,
+   "recognized": "جبل.",
+   "iqra": "j a b a l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "جبل",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "جَبَل",
+   "azure": 100,
+   "recognized": "جبل.",
+   "iqra": "j a b a l",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "حليب",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "حَلِيبٌ",
+   "azure": 100,
+   "recognized": "حليب؟",
+   "iqra": "H a l ii b u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "حليب",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "حَلِيب",
+   "azure": 100,
+   "recognized": "حليب؟",
+   "iqra": "H a l ii b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "حليب",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "حَلِيب",
+   "azure": 100,
+   "recognized": "حليب؟",
+   "iqra": "H a l ii d",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "حليب",
+   "variant": "error ح→ه",
+   "voice": "male-1",
+   "text": "هَلِيبٌ",
+   "azure": 98,
+   "recognized": "حليب؟",
+   "iqra": "h a l ii b u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "دب",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "دُبٌّ",
+   "azure": 96,
+   "recognized": "دب.",
+   "iqra": "l i b n",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "حليب",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "حَلِيبٌ",
+   "azure": 100,
+   "recognized": "حليب؟",
+   "iqra": "H a l ii b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "دب",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "دُبّ",
+   "azure": 100,
+   "recognized": "دب.",
+   "iqra": "j i b",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "دب",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "دُبّ",
+   "azure": 100,
+   "recognized": "دب.",
+   "iqra": "j u d",
+   "beginner": {
+    "passed": false,
+    "rule": "needs_improvement"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "حليب",
+   "variant": "error ح→ه",
+   "voice": "female-1",
+   "text": "هَلِيبٌ",
+   "azure": 100,
+   "recognized": "حليب؟",
+   "iqra": "h a l ii b",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound"
+   }
+  },
+  {
+   "target": "دجاجة",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "دَجَاجَةٌ",
+   "azure": 100,
+   "recognized": "دجاجة؟",
+   "iqra": "d a j aa j a",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "دجاجة",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "دَجَاجَةٌ",
+   "azure": 100,
+   "recognized": "دجاجة؟",
+   "iqra": "d a j aa j a t u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "دجاجة",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "دَجَاجَة",
+   "azure": 100,
+   "recognized": "دجاجة؟",
+   "iqra": "d a j j i h",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "دب",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "دُبٌّ",
+   "azure": 94,
+   "recognized": "دب.",
+   "iqra": "d uu b u n k",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "دجاجة",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "دَجَاجَة",
+   "azure": 98,
+   "recognized": "دجاجة؟",
+   "iqra": "d a j aa j",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "دراجة",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "دَرَّاجَةٌ",
+   "azure": 100,
+   "recognized": "دراجة.",
+   "iqra": "d i r aa j a",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "دراجة",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "دَرَّاجَةٌ",
+   "azure": 100,
+   "recognized": "دراجة.",
+   "iqra": "d i r aa j a n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "دراجة",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "دَرَّاجَة",
+   "azure": 100,
+   "recognized": "دراجة.",
+   "iqra": "d a r aa j i h",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "رمانة",
+   "variant": "correct",
+   "voice": "female-1",
+   "text": "رُمَّانَةٌ",
+   "azure": 100,
+   "recognized": "رمانة.",
+   "iqra": "r u m aa n a",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "دراجة",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "دَرَّاجَة",
+   "azure": 100,
+   "recognized": "دراجة.",
+   "iqra": "d a r aa j",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_without_tanwin"
+   }
+  },
+  {
+   "target": "رمانة",
+   "variant": "correct",
+   "voice": "male-1",
+   "text": "رُمَّانَةٌ",
+   "azure": 100,
+   "recognized": "رمانة.",
+   "iqra": "r u mm aa n a t u n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": true,
+    "rule": "excellent"
+   }
+  },
+  {
+   "target": "رمانة",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "text": "رُمَّانَة",
+   "azure": 91,
+   "recognized": "رمانة.",
+   "iqra": "r u m aa n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound_n"
+   }
+  },
+  {
+   "target": "رمانة",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "text": "رُمَّانَة",
+   "azure": 90,
+   "recognized": "رمانة.",
+   "iqra": "r u m aa n",
+   "beginner": {
+    "passed": true,
+    "rule": "excellent"
+   },
+   "advanced": {
+    "passed": false,
+    "rule": "said_wrong_sound_n"
+   }
+  }
+ ],
+ "vocalised": [
+  {
+   "source": "recorded",
+   "target": "أسد",
+   "variant": "correct",
+   "voice": "recorded",
+   "accuracy": 100,
+   "recognized": "أَسَدٌ",
+   "end": ":100 :100 :100"
+  },
+  {
+   "source": "recorded",
+   "target": "أرنب",
+   "variant": "correct",
+   "voice": "recorded",
+   "accuracy": 100,
+   "recognized": "أَرْنَبٌ",
+   "end": ":100 :100 :100"
+  },
+  {
+   "source": "probe",
+   "target": "قديم",
+   "variant": "correct",
+   "voice": "male-1",
+   "accuracy": 100,
+   "recognized": "قَدِيمٌ",
+   "end": ":100 :100 :100"
+  },
+  {
+   "source": "probe",
+   "target": "قديم",
+   "variant": "correct",
+   "voice": "female-1",
+   "accuracy": 100,
+   "recognized": "قَدِيمٌ",
+   "end": ":100 :100 :100"
+  },
+  {
+   "source": "probe",
+   "target": "قديم",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "accuracy": 100,
+   "recognized": "قَدِيمٌ",
+   "end": ":100 :100 :100"
+  },
+  {
+   "source": "probe",
+   "target": "قديم",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "accuracy": 100,
+   "recognized": "قَدِيمٌ",
+   "end": ":100 :100 :100"
+  },
+  {
+   "source": "probe",
+   "target": "جديد",
+   "variant": "correct",
+   "voice": "female-1",
+   "accuracy": 100,
+   "recognized": "جَدِيدٌ",
+   "end": ":100 :100 :100"
+  },
+  {
+   "source": "probe",
+   "target": "جديد",
+   "variant": "correct",
+   "voice": "male-1",
+   "accuracy": 100,
+   "recognized": "جَدِيدٌ",
+   "end": ":100 :100 :100"
+  },
+  {
+   "source": "probe",
+   "target": "جديد",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "accuracy": 100,
+   "recognized": "جَدِيدٌ",
+   "end": ":100 :100 :100"
+  },
+  {
+   "source": "probe",
+   "target": "جديد",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "accuracy": 100,
+   "recognized": "جَدِيدٌ",
+   "end": ":100 :100 :100"
+  },
+  {
+   "source": "probe",
+   "target": "مظلم",
+   "variant": "correct",
+   "voice": "male-1",
+   "accuracy": 100,
+   "recognized": "مُظْلِمٌ",
+   "end": ":100 :100 :100"
+  },
+  {
+   "source": "probe",
+   "target": "مظلم",
+   "variant": "tanwin left out",
+   "voice": "male-1",
+   "accuracy": 100,
+   "recognized": "مُظْلِمٌ",
+   "end": ":100 :100 :100"
+  },
+  {
+   "source": "probe",
+   "target": "مظلم",
+   "variant": "correct",
+   "voice": "female-1",
+   "accuracy": 100,
+   "recognized": "مُظْلِمٌ",
+   "end": ":100 :100 :100"
+  },
+  {
+   "source": "probe",
+   "target": "صقر",
+   "variant": "correct",
+   "voice": "female-1",
+   "accuracy": 100,
+   "recognized": "صَقْرٌ",
+   "end": ":100 :100 :100"
+  },
+  {
+   "source": "probe",
+   "target": "صقر",
+   "variant": "correct",
+   "voice": "male-1",
+   "accuracy": 100,
+   "recognized": "صَقْرٌ",
+   "end": ":100 :100 :100"
+  },
+  {
+   "source": "probe",
+   "target": "مظلم",
+   "variant": "tanwin left out",
+   "voice": "female-1",
+   "accuracy": 100,
+   "recognized": "مُظْلِمٌ",
+   "end": ":100 :100 :100"
+  }
+ ]
+}

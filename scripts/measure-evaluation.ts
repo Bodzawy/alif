@@ -31,7 +31,7 @@ import path from "node:path";
 import { allExercises } from "@/data/curriculum";
 import { MIN_ACCURACY, MIN_FIRST_SOUND_SCORE, buildAssessment, isSentence, sentenceSoundsHeard, speakingAzurePassed } from "@/lib/pronunciation/assessment";
 import { evaluateLetterConditions } from "@/lib/pronunciation/condition-engine";
-import { BEGINNER_RULES, CONDITION_RULES, VOCABULARY_RULES, type RuleSet } from "@/lib/pronunciation/rules";
+import { BEGINNER_RULES, CONDITION_RULES, LETTER_RULES, SOUND_RULES, VOCABULARY_RULES, type RuleSet } from "@/lib/pronunciation/rules";
 import { assessWithAzure } from "@/lib/pronunciation/services/azure";
 import { isAllowedTarget } from "@/lib/pronunciation/targets";
 import type { AzureAssessment } from "@/lib/pronunciation/types";
@@ -427,7 +427,7 @@ function changed(base: Tables, target: string, change: (rules: RuleSet) => RuleS
   return base[target] ? { [target]: change(base[target]!) } : {};
 }
 const noTanwinCheck = (rules: RuleSet): RuleSet =>
-  Object.fromEntries(Object.entries(rules).filter(([name]) => name !== "said_without_tanwin").map(([name, r]) => [name, { ...r, conditions: r.conditions.filter((c) => !/end with/.test(c)) }]));
+  Object.fromEntries(Object.entries(rules).filter(([name]) => name !== "said_without_tanwin").map(([name, r]) => [name, { ...r, conditions: r.conditions.filter((c) => !/ends? with/.test(c)) }]));
 /** A word spoken with tanwin: its last letter (heard together with the tanwin) is not required. */
 const finalLetterFree = (target: string, model: string) => (rules: RuleSet): RuleSet => {
   if (!hasTanwinEnd(model)) return rules;
@@ -459,6 +459,8 @@ function beginnerWith(rules: Tables, row: Row, a: Usable): Verdict {
 }
 
 type Policy = { name: string; judge: (row: Row, a: Usable) => Verdict };
+/** A word of a vocabulary list (not a letter name or a sound such as حَ, whose vowel is the point). */
+export const isVocabularyWord = (target: string) => !isSentence(target) && !!VOCABULARY_RULES[target] && !SOUND_RULES[target] && !LETTER_RULES[target];
 const AZURE_LETTER_MIN = Number(arg("letter-min") ?? 80);
 
 const POLICIES: Policy[] = [
@@ -468,7 +470,7 @@ const POLICIES: Policy[] = [
   {
     name: "A3 Advanced: nearer to the word than to a learner error",
     judge: (r, a) => {
-      if (isSentence(r.target)) return advancedWith(changed(CONDITION_RULES, r.target, noTanwinCheck), r, a);
+      if (!isVocabularyWord(r.target)) return isSentence(r.target) ? advancedWith(changed(CONDITION_RULES, r.target, noTanwinCheck), r, a) : judge(r, "pronunciation");
       const v = nearestVerdict(r.iqra, modelOf(r));
       const azureOk = a.accuracy >= 70 && (a.firstSoundScore === null || a.firstSoundScore >= MIN_FIRST_SOUND_SCORE);
       return { passed: azureOk && v === "correct", rule: azureOk ? v : "azure" };
@@ -477,12 +479,21 @@ const POLICIES: Policy[] = [
   {
     name: `A4 A3, a tie: Azure's score of the hard letters ≥ ${AZURE_LETTER_MIN} decides`,
     judge: (r, a) => {
-      if (isSentence(r.target)) return advancedWith(changed(CONDITION_RULES, r.target, noTanwinCheck), r, a);
+      if (!isVocabularyWord(r.target)) return isSentence(r.target) ? advancedWith(changed(CONDITION_RULES, r.target, noTanwinCheck), r, a) : judge(r, "pronunciation");
       const v = nearestVerdict(r.iqra, modelOf(r));
       const azureOk = a.accuracy >= 70 && (a.firstSoundScore === null || a.firstSoundScore >= MIN_FIRST_SOUND_SCORE);
       const letter = azureHardLetterScore(a, r.target);
       const passed = azureOk && (v === "correct" || (v === "tie" && (letter ?? 0) >= AZURE_LETTER_MIN));
       return { passed, rule: azureOk ? v : "azure" };
+    },
+  },
+  {
+    name: "A5 A3, a tie (IQRA heard neither clearly) accepted",
+    judge: (r, a) => {
+      if (!isVocabularyWord(r.target)) return isSentence(r.target) ? advancedWith(changed(CONDITION_RULES, r.target, noTanwinCheck), r, a) : judge(r, "pronunciation");
+      const v = nearestVerdict(r.iqra, modelOf(r));
+      const azureOk = a.accuracy >= 70 && (a.firstSoundScore === null || a.firstSoundScore >= MIN_FIRST_SOUND_SCORE);
+      return { passed: azureOk && (v === "correct" || v === "tie"), rule: azureOk ? v : "azure" };
     },
   },
   { name: "Beginner today", judge: (r) => judge(r, "speaking") },
@@ -491,10 +502,19 @@ const POLICIES: Policy[] = [
   {
     name: "B3 Beginner: Azure, then not nearer to a learner error",
     judge: (r, a) => {
-      if (isSentence(r.target)) return beginnerWith({}, r, a);
+      if (!isVocabularyWord(r.target)) return judge(r, "speaking");
       if (!speakingAzurePassed(a, r.target)) return { passed: false, rule: "azure" };
       const v = nearestVerdict(r.iqra, modelOf(r));
       return { passed: v !== "error" && v !== "far", rule: v };
+    },
+  },
+  {
+    name: "B4 Beginner: Azure, then IQRA heard something like the word",
+    judge: (r, a) => {
+      if (!isVocabularyWord(r.target)) return judge(r, "speaking");
+      if (!speakingAzurePassed(a, r.target)) return { passed: false, rule: "azure" };
+      const v = nearestVerdict(r.iqra, modelOf(r));
+      return { passed: v !== "far", rule: v };
     },
   },
 ];
@@ -502,7 +522,8 @@ const POLICIES: Policy[] = [
 function analyse(rows: Row[]) {
   const ok = rows.filter((r) => !r.error);
   const groups: Array<[string, Row[], "accept" | "reject"]> = [
-    ["recorded words (correct)", ok.filter((r) => r.source === "recorded" && !isSentence(r.target)), "accept"],
+    ["recorded words (correct)", ok.filter((r) => r.source === "recorded" && isVocabularyWord(r.target)), "accept"],
+    ["recorded letters, sounds (correct)", ok.filter((r) => r.source === "recorded" && !isSentence(r.target) && !isVocabularyWord(r.target)), "accept"],
     ["recorded sentences (correct)", ok.filter((r) => r.source === "recorded" && isSentence(r.target)), "accept"],
     ["probe correct", ok.filter((r) => r.source === "probe" && r.kind === "correct"), "accept"],
     ["probe tanwin left out", ok.filter((r) => r.variant === "tanwin left out"), "reject"],
@@ -522,6 +543,26 @@ function analyse(rows: Row[]) {
   for (const [policy, cells] of Object.entries(table)) {
     console.log(`\n${policy}`);
     for (const [group, cell] of Object.entries(cells)) console.log(`  ${group.padEnd(32)} ${cell}`);
+  }
+  // IQRA and the tanwin: how often does it hear the n at the end?
+  const endsN = (t: string[] | null) => !!t && /^nn?$/.test(t.at(-1) ?? "");
+  for (const [name, group] of [
+    ["recorded words spoken with tanwin", ok.filter((r) => r.source === "recorded" && isVocabularyWord(r.target) && hasTanwinEnd(r.text))],
+    ["probe correct, with tanwin", ok.filter((r) => r.source === "probe" && r.variant === "correct" && hasTanwinEnd(r.text))],
+    ["probe tanwin left out", ok.filter((r) => r.variant === "tanwin left out")],
+  ] as const) console.log(`IQRA ends with n: ${pct(group.filter((r) => endsN(r.iqra)).length, group.length)} of ${group.length} (${name})`);
+  // Each learner error: how often IQRA hears a CORRECT clip nearer to it than to the word, and catches the error itself.
+  for (const pair of [...new Set(ok.filter((r) => r.variant.startsWith("error")).map((r) => r.variant))].sort()) {
+    let correct = 0, misheard = 0, errors = 0, caught = 0;
+    for (const r of ok) {
+      if (!isVocabularyWord(r.target) || !r.iqra?.length) continue;
+      const v = errorVariants(modelOf(r), 99).find((e) => e.variant === pair);
+      if (!v) continue;
+      const closer = nearest(skeleton(r.iqra), v.text) < nearest(skeleton(r.iqra), modelOf(r));
+      if (r.kind === "correct") { correct++; if (closer) misheard++; }
+      else if (r.variant === pair) { errors++; if (closer) caught++; }
+    }
+    console.log(`${pair}: correct clips heard nearer to the error ${pct(misheard, correct)} of ${correct} · error clips caught ${pct(caught, errors)} of ${errors}`);
   }
   // Azure's score of the hard letters: does it tell a learner error from the correct sound?
   const hist = (group: Row[]) => {
