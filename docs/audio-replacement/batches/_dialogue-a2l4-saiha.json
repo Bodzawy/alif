@@ -1,0 +1,55 @@
+{
+ "batch": "_dialogue-a2l4-saiha",
+ "voice": "female-1",
+ "speakers": [
+  "Die Touristin (a2-4-station)"
+ ],
+ "items": [
+  {
+   "id": "a2d-saiha-a2-4-station-01",
+   "kind": "dialogue",
+   "voice": "female-1",
+   "text": "أَيْنَ مَحَطَّةُ الْقِطَارِ مِنْ فَضْلِكَ؟",
+   "lines": [
+    "a2-4-d1-1"
+   ]
+  },
+  {
+   "id": "a2d-saiha-a2-4-station-02",
+   "kind": "dialogue",
+   "voice": "female-1",
+   "text": "وَكَيْفَ أَصِلُ هُنَاكَ؟",
+   "lines": [
+    "a2-4-d1-3",
+    "a2-4-d1-11"
+   ]
+  },
+  {
+   "id": "a2d-saiha-a2-4-station-03",
+   "kind": "dialogue",
+   "voice": "female-1",
+   "text": "وَهَلْ فِيهِ تُوك تُوك؟",
+   "lines": [
+    "a2-4-d1-5"
+   ]
+  },
+  {
+   "id": "a2d-saiha-a2-4-station-04",
+   "kind": "dialogue",
+   "voice": "female-1",
+   "text": "وَأَيْنَ الْمَكْتَبَاتُ الْمَشْهُورَةُ بِكُتُبِ اللُّغَةِ الْعَرَبِيَّةِ؟",
+   "lines": [
+    "a2-4-d1-7"
+   ]
+  },
+  {
+   "id": "a2d-saiha-a2-4-station-05",
+   "kind": "dialogue",
+   "voice": "female-1",
+   "text": "وَهَلْ هُنَاكَ مَكْتَبَاتٌ أُخْرَى؟",
+   "lines": [
+    "a2-4-d1-9"
+   ]
+  }
+ ]
+}

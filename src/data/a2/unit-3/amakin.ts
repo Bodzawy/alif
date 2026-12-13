@@ -421,7 +421,7 @@ const PRONOUN_COLUMNS = [
   { arabic: "الْفِعْلُ (لَبِسَ)", german: "Verb (anziehen)" },
   { arabic: "النِّهَايَةُ", german: "Endung" },
 ];
-const RULE_PAST: TableBlock[] = [
+export const RULE_PAST: TableBlock[] = [
   {
     id: "past-words",
     titleArabic: "كَلِمَاتٌ تُعَبِّرُ عَنِ الزَّمَنِ الْمَاضِي",
@@ -471,7 +471,7 @@ const RULE_PAST: TableBlock[] = [
     note: "Den Dual (هُمَا، أَنْتُمَا) musst du jetzt noch nicht lernen – das Buch nennt ihn freiwillig. Alle Formen der Vergangenheit kommen ausführlich in Einheit 5 und 6.",
   },
 ];
-const Q_PAST: TableQuiz[] = [
+export const Q_PAST: TableQuiz[] = [
   { id: "qp1", prompt: "„ich habe angezogen“", options: ["لَبِسْتُ", "لَبِسْتَ", "لَبِسَتْ"], answer: 0 },
   { id: "qp2", prompt: "„sie (eine Frau) hat angezogen“", options: ["لَبِسْتِ", "لَبِسَتْ", "لَبِسْنَ"], answer: 1 },
   { id: "qp3", prompt: "„wir haben angezogen“", options: ["لَبِسْنَ", "لَبِسْنَا", "لَبِسُوا"], answer: 1 },
@@ -485,7 +485,7 @@ const NEG_COLUMNS = [
   { arabic: "لَمْ + يَلْبَسْ", german: "لَمْ + Präsens (Jussiv)" },
   { arabic: "مَا + كَتَبَ", german: "مَا + Vergangenheit" },
 ];
-const RULE_PAST_NEG: TableBlock[] = [
+export const RULE_PAST_NEG: TableBlock[] = [
   {
     id: "neg-1",
     titleArabic: "٢ – نَفْيُ الْفِعْلِ الْمَاضِي: لَمْ + فِعْلٌ مُضَارِعٌ مَجْزُومٌ · مَا + الْمَاضِي",
@@ -517,7 +517,7 @@ const RULE_PAST_NEG: TableBlock[] = [
     note: "Nach لَمْ steht das Präsens ohne Endung (مَجْزُومٌ), nach مَا bleibt die Vergangenheit, wie sie ist.",
   },
 ];
-const Q_PAST_NEG: TableQuiz[] = [
+export const Q_PAST_NEG: TableQuiz[] = [
   { id: "qn1", prompt: "„Ich habe nicht angezogen.“ (mit لَمْ)", options: ["لَمْ أَلْبَسْ", "لَمْ لَبِسْتُ", "لَا أَلْبَسُ"], answer: 0 },
   { id: "qn2", prompt: "„Sie (eine Frau) hat nicht angezogen.“ (mit لَمْ)", options: ["لَمْ تَلْبَسْ", "لَمْ تَلْبَسِي", "لَمْ يَلْبَسْ"], answer: 0 },
   { id: "qn3", prompt: "„Du (Frau) hast nicht angezogen.“ (mit لَمْ)", options: ["لَمْ تَلْبَسْ", "لَمْ تَلْبَسِي", "لَمْ تَلْبَسَا"], answer: 1 },

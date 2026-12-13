@@ -1,0 +1,455 @@
+{
+ "batch": "batch-a2l4",
+ "items": [
+  {
+   "id": "a2l4w001",
+   "kind": "word",
+   "text": "إِلَى"
+  },
+  {
+   "id": "a2l4w002",
+   "kind": "word",
+   "text": "حَتَّى"
+  },
+  {
+   "id": "a2l4w003",
+   "kind": "word",
+   "text": "خَلْفَنَا"
+  },
+  {
+   "id": "a2l4w004",
+   "kind": "word",
+   "text": "حَوْلَ"
+  },
+  {
+   "id": "a2l4w005",
+   "kind": "word",
+   "text": "النَّادِي"
+  },
+  {
+   "id": "a2l4w006",
+   "kind": "word",
+   "text": "أُحِبُّ"
+  },
+  {
+   "id": "a2l4w007",
+   "kind": "word",
+   "text": "مَعَنَا"
+  },
+  {
+   "id": "a2l4w008",
+   "kind": "word",
+   "text": "عَنْ"
+  },
+  {
+   "id": "a2l4w009",
+   "kind": "word",
+   "text": "إِلَيْكَ"
+  },
+  {
+   "id": "a2l4w010",
+   "kind": "word",
+   "text": "إِلَيْهِ"
+  },
+  {
+   "id": "a2l4w011",
+   "kind": "word",
+   "text": "إِلَيْهَا"
+  },
+  {
+   "id": "a2l4w012",
+   "kind": "word",
+   "text": "إِلَيْهِمَا"
+  },
+  {
+   "id": "a2l4w013",
+   "kind": "word",
+   "text": "إِلَيْهِمْ"
+  },
+  {
+   "id": "a2l4w014",
+   "kind": "word",
+   "text": "إِلَيْهِنَّ"
+  },
+  {
+   "id": "a2l4w015",
+   "kind": "word",
+   "text": "أَمَامَهُ"
+  },
+  {
+   "id": "a2l4w016",
+   "kind": "word",
+   "text": "خَلْفَهُ"
+  },
+  {
+   "id": "a2l4w017",
+   "kind": "word",
+   "text": "فَوْقَهُ"
+  },
+  {
+   "id": "a2l4w018",
+   "kind": "word",
+   "text": "تَحْتَهُ"
+  },
+  {
+   "id": "a2l4w019",
+   "kind": "word",
+   "text": "جَانِبَ"
+  },
+  {
+   "id": "a2l4w020",
+   "kind": "word",
+   "text": "جَانِبَهُ"
+  },
+  {
+   "id": "a2l4w021",
+   "kind": "word",
+   "text": "يَسَار"
+  },
+  {
+   "id": "a2l4w022",
+   "kind": "word",
+   "text": "يَسَارَكَ"
+  },
+  {
+   "id": "a2l4w023",
+   "kind": "word",
+   "text": "يَمِينَكَ"
+  },
+  {
+   "id": "a2l4w024",
+   "kind": "word",
+   "text": "وَسَط"
+  },
+  {
+   "id": "a2l4w025",
+   "kind": "word",
+   "text": "نَاصِيَة"
+  },
+  {
+   "id": "a2l4w026",
+   "kind": "word",
+   "text": "شَمَال"
+  },
+  {
+   "id": "a2l4w027",
+   "kind": "word",
+   "text": "شَرْق"
+  },
+  {
+   "id": "a2l4w028",
+   "kind": "word",
+   "text": "غَرْب"
+  },
+  {
+   "id": "a2l4w029",
+   "kind": "word",
+   "text": "جَنُوب"
+  },
+  {
+   "id": "a2l4w030",
+   "kind": "word",
+   "text": "أَمَامِي"
+  },
+  {
+   "id": "a2l4w031",
+   "kind": "word",
+   "text": "خَلْفِي"
+  },
+  {
+   "id": "a2l4w032",
+   "kind": "word",
+   "text": "عَلَيَّ"
+  },
+  {
+   "id": "a2l4w033",
+   "kind": "word",
+   "text": "فَوْقِي"
+  },
+  {
+   "id": "a2l4w034",
+   "kind": "word",
+   "text": "بِجَانِبِي"
+  },
+  {
+   "id": "a2l4w035",
+   "kind": "word",
+   "text": "أَمَامَنَا"
+  },
+  {
+   "id": "a2l4w036",
+   "kind": "word",
+   "text": "عَلَيْنَا"
+  },
+  {
+   "id": "a2l4w037",
+   "kind": "word",
+   "text": "فَوْقَنَا"
+  },
+  {
+   "id": "a2l4w038",
+   "kind": "word",
+   "text": "بِجَانِبِنَا"
+  },
+  {
+   "id": "a2l4w039",
+   "kind": "word",
+   "text": "أَمَامَكَ"
+  },
+  {
+   "id": "a2l4w040",
+   "kind": "word",
+   "text": "خَلْفَكَ"
+  },
+  {
+   "id": "a2l4w041",
+   "kind": "word",
+   "text": "عَلَيْكَ"
+  },
+  {
+   "id": "a2l4w042",
+   "kind": "word",
+   "text": "فَوْقَكَ"
+  },
+  {
+   "id": "a2l4w043",
+   "kind": "word",
+   "text": "بِجَانِبِكَ"
+  },
+  {
+   "id": "a2l4w044",
+   "kind": "word",
+   "text": "أَمَامَكِ"
+  },
+  {
+   "id": "a2l4w045",
+   "kind": "word",
+   "text": "خَلْفَكِ"
+  },
+  {
+   "id": "a2l4w046",
+   "kind": "word",
+   "text": "عَلَيْكِ"
+  },
+  {
+   "id": "a2l4w047",
+   "kind": "word",
+   "text": "فَوْقَكِ"
+  },
+  {
+   "id": "a2l4w048",
+   "kind": "word",
+   "text": "بِجَانِبِكِ"
+  },
+  {
+   "id": "a2l4w049",
+   "kind": "word",
+   "text": "أَمَامَكُمَا"
+  },
+  {
+   "id": "a2l4w050",
+   "kind": "word",
+   "text": "خَلْفَكُمَا"
+  },
+  {
+   "id": "a2l4w051",
+   "kind": "word",
+   "text": "عَلَيْكُمَا"
+  },
+  {
+   "id": "a2l4w052",
+   "kind": "word",
+   "text": "فَوْقَكُمَا"
+  },
+  {
+   "id": "a2l4w053",
+   "kind": "word",
+   "text": "بِجَانِبِكُمَا"
+  },
+  {
+   "id": "a2l4w054",
+   "kind": "word",
+   "text": "أَمَامَكُمْ"
+  },
+  {
+   "id": "a2l4w055",
+   "kind": "word",
+   "text": "خَلْفَكُمْ"
+  },
+  {
+   "id": "a2l4w056",
+   "kind": "word",
+   "text": "عَلَيْكُمْ"
+  },
+  {
+   "id": "a2l4w057",
+   "kind": "word",
+   "text": "فَوْقَكُمْ"
+  },
+  {
+   "id": "a2l4w058",
+   "kind": "word",
+   "text": "بِجَانِبِكُمْ"
+  },
+  {
+   "id": "a2l4w059",
+   "kind": "word",
+   "text": "أَمَامَكُنَّ"
+  },
+  {
+   "id": "a2l4w060",
+   "kind": "word",
+   "text": "خَلْفَكُنَّ"
+  },
+  {
+   "id": "a2l4w061",
+   "kind": "word",
+   "text": "عَلَيْكُنَّ"
+  },
+  {
+   "id": "a2l4w062",
+   "kind": "word",
+   "text": "فَوْقَكُنَّ"
+  },
+  {
+   "id": "a2l4w063",
+   "kind": "word",
+   "text": "بِجَانِبِكُنَّ"
+  },
+  {
+   "id": "a2l4w064",
+   "kind": "word",
+   "text": "عَلَيْهِ"
+  },
+  {
+   "id": "a2l4w065",
+   "kind": "word",
+   "text": "بِجَانِبِهِ"
+  },
+  {
+   "id": "a2l4w066",
+   "kind": "word",
+   "text": "أَمَامَهَا"
+  },
+  {
+   "id": "a2l4w067",
+   "kind": "word",
+   "text": "خَلْفَهَا"
+  },
+  {
+   "id": "a2l4w068",
+   "kind": "word",
+   "text": "عَلَيْهَا"
+  },
+  {
+   "id": "a2l4w069",
+   "kind": "word",
+   "text": "فَوْقَهَا"
+  },
+  {
+   "id": "a2l4w070",
+   "kind": "word",
+   "text": "بِجَانِبِهَا"
+  },
+  {
+   "id": "a2l4w071",
+   "kind": "word",
+   "text": "أَمَامَهُمَا"
+  },
+  {
+   "id": "a2l4w072",
+   "kind": "word",
+   "text": "خَلْفَهُمَا"
+  },
+  {
+   "id": "a2l4w073",
+   "kind": "word",
+   "text": "عَلَيْهِمَا"
+  },
+  {
+   "id": "a2l4w074",
+   "kind": "word",
+   "text": "فَوْقَهُمَا"
+  },
+  {
+   "id": "a2l4w075",
+   "kind": "word",
+   "text": "بِجَانِبِهِمَا"
+  },
+  {
+   "id": "a2l4w076",
+   "kind": "word",
+   "text": "أَمَامَهُمْ"
+  },
+  {
+   "id": "a2l4w077",
+   "kind": "word",
+   "text": "خَلْفَهُمْ"
+  },
+  {
+   "id": "a2l4w078",
+   "kind": "word",
+   "text": "عَلَيْهِمْ"
+  },
+  {
+   "id": "a2l4w079",
+   "kind": "word",
+   "text": "فَوْقَهُمْ"
+  },
+  {
+   "id": "a2l4w080",
+   "kind": "word",
+   "text": "بِجَانِبِهِمْ"
+  },
+  {
+   "id": "a2l4w081",
+   "kind": "word",
+   "text": "أَمَامَهُنَّ"
+  },
+  {
+   "id": "a2l4w082",
+   "kind": "word",
+   "text": "خَلْفَهُنَّ"
+  },
+  {
+   "id": "a2l4w083",
+   "kind": "word",
+   "text": "عَلَيْهِنَّ"
+  },
+  {
+   "id": "a2l4w084",
+   "kind": "word",
+   "text": "فَوْقَهُنَّ"
+  },
+  {
+   "id": "a2l4w085",
+   "kind": "word",
+   "text": "بِجَانِبِهِنَّ"
+  },
+  {
+   "id": "a2l4w086",
+   "kind": "word",
+   "text": "بِالْقَاهِرَةِ"
+  },
+  {
+   "id": "a2l4w087",
+   "kind": "word",
+   "text": "مُدَرِّسَةُ"
+  },
+  {
+   "id": "a2l4w088",
+   "kind": "word",
+   "text": "الْفَصْلِ"
+  },
+  {
+   "id": "a2l4w089",
+   "kind": "word",
+   "text": "فِيهِ"
+  },
+  {
+   "id": "a2l4w090",
+   "kind": "word",
+   "text": "مَعِي"
+  }
+ ]
+}

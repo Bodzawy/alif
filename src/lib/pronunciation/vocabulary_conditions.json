@@ -30509,5 +30509,965 @@
       ],
       "message": "حاول مرة أخرى، نريد كلمة شكرا يا سيدي"
     }
+  },
+
+  "رياضة المشي": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['r|rr','y','D','l','m','$']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة رياضة المشي بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['r|rr','y','D','l','m','$']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة رياضة المشي"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة رياضة المشي"
+    }
+  },
+
+  "من": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['m','n']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة من بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['m','n']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة من"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة من"
+    }
+  },
+
+  "إلى": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة إلى بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة إلى"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة إلى"
+    }
+  },
+
+  "حتى": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['H','t|tt']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة حتى بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['H','t|tt']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة حتى"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة حتى"
+    }
+  },
+
+  "الميدان الرئيسي": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l','m','y','d','n','r|rr','s']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة الميدان الرئيسي بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l','m','y','d','n','r|rr','s']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة الميدان الرئيسي"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة الميدان الرئيسي"
+    }
+  },
+
+  "خلفنا": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['x','l','f','n']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة خلفنا بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['x','l','f','n']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة خلفنا"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة خلفنا"
+    }
+  },
+
+  "حول": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['H','w','l']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة حول بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['H','w','l']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة حول"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة حول"
+    }
+  },
+
+  "اسأل عن": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['s','l','E','n']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة اسأل عن بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['s','l','E','n']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة اسأل عن"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة اسأل عن"
+    }
+  },
+
+  "النادي": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['n|nn','d']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة النادي بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['n|nn','d']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة النادي"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة النادي"
+    }
+  },
+
+  "أحب": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['H','b|bb']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة أحب بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['H','b|bb']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة أحب"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة أحب"
+    }
+  },
+
+  "معنا": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['m','E','n']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة معنا بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['m','E','n']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة معنا"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة معنا"
+    }
+  },
+
+  "أمشي معه": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['m','$','E']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة أمشي معه بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['m','$','E']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة أمشي معه"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة أمشي معه"
+    }
+  },
+
+  "بعيد عنا": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['b','E','d','n|nn']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة بعيد عنا بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['b','E','d','n|nn']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة بعيد عنا"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة بعيد عنا"
+    }
+  },
+
+  "الحشيش الأخضر": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l','H','$','x','D','r|rr']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة الحشيش الأخضر بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l','H','$','x','D','r|rr']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة الحشيش الأخضر"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة الحشيش الأخضر"
+    }
+  },
+
+  "أنا اسمي فريد أنا أحب رياضة المشي كثيرا": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['n','s','m','f','r|rr','d','H','b|bb','y','D','l','$','k']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة أنا اسمي فريد أنا أحب رياضة المشي كثيرا بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['n','s','m','f','r|rr','d','H','b|bb','y','D','l','$','k']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة أنا اسمي فريد أنا أحب رياضة المشي كثيرا"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة أنا اسمي فريد أنا أحب رياضة المشي كثيرا"
+    }
+  },
+
+  "أنا أمشي من المنزل إلى الحديقة كل يوم الساعة السادسة صباحا": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['n','m','$','l|ll','z','H','d','q','k','y','w','s|ss','E','S','b']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة أنا أمشي من المنزل إلى الحديقة كل يوم الساعة السادسة صباحا بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['n','m','$','l|ll','z','H','d','q','k','y','w','s|ss','E','S','b']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة أنا أمشي من المنزل إلى الحديقة كل يوم الساعة السادسة صباحا"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة أنا أمشي من المنزل إلى الحديقة كل يوم الساعة السادسة صباحا"
+    }
+  },
+
+  "الحديقة أمامنا قريبة منا في آخر الشارع": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l','H','d','q','m','n|nn','r|rr','b','f','x','$|$$','E']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة الحديقة أمامنا قريبة منا في آخر الشارع بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l','H','d','q','m','n|nn','r|rr','b','f','x','$|$$','E']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة الحديقة أمامنا قريبة منا في آخر الشارع"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة الحديقة أمامنا قريبة منا في آخر الشارع"
+    }
+  },
+
+  "شارعنا ليس طويلا حوالي اثنين كيلومتر": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['$','r|rr','E','n','l','y','s','T','w','H','k','m','t']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة شارعنا ليس طويلا حوالي اثنين كيلومتر بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['$','r|rr','E','n','l','y','s','T','w','H','k','m','t']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة شارعنا ليس طويلا حوالي اثنين كيلومتر"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة شارعنا ليس طويلا حوالي اثنين كيلومتر"
+    }
+  },
+
+  "إجازتي الأسبوعية يوما الجمعة والسبت": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['j','z','t','l','s|ss','b','E','y|yy','w','m']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة إجازتي الأسبوعية يوما الجمعة والسبت بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['j','z','t','l','s|ss','b','E','y|yy','w','m']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة إجازتي الأسبوعية يوما الجمعة والسبت"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة إجازتي الأسبوعية يوما الجمعة والسبت"
+    }
+  },
+
+  "في يوم الجمعة مشيت حتى الميدان الرئيسي خلفنا الميدان بعيد عنا حوالي أربعة كيلومترات بعد ناصية ساحة الانتظار": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['f','y','w','m','l','j','E','$','H','t|tt','d','n|nn','r|rr','s','x','b','k','S','Z']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة في يوم الجمعة مشيت حتى الميدان الرئيسي خلفنا الميدان بعيد عنا حوالي أربعة كيلومترات بعد ناصية ساحة الانتظار بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['f','y','w','m','l','j','E','$','H','t|tt','d','n|nn','r|rr','s','x','b','k','S','Z']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة في يوم الجمعة مشيت حتى الميدان الرئيسي خلفنا الميدان بعيد عنا حوالي أربعة كيلومترات بعد ناصية ساحة الانتظار"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة في يوم الجمعة مشيت حتى الميدان الرئيسي خلفنا الميدان بعيد عنا حوالي أربعة كيلومترات بعد ناصية ساحة الانتظار"
+    }
+  },
+
+  "أحب المشي مع كلبي قبل الساعة السابعة وهو أيضا يحب المشي معي في الصباح": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['H','b|bb','l','m','$','y','E','k','q','s|ss','w','h','D','f','S|SS']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة أحب المشي مع كلبي قبل الساعة السابعة وهو أيضا يحب المشي معي في الصباح بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['H','b|bb','l','m','$','y','E','k','q','s|ss','w','h','D','f','S|SS']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة أحب المشي مع كلبي قبل الساعة السابعة وهو أيضا يحب المشي معي في الصباح"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة أحب المشي مع كلبي قبل الساعة السابعة وهو أيضا يحب المشي معي في الصباح"
+    }
+  },
+
+  "يوم السبت ذهبت إلى النادي بالسيارة لأن النادي ليس قريبا منا الطريق إليه طويل وفيه إشارات مرور كثيرة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['y|yy','w','m','s|ss','b','h','l','n|nn','d','r|rr','q','T|TT','f','$','k']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة يوم السبت ذهبت إلى النادي بالسيارة لأن النادي ليس قريبا منا الطريق إليه طويل وفيه إشارات مرور كثيرة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['y|yy','w','m','s|ss','b','h','l','n|nn','d','r|rr','q','T|TT','f','$','k']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة يوم السبت ذهبت إلى النادي بالسيارة لأن النادي ليس قريبا منا الطريق إليه طويل وفيه إشارات مرور كثيرة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة يوم السبت ذهبت إلى النادي بالسيارة لأن النادي ليس قريبا منا الطريق إليه طويل وفيه إشارات مرور كثيرة"
+    }
+  },
+
+  "سألت عن صديقي في النادي جلست معه وشربنا القهوة وقرأنا الجريدة ثم مشيت معه حول الملعب": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['s','l','E','n|nn','S','d','q','f','j','m|mm','w','$','r|rr','b','h','y','H']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة سألت عن صديقي في النادي جلست معه وشربنا القهوة وقرأنا الجريدة ثم مشيت معه حول الملعب بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['s','l','E','n|nn','S','d','q','f','j','m|mm','w','$','r|rr','b','h','y','H']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة سألت عن صديقي في النادي جلست معه وشربنا القهوة وقرأنا الجريدة ثم مشيت معه حول الملعب"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة سألت عن صديقي في النادي جلست معه وشربنا القهوة وقرأنا الجريدة ثم مشيت معه حول الملعب"
+    }
+  },
+
+  "ومشى حولنا وبجانبنا الأعضاء على الحشيش الأخضر وحول ملعب الكرة بنشاط كبير": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['w','m','$','H','l','n','b','j','E','D','x','r|rr','k','T']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة ومشى حولنا وبجانبنا الأعضاء على الحشيش الأخضر وحول ملعب الكرة بنشاط كبير بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['w','m','$','H','l','n','b','j','E','D','x','r|rr','k','T']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة ومشى حولنا وبجانبنا الأعضاء على الحشيش الأخضر وحول ملعب الكرة بنشاط كبير"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة ومشى حولنا وبجانبنا الأعضاء على الحشيش الأخضر وحول ملعب الكرة بنشاط كبير"
+    }
+  },
+
+  "أين محطة القطار من فضلك": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['y','n','m','H','T|TT','l','q','r|rr','f','D']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة أين محطة القطار من فضلك بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['y','n','m','H','T|TT','l','q','r|rr','f','D']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة أين محطة القطار من فضلك"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة أين محطة القطار من فضلك"
+    }
+  },
+
+  "امشي في شارع رمسيس إلى آخر الشارع حتى ميدان رمسيس هناك محطة القطار على يسارك أمامها حديقة كبيرة وجامع ضخم عبر الشارع": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['m','$|$$','f','r|rr','E','s','l','x','H','t|tt','y','d','n','h','T|TT','q','k','b','w','j','D']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة امشي في شارع رمسيس إلى آخر الشارع حتى ميدان رمسيس هناك محطة القطار على يسارك أمامها حديقة كبيرة وجامع ضخم عبر الشارع بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['m','$|$$','f','r|rr','E','s','l','x','H','t|tt','y','d','n','h','T|TT','q','k','b','w','j','D']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة امشي في شارع رمسيس إلى آخر الشارع حتى ميدان رمسيس هناك محطة القطار على يسارك أمامها حديقة كبيرة وجامع ضخم عبر الشارع"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة امشي في شارع رمسيس إلى آخر الشارع حتى ميدان رمسيس هناك محطة القطار على يسارك أمامها حديقة كبيرة وجامع ضخم عبر الشارع"
+    }
+  },
+
+  "وكيف أصل هناك": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['w','k','y','f','S','l','h','n']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة وكيف أصل هناك بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['w','k','y','f','S','l','h','n']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة وكيف أصل هناك"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة وكيف أصل هناك"
+    }
+  },
+
+  "اركبي تاكسي أو أوتوبيس": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['r|rr','k','b','t','s','w']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة اركبي تاكسي أو أوتوبيس بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['r|rr','k','b','t','s','w']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة اركبي تاكسي أو أوتوبيس"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة اركبي تاكسي أو أوتوبيس"
+    }
+  },
+
+  "وهل فيه توك توك": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['w','h','l','f','t']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة وهل فيه توك توك بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['w','h','l','f','t']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة وهل فيه توك توك"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة وهل فيه توك توك"
+    }
+  },
+
+  "ليس في وسط المدينة توك توك ولكن يمكن بمترو الأنفاق محطة السادات بجانبك على يمينك": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l','y','s|ss','f','w','T|TT','m','d','n','t','k','b','r|rr','q','H','j','E']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة ليس في وسط المدينة توك توك ولكن يمكن بمترو الأنفاق محطة السادات بجانبك على يمينك بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l','y','s|ss','f','w','T|TT','m','d','n','t','k','b','r|rr','q','H','j','E']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة ليس في وسط المدينة توك توك ولكن يمكن بمترو الأنفاق محطة السادات بجانبك على يمينك"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة ليس في وسط المدينة توك توك ولكن يمكن بمترو الأنفاق محطة السادات بجانبك على يمينك"
+    }
+  },
+
+  "وأين المكتبات المشهورة بكتب اللغة العربية": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['w','y|yy','n','l|ll','m','k','t','b','$','h','r|rr','g','E']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة وأين المكتبات المشهورة بكتب اللغة العربية بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['w','y|yy','n','l|ll','m','k','t','b','$','h','r|rr','g','E']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة وأين المكتبات المشهورة بكتب اللغة العربية"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة وأين المكتبات المشهورة بكتب اللغة العربية"
+    }
+  },
+
+  "أمامك وعلى يسارك امشي في شارع محمد محمود ثم يمينك شارع الشيخ ريحان هناك مكتبة الجامعة الأمريكية وبابها الرئيسي رقم ١١٣": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['m|mm','w','E','l','y|yy','s','r|rr','$|$$','f','H','d','n','x','h','k','t','b','j','q']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة أمامك وعلى يسارك امشي في شارع محمد محمود ثم يمينك شارع الشيخ ريحان هناك مكتبة الجامعة الأمريكية وبابها الرئيسي رقم ١١٣ بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['m|mm','w','E','l','y|yy','s','r|rr','$|$$','f','H','d','n','x','h','k','t','b','j','q']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة أمامك وعلى يسارك امشي في شارع محمد محمود ثم يمينك شارع الشيخ ريحان هناك مكتبة الجامعة الأمريكية وبابها الرئيسي رقم ١١٣"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة أمامك وعلى يسارك امشي في شارع محمد محمود ثم يمينك شارع الشيخ ريحان هناك مكتبة الجامعة الأمريكية وبابها الرئيسي رقم ١١٣"
+    }
+  },
+
+  "وهل هناك مكتبات أخرى": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['w','h','l','n','m','k','t','b','x','r|rr']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة وهل هناك مكتبات أخرى بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['w','h','l','n','m','k','t','b','x','r|rr']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة وهل هناك مكتبات أخرى"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة وهل هناك مكتبات أخرى"
+    }
+  },
+
+  "نعم امشي في شارع عبد الخالق ثروت يسارك عند التقاطع مع شارع عدلي هناك مكتبات كثيرة على يمينك ويسارك وعلى الناصية أيضا": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['n|nn','E','m','$','f','r|rr','b','d','l','x','q','w','y','s','t|tt','T','h','k','S','D']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة نعم امشي في شارع عبد الخالق ثروت يسارك عند التقاطع مع شارع عدلي هناك مكتبات كثيرة على يمينك ويسارك وعلى الناصية أيضا بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['n|nn','E','m','$','f','r|rr','b','d','l','x','q','w','y','s','t|tt','T','h','k','S','D']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة نعم امشي في شارع عبد الخالق ثروت يسارك عند التقاطع مع شارع عدلي هناك مكتبات كثيرة على يمينك ويسارك وعلى الناصية أيضا"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة نعم امشي في شارع عبد الخالق ثروت يسارك عند التقاطع مع شارع عدلي هناك مكتبات كثيرة على يمينك ويسارك وعلى الناصية أيضا"
+    }
+  },
+
+  "بالتاكسي أو امشي المسافة قصيرة جدا": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['b','l','t|tt','k','s','w','m','$','f','q','S','r|rr','j','d|dd']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة بالتاكسي أو امشي المسافة قصيرة جدا بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['b','l','t|tt','k','s','w','m','$','f','q','S','r|rr','j','d|dd']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة بالتاكسي أو امشي المسافة قصيرة جدا"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة بالتاكسي أو امشي المسافة قصيرة جدا"
+    }
+  },
+
+  "من أكبر ميادين القاهرة به كثير من الأماكن الشهيرة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['m','n','k','b','r|rr','y','d','l','q','h','$|$$']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة من أكبر ميادين القاهرة به كثير من الأماكن الشهيرة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['m','n','k','b','r|rr','y','d','l','q','h','$|$$']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة من أكبر ميادين القاهرة به كثير من الأماكن الشهيرة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة من أكبر ميادين القاهرة به كثير من الأماكن الشهيرة"
+    }
+  },
+
+  "إذا وقفت في وسط الميدان يكون على شمالك المتحف المصري وخلفك فندق وأمامه الجامعة الأمريكية بالقاهرة عبر الميدان": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['w','q','f','s','T','l','m','y|yy','d','n','k','E','$','t','H','S','r|rr','x','j','b','h']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة إذا وقفت في وسط الميدان يكون على شمالك المتحف المصري وخلفك فندق وأمامه الجامعة الأمريكية بالقاهرة عبر الميدان بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['w','q','f','s','T','l','m','y|yy','d','n','k','E','$','t','H','S','r|rr','x','j','b','h']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة إذا وقفت في وسط الميدان يكون على شمالك المتحف المصري وخلفك فندق وأمامه الجامعة الأمريكية بالقاهرة عبر الميدان"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة إذا وقفت في وسط الميدان يكون على شمالك المتحف المصري وخلفك فندق وأمامه الجامعة الأمريكية بالقاهرة عبر الميدان"
+    }
+  },
+
+  "على يمينك مجمع التحرير ومقر جامعة الدول العربية خلفه على النيل مباشرة وأيضا أحد مباني وزارة الخارجية المصرية": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['E','l','y|yy','m|mm','n|nn','j','t|tt','H','r|rr','w','q','d|dd','b','x','f','$','D','z','S']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة على يمينك مجمع التحرير ومقر جامعة الدول العربية خلفه على النيل مباشرة وأيضا أحد مباني وزارة الخارجية المصرية بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['E','l','y|yy','m|mm','n|nn','j','t|tt','H','r|rr','w','q','d|dd','b','x','f','$','D','z','S']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة على يمينك مجمع التحرير ومقر جامعة الدول العربية خلفه على النيل مباشرة وأيضا أحد مباني وزارة الخارجية المصرية"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة على يمينك مجمع التحرير ومقر جامعة الدول العربية خلفه على النيل مباشرة وأيضا أحد مباني وزارة الخارجية المصرية"
+    }
+  },
+
+  "يعتبر ميدان التحرير من الميادين المهمة في وسط القاهرة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['y','E','t|tt','b','r|rr','m|mm','d','n','H','l','h','f','w','s','T','q']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة يعتبر ميدان التحرير من الميادين المهمة في وسط القاهرة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['y','E','t|tt','b','r|rr','m|mm','d','n','H','l','h','f','w','s','T','q']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة يعتبر ميدان التحرير من الميادين المهمة في وسط القاهرة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة يعتبر ميدان التحرير من الميادين المهمة في وسط القاهرة"
+    }
+  },
+
+  "لأنه يتفرع منه وإليه شوارع وميادين رئيسية في العاصمة المصرية القاهرة": {
+    "excellent": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes contains ['l','n|nn','y|yy','t','f','r|rr','E','m','w','$','d','s','S','q','h']"
+      ],
+      "message": "ممتاز 👏 نطقت كلمة لأنه يتفرع منه وإليه شوارع وميادين رئيسية في العاصمة المصرية القاهرة بشكل صحيح"
+    },
+    "said_wrong_sound": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['l','n|nn','y|yy','t','f','r|rr','E','m','w','$','d','s','S','q','h']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة لأنه يتفرع منه وإليه شوارع وميادين رئيسية في العاصمة المصرية القاهرة"
+    },
+    "needs_improvement": {
+      "conditions": [
+        "azure_accuracy < 70"
+      ],
+      "message": "حاول مرة أخرى، نريد كلمة لأنه يتفرع منه وإليه شوارع وميادين رئيسية في العاصمة المصرية القاهرة"
+    }
   }
 }
