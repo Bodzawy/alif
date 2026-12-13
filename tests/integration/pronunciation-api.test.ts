@@ -148,7 +148,8 @@ describe("POST /api/pronunciation", () => {
 
     iqraReply = { status: 200, body: { sequence: "< a s a d", phonemes: ["<", "a", "s", "a", "d"], duration: 0.7 } };
     body = await (await post({ audio: await wavFile(), target: "أسد" })).json();
-    expect(body).toMatchObject({ passed: false, feedback: { rule: "said_without_tanwin" } });
+    // The Tanwin is not judged at the mic for now (src/lib/pronunciation/tanwin-check.ts).
+    expect(body).toMatchObject({ passed: true, feedback: { rule: "excellent" } });
 
     iqraReply = { status: 500, body: { error: "boom" } };
     body = await (await post({ audio: await wavFile(), target: "أسد" })).json();

@@ -6,6 +6,7 @@ import { shortVowelCondition } from "../support/vowel-condition";
 import { allExercises, LEVELS } from "@/data/curriculum";
 import { buildAssessment, NO_MATCHING_RULE } from "@/lib/pronunciation/assessment";
 import { LETTER_RULES, VOCABULARY_RULES } from "@/lib/pronunciation/rules";
+import { CHECK_TANWIN } from "@/lib/pronunciation/tanwin-check";
 import type { AzureAssessment, IqraResult } from "@/lib/pronunciation/types";
 
 // Every word (A0 → Wörter and A1) passes only with Azure accuracy >= 70 AND its own consonants in
@@ -1304,8 +1305,10 @@ describe("vocabulary IQRA gates", () => {
     const tokens = EXPECTED_TOKENS[target]!;
 
     const vowel = FIRST_VOWEL[target];
-    const ending = TANWIN_END[target];
-    const nFinal = ending === N_FINAL_END;
+    // The app speaks it only with Tanwin (TANWIN_END); the mic checks that only while CHECK_TANWIN is on.
+    const policy = TANWIN_END[target];
+    const ending = CHECK_TANWIN ? policy : undefined;
+    const nFinal = policy === N_FINAL_END;
     // The n of تِين is its last token (بنطلون lists its first n only: the last one comes with the Tanwin).
     const nLast = nFinal && isN(tokens.at(-1)!);
     // A word with n inside (أَرْنَبٌ): its Tanwin n is a sound of its own – one more n|nn in the list.
@@ -1362,6 +1365,15 @@ describe("vocabulary IQRA gates", () => {
       });
     }
 
+    if (policy && !CHECK_TANWIN) {
+      it("6. Advanced does not judge the Tanwin for now (CHECK_TANWIN): the word passes with and without it", () => {
+        const word = said(tokens, undefined, vowel);
+        expect(assess(target, 100, word).passed, `${target} without Tanwin: ${word.join(" ")}`).toBe(true);
+        expect(assess(target, 100, [...word, "u", "n"]).passed, `${target} with Tanwin`).toBe(true);
+        expect(VOCABULARY_RULES[target]!.said_without_tanwin).toBeUndefined();
+      });
+    }
+
     it("1. passes with Azure >= 70 and every required sound", () => {
       const result = assess(target, 70, said(tokens, undefined, vowel));
       expect(result.passed).toBe(true);
@@ -1380,7 +1392,7 @@ describe("vocabulary IQRA gates", () => {
         // Only the Tanwin n left for the n of the word: the sound is missing all the same –
         // and for تِين, whose n is the last sound, the end of the word is missing.
         const n = isN(tokens[missing]!);
-        expect(result.conditionEvaluation.matchedRule).toBe(n && extraN ? "said_wrong_sound_n" : n && nLast && missing === tokens.length - 1 ? "said_without_tanwin" : "said_wrong_sound");
+        expect(result.conditionEvaluation.matchedRule).toBe(n && extraN ? "said_wrong_sound_n" : n && nLast && ending && missing === tokens.length - 1 ? "said_without_tanwin" : "said_wrong_sound");
       });
     });
 
@@ -1420,13 +1432,15 @@ describe("vocabulary IQRA gates", () => {
 });
 
 describe("the Tanwin at the end (ALIF Pronunciation only)", () => {
-  it("every single word the app speaks only with Tanwin checks it; a word also spoken without it does not", () => {
+  it("while CHECK_TANWIN is on, every single word the app speaks only with Tanwin checks it (a word also spoken without it does not); it is off for now, so no rule checks it", () => {
+    expect(CHECK_TANWIN).toBe(false);
     expect(Object.keys(TANWIN_END).length).toBeGreaterThan(300);
     for (const [target, rules] of Object.entries(VOCABULARY_RULES)) {
       const check = rules.excellent?.conditions.find((c) => c.includes("ends with"));
-      const ending = TANWIN_END[target];
+      const ending = CHECK_TANWIN ? TANWIN_END[target] : undefined;
       expect(check, target).toBe(ending ? `iqra_phonemes ends with ${ending}` : undefined);
       expect(Boolean(rules.said_without_tanwin), target).toBe(Boolean(ending));
+      if (!CHECK_TANWIN) expect(rules.said_wrong_sound_n, target).toBeUndefined();
     }
     // مِائَةٌ in the list of numbers, مِائَة in "١٠٠ – مِائَة" (يوم, شارع, ثلاثة, يمين have their Tanwin everywhere since Lektion 2 speaks it).
     for (const mixed of ["مائة"]) expect(TANWIN_END[mixed], mixed).toBeUndefined();
