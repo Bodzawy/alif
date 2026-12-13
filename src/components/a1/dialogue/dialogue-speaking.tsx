@@ -70,6 +70,8 @@ export function DialogueSpeaking({ dialogue, mode, progressKey, translation = tr
   const [showGerman, setShowGerman] = useState(translation);
   const [showTransliteration, setShowTransliteration] = useState(true);
   const [feedback, setFeedback] = useState<{ id: string; feedback: StudentFeedback } | null>(null);
+  /** Per line, its last attempt (right or wrong): what IQRA heard stays under the line (for the team). */
+  const [heard, setHeard] = useState<Record<string, StudentFeedback>>({});
   /** Role-play: the partner line being spoken right now. */
   const [speaking, setSpeaking] = useState<string | null>(null);
   /** Role-play: the partner's last lines after the learner's last line, spoken at the end. */
@@ -155,7 +157,10 @@ export function DialogueSpeaking({ dialogue, mode, progressKey, translation = tr
       },
       record: (signal) => mic.current?.record(signal) ?? Promise.resolve(null),
       evaluate: (utterance, block, signal) =>
-        evaluateUtterance(utterance, block.target, signal, (result) => setFeedback(result.passed ? null : { id: block.id, feedback: result })),
+        evaluateUtterance(utterance, block.target, signal, (result) => {
+          setFeedback(result.passed ? null : { id: block.id, feedback: result });
+          setHeard((all) => ({ ...all, [block.id]: result }));
+        }),
       async praise(signal) {
         const n = narrator.current;
         if (n) await speakLine(n, GERMAN_CUES.super, undefined, signal);
@@ -236,6 +241,7 @@ export function DialogueSpeaking({ dialogue, mode, progressKey, translation = tr
     }
     setClosing("no");
     setFeedback(null);
+    setHeard({});
     // Repeat continues where the learner stopped; a role-play always starts at the beginning of the conversation.
     const marks: Record<string, BlockMark> = {};
     if (mode === "repeat") for (const id of getLessonProgress(progressKey).passed) marks[id] = "done";
@@ -450,9 +456,9 @@ export function DialogueSpeaking({ dialogue, mode, progressKey, translation = tr
                     <div dir="ltr" role="status" data-testid="dialogue-feedback" className="mt-2 rounded-2xl border border-warning/30 bg-warning-soft px-3 py-2 text-sm">
                       <p className="font-semibold">{feedback.feedback.analysisUnavailable ? t("Nicht eindeutig") : t(feedback.feedback.headline)}</p>
                       <p>{feedback.feedback.analysisUnavailable ? t("Deine Aussprache konnte gerade nicht bewertet werden. Versuch es gleich noch einmal.") : t(feedback.feedback.tip)}</p>
-                      <IqraHeard feedback={feedback.feedback} className="mt-2" testId="dialogue-iqra" />
                     </div>
                   )}
+                  {heard[line.id] && <IqraHeard feedback={heard[line.id]!} className="mt-2" testId="dialogue-iqra" />}
                 </DialogueBubble>
           );
         })}

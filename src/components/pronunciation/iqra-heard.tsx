@@ -9,11 +9,27 @@ import { cn } from "@/lib/utils";
  * harakat, and its raw tokens) and Azure's score – so the team sees where a rejection comes from.
  * Nothing when the answer has no service data (e.g. Azure heard no speech).
  */
-export function IqraHeard({ feedback, className, testId = "iqra-heard" }: { feedback: StudentFeedback; className?: string; testId?: string }) {
+export function IqraHeard({
+  feedback,
+  word,
+  className,
+  testId = "iqra-heard",
+}: {
+  feedback: StudentFeedback;
+  /** Where the box is not next to its word (guided mode): the word said, and whether it passed. */
+  word?: string;
+  className?: string;
+  testId?: string;
+}) {
   if (feedback.iqraHeard === undefined) return null;
   const tokens = feedback.iqraHeard;
   return (
     <div lang="ar" dir="rtl" data-testid={testId} className={cn("rounded-xl border border-dashed border-border bg-card/70 px-3 py-2 text-right text-sm", className)}>
+      {word && (
+        <p className="text-muted-foreground" data-testid={`${testId}-word`}>
+          آخر محاولة: <span className="font-arabic font-semibold text-foreground">{word}</span> {feedback.passed ? "✅" : "❌"}
+        </p>
+      )}
       {tokens && tokens.length > 0 ? (
         <p>
           <span className="text-muted-foreground">إقرأ سمع: </span>

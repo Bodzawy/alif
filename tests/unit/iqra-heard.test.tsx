@@ -59,6 +59,14 @@ describe("what IQRA heard under the result", () => {
     expect(screen.getByTestId("iqra-heard-tokens")).toHaveTextContent("q A d ii m");
   });
 
+  it("names the word and the verdict where the box is not next to its word (guided mode)", () => {
+    const { rerender } = render(<IqraHeard feedback={toStudentFeedback(response({ phonemes: ["q", "A", "d", "ii", "m", "u", "n"] }, ["q", "A", "d", "ii", "m", "u", "n"]))} word="قَدِيمٌ" />);
+    expect(screen.getByTestId("iqra-heard-word")).toHaveTextContent("آخر محاولة: قَدِيمٌ ✅");
+    expect(screen.getByTestId("iqra-heard-letters")).toHaveTextContent("قَدِيمُنْ");
+    rerender(<IqraHeard feedback={toStudentFeedback(response({ phonemes: ["q", "A", "d", "ii", "m"] }, ["q", "A", "d", "ii", "m"], 100, "said_without_tanwin"))} word="قَدِيمٌ" />);
+    expect(screen.getByTestId("iqra-heard-word")).toHaveTextContent("❌");
+  });
+
   it("says why there are no letters", () => {
     const { rerender } = render(<IqraHeard feedback={toStudentFeedback(response(null, [], 52, "needs_improvement"))} />);
     expect(screen.getByTestId("iqra-heard")).toHaveTextContent("لم يُسأل إقرأ");

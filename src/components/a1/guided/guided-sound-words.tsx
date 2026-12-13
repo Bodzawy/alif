@@ -111,6 +111,8 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
   const [confirmRestart, setConfirmRestart] = useState(false);
   /** Why the last answer of a block was wrong (shown while that block is active). */
   const [feedback, setFeedback] = useState<{ id: string; feedback: StudentFeedback } | null>(null);
+  /** The last attempt, right or wrong: what IQRA heard stays visible until the next one (for the team). */
+  const [heard, setHeard] = useState<{ text: string; feedback: StudentFeedback } | null>(null);
   const narrator = useRef<Narrator | null>(null);
   const mic = useRef<GuidedMic | null>(null);
   const frames = useRef(new Map<string, HTMLDivElement>());
@@ -165,7 +167,10 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
         const next = blocks[blocks.findIndex((b) => b.id === block.id) + 1];
         void localSpeechUrl(GERMAN_CUES.super).catch(() => undefined);
         if (next) void speechUrl(next.text, next.voice, next.line).catch(() => undefined);
-        return evaluateUtterance(utterance, block.target, signal, (result) => setFeedback(result.passed ? null : { id: block.id, feedback: result }));
+        return evaluateUtterance(utterance, block.target, signal, (result) => {
+          setFeedback(result.passed ? null : { id: block.id, feedback: result });
+          setHeard({ text: block.text, feedback: result });
+        });
       },
     };
   }, [blocks]);
@@ -213,6 +218,7 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
 
   async function restart() {
     setConfirmRestart(false);
+    setHeard(null);
     narrator.current?.unlock();
     // At the end the microphone was released; this tap may open it again.
     if (!mic.current) {
@@ -422,8 +428,10 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
             <div dir="ltr" role="status" data-testid="guided-feedback" className="max-w-sm animate-fade-in rounded-2xl border border-warning/30 bg-warning-soft px-3 py-2 text-center text-sm shadow-sm">
               <p className="font-semibold">{feedback.feedback.analysisUnavailable ? t("Nicht eindeutig") : t(feedback.feedback.headline)}</p>
               <p>{feedback.feedback.analysisUnavailable ? t("Deine Aussprache konnte gerade nicht bewertet werden. Versuch es gleich noch einmal.") : t(feedback.feedback.tip)}</p>
-              <IqraHeard feedback={feedback.feedback} className="mt-2" testId="guided-iqra" />
             </div>
+          )}
+          {heard && !confirmRestart && (
+            <IqraHeard feedback={heard.feedback} word={heard.text} className="pointer-events-auto max-w-sm animate-fade-in bg-card/95 shadow-sm" testId="guided-iqra" />
           )}
           {flow.canSkip && !confirmRestart && (
             <Button variant="secondary" onClick={flow.skip} data-testid="guided-skip" className="pointer-events-auto animate-fade-in">

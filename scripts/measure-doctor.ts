@@ -340,7 +340,7 @@ function analyse() {
   if (quranFile && existsSync(quranFile)) {
     const stems = quranStems(quranFile);
     say("\n3. THE TANWIN: IQRA's last symbol is n, words in the Quran and words not in it");
-    const sets: Array<[string, Array<{ target: string; iqra: string[] | null | undefined }>]> = [
+    const sets: Array<[string, Array<{ target: string; iqra?: string[] | null }>]> = [
       ["human recordings, tanwin said", old.filter((r) => r.source === "recorded" && isVocabularyWord(r.target) && hasTanwinEnd(r.text))],
       ["Azure voices, tanwin said (all probes)", [...old.filter((r) => r.source === "probe" && r.variant === "correct" && hasTanwinEnd(r.text)), ...fresh.filter((r) => r.part === "tanwin" && r.variant === "correct")]],
       ["Azure voices, tanwin left out (all probes)", [...old.filter((r) => r.variant === "tanwin left out"), ...fresh.filter((r) => r.part === "tanwin" && r.variant === "tanwin left out")]],
