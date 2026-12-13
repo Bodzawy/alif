@@ -6,6 +6,8 @@ import type { StudentFeedback } from "@/lib/pronunciation/client";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/use-locale";
 
+import { IqraHeard } from "./iqra-heard";
+
 const toneStyles = {
   success: { box: "border-success/30 bg-success-soft", text: "text-success", bar: "bg-success" },
   retry: { box: "border-warning/30 bg-warning-soft", text: "text-warning", bar: "bg-warning" },
@@ -76,6 +78,8 @@ export function FeedbackPanel({
           </div>
         </div>
       )}
+
+      <IqraHeard feedback={feedback} className="mt-3" testId={testId ? `${testId}-iqra` : undefined} />
 
       {!feedback.passed && (
         <button

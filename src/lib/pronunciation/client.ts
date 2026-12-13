@@ -89,6 +89,11 @@ export type StudentFeedback = {
   accuracy: number | null;
   /** No rule matched because IQRA returned no phonemes: a service problem, not a pronunciation mistake. */
   analysisUnavailable: boolean;
+  /**
+   * What IQRA heard (its tokens), shown under the result for the team while Alif is being built:
+   * null = IQRA was not asked (Azure decided alone) or did not answer; absent = no answer at all (e.g. 422).
+   */
+  iqraHeard?: string[] | null;
 };
 
 // German explanations for the rule names used in the condition files. The
@@ -118,6 +123,7 @@ export function toStudentFeedback(response: PronunciationResponse): StudentFeedb
   const rule = evaluation?.matchedRule ?? response.feedback?.rule ?? NO_MATCHING_RULE;
   const passed = response.passed === true;
   const tone: FeedbackTone = passed ? "success" : rule === NO_MATCHING_RULE ? "neutral" : "retry";
+  const phonemes = evaluation?.iqraPhonemes ?? response.details?.iqra?.phonemes ?? [];
 
   return {
     passed,
@@ -128,5 +134,6 @@ export function toStudentFeedback(response: PronunciationResponse): StudentFeedb
     rule,
     accuracy: evaluation?.azureAccuracy ?? response.scores?.accuracy ?? null,
     analysisUnavailable: rule === NO_MATCHING_RULE && (evaluation?.iqraPhonemes?.length ?? 0) === 0,
+    iqraHeard: phonemes.length > 0 || response.details?.iqra ? phonemes : null,
   };
 }

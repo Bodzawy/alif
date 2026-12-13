@@ -1,0 +1,37 @@
+"use client";
+
+import type { StudentFeedback } from "@/lib/pronunciation/client";
+import { iqraToArabic } from "@/lib/pronunciation/iqra-letters";
+import { cn } from "@/lib/utils";
+
+/**
+ * Under every result, for everyone while Alif is being built: what IQRA heard (Arabic letters with
+ * harakat, and its raw tokens) and Azure's score – so the team sees where a rejection comes from.
+ * Nothing when the answer has no service data (e.g. Azure heard no speech).
+ */
+export function IqraHeard({ feedback, className, testId = "iqra-heard" }: { feedback: StudentFeedback; className?: string; testId?: string }) {
+  if (feedback.iqraHeard === undefined) return null;
+  const tokens = feedback.iqraHeard;
+  return (
+    <div lang="ar" dir="rtl" data-testid={testId} className={cn("rounded-xl border border-dashed border-border bg-card/70 px-3 py-2 text-right text-sm", className)}>
+      {tokens && tokens.length > 0 ? (
+        <p>
+          <span className="text-muted-foreground">إقرأ سمع: </span>
+          <span className="font-arabic text-lg font-semibold" data-testid={`${testId}-letters`}>
+            {iqraToArabic(tokens)}
+          </span>
+        </p>
+      ) : (
+        <p className="text-muted-foreground">
+          {tokens ? "إقرأ لم يسمع أي حرف." : feedback.analysisUnavailable ? "إقرأ لم يردّ هذه المرة." : "لم يُسأل إقرأ: Azure رفض التسجيل أولًا."}
+        </p>
+      )}
+      {feedback.accuracy !== null && <p className="text-muted-foreground">درجة Azure: {feedback.accuracy}</p>}
+      {tokens && tokens.length > 0 && (
+        <p dir="ltr" className="text-left font-mono text-xs text-muted-foreground" data-testid={`${testId}-tokens`}>
+          {tokens.join(" ")}
+        </p>
+      )}
+    </div>
+  );
+}

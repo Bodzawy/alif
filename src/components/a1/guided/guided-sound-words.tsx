@@ -14,6 +14,7 @@ import { GERMAN_CUES } from "@/lib/pronunciation/cues";
 import { T, useT } from "@/i18n/use-locale";
 import { localSpeechUrl, speechUrl } from "@/lib/tts/player";
 import { cn } from "@/lib/utils";
+import { IqraHeard } from "@/components/pronunciation/iqra-heard";
 
 import { evaluateUtterance } from "./evaluate";
 import { useGuidedFlow, type BlockMark, type GuidedBlock, type GuidedDeps } from "./guided-flow";
@@ -421,6 +422,7 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
             <div dir="ltr" role="status" data-testid="guided-feedback" className="max-w-sm animate-fade-in rounded-2xl border border-warning/30 bg-warning-soft px-3 py-2 text-center text-sm shadow-sm">
               <p className="font-semibold">{feedback.feedback.analysisUnavailable ? t("Nicht eindeutig") : t(feedback.feedback.headline)}</p>
               <p>{feedback.feedback.analysisUnavailable ? t("Deine Aussprache konnte gerade nicht bewertet werden. Versuch es gleich noch einmal.") : t(feedback.feedback.tip)}</p>
+              <IqraHeard feedback={feedback.feedback} className="mt-2" testId="guided-iqra" />
             </div>
           )}
           {flow.canSkip && !confirmRestart && (

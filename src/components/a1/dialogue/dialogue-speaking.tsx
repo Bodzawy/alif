@@ -16,6 +16,7 @@ import { getLessonProgress, markExercisePassed, markLessonCompleted, subscribePr
 import type { StudentFeedback } from "@/lib/pronunciation/client";
 import { GERMAN_CUES } from "@/lib/pronunciation/cues";
 import { cn } from "@/lib/utils";
+import { IqraHeard } from "@/components/pronunciation/iqra-heard";
 
 import { AddresseeBadge, DialogueBubble, DialogueToggles, splitAddressee } from "./dialogue-bubble";
 import { speakLine } from "./speak";
@@ -449,6 +450,7 @@ export function DialogueSpeaking({ dialogue, mode, progressKey, translation = tr
                     <div dir="ltr" role="status" data-testid="dialogue-feedback" className="mt-2 rounded-2xl border border-warning/30 bg-warning-soft px-3 py-2 text-sm">
                       <p className="font-semibold">{feedback.feedback.analysisUnavailable ? t("Nicht eindeutig") : t(feedback.feedback.headline)}</p>
                       <p>{feedback.feedback.analysisUnavailable ? t("Deine Aussprache konnte gerade nicht bewertet werden. Versuch es gleich noch einmal.") : t(feedback.feedback.tip)}</p>
+                      <IqraHeard feedback={feedback.feedback} className="mt-2" testId="dialogue-iqra" />
                     </div>
                   )}
                 </DialogueBubble>
