@@ -42,8 +42,13 @@ function modelServer(reply: () => { status: number; body: unknown; delayMs?: num
 
 let iqraReply: { status: number; body: unknown; delayMs?: number } = { status: 200, body: { sequence: "b aa", phonemes: ["b", "aa"], duration: 0.8 } };
 
+// The Tanwin model (services/tanwin): by default it hears no Tanwin, so IQRA alone decides as before.
+const NO_TANWIN = { status: 200, body: { ok: true, phones: ["ɛ", "s", "ɛ", "d"] } };
+let tanwinReply: { status: number; body: unknown; delayMs?: number } = NO_TANWIN;
+
 const masaar = modelServer(() => ({ status: 200, body: { letter: "أ", confidence: 0.93 } }));
 const iqra = modelServer(() => iqraReply);
+const tanwinModel = modelServer(() => tanwinReply);
 
 function listen(server: Server) {
   return new Promise<string>((resolve) => server.listen(0, "127.0.0.1", () => resolve(`http://127.0.0.1:${(server.address() as AddressInfo).port}`)));
@@ -67,11 +72,13 @@ function azureResult(overrides: Partial<AzureAssessment> = {}): AzureAssessment 
 beforeAll(async () => {
   process.env.MASAAR_URL = `${await listen(masaar.server)}/`; // trailing slash is tolerated
   process.env.IQRA_URL = await listen(iqra.server);
+  process.env.TANWIN_URL = await listen(tanwinModel.server);
 });
 
 afterAll(() => {
   masaar.server.close();
   iqra.server.close();
+  tanwinModel.server.close();
 });
 
 beforeEach(() => {
@@ -80,6 +87,8 @@ beforeEach(() => {
   process.env.INTERNAL_API_KEY = "internal-secret";
   masaar.requests.length = 0;
   iqra.requests.length = 0;
+  tanwinModel.requests.length = 0;
+  tanwinReply = NO_TANWIN;
   iqraReply = { status: 200, body: { sequence: "b aa", phonemes: ["b", "aa"], duration: 0.8 } };
   azureMock.assess.mockReset().mockResolvedValue(azureResult());
   vi.spyOn(console, "log").mockImplementation(() => undefined);
@@ -148,12 +157,59 @@ describe("POST /api/pronunciation", () => {
 
     iqraReply = { status: 200, body: { sequence: "< a s a d", phonemes: ["<", "a", "s", "a", "d"], duration: 0.7 } };
     body = await (await post({ audio: await wavFile(), target: "أسد" })).json();
-    // The Tanwin is not judged at the mic for now (src/lib/pronunciation/tanwin-check.ts).
-    expect(body).toMatchObject({ passed: true, feedback: { rule: "excellent" } });
+    expect(body).toMatchObject({ passed: false, feedback: { rule: "said_without_tanwin" } });
 
     iqraReply = { status: 500, body: { error: "boom" } };
     body = await (await post({ audio: await wavFile(), target: "أسد" })).json();
     expect(body).toMatchObject({ passed: false, feedback: { rule: "no_matching_rule" } });
+  });
+
+  it("asks the Tanwin model about an Advanced word with a Tanwin: its n counts when IQRA missed it, and without its answer the Tanwin is not judged", async () => {
+    azureMock.assess.mockResolvedValue(azureResult({ referenceText: "أسد", recognized: "أسد", accuracy: 92 }));
+    iqraReply = { status: 200, body: { sequence: "< a s a d", phonemes: ["<", "a", "s", "a", "d"], duration: 0.7 } };
+
+    // IQRA did not write the Tanwin, the Tanwin model heard it: a right answer.
+    tanwinReply = { status: 200, body: { ok: true, phones: ["ɛ", "s", "ɛ", "d", "o", "n"] } };
+    const audio = await wavFile();
+    let body = await (await post({ audio, target: "أسد" })).json();
+    expect(body).toMatchObject({
+      passed: true,
+      feedback: { rule: "excellent" },
+      details: { tanwin: { phones: ["ɛ", "s", "ɛ", "d", "o", "n"], heard: true } },
+      // What IQRA heard stays as it was (the box under the result shows it).
+      conditionEvaluation: { iqraPhonemes: ["<", "a", "s", "a", "d"] },
+    });
+    // POST <base>/predict with the learner's WAV as the body and the internal key.
+    expect(tanwinModel.requests).toHaveLength(1);
+    const request = tanwinModel.requests[0]!;
+    expect(request.path).toBe("/predict");
+    expect(request.contentType).toBe("audio/wav");
+    expect(request.apiKey).toBe("internal-secret");
+    expect(Buffer.compare(request.body, Buffer.from(await audio.arrayBuffer()))).toBe(0);
+
+    // Neither heard it: «لا تنسَ التنوين».
+    tanwinReply = NO_TANWIN;
+    body = await (await post({ audio: await wavFile(), target: "أسد" })).json();
+    expect(body).toMatchObject({ passed: false, feedback: { rule: "said_without_tanwin" }, details: { tanwin: { heard: false } } });
+
+    // The Tanwin model is down: the Tanwin is not judged, the letters still are.
+    tanwinReply = { status: 500, body: { error: "boom" } };
+    body = await (await post({ audio: await wavFile(), target: "أسد" })).json();
+    expect(body).toMatchObject({ passed: true, feedback: { rule: "excellent" }, details: { tanwin: null } });
+    iqraReply = { status: 200, body: { phonemes: ["<", "a", "s", "a", "t"] } };
+    body = await (await post({ audio: await wavFile(), target: "أسد" })).json();
+    expect(body).toMatchObject({ passed: false, feedback: { rule: "said_wrong_sound" } });
+  });
+
+  it("does not ask the Tanwin model about a word without a Tanwin, nor in ALIF Speaking", async () => {
+    let body = await (await post({ audio: await wavFile(), target: "باء" })).json();
+    expect(body.details).not.toHaveProperty("tanwin");
+
+    azureMock.assess.mockResolvedValue(azureResult({ referenceText: "أسد", recognized: "أسد", accuracy: 92 }));
+    iqraReply = { status: 200, body: { phonemes: ["<", "a", "s", "a", "d"] } };
+    body = await (await post({ audio: await wavFile(), target: "أسد", track: "speaking" })).json();
+    expect(body.details).not.toHaveProperty("tanwin");
+    expect(tanwinModel.requests).toHaveLength(0);
   });
 
   it("continues without IQRA when it fails, but never reports a pass that needs its phonemes", async () => {

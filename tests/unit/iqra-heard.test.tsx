@@ -76,6 +76,26 @@ describe("what IQRA heard under the result", () => {
     expect(screen.getByTestId("iqra-heard")).toHaveTextContent("إقرأ لم يسمع أي حرف");
   });
 
+  it("says for an Advanced word with a Tanwin whether the Tanwin model heard its n", () => {
+    const withTanwin = (tanwin: PronunciationResponse["details"]["tanwin"]) => {
+      const r = response({ phonemes: ["q", "A", "d", "ii", "m"] }, ["q", "A", "d", "ii", "m"]);
+      return toStudentFeedback({ ...r, details: { ...r.details, tanwin } });
+    };
+    expect(withTanwin({ phones: ["q", "a", "d", "i", "m", "u", "n"], heard: true }).tanwinModel).toEqual({ phones: ["q", "a", "d", "i", "m", "u", "n"], heard: true });
+    expect(toStudentFeedback(response({ phonemes: ["b", "aa"] }, ["b", "aa"]))).not.toHaveProperty("tanwinModel");
+
+    const { rerender } = render(<IqraHeard feedback={withTanwin({ phones: ["q", "a", "d", "i", "m", "u", "n"], heard: true })} />);
+    expect(screen.getByTestId("iqra-heard-tanwin")).toHaveTextContent("التنوين (النموذج الثاني): سمع النون ✅");
+    expect(screen.getByTestId("iqra-heard-tanwin-phones")).toHaveTextContent("tanwin: q a d i m u n");
+    rerender(<IqraHeard feedback={withTanwin({ phones: ["q", "a", "d", "i", "m"], heard: false })} />);
+    expect(screen.getByTestId("iqra-heard-tanwin")).toHaveTextContent("لم يسمع النون ❌");
+    rerender(<IqraHeard feedback={withTanwin(null)} />);
+    expect(screen.getByTestId("iqra-heard-tanwin")).toHaveTextContent("لم يردّ هذه المرة، فلم يُحكم على التنوين.");
+    expect(screen.queryByTestId("iqra-heard-tanwin-phones")).toBeNull();
+    rerender(<IqraHeard feedback={toStudentFeedback(response({ phonemes: ["b", "aa"] }, ["b", "aa"]))} />);
+    expect(screen.queryByTestId("iqra-heard-tanwin")).toBeNull();
+  });
+
   it("shows nothing for an answer without service data", () => {
     const feedback: StudentFeedback = { passed: false, tone: "neutral", headline: "", tip: "", ruleMessage: "", rule: "unclear_audio", accuracy: null, analysisUnavailable: false };
     render(<IqraHeard feedback={feedback} />);

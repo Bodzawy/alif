@@ -1366,7 +1366,7 @@ describe("vocabulary IQRA gates", () => {
     }
 
     if (policy && !CHECK_TANWIN) {
-      it("6. Advanced does not judge the Tanwin for now (CHECK_TANWIN): the word passes with and without it", () => {
+      it("6. CHECK_TANWIN off: Advanced does not judge the Tanwin, the word passes with and without it", () => {
         const word = said(tokens, undefined, vowel);
         expect(assess(target, 100, word).passed, `${target} without Tanwin: ${word.join(" ")}`).toBe(true);
         expect(assess(target, 100, [...word, "u", "n"]).passed, `${target} with Tanwin`).toBe(true);
@@ -1432,8 +1432,7 @@ describe("vocabulary IQRA gates", () => {
 });
 
 describe("the Tanwin at the end (ALIF Pronunciation only)", () => {
-  it("while CHECK_TANWIN is on, every single word the app speaks only with Tanwin checks it (a word also spoken without it does not); it is off for now, so no rule checks it", () => {
-    expect(CHECK_TANWIN).toBe(false);
+  it("while CHECK_TANWIN is on (it is, with the Tanwin model), every single word the app speaks only with Tanwin checks it (a word also spoken without it does not); off, no rule checks it", () => {
     expect(Object.keys(TANWIN_END).length).toBeGreaterThan(300);
     for (const [target, rules] of Object.entries(VOCABULARY_RULES)) {
       const check = rules.excellent?.conditions.find((c) => c.includes("ends with"));

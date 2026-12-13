@@ -4,7 +4,8 @@ import { ruleDecidedWithoutIqra } from "@/lib/pronunciation/condition-engine";
 import { azureConfig, iqraUrl } from "@/lib/pronunciation/config";
 import { apiError } from "@/lib/pronunciation/errors";
 import { AzureSpeechError, assessWithAzure } from "@/lib/pronunciation/services/azure";
-import { assessIqra } from "@/lib/pronunciation/services/models";
+import { assessIqra, assessTanwin } from "@/lib/pronunciation/services/models";
+import { checksTanwin } from "@/lib/pronunciation/tanwin-model";
 import { isAllowedTarget } from "@/lib/pronunciation/targets";
 import { clientKey, createRateLimiter } from "@/lib/rate-limit";
 import { DEFAULT_TRACK, isTrack } from "@/lib/track";
@@ -16,7 +17,7 @@ export const maxDuration = 30;
 const rateLimit = createRateLimiter({ limit: 30, windowMs: 60_000 });
 
 /** How long each service took, in ms, for the server log (null: not called / not configured). */
-type Timings = { azureMs: number | null; iqraMs: number | null };
+type Timings = { azureMs: number | null; iqraMs: number | null; tanwinMs?: number | null };
 
 /** Resolves like `promise` and writes its duration (also on failure) through `done`. */
 async function timed<T>(promise: Promise<T>, done: (ms: number) => void): Promise<T> {
@@ -34,7 +35,8 @@ function recordedMs(value: FormDataEntryValue | null): number | null {
   return Number.isFinite(ms) && ms >= 0 && ms <= 600_000 ? Math.round(ms) : null;
 }
 
-// Browser → Alif → (Azure ‖ IQRA) → condition engine → feedback.
+// Browser → Alif → (Azure ‖ IQRA ‖ Tanwin model) → condition engine → feedback.
+// The Tanwin model only for an ALIF Pronunciation word with a Tanwin (tanwin-model.ts).
 // IQRA is not waited for when Azure alone already decides the rule.
 // ALIF Speaking (form field track=speaking): Azure decides; IQRA only for the
 // gentle beginner rule of a target that has one, and only when Azure passed.
@@ -101,6 +103,9 @@ export async function POST(request: Request) {
     // failure); Azure is required. Each one is timed for the log.
     const timings: Timings = { azureMs: null, iqraMs: null };
     const askIqra = track !== "speaking" || speakingNeedsIqra(target);
+    const askTanwin = track !== "speaking" && checksTanwin(target);
+    if (askTanwin) timings.tanwinMs = null;
+    const tanwinPending = askTanwin ? timed(assessTanwin(audioBuffer, target, iqraCancel.signal), (ms) => (timings.tanwinMs = ms)) : Promise.resolve(undefined);
     const iqraPending = !askIqra
       ? Promise.resolve(null)
       : iqraUrl()
@@ -131,7 +136,9 @@ export async function POST(request: Request) {
         ? !askIqra || !speakingAzurePassed(primary, target)
         : ruleDecidedWithoutIqra({ target, azureAccuracy: primary.accuracy, azureRecognized: primary.recognized }) !== null;
     const iqra = decidedWithoutIqra ? null : await iqraPending;
-    const assessment = buildAssessment({ target, primary, iqra, track });
+    // Not asked (undefined) when Azure alone decides: the Tanwin cannot change that answer either.
+    const tanwin = decidedWithoutIqra ? undefined : await tanwinPending;
+    const assessment = buildAssessment({ target, primary, iqra, track, tanwin });
 
     console.log("ARABIC PRONUNCIATION ASSESSMENT:", {
       target,
@@ -140,12 +147,14 @@ export async function POST(request: Request) {
       services: {
         azure: true,
         iqra: !askIqra ? "not used" : !iqraUrl() ? "not configured" : decidedWithoutIqra ? "not needed" : iqra !== null,
+        ...(askTanwin ? { tanwin: decidedWithoutIqra ? "not needed" : tanwin !== null } : {}),
       },
       azureAccuracy: primary.accuracy,
       azureRecognized: primary.recognized,
       firstSound: primary.firstSoundScore,
       targetScore: assessment.discrimination.targetScore,
       iqraPhonemes: assessment.conditionEvaluation.iqraPhonemes,
+      ...(tanwin ? { tanwinPhones: tanwin.phones.join(" "), tanwinHeard: tanwin.heard } : {}),
       matchedRule: assessment.conditionEvaluation.matchedRule,
       passed: assessment.passed,
       failureReason: assessment.failureReason,

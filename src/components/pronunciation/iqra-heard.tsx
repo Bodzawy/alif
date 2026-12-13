@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 /**
  * Under every result, for everyone while Alif is being built: what IQRA heard (Arabic letters with
  * harakat, and its raw tokens) and Azure's score – so the team sees where a rejection comes from.
+ * For an Advanced word with a Tanwin also whether the second (Tanwin) model heard its n.
  * Nothing when the answer has no service data (e.g. Azure heard no speech).
  */
 export function IqraHeard({
@@ -42,10 +43,27 @@ export function IqraHeard({
           {tokens ? "إقرأ لم يسمع أي حرف." : feedback.analysisUnavailable ? "إقرأ لم يردّ هذه المرة." : "لم يُسأل إقرأ: Azure رفض التسجيل أولًا."}
         </p>
       )}
+      {feedback.tanwinModel !== undefined && (
+        <p data-testid={`${testId}-tanwin`}>
+          <span className="text-muted-foreground">التنوين (النموذج الثاني): </span>
+          {feedback.tanwinModel === null ? (
+            <span className="text-muted-foreground">لم يردّ هذه المرة، فلم يُحكم على التنوين.</span>
+          ) : feedback.tanwinModel.heard ? (
+            <span className="font-semibold">سمع النون ✅</span>
+          ) : (
+            <span className="font-semibold">لم يسمع النون ❌</span>
+          )}
+        </p>
+      )}
       {feedback.accuracy !== null && <p className="text-muted-foreground">درجة Azure: {feedback.accuracy}</p>}
       {tokens && tokens.length > 0 && (
         <p dir="ltr" className="text-left font-mono text-xs text-muted-foreground" data-testid={`${testId}-tokens`}>
           {tokens.join(" ")}
+        </p>
+      )}
+      {feedback.tanwinModel && feedback.tanwinModel.phones.length > 0 && (
+        <p dir="ltr" className="text-left font-mono text-xs text-muted-foreground" data-testid={`${testId}-tanwin-phones`}>
+          tanwin: {feedback.tanwinModel.phones.join(" ")}
         </p>
       )}
     </div>

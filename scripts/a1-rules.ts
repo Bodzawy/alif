@@ -3,8 +3,9 @@
 // Not required: vowels, Hamza, ث / ذ, a long و / ي, a final ك / ت / ه, a final
 // ـِيّ, pronoun suffixes (ـهُ، ـهَا، ـهُمْ …, ـكَ، ـكُمْ …) and the ل of the
 // article before a sun letter (that letter is then "X|XX"); ر is "r|rr", a
-// letter with Shadda "X|XX". A single word spoken only with Tanwin -un / -an would also
-// need its n at the end (ALIF Pronunciation, see tanwinEnd) – switched off for now (CHECK_TANWIN). Existing rules are never changed; new ones are
+// letter with Shadda "X|XX". A single word spoken only with Tanwin -un / -an also
+// needs its n at the end (ALIF Pronunciation, see tanwinEnd; IQRA or the Tanwin model, tanwin-model.ts),
+// while CHECK_TANWIN is on. Existing rules are never changed; new ones are
 // appended to vocabulary_conditions.json / sound_conditions.json and to
 // EXPECTED_TOKENS in tests/unit/vocabulary-iqra-gates.test.ts.
 // usage (from the repo root): npx tsx scripts/a1-rules.ts [--write]
@@ -87,7 +88,7 @@ function soundRule(glyph: string) {
 const spokenAs = new Map<string, Set<string>>();
 for (const e of allExercises()) (spokenAs.get(e.target) ?? spokenAs.set(e.target, new Set()).get(e.target)!).add(e.modelText);
 function tanwinEnd(target: string): string | undefined {
-  // Not checked at the mic for now (src/lib/pronunciation/tanwin-check.ts).
+  // Not checked at the mic while CHECK_TANWIN is off (src/lib/pronunciation/tanwin-check.ts).
   if (!CHECK_TANWIN) return undefined;
   const list = [...(spokenAs.get(target) ?? [])];
   if (!list.length || list.some((t) => t.trim().split(/\s+/).length > 1)) return undefined;

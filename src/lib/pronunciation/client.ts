@@ -2,7 +2,7 @@ import { recordingInfo } from "@/lib/audio/recording-info";
 import { currentTrack } from "@/lib/track";
 
 import { API_ERROR_MESSAGES, isApiErrorCode, type ApiErrorCode } from "./errors";
-import { NO_MATCHING_RULE, type PronunciationResponse } from "./types";
+import { NO_MATCHING_RULE, type PronunciationResponse, type TanwinResult } from "./types";
 
 // Browser-side access to Alif's /api/pronunciation and the mapping of its
 // answer to what the student sees.
@@ -94,6 +94,11 @@ export type StudentFeedback = {
    * null = IQRA was not asked (Azure decided alone) or did not answer; absent = no answer at all (e.g. 422).
    */
   iqraHeard?: string[] | null;
+  /**
+   * The Tanwin model's answer, shown in the same box: only for an Advanced word with a Tanwin
+   * (absent: not asked; null: it did not answer, so the Tanwin was not judged).
+   */
+  tanwinModel?: TanwinResult | null;
 };
 
 // German explanations for the rule names used in the condition files. The
@@ -135,5 +140,6 @@ export function toStudentFeedback(response: PronunciationResponse): StudentFeedb
     accuracy: evaluation?.azureAccuracy ?? response.scores?.accuracy ?? null,
     analysisUnavailable: rule === NO_MATCHING_RULE && (evaluation?.iqraPhonemes?.length ?? 0) === 0,
     iqraHeard: phonemes.length > 0 || response.details?.iqra ? phonemes : null,
+    ...(response.details?.tanwin === undefined ? {} : { tanwinModel: response.details.tanwin }),
   };
 }

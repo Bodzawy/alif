@@ -29,6 +29,15 @@ export type IqraResult = {
   duration?: number;
 };
 
+/**
+ * The Tanwin model's answer (services/tanwin): the sounds it heard (IPA, e.g. q a d i m u n) and
+ * whether the Tanwin n is among them at the end of the word (tanwin-model.ts).
+ */
+export type TanwinResult = {
+  phones: string[];
+  heard: boolean;
+};
+
 export type FailureReason = "low_accuracy" | "weak_first_sound" | "wrong_letter" | "rule_not_matched";
 
 export type ConditionEvaluationResult = {
@@ -57,6 +66,8 @@ export type PronunciationResponse = {
   details: {
     azure: { recognized: string; accuracy: number };
     iqra: IqraResult | null;
+    /** Only for an Advanced word with a Tanwin: the Tanwin model's answer, null when it did not answer. */
+    tanwin?: TanwinResult | null;
   };
   conditionEvaluation: ConditionEvaluationResult;
   discrimination: {

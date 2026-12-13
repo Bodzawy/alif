@@ -140,9 +140,8 @@ describe("buildAssessment", () => {
     expect(wrongSound.passed).toBe(false);
     expect(wrongSound.conditionEvaluation.matchedRule).toBe("said_wrong_sound");
     const noTanwin = buildAssessment({ target: "أسد", primary: azure({ referenceText: "أسد", accuracy: 92 }), iqra: { phonemes: ["<", "a", "s", "a", "d"] } });
-    // The Tanwin is not judged at the mic for now (src/lib/pronunciation/tanwin-check.ts): without it the word passes too.
-    expect(noTanwin.passed).toBe(true);
-    expect(noTanwin.conditionEvaluation.matchedRule).toBe("excellent");
+    expect(noTanwin.passed).toBe(false);
+    expect(noTanwin.conditionEvaluation.matchedRule).toBe("said_without_tanwin");
     const weak = buildAssessment({ target: "أسد", primary: azure({ referenceText: "أسد", accuracy: 64 }), iqra: asad });
     expect(weak.passed).toBe(false);
     expect(weak.conditionEvaluation.matchedRule).toBe("needs_improvement");

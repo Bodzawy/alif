@@ -26,6 +26,15 @@ export function iqraUrl(): string | undefined {
   return serviceUrl(process.env.IQRA_URL);
 }
 
+/**
+ * The Tanwin model (services/tanwin). It runs next to Alif on the same server, on the loopback only,
+ * so it needs no configuration there; TANWIN_URL changes the address. When it does not answer, the
+ * Tanwin is not judged (src/lib/pronunciation/tanwin-model.ts).
+ */
+export function tanwinUrl(): string {
+  return serviceUrl(process.env.TANWIN_URL) ?? "http://127.0.0.1:5003";
+}
+
 export function internalApiKey(): string | undefined {
   return clean(process.env.INTERNAL_API_KEY);
 }

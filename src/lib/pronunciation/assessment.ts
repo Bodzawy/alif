@@ -2,8 +2,9 @@ import type { Track } from "@/lib/track";
 
 import { containsShare, evaluateLetterConditions, normalizedText } from "./condition-engine";
 import { BEGINNER_RULES } from "./rules";
+import { phonemesForRules } from "./tanwin-model";
 import { NO_MATCHING_RULE } from "./types";
-import type { AzureAssessment, FailureReason, IqraResult, PronunciationResponse } from "./types";
+import type { AzureAssessment, FailureReason, IqraResult, PronunciationResponse, TanwinResult } from "./types";
 
 // The scoring/decision step of the original /api/pronunciation route, moved
 // into a pure function so it can be unit-tested. Thresholds, order of checks,
@@ -82,6 +83,11 @@ export type AssessmentInput = {
   iqra: IqraResult | null;
   /** "speaking" (ALIF Speaking – Beginner): Azure first, then the gentle BEGINNER_RULES (when IQRA answered). */
   track?: Track;
+  /**
+   * ALIF Pronunciation, a word with a Tanwin: the Tanwin model's answer (null: it did not answer, the
+   * Tanwin is not judged). Absent: not asked – IQRA alone decides, as before (tanwin-model.ts).
+   */
+  tanwin?: TanwinResult | null;
 };
 
 /** ALIF Speaking: the rule names the condition files use, with general messages. */
@@ -97,7 +103,7 @@ export function hasUsableAzureScores(
   return primary.accuracy !== null && primary.pronunciation !== null;
 }
 
-export function buildAssessment({ target, primary, iqra, track = "pronunciation" }: AssessmentInput): PronunciationResponse {
+export function buildAssessment({ target, primary, iqra, track = "pronunciation", tanwin }: AssessmentInput): PronunciationResponse {
   const targetScore = discriminationScore(primary);
 
   const accuracyPassed = primary.accuracy >= MIN_ACCURACY;
@@ -131,7 +137,8 @@ export function buildAssessment({ target, primary, iqra, track = "pronunciation"
           target,
           azureAccuracy: primary.accuracy,
           azureRecognized: primary.recognized,
-          iqraPhonemes,
+          // IQRA's tokens, with the Tanwin n the Tanwin model heard and IQRA did not write.
+          iqraPhonemes: phonemesForRules(target, iqraPhonemes, tanwin),
         });
 
   if (feedback) {
@@ -172,6 +179,7 @@ export function buildAssessment({ target, primary, iqra, track = "pronunciation"
     details: {
       azure: { recognized: primary.recognized, accuracy: primary.accuracy },
       iqra,
+      ...(tanwin === undefined ? {} : { tanwin }),
     },
     conditionEvaluation: {
       target,

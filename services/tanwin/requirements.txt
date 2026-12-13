@@ -1,0 +1,4 @@
+# The versions measured on (December 2026). torch 2.15.0 is installed first from the CPU index (see Dockerfile),
+# so pip does not fetch the much larger CUDA build.
+transformers==5.27.1
+numpy

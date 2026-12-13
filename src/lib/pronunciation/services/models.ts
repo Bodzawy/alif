@@ -1,7 +1,8 @@
 import "server-only";
 
-import { internalApiKey, iqraUrl } from "../config";
-import type { IqraResult } from "../types";
+import { internalApiKey, iqraUrl, tanwinUrl } from "../config";
+import { tanwinInPhones } from "../tanwin-model";
+import type { IqraResult, TanwinResult } from "../types";
 
 // Client for the self-hosted IQRA (phoneme recognition) model service. Ported
 // from the original /api/pronunciation route: same /predict endpoint, same
@@ -88,4 +89,48 @@ export async function assessIqra(audioBuffer: Buffer, signal?: AbortSignal): Pro
       : [],
     duration: data.duration,
   };
+}
+
+// The Tanwin model (services/tanwin) answers in about a second on the server's CPU; it waits in a queue
+// when several learners speak at once. After this long the Tanwin is simply not judged.
+export const TANWIN_TIMEOUT_MS = 6_000;
+
+/**
+ * Asks the Tanwin model what it heard (the learner's WAV as the body). Best effort like IQRA:
+ * null when it is not running, too slow or cannot read the recording – the Tanwin is then not judged.
+ */
+export async function assessTanwin(audioBuffer: Buffer, target: string, signal?: AbortSignal): Promise<TanwinResult | null> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), TANWIN_TIMEOUT_MS);
+  const cancel = () => controller.abort();
+  signal?.addEventListener("abort", cancel);
+  try {
+    const apiKey = internalApiKey();
+    const response = await fetch(`${tanwinUrl()}/predict`, {
+      method: "POST",
+      body: new Uint8Array(audioBuffer),
+      signal: controller.signal,
+      headers: { "Content-Type": "audio/wav", ...(apiKey ? { "X-Internal-Api-Key": apiKey } : {}) },
+      cache: "no-store",
+    });
+    if (!response.ok) {
+      console.error(`TANWIN model returned ${response.status}.`);
+      return null;
+    }
+    const data = (await response.json()) as { ok?: boolean; phones?: unknown; error?: unknown };
+    if (data.ok === false || !Array.isArray(data.phones)) {
+      console.warn("TANWIN model could not analyse the recording:", data.error ?? "no reason given");
+      return null;
+    }
+    const phones = data.phones.filter((phone): phone is string => typeof phone === "string");
+    return { phones, heard: tanwinInPhones(phones, target) };
+  } catch (error) {
+    if (signal?.aborted) return null;
+    const reason = error instanceof Error && error.name === "AbortError" ? `timed out after ${TANWIN_TIMEOUT_MS / 1000} seconds` : error;
+    console.error("TANWIN model ERROR:", reason);
+    return null;
+  } finally {
+    clearTimeout(timeout);
+    signal?.removeEventListener("abort", cancel);
+  }
 }
