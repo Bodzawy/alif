@@ -36,7 +36,7 @@
     "excellent": {
       "conditions": [
         "azure_accuracy >= 70",
-        "iqra_phonemes contains ['r|rr','n','b','n|nn']",
+        "iqra_phonemes contains ['<|<<','r|rr','n','b','n|nn']",
         "iqra_phonemes ends with ['n|nn']"
       ],
       "message": "ممتاز 👏 نطقت كلمة أرنب بشكل صحيح"
@@ -48,6 +48,14 @@
         "iqra_phonemes does not contain ['r|rr','n','b']"
       ],
       "message": "حاول مرة أخرى، انتبه لأصوات كلمة أرنب"
+    },
+    "said_without_hamza": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['<|<<']"
+      ],
+      "message": "حاول مرة أخرى، اقرأ الهمزة في أول كلمة أرنب بوضوح، من مكانها في الحلق"
     },
     "said_without_tanwin": {
       "conditions": [
@@ -2855,7 +2863,7 @@
     "excellent": {
       "conditions": [
         "azure_accuracy >= 70",
-        "iqra_phonemes contains ['b']",
+        "iqra_phonemes contains ['<|<<','b']",
         "iqra_initial_vowel == a",
         "iqra_phonemes ends with ['n|nn']"
       ],
@@ -2868,6 +2876,14 @@
         "iqra_phonemes does not contain ['b']"
       ],
       "message": "حاول مرة أخرى، انتبه لأصوات كلمة أب"
+    },
+    "said_without_hamza": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['<|<<']"
+      ],
+      "message": "حاول مرة أخرى، اقرأ الهمزة في أول كلمة أب بوضوح، من مكانها في الحلق"
     },
     "said_wrong_vowel": {
       "conditions": [
@@ -2897,7 +2913,7 @@
     "excellent": {
       "conditions": [
         "azure_accuracy >= 70",
-        "iqra_phonemes contains ['n']",
+        "iqra_phonemes contains ['<|<<','n']",
         "iqra_initial_vowel == a"
       ],
       "message": "ممتاز 👏 نطقت كلمة أنا بشكل صحيح"
@@ -2909,6 +2925,14 @@
         "iqra_phonemes does not contain ['n']"
       ],
       "message": "حاول مرة أخرى، انتبه لأصوات كلمة أنا"
+    },
+    "said_without_hamza": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['<|<<']"
+      ],
+      "message": "حاول مرة أخرى، اقرأ الهمزة في أول كلمة أنا بوضوح، من مكانها في الحلق"
     },
     "said_wrong_vowel": {
       "conditions": [
@@ -2972,7 +2996,7 @@
     "excellent": {
       "conditions": [
         "azure_accuracy >= 70",
-        "iqra_phonemes contains ['b','r|rr']",
+        "iqra_phonemes contains ['<|<<','b','r|rr']",
         "iqra_initial_vowel == i",
         "iqra_phonemes ends with ['n|nn']"
       ],
@@ -2985,6 +3009,14 @@
         "iqra_phonemes does not contain ['b','r|rr']"
       ],
       "message": "حاول مرة أخرى، انتبه لأصوات كلمة إبرة"
+    },
+    "said_without_hamza": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['<|<<']"
+      ],
+      "message": "حاول مرة أخرى، اقرأ الهمزة في أول كلمة إبرة بوضوح، من مكانها في الحلق"
     },
     "said_wrong_vowel": {
       "conditions": [
@@ -3182,7 +3214,7 @@
     "excellent": {
       "conditions": [
         "azure_accuracy >= 70",
-        "iqra_phonemes contains ['s','r|rr']",
+        "iqra_phonemes contains ['<|<<','s','r|rr']",
         "iqra_initial_vowel == ['u|uu|U|UU']",
         "iqra_phonemes ends with ['n|nn']"
       ],
@@ -3195,6 +3227,14 @@
         "iqra_phonemes does not contain ['s','r|rr']"
       ],
       "message": "حاول مرة أخرى، انتبه لأصوات كلمة أسرة"
+    },
+    "said_without_hamza": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['<|<<']"
+      ],
+      "message": "حاول مرة أخرى، اقرأ الهمزة في أول كلمة أسرة بوضوح، من مكانها في الحلق"
     },
     "said_wrong_vowel": {
       "conditions": [

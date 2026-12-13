@@ -1204,6 +1204,9 @@ const FIRST_VOWEL: Record<string, "a" | "i" | "u"> = {
 };
 // إصبع also passes with u: before the emphatic ص IQRA hears its kasra as u (and أُصْبُع is correct Fusha too).
 const ALSO_ACCEPTED: Record<string, Array<"a" | "i" | "u">> = { "إصبع": ["u"] };
+// Advanced: these words also need the hamza at the start (IQRA "<" or "<<"), with its own message
+// (said_without_hamza: "اقرأ الهمزة في أول كلمة … بوضوح"); tried with her voice 2026-12-08.
+const HAMZA_START = new Set(["أب", "أنا", "إبرة", "أسرة", "أرنب"]);
 
 const IQRA_UNAVAILABLE_MESSAGE = "تعذر تحليل أصوات النطق. حاول مرة أخرى بعد التأكد من اتصال IQRA.";
 
@@ -1308,7 +1311,8 @@ describe("vocabulary IQRA gates", () => {
     // A word with n inside (أَرْنَبٌ): its Tanwin n is a sound of its own – one more n|nn in the list.
     const extraN = Boolean(ending && !nFinal && tokens.some(isN));
     // A word ending in ن: its n is n or nn (IQRA may join it with the Tanwin's: تِينٌ "t ii nn").
-    const listed = nFinal ? tokens.map((token, i) => (i === tokens.findLastIndex((t) => t === "n") ? "n|nn" : token)) : extraN ? [...tokens, "n|nn"] : tokens;
+    const consonants = nFinal ? tokens.map((token, i) => (i === tokens.findLastIndex((t) => t === "n") ? "n|nn" : token)) : extraN ? [...tokens, "n|nn"] : tokens;
+    const listed = HAMZA_START.has(target) ? ["<|<<", ...consonants] : consonants;
     /** The word – with what IQRA hears of the Tanwin, right after the word's own last n. */
     const said = (pickTokens: string[], pick?: (alternatives: string[]) => string, first?: string, tanwin = ["u", "n"]) => {
       if (!ending) return spoken(pickTokens, pick, first);
@@ -1325,6 +1329,20 @@ describe("vocabulary IQRA gates", () => {
         ...(ending ? [`iqra_phonemes ends with ${ending}`] : []),
       ]);
     });
+
+    if (HAMZA_START.has(target)) {
+      it("Advanced: fails without the hamza at the start (said_without_hamza), passes with < or <<", () => {
+        const right = said(tokens, undefined, vowel);
+        expect(assess(target, 100, right).passed, `${target}: ${right.join(" ")}`).toBe(true);
+        expect(assess(target, 100, ["<<", ...right.slice(1)]).passed, `${target} with <<`).toBe(true);
+        const without = assess(target, 100, right.slice(1));
+        expect(without.passed).toBe(false);
+        expect(without.conditionEvaluation.matchedRule).toBe("said_without_hamza");
+        expect(without.feedback.message).toContain("الهمزة");
+        // Both missing: the hamza is named first.
+        if (ending) expect(assess(target, 100, said(tokens, undefined, vowel, []).slice(1)).conditionEvaluation.matchedRule).toBe("said_without_hamza");
+      });
+    }
 
     if (ending) {
       it("6. Advanced: fails without the Tanwin at the end (said_without_tanwin) – the right word, Azure 100", () => {

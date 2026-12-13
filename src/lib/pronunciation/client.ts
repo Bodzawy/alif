@@ -101,6 +101,9 @@ function germanTip(rule: string, passed: boolean): string {
   if (rule === "said_without_tanwin") {
     return "Fast! Das Ende fehlt: Sprich das -un (Tanwin) am Schluss mit, wie im Beispiel.";
   }
+  if (rule === "said_without_hamza") {
+    return "Fast! Sprich das أ (Hamza) am Anfang deutlich: ein kurzer, fester Stopp tief im Hals, genau an seiner Stelle.";
+  }
   if (rule.startsWith("said_")) {
     return "Das klang nach einem anderen Laut. Hör genau hin, worin sich die Laute unterscheiden, und versuche es erneut.";
   }
