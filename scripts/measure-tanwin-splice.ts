@@ -373,8 +373,66 @@ async function nun(file: string, part: string) {
   console.log(`ن heard ${out.filter((r) => r.nun).length}/${out.length}` + (part === "1" ? "" : `, tanwin heard ${out.filter((r) => r.tanwin).length}/${out.length}`) + ` → ${path.relative(ROOT, json)}`);
 }
 
+// ---------------------------------------------------------------------------
+// --glue=<recording> (the --voice recording: ten words with tanwin, then the same ten without):
+// Reham's idea (2026-12-13): instead of أَيْضًا, glue a meaningless syllable from another place in the
+// mouth (خَا، عَ …, the app's own recordings) right after the word, no pause; IQRA only (no Azure).
+// The word's part is everything before the LAST sound that stands for the syllable's first letter.
+
+const GLUE_SOUNDS: Record<string, { file: string; first: RegExp }> = {
+  "خَا": { file: "w0803.45c8a1fa.mp3", first: /^(xx?|HH?|gg?|kk?|qq?)$/ },
+  "حَا": { file: "w0802.d5d44c2d.mp3", first: /^(HH?|hh?|xx?|EE?)$/ },
+  "عَ": { file: "w0442.079520d7.mp3", first: /^(EE?|<<?|HH?)$/ },
+  "هَ": { file: "w0387.97e6e6ba.mp3", first: /^(hh?|HH?|<<?)$/ },
+  "غَ": { file: "w0454.27227a51.mp3", first: /^(gg?|xx?|qq?)$/ },
+};
+
+function gluedWordPart(tokens: string[] | null, first: RegExp): string[] | null {
+  if (!tokens) return null;
+  for (let k = tokens.length - 1; k >= 1; k--) if (first.test(tokens[k]!)) return tokens.slice(0, k);
+  return null;
+}
+
+async function glue(file: string) {
+  const { probeWords, withoutTanwin } = await import("./measure-evaluation");
+  const model = new Map(probeWords().map((w) => [w.target, w.text]));
+  const texts = VOICE_WORDS.map((t) => model.get(t) ?? t);
+  const jobs = [...texts.map((text) => ({ text, variant: "correct" })), ...texts.map((text) => ({ text: withoutTanwin(text), variant: "tanwin left out" }))];
+  const parts = speechParts(file);
+  if (parts.length !== jobs.length) throw new Error(`${parts.length} words found in ${file}, expected ${jobs.length}`);
+  const all = decode(file);
+  const words = jobs.map((job, i) => {
+    const [a, b] = parts[i]!;
+    return { ...job, sent: trimSilence(all.slice(Math.max(0, Math.round((a - 0.5) * SR)), Math.min(all.length, Math.round((b + 0.5) * SR))), SR).samples };
+  });
+  const sounds = (arg("sounds") ?? Object.keys(GLUE_SOUNDS).join(",")).split(",");
+  const out: Array<Record<string, unknown>> = [];
+  const summary: string[] = [];
+  for (const sound of sounds) {
+    const g = GLUE_SOUNDS[sound];
+    if (!g) throw new Error(`unknown sound ${sound}: ${Object.keys(GLUE_SOUNDS).join(" ")}`);
+    const carrier = loadCarrier(path.join(ROOT, "public", "audio", "ar", g.file));
+    const alone = await iqra(await toWavBuffer(concat([silence(350), carrier.samples, silence(350)])));
+    console.log(`\n«${sound}» alone: ${alone?.join(" ") ?? "–"} · gap ${gapMs} ms`);
+    const count = { correct: 0, "tanwin left out": 0 } as Record<string, number>;
+    for (const w of words) {
+      const heard = await iqra(await toWavBuffer(splice(w.sent, carrier)));
+      const part = gluedWordPart(heard, g.first);
+      const n = tanwinHeard(part, w.text);
+      if (n) count[w.variant]!++;
+      out.push({ sound, gap: gapMs, text: w.text, variant: w.variant, heard, part, n });
+      console.log(`  ${`${w.text}+${sound}`.padEnd(16)} ${(heard ?? ["–"]).join(" ").padEnd(34)} ${part ? (n ? "n ✅" : "–") : `«${sound}» not found`}`);
+    }
+    summary.push(`«${sound}»: tanwin heard ${count.correct}/10 · n invented when left out ${count["tanwin left out"]}/10`);
+  }
+  const json = path.join(path.dirname(file), `${path.basename(file).replace(/\.[^.]+$/, "")}-glue-g${gapMs}.json`);
+  writeFileSync(json, JSON.stringify(out, null, 1));
+  console.log(`\n${summary.join("\n")}\n→ ${path.relative(ROOT, json)}`);
+}
+
 async function main() {
   if (process.argv.includes("--analyse")) return analyse();
+  if (arg("glue")) return glue(arg("glue")!);
   if (arg("nun")) return nun(arg("nun")!, arg("part") ?? "1");
   if (arg("phrases")) return phrases(arg("phrases")!);
   if (arg("voice")) {
