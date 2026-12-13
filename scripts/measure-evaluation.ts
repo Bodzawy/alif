@@ -426,7 +426,7 @@ export const withList = (condition: string, list: string[]) => condition.replace
 export function changed(base: Tables, target: string, change: (rules: RuleSet) => RuleSet): Tables {
   return base[target] ? { [target]: change(base[target]!) } : {};
 }
-const noTanwinCheck = (rules: RuleSet): RuleSet =>
+export const noTanwinCheck = (rules: RuleSet): RuleSet =>
   Object.fromEntries(Object.entries(rules).filter(([name]) => name !== "said_without_tanwin").map(([name, r]) => [name, { ...r, conditions: r.conditions.filter((c) => !/ends? with/.test(c)) }]));
 /** A word spoken with tanwin: its last letter (heard together with the tanwin) is not required. */
 const finalLetterFree = (target: string, model: string) => (rules: RuleSet): RuleSet => {
