@@ -151,7 +151,8 @@ describe("POST /api/pronunciation", () => {
     let body = await (await post({ audio: await wavFile(), target: "أسد" })).json();
     expect(body).toMatchObject({ passed: true, feedback: { rule: "excellent" } });
 
-    iqraReply = { status: 200, body: { sequence: "< a s a t u n", phonemes: ["<", "a", "s", "a", "t", "u", "n"], duration: 0.7 } };
+    // Another word (كَلْبٌ): wrong letters («الحرف الأقرب»: too far from أسد).
+    iqraReply = { status: 200, body: { sequence: "k a l b u n", phonemes: ["k", "a", "l", "b", "u", "n"], duration: 0.7 } };
     body = await (await post({ audio: await wavFile(), target: "أسد" })).json();
     expect(body).toMatchObject({ passed: false, feedback: { rule: "said_wrong_sound" } });
 
@@ -196,7 +197,7 @@ describe("POST /api/pronunciation", () => {
     tanwinReply = { status: 500, body: { error: "boom" } };
     body = await (await post({ audio: await wavFile(), target: "أسد" })).json();
     expect(body).toMatchObject({ passed: true, feedback: { rule: "excellent" }, details: { tanwin: null } });
-    iqraReply = { status: 200, body: { phonemes: ["<", "a", "s", "a", "t"] } };
+    iqraReply = { status: 200, body: { phonemes: ["k", "a", "l", "b"] } };
     body = await (await post({ audio: await wavFile(), target: "أسد" })).json();
     expect(body).toMatchObject({ passed: false, feedback: { rule: "said_wrong_sound" } });
   });

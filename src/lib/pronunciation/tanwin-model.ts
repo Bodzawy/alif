@@ -50,6 +50,18 @@ export function tanwinInPhones(phones: string[], target: string): boolean {
 }
 
 /**
+ * Was the Tanwin said? true for a word that does not check it; else when IQRA wrote it, the Tanwin model
+ * heard it or did not answer (not judged). `tanwin` undefined (not asked): IQRA alone.
+ */
+export function tanwinSaid(target: string, iqraPhonemes: string[], tanwin: TanwinResult | null | undefined): boolean {
+  const condition = CHECK_TANWIN ? tanwinCondition(target) : undefined;
+  if (!condition) return true;
+  if (matchesCondition(condition, { azureAccuracy: 0, azureRecognized: "", iqraPhonemes })) return true;
+  if (tanwin === undefined) return false;
+  return tanwin === null || tanwin.heard;
+}
+
+/**
  * IQRA's tokens as the rules see them: when the word checks the Tanwin, IQRA did not write it and the
  * Tanwin model heard it (or did not answer: then the Tanwin is not judged), its n is added at the end.
  * `tanwin` undefined: the model was not asked – IQRA alone, as before. Only an added n that completes

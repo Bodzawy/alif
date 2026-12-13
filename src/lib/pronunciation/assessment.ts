@@ -1,6 +1,7 @@
 import type { Track } from "@/lib/track";
 
 import { containsShare, evaluateLetterConditions, normalizedText } from "./condition-engine";
+import { evaluateNearest } from "./nearest-letters";
 import { BEGINNER_RULES } from "./rules";
 import { phonemesForRules } from "./tanwin-model";
 import { NO_MATCHING_RULE } from "./types";
@@ -133,13 +134,16 @@ export function buildAssessment({ target, primary, iqra, track = "pronunciation"
   const feedback =
     track === "speaking"
       ? (beginner ?? { rule: speakingRule, message: SPEAKING_FEEDBACK[speakingRule], conditions: [] })
-      : evaluateLetterConditions({
+      : // A vocabulary word: its letters by «الحرف الأقرب» (nearest-letters.ts, switch NEAREST_LETTERS);
+        // otherwise, or when that does not apply, the word's rules as before.
+        (evaluateNearest({ target, azureAccuracy: primary.accuracy, azureRecognized: primary.recognized, iqraPhonemes, tanwin }) ??
+        evaluateLetterConditions({
           target,
           azureAccuracy: primary.accuracy,
           azureRecognized: primary.recognized,
           // IQRA's tokens, with the Tanwin n the Tanwin model heard and IQRA did not write.
           iqraPhonemes: phonemesForRules(target, iqraPhonemes, tanwin),
-        });
+        }));
 
   if (feedback) {
     // The conditions file, not the legacy score alone, decides whether this

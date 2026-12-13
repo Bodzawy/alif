@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { buildAssessment, discriminationScore, hasUsableAzureScores, NO_MATCHING_RULE } from "@/lib/pronunciation/assessment";
+import { NEAREST_LETTERS } from "@/lib/pronunciation/nearest-check";
 import { LETTER_RULES, VOCABULARY_RULES } from "@/lib/pronunciation/rules";
 import type { AzureAssessment } from "@/lib/pronunciation/types";
 
@@ -136,9 +137,14 @@ describe("buildAssessment", () => {
     const good = buildAssessment({ target: "أسد", primary: azure({ referenceText: "أسد", accuracy: 72 }), iqra: asad });
     expect(good.passed).toBe(true);
     expect(good.feedback.message).toBe(VOCABULARY_RULES["أسد"]!.excellent!.message);
-    const wrongSound = buildAssessment({ target: "أسد", primary: azure({ referenceText: "أسد", accuracy: 92 }), iqra: { phonemes: ["<", "a", "s", "a", "t", "u", "n"] } });
+    // Another word (كَلْبٌ): wrong letters – by «الحرف الأقرب» (too far from أسد) as by the word's rules.
+    const wrongSound = buildAssessment({ target: "أسد", primary: azure({ referenceText: "أسد", accuracy: 92 }), iqra: { phonemes: ["k", "a", "l", "b", "u", "n"] } });
     expect(wrongSound.passed).toBe(false);
     expect(wrongSound.conditionEvaluation.matchedRule).toBe("said_wrong_sound");
+    // د heard as ت: one letter off and not a known learner mistake – «الحرف الأقرب» accepts it;
+    // with NEAREST_LETTERS off the word's rules reject it (tests/unit/vocabulary-iqra-gates.test.ts).
+    const oneLetterOff = buildAssessment({ target: "أسد", primary: azure({ referenceText: "أسد", accuracy: 92 }), iqra: { phonemes: ["<", "a", "s", "a", "t", "u", "n"] } });
+    expect(oneLetterOff.passed).toBe(NEAREST_LETTERS);
     const noTanwin = buildAssessment({ target: "أسد", primary: azure({ referenceText: "أسد", accuracy: 92 }), iqra: { phonemes: ["<", "a", "s", "a", "d"] } });
     expect(noTanwin.passed).toBe(false);
     expect(noTanwin.conditionEvaluation.matchedRule).toBe("said_without_tanwin");

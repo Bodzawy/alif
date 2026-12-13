@@ -1,5 +1,10 @@
 import { LETTER_NAME_WORDS } from "../support/a1-units";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// These are the gates of vocabulary_conditions.json: how a word is judged when «الحرف الأقرب» is off
+// (NEAREST_LETTERS = false, src/lib/pronunciation/nearest-check.ts) – the way back must keep working.
+// The letters by «الأقرب» are tested in tests/unit/nearest-letters.test.ts.
+vi.mock("@/lib/pronunciation/nearest-check", () => ({ NEAREST_LETTERS: false }));
 
 import { a1Words, a2Words } from "../support/a1-words";
 import { shortVowelCondition } from "../support/vowel-condition";
