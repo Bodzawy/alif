@@ -1,0 +1,190 @@
+{
+ "batch": "batch-tanwin3",
+ "items": [
+  {
+   "id": "w1878",
+   "kind": "word",
+   "text": "أَثَاثٌ"
+  },
+  {
+   "id": "w1882",
+   "kind": "word",
+   "text": "نُضْجٌ"
+  },
+  {
+   "id": "w1883",
+   "kind": "word",
+   "text": "فَرَجٌ"
+  },
+  {
+   "id": "w1886",
+   "kind": "word",
+   "text": "فَرِحٌ"
+  },
+  {
+   "id": "w1889",
+   "kind": "word",
+   "text": "فَرْخٌ"
+  },
+  {
+   "id": "w9111",
+   "kind": "word",
+   "text": "أَلِفٌ"
+  },
+  {
+   "id": "w9112",
+   "kind": "word",
+   "text": "بَاءٌ"
+  },
+  {
+   "id": "w9113",
+   "kind": "word",
+   "text": "تَاءٌ"
+  },
+  {
+   "id": "w9114",
+   "kind": "word",
+   "text": "ثَاءٌ"
+  },
+  {
+   "id": "w9115",
+   "kind": "word",
+   "text": "جِيمٌ"
+  },
+  {
+   "id": "w9116",
+   "kind": "word",
+   "text": "حَاءٌ"
+  },
+  {
+   "id": "w9117",
+   "kind": "word",
+   "text": "خَاءٌ"
+  },
+  {
+   "id": "w9118",
+   "kind": "word",
+   "text": "دَالٌ"
+  },
+  {
+   "id": "w9119",
+   "kind": "word",
+   "text": "ذَالٌ"
+  },
+  {
+   "id": "w9120",
+   "kind": "word",
+   "text": "رَاءٌ"
+  },
+  {
+   "id": "w9121",
+   "kind": "word",
+   "text": "زَايٌ"
+  },
+  {
+   "id": "w9122",
+   "kind": "word",
+   "text": "سِينٌ"
+  },
+  {
+   "id": "w9123",
+   "kind": "word",
+   "text": "شِينٌ"
+  },
+  {
+   "id": "w9124",
+   "kind": "word",
+   "text": "صَادٌ"
+  },
+  {
+   "id": "w9125",
+   "kind": "word",
+   "text": "ضَادٌ"
+  },
+  {
+   "id": "w9126",
+   "kind": "word",
+   "text": "طَاءٌ"
+  },
+  {
+   "id": "w9127",
+   "kind": "word",
+   "text": "ظَاءٌ"
+  },
+  {
+   "id": "w9128",
+   "kind": "word",
+   "text": "غَيْنٌ"
+  },
+  {
+   "id": "w9129",
+   "kind": "word",
+   "text": "فَاءٌ"
+  },
+  {
+   "id": "w9130",
+   "kind": "word",
+   "text": "قَافٌ"
+  },
+  {
+   "id": "w9131",
+   "kind": "word",
+   "text": "كَافٌ"
+  },
+  {
+   "id": "w9132",
+   "kind": "word",
+   "text": "لَامٌ"
+  },
+  {
+   "id": "w9133",
+   "kind": "word",
+   "text": "مِيمٌ"
+  },
+  {
+   "id": "w9134",
+   "kind": "word",
+   "text": "نُونٌ"
+  },
+  {
+   "id": "w9135",
+   "kind": "word",
+   "text": "هَاءٌ"
+  },
+  {
+   "id": "w9136",
+   "kind": "word",
+   "text": "وَاوٌ"
+  },
+  {
+   "id": "w9137",
+   "kind": "word",
+   "text": "يَاءٌ"
+  },
+  {
+   "id": "w9141",
+   "kind": "word",
+   "text": "ثَلَاثُمِائَةٌ"
+  },
+  {
+   "id": "w9142",
+   "kind": "word",
+   "text": "أَلْفٌ"
+  },
+  {
+   "id": "w9143",
+   "kind": "word",
+   "text": "سَمِيرٌ"
+  },
+  {
+   "id": "w9144",
+   "kind": "word",
+   "text": "تْرَامٌ"
+  },
+  {
+   "id": "w9145",
+   "kind": "word",
+   "text": "جُنْدُولٌ"
+  }
+ ]
+}

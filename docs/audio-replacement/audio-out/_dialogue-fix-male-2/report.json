@@ -1,0 +1,26 @@
+{
+ "batch": "_dialogue-fix-male-2",
+ "texts": 1,
+ "audio_seconds": 5.94,
+ "detect": [
+  -72,
+  0.06
+ ],
+ "min_border_gap": null,
+ "speed_scale": 1.09,
+ "warnings": [
+  "1 clips to check by ear: d2-m2-017(LONG)"
+ ],
+ "clips": [
+  {
+   "id": "d2-m2-017",
+   "text": "لَا، هَذِهِ لَيْسَتْ حَقِيبَتِي. هَذِهِ حَقِيبَةُ أَحْمَد. هَذِهِ حَقِيبَتُهُ.",
+   "start": 0.0,
+   "end": 5.94,
+   "speech": 5.94,
+   "expected": 5.94,
+   "gain_db": -6.0,
+   "flag": "LONG"
+  }
+ ]
+}

@@ -1,0 +1,466 @@
+{
+ "batch": "batch-l2s-08",
+ "texts": 45,
+ "audio_seconds": 87.4,
+ "detect": [
+  "-40",
+  "prose"
+ ],
+ "min_border_gap": 0.45,
+ "speed_scale": 1.0,
+ "warnings": [
+  "12 clips to check by ear: s0362(CHECK-LENGTH), s0366(CHECK-LENGTH), s0367(CHECK-LENGTH), s0368(CHECK-LENGTH), s0386(CHECK-LENGTH), s0388(CHECK-LENGTH), s0391(CHECK-LENGTH), s0392(CHECK-LENGTH), s0398(CHECK-LENGTH), s0409(CHECK-LENGTH), s0415(CHECK-LENGTH), s0416(CHECK-LENGTH)"
+ ],
+ "clips": [
+  {
+   "id": "s0345",
+   "text": "هَذِهِ كَرَاسِي عَلْيَاء وَأَمِينَة وَنَدَى.",
+   "start": 0.0,
+   "end": 3.52,
+   "speech": 3.4,
+   "expected": 4.26,
+   "gain_db": -5.1,
+   "flag": ""
+  },
+  {
+   "id": "s0346",
+   "text": "هَذِهِ كَرَاسِيهِنَّ.",
+   "start": 3.79,
+   "end": 5.85,
+   "speech": 1.89,
+   "expected": 1.85,
+   "gain_db": -3.9,
+   "flag": ""
+  },
+  {
+   "id": "s0347",
+   "text": "فَصْلُ مَنْ هَذَا؟",
+   "start": 6.43,
+   "end": 7.52,
+   "speech": 0.91,
+   "expected": 1.48,
+   "gain_db": -5.2,
+   "flag": ""
+  },
+  {
+   "id": "s0348",
+   "text": "هَذَا فَصْلُ نَحْنُ.",
+   "start": 8.13,
+   "end": 9.41,
+   "speech": 1.1,
+   "expected": 1.67,
+   "gain_db": -3.8,
+   "flag": ""
+  },
+  {
+   "id": "s0349",
+   "text": "هَذَا فَصْلُنَا.",
+   "start": 9.95,
+   "end": 11.22,
+   "speech": 1.09,
+   "expected": 1.48,
+   "gain_db": -5.3,
+   "flag": ""
+  },
+  {
+   "id": "s0356",
+   "text": "(كِتَاب + أَنَا) هَذَا كِتَابِي.",
+   "start": 12.08,
+   "end": 15.22,
+   "speech": 2.96,
+   "expected": 2.78,
+   "gain_db": -1.6,
+   "flag": ""
+  },
+  {
+   "id": "s0357",
+   "text": "(كِتَاب + نَحْنُ) هَذَا كِتَابُنَا.",
+   "start": 15.68,
+   "end": 18.93,
+   "speech": 3.07,
+   "expected": 2.97,
+   "gain_db": -1.7,
+   "flag": ""
+  },
+  {
+   "id": "s0358",
+   "text": "هَذِهِ سَاعَةُ أَحْمَد.",
+   "start": 19.47,
+   "end": 21.32,
+   "speech": 1.67,
+   "expected": 2.04,
+   "gain_db": -4.7,
+   "flag": ""
+  },
+  {
+   "id": "s0359",
+   "text": "هَذِهِ سَاعَةٌ.",
+   "start": 21.74,
+   "end": 22.9,
+   "speech": 0.98,
+   "expected": 1.3,
+   "gain_db": -2.6,
+   "flag": ""
+  },
+  {
+   "id": "s0360",
+   "text": "هَذَا قَلَمُهُ.",
+   "start": 23.5,
+   "end": 24.62,
+   "speech": 0.94,
+   "expected": 1.3,
+   "gain_db": -5.6,
+   "flag": ""
+  },
+  {
+   "id": "s0361",
+   "text": "هَذِهِ كُرَّاسَاتُهُمَا.",
+   "start": 25.08,
+   "end": 26.66,
+   "speech": 1.41,
+   "expected": 2.22,
+   "gain_db": -3.6,
+   "flag": ""
+  },
+  {
+   "id": "s0362",
+   "text": "هَذَا مِفْتَاحِي.",
+   "start": 27.13,
+   "end": 28.27,
+   "speech": 0.96,
+   "expected": 1.67,
+   "gain_db": -1.5,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0363",
+   "text": "هَذِهِ صُوَرُهُنَّ.",
+   "start": 28.67,
+   "end": 30.37,
+   "speech": 1.53,
+   "expected": 1.48,
+   "gain_db": -4.4,
+   "flag": ""
+  },
+  {
+   "id": "s0364",
+   "text": "هَذِهِ كُتُبُهُمْ.",
+   "start": 30.88,
+   "end": 32.23,
+   "speech": 1.18,
+   "expected": 1.48,
+   "gain_db": -3.3,
+   "flag": ""
+  },
+  {
+   "id": "s0365",
+   "text": "هَذِهِ مَدْرَسَةٌ.",
+   "start": 32.68,
+   "end": 33.95,
+   "speech": 1.1,
+   "expected": 1.48,
+   "gain_db": -4.2,
+   "flag": ""
+  },
+  {
+   "id": "s0366",
+   "text": "هَذِهِ مَدْرَسَةُ مَنْ؟",
+   "start": 34.47,
+   "end": 35.63,
+   "speech": 0.98,
+   "expected": 1.85,
+   "gain_db": -6.0,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0367",
+   "text": "هَذَا فَصْلٌ.",
+   "start": 36.21,
+   "end": 36.88,
+   "speech": 0.49,
+   "expected": 1.11,
+   "gain_db": -3.3,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0368",
+   "text": "هَذَا فَصْلُ مَنْ؟",
+   "start": 37.45,
+   "end": 38.25,
+   "speech": 0.62,
+   "expected": 1.48,
+   "gain_db": -0.5,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0376",
+   "text": "هَذَا حِذَاء مَنْ؟",
+   "start": 38.82,
+   "end": 40.08,
+   "speech": 1.08,
+   "expected": 1.67,
+   "gain_db": -6.0,
+   "flag": ""
+  },
+  {
+   "id": "s0377",
+   "text": "هَذَا حِذَائِي.",
+   "start": 40.69,
+   "end": 41.9,
+   "speech": 1.03,
+   "expected": 1.48,
+   "gain_db": -6.0,
+   "flag": ""
+  },
+  {
+   "id": "s0378",
+   "text": "هَذِهِ كُتُب مَنْ؟",
+   "start": 42.52,
+   "end": 43.74,
+   "speech": 1.04,
+   "expected": 1.48,
+   "gain_db": -4.5,
+   "flag": ""
+  },
+  {
+   "id": "s0379",
+   "text": "هَذِهِ حَقِيبَة مَنْ؟",
+   "start": 44.39,
+   "end": 45.68,
+   "speech": 1.11,
+   "expected": 1.85,
+   "gain_db": -0.4,
+   "flag": ""
+  },
+  {
+   "id": "s0380",
+   "text": "هَذِهِ أَقْلَام مَنْ؟",
+   "start": 46.16,
+   "end": 47.61,
+   "speech": 1.27,
+   "expected": 1.85,
+   "gain_db": -6.0,
+   "flag": ""
+  },
+  {
+   "id": "s0381",
+   "text": "هَذِهِ أَقْلَامُهُنَّ.",
+   "start": 48.25,
+   "end": 49.93,
+   "speech": 1.5,
+   "expected": 1.85,
+   "gain_db": -3.5,
+   "flag": ""
+  },
+  {
+   "id": "s0382",
+   "text": "هَذِهِ نَظَّارَة مَنْ؟",
+   "start": 50.4,
+   "end": 51.77,
+   "speech": 1.19,
+   "expected": 1.85,
+   "gain_db": -5.2,
+   "flag": ""
+  },
+  {
+   "id": "s0383",
+   "text": "هَذِهِ نَظَّارَتُهَا.",
+   "start": 52.38,
+   "end": 53.64,
+   "speech": 1.08,
+   "expected": 1.85,
+   "gain_db": -2.8,
+   "flag": ""
+  },
+  {
+   "id": "s0384",
+   "text": "هَذِهِ نُقُود مَنْ؟",
+   "start": 54.15,
+   "end": 55.4,
+   "speech": 1.06,
+   "expected": 1.67,
+   "gain_db": -2.9,
+   "flag": ""
+  },
+  {
+   "id": "s0385",
+   "text": "هَذِهِ نُقُودُنَا.",
+   "start": 55.96,
+   "end": 57.33,
+   "speech": 1.19,
+   "expected": 1.67,
+   "gain_db": -1.2,
+   "flag": ""
+  },
+  {
+   "id": "s0386",
+   "text": "هَذَا بَيْت مَنْ؟",
+   "start": 57.8,
+   "end": 58.83,
+   "speech": 0.85,
+   "expected": 1.48,
+   "gain_db": -4.7,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0387",
+   "text": "هَذَا بَيْتُهُمَا.",
+   "start": 59.47,
+   "end": 60.79,
+   "speech": 1.14,
+   "expected": 1.67,
+   "gain_db": -5.3,
+   "flag": ""
+  },
+  {
+   "id": "s0388",
+   "text": "هَذِهِ مِحْفَظَة مَنْ؟",
+   "start": 61.33,
+   "end": 62.54,
+   "speech": 1.03,
+   "expected": 1.85,
+   "gain_db": -5.1,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0389",
+   "text": "هَذِهِ مِحْفَظَتُهُ.",
+   "start": 63.08,
+   "end": 64.36,
+   "speech": 1.1,
+   "expected": 1.67,
+   "gain_db": -1.0,
+   "flag": ""
+  },
+  {
+   "id": "s0390",
+   "text": "هَذِهِ أَوْرَاق مَنْ؟",
+   "start": 64.92,
+   "end": 66.31,
+   "speech": 1.21,
+   "expected": 1.85,
+   "gain_db": -4.6,
+   "flag": ""
+  },
+  {
+   "id": "s0391",
+   "text": "بَيْتُ مَنْ هَذَا؟",
+   "start": 66.95,
+   "end": 67.88,
+   "speech": 0.74,
+   "expected": 1.48,
+   "gain_db": -4.8,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0392",
+   "text": "هَذَا بَيْتُ زَيْد.",
+   "start": 68.4,
+   "end": 69.34,
+   "speech": 0.76,
+   "expected": 1.67,
+   "gain_db": -3.9,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0398",
+   "text": "مِنْ أَيْنَ زَيْد؟",
+   "start": 69.82,
+   "end": 70.66,
+   "speech": 0.66,
+   "expected": 1.48,
+   "gain_db": -5.6,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0403",
+   "text": "طَبَق مَنْ هَذَا؟",
+   "start": 71.13,
+   "end": 72.34,
+   "speech": 1.04,
+   "expected": 1.48,
+   "gain_db": -5.5,
+   "flag": ""
+  },
+  {
+   "id": "s0405",
+   "text": "كُوب مَنْ هَذَا؟",
+   "start": 72.96,
+   "end": 74.08,
+   "speech": 0.94,
+   "expected": 1.48,
+   "gain_db": -4.0,
+   "flag": ""
+  },
+  {
+   "id": "s0407",
+   "text": "زُجَاجَة مَنْ هَذِهِ؟",
+   "start": 74.47,
+   "end": 75.79,
+   "speech": 1.14,
+   "expected": 1.85,
+   "gain_db": -6.0,
+   "flag": ""
+  },
+  {
+   "id": "s0409",
+   "text": "مِطْوَاة مَنْ هَذِهِ؟",
+   "start": 76.3,
+   "end": 77.43,
+   "speech": 0.95,
+   "expected": 1.85,
+   "gain_db": -4.9,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0411",
+   "text": "حِذَاء مَنْ هَذَا؟",
+   "start": 77.78,
+   "end": 79.07,
+   "speech": 1.12,
+   "expected": 1.67,
+   "gain_db": -6.0,
+   "flag": ""
+  },
+  {
+   "id": "s0413",
+   "text": "أَوْرَاق مَنْ هَذِهِ؟",
+   "start": 79.44,
+   "end": 80.7,
+   "speech": 1.08,
+   "expected": 1.85,
+   "gain_db": -6.0,
+   "flag": ""
+  },
+  {
+   "id": "s0415",
+   "text": "أَنَا اسْمِي نَدِيم.",
+   "start": 81.22,
+   "end": 82.44,
+   "speech": 1.04,
+   "expected": 2.04,
+   "gain_db": -2.5,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0416",
+   "text": "هَذِهِ صُورَةُ أُسْرَتِي.",
+   "start": 83.09,
+   "end": 84.52,
+   "speech": 1.25,
+   "expected": 2.22,
+   "gain_db": -3.3,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0417",
+   "text": "أَنَا مِنْ لُبْنَانَ، أَنَا لُبْنَانِيٌّ.",
+   "start": 85.09,
+   "end": 87.4,
+   "speech": 2.25,
+   "expected": 3.52,
+   "gain_db": -1.8,
+   "flag": ""
+  }
+ ]
+}

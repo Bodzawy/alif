@@ -1,0 +1,44 @@
+{
+ "batch": "_dialogue-fix-female-1",
+ "texts": 3,
+ "audio_seconds": 9.42,
+ "detect": [
+  "-40",
+  "prose"
+ ],
+ "min_border_gap": 1.0,
+ "speed_scale": 1.0,
+ "warnings": [],
+ "clips": [
+  {
+   "id": "d2-f1-012",
+   "text": "مَنْ هُنَّ؟ مَا أَسْمَاؤُهُنَّ؟",
+   "start": 0.0,
+   "end": 2.4,
+   "speech": 2.28,
+   "expected": 2.25,
+   "gain_db": -6.0,
+   "flag": ""
+  },
+  {
+   "id": "d2-f1-008",
+   "text": "مَنْ هُوَ؟ مَا اسْمُهُ؟",
+   "start": 3.22,
+   "end": 5.2,
+   "speech": 1.8,
+   "expected": 1.81,
+   "gain_db": -5.6,
+   "flag": ""
+  },
+  {
+   "id": "d2-f1-021",
+   "text": "هَذِهِ مِحْفَظَةُ زَيْد. هَذِهِ مِحْفَظَتُهُ.",
+   "start": 6.09,
+   "end": 9.42,
+   "speech": 3.27,
+   "expected": 3.28,
+   "gain_db": -5.7,
+   "flag": ""
+  }
+ ]
+}

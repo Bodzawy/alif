@@ -1,0 +1,59 @@
+{
+ "batch": "_dialogue-fix-male-1",
+ "items": [
+  {
+   "id": "d2-m1-006",
+   "kind": "dialogue",
+   "voice": "male-1",
+   "text": "مَنْ أَنْتَ؟",
+   "lines": [
+    "man-a-q1"
+   ]
+  },
+  {
+   "id": "d2-m1-011",
+   "kind": "dialogue",
+   "voice": "male-1",
+   "text": "مَنْ أَنْتَ؟ مَا اسْمُكَ؟",
+   "lines": [
+    "man-b-q1"
+   ]
+  },
+  {
+   "id": "d2-m1-022",
+   "kind": "dialogue",
+   "voice": "male-1",
+   "text": "صَبَاحُ الْخَيْر. أَنَا اسْمِي أَحْمَد. وَأَنْتَ مَا اسْمُكَ؟",
+   "lines": [
+    "u3-ah-1"
+   ]
+  },
+  {
+   "id": "d2-m1-039",
+   "kind": "dialogue",
+   "voice": "male-1",
+   "text": "هَلْ هَذِهِ حَقِيبَتُكَ؟",
+   "lines": [
+    "u5-b-1"
+   ]
+  },
+  {
+   "id": "d2-m1-010",
+   "kind": "dialogue",
+   "voice": "male-1",
+   "text": "مَنْ أَنْتُنَّ؟",
+   "lines": [
+    "man-a-q6"
+   ]
+  },
+  {
+   "id": "d2-m1-015",
+   "kind": "dialogue",
+   "voice": "male-1",
+   "text": "مَنْ أَنْتُنَّ؟ مَا أَسْمَاؤُكُنَّ؟",
+   "lines": [
+    "man-b-q6"
+   ]
+  }
+ ]
+}

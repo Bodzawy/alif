@@ -1,0 +1,134 @@
+{
+ "batch": "batch-l1-formen",
+ "texts": 12,
+ "audio_seconds": 19.74,
+ "detect": [
+  -50,
+  0.3
+ ],
+ "min_border_gap": 0.7,
+ "speed_scale": 1.15,
+ "warnings": [],
+ "clips": [
+  {
+   "id": "w1890",
+   "text": "سَبَأَ",
+   "start": 0.0,
+   "end": 0.9,
+   "speech": 0.83,
+   "expected": 0.68,
+   "gain_db": -1.7,
+   "flag": ""
+  },
+  {
+   "id": "w1876",
+   "text": "الثُّلَاثَاءُ",
+   "start": 1.52,
+   "end": 2.75,
+   "speech": 1.05,
+   "expected": 1.31,
+   "gain_db": -2.8,
+   "flag": ""
+  },
+  {
+   "id": "w1879",
+   "text": "أَثْنَاءَ",
+   "start": 3.41,
+   "end": 4.35,
+   "speech": 0.76,
+   "expected": 0.93,
+   "gain_db": -3.1,
+   "flag": ""
+  },
+  {
+   "id": "w1881",
+   "text": "الْجُنْدِي",
+   "start": 5.14,
+   "end": 6.23,
+   "speech": 0.91,
+   "expected": 1.06,
+   "gain_db": -3.7,
+   "flag": ""
+  },
+  {
+   "id": "w1844",
+   "text": "أَجْمَل",
+   "start": 6.83,
+   "end": 7.81,
+   "speech": 0.81,
+   "expected": 0.81,
+   "gain_db": -2.2,
+   "flag": ""
+  },
+  {
+   "id": "w1884",
+   "text": "الْحَفْلَة",
+   "start": 8.64,
+   "end": 9.66,
+   "speech": 0.85,
+   "expected": 1.06,
+   "gain_db": 0.0,
+   "flag": ""
+  },
+  {
+   "id": "w1885",
+   "text": "نَصَحَ",
+   "start": 10.41,
+   "end": 11.32,
+   "speech": 0.72,
+   "expected": 0.68,
+   "gain_db": -3.6,
+   "flag": ""
+  },
+  {
+   "id": "w1887",
+   "text": "الْخُبْز",
+   "start": 11.95,
+   "end": 13.05,
+   "speech": 0.92,
+   "expected": 0.93,
+   "gain_db": -3.1,
+   "flag": ""
+  },
+  {
+   "id": "w9101",
+   "text": "يَاسَمِين",
+   "start": 13.68,
+   "end": 14.91,
+   "speech": 1.06,
+   "expected": 1.06,
+   "gain_db": -3.4,
+   "flag": ""
+  },
+  {
+   "id": "w9102",
+   "text": "سِهَام",
+   "start": 15.44,
+   "end": 16.55,
+   "speech": 0.94,
+   "expected": 0.81,
+   "gain_db": 0.1,
+   "flag": ""
+  },
+  {
+   "id": "w9103",
+   "text": "مُفِيدَة",
+   "start": 17.05,
+   "end": 18.07,
+   "speech": 0.8,
+   "expected": 0.93,
+   "gain_db": -1.6,
+   "flag": ""
+  },
+  {
+   "id": "w9104",
+   "text": "هَنَاء",
+   "start": 18.69,
+   "end": 19.74,
+   "speech": 0.96,
+   "expected": 0.81,
+   "gain_db": -1.3,
+   "flag": ""
+  }
+ ]
+}

@@ -1,0 +1,466 @@
+{
+ "batch": "batch-l2s-03",
+ "texts": 45,
+ "audio_seconds": 227.75,
+ "detect": [
+  -50,
+  0.3
+ ],
+ "min_border_gap": 3.05,
+ "speed_scale": 0.74,
+ "warnings": [
+  "12 clips to check by ear: s0093(CHECK-LENGTH), s0094(CHECK-LENGTH), s0095(CHECK-LENGTH), s0097(CHECK-LENGTH), s0099(LONG), s0103(LONG), s0107(LONG), s0122(CHECK-LENGTH), s0123(LONG), s0124(CHECK-LENGTH), s0130(LONG), s0139(CHECK-LENGTH)"
+ ],
+ "clips": [
+  {
+   "id": "s0093",
+   "text": "11 – الطُّور",
+   "start": 0.0,
+   "end": 1.95,
+   "speech": 1.86,
+   "expected": 1.0,
+   "gain_db": -3.0,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0094",
+   "text": "5 – الرِّيَاض",
+   "start": 5.22,
+   "end": 7.13,
+   "speech": 1.73,
+   "expected": 1.0,
+   "gain_db": -1.2,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0095",
+   "text": "12 – الظَّهْرَان",
+   "start": 10.42,
+   "end": 13.35,
+   "speech": 2.72,
+   "expected": 1.15,
+   "gain_db": -2.2,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0096",
+   "text": "6 – الزَّمَالِك",
+   "start": 16.26,
+   "end": 17.9,
+   "speech": 1.45,
+   "expected": 1.07,
+   "gain_db": 0.0,
+   "flag": ""
+  },
+  {
+   "id": "s0097",
+   "text": "13 – النِّمْسَا",
+   "start": 21.0,
+   "end": 23.36,
+   "speech": 2.2,
+   "expected": 1.07,
+   "gain_db": -2.4,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0098",
+   "text": "7 – السُّودَان",
+   "start": 26.67,
+   "end": 28.55,
+   "speech": 1.69,
+   "expected": 1.07,
+   "gain_db": -0.8,
+   "flag": ""
+  },
+  {
+   "id": "s0099",
+   "text": "صَبَاحُ الْخَيْر، أَنَا اسْمِي خَالِد، وَأَنْتَ مَا اسْمُكَ؟",
+   "start": 31.78,
+   "end": 35.5,
+   "speech": 3.56,
+   "expected": 3.39,
+   "gain_db": -2.4,
+   "flag": "LONG"
+  },
+  {
+   "id": "s0101",
+   "text": "مِنْ أَيْنَ أَنْتَ يَا مُصْطَفَى؟",
+   "start": 38.73,
+   "end": 40.35,
+   "speech": 1.42,
+   "expected": 1.79,
+   "gain_db": -3.9,
+   "flag": ""
+  },
+  {
+   "id": "s0102",
+   "text": "أَنَا مِنَ السُّعُودِيَّة.",
+   "start": 43.64,
+   "end": 44.92,
+   "speech": 1.11,
+   "expected": 1.47,
+   "gain_db": -1.8,
+   "flag": ""
+  },
+  {
+   "id": "s0103",
+   "text": "مَسَاءُ الْخَيْر، أَنَا اسْمِي فَرِيدَة، وَأَنْتِ مَا اسْمُكِ؟",
+   "start": 48.14,
+   "end": 51.93,
+   "speech": 3.61,
+   "expected": 3.47,
+   "gain_db": -1.9,
+   "flag": "LONG"
+  },
+  {
+   "id": "s0105",
+   "text": "مِنْ أَيْنَ أَنْتِ يَا فَرِيدَة؟",
+   "start": 55.16,
+   "end": 56.74,
+   "speech": 1.41,
+   "expected": 1.79,
+   "gain_db": -2.6,
+   "flag": ""
+  },
+  {
+   "id": "s0107",
+   "text": "صَبَاحُ الْخَيْر، أَنَا خَالِد، وَأَنْتَ مَا اسْمُكَ؟",
+   "start": 59.98,
+   "end": 63.22,
+   "speech": 3.02,
+   "expected": 2.99,
+   "gain_db": -1.9,
+   "flag": "LONG"
+  },
+  {
+   "id": "s0108",
+   "text": "أَنَا خَالِد وَمِنْ أَيْنَ أَنْتَ؟",
+   "start": 66.33,
+   "end": 68.44,
+   "speech": 1.93,
+   "expected": 1.87,
+   "gain_db": -4.5,
+   "flag": ""
+  },
+  {
+   "id": "s0109",
+   "text": "أَنَا مِنْ مِصْر.",
+   "start": 71.63,
+   "end": 72.69,
+   "speech": 0.79,
+   "expected": 1.07,
+   "gain_db": -1.3,
+   "flag": ""
+  },
+  {
+   "id": "s0110",
+   "text": "مَنْ هِيَ؟",
+   "start": 75.74,
+   "end": 76.73,
+   "speech": 0.63,
+   "expected": 0.68,
+   "gain_db": -2.8,
+   "flag": ""
+  },
+  {
+   "id": "s0111",
+   "text": "مَنْ هُمَا؟",
+   "start": 80.03,
+   "end": 80.93,
+   "speech": 0.72,
+   "expected": 0.76,
+   "gain_db": -4.1,
+   "flag": ""
+  },
+  {
+   "id": "s0112",
+   "text": "مَنْ هُمْ؟",
+   "start": 84.22,
+   "end": 85.01,
+   "speech": 0.59,
+   "expected": 0.68,
+   "gain_db": -2.9,
+   "flag": ""
+  },
+  {
+   "id": "s0113",
+   "text": "مَنْ هُنَّ؟",
+   "start": 88.28,
+   "end": 89.16,
+   "speech": 0.71,
+   "expected": 0.68,
+   "gain_db": -3.2,
+   "flag": ""
+  },
+  {
+   "id": "s0114",
+   "text": "مَا اسْمُ سِيَادَتِكَ؟",
+   "start": 92.36,
+   "end": 93.79,
+   "speech": 1.24,
+   "expected": 1.31,
+   "gain_db": -2.6,
+   "flag": ""
+  },
+  {
+   "id": "s0115",
+   "text": "مَا اسْمُ سِيَادَتِكِ؟",
+   "start": 96.9,
+   "end": 98.34,
+   "speech": 1.26,
+   "expected": 1.31,
+   "gain_db": -2.0,
+   "flag": ""
+  },
+  {
+   "id": "s0116",
+   "text": "مِنْ أَيْنَ أَنْتَ؟",
+   "start": 101.66,
+   "end": 102.65,
+   "speech": 0.81,
+   "expected": 1.07,
+   "gain_db": -4.1,
+   "flag": ""
+  },
+  {
+   "id": "s0117",
+   "text": "مِنْ أَيْنَ أَنْتِ؟",
+   "start": 105.88,
+   "end": 106.9,
+   "speech": 0.85,
+   "expected": 1.07,
+   "gain_db": -0.3,
+   "flag": ""
+  },
+  {
+   "id": "s0118",
+   "text": "مِنْ أَيْنَ أَنْتُمَا؟",
+   "start": 110.13,
+   "end": 111.34,
+   "speech": 1.03,
+   "expected": 1.23,
+   "gain_db": -3.7,
+   "flag": ""
+  },
+  {
+   "id": "s0119",
+   "text": "مِنْ أَيْنَ أَنْتُمْ؟",
+   "start": 114.6,
+   "end": 115.63,
+   "speech": 0.83,
+   "expected": 1.15,
+   "gain_db": -1.2,
+   "flag": ""
+  },
+  {
+   "id": "s0120",
+   "text": "مِنْ أَيْنَ أَنْتُنَّ؟",
+   "start": 118.84,
+   "end": 120.1,
+   "speech": 1.09,
+   "expected": 1.15,
+   "gain_db": -1.8,
+   "flag": ""
+  },
+  {
+   "id": "s0121",
+   "text": "أَحْمَد – إِحْسَان – أُمَيْمَة",
+   "start": 123.22,
+   "end": 126.12,
+   "speech": 2.59,
+   "expected": 1.79,
+   "gain_db": -1.2,
+   "flag": ""
+  },
+  {
+   "id": "s0122",
+   "text": "سَأَلَ – أَسْئِلَة – سُؤَال",
+   "start": 129.41,
+   "end": 132.45,
+   "speech": 2.87,
+   "expected": 1.63,
+   "gain_db": -2.2,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0123",
+   "text": "بَدَأَ – بَطِيء – تَبَاطُؤ – بَدْء – ضَوْء – هَنَاء",
+   "start": 135.56,
+   "end": 142.16,
+   "speech": 6.43,
+   "expected": 3.15,
+   "gain_db": -2.4,
+   "flag": "LONG"
+  },
+  {
+   "id": "s0124",
+   "text": "اسْم – ابْن – الصُّومَال",
+   "start": 145.24,
+   "end": 148.39,
+   "speech": 2.98,
+   "expected": 1.71,
+   "gain_db": 0.4,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0126",
+   "text": "هَلْ أَنْتُمْ مِنْ أُسْتُرَالْيَا؟",
+   "start": 151.59,
+   "end": 153.3,
+   "speech": 1.51,
+   "expected": 1.79,
+   "gain_db": -5.2,
+   "flag": ""
+  },
+  {
+   "id": "s0128",
+   "text": "هُوَ اسْمُهُ إِسْلَام، هُوَ مِنْ زَائِير.",
+   "start": 156.38,
+   "end": 158.91,
+   "speech": 2.35,
+   "expected": 2.35,
+   "gain_db": -4.1,
+   "flag": ""
+  },
+  {
+   "id": "s0129",
+   "text": "هَلْ أَنْتُنَّ مِنْ أَمْسْتَرْدَام؟",
+   "start": 162.14,
+   "end": 164.14,
+   "speech": 1.82,
+   "expected": 1.79,
+   "gain_db": -4.4,
+   "flag": ""
+  },
+  {
+   "id": "s0130",
+   "text": "نَحْنُ أَسْمَاؤُنَا مُؤْنِس وَرَؤُوف وَأَيْمَن.",
+   "start": 167.24,
+   "end": 170.79,
+   "speech": 3.39,
+   "expected": 2.51,
+   "gain_db": -2.3,
+   "flag": "LONG"
+  },
+  {
+   "id": "s0132",
+   "text": "مَسَاءُ الْخَيْرِ يَا رَائِف.",
+   "start": 174.11,
+   "end": 175.69,
+   "speech": 1.41,
+   "expected": 1.71,
+   "gain_db": -3.6,
+   "flag": ""
+  },
+  {
+   "id": "s0133",
+   "text": "أَهْلًا وَسَهْلًا بِكِ يَا أُمَيْمَة.",
+   "start": 178.58,
+   "end": 180.49,
+   "speech": 1.74,
+   "expected": 2.03,
+   "gain_db": -4.7,
+   "flag": ""
+  },
+  {
+   "id": "s0134",
+   "text": "هَلْ أَنْتَ الْأُسْتَاذ وَائِل؟",
+   "start": 183.68,
+   "end": 185.51,
+   "speech": 1.65,
+   "expected": 1.79,
+   "gain_db": -4.8,
+   "flag": ""
+  },
+  {
+   "id": "s0135",
+   "text": "هَلْ أَنْتُمَا مِنْ زَائِير؟",
+   "start": 188.69,
+   "end": 190.28,
+   "speech": 1.41,
+   "expected": 1.63,
+   "gain_db": -5.2,
+   "flag": ""
+  },
+  {
+   "id": "s0136",
+   "text": "أَبِي مِنْ أَسْيُوط.",
+   "start": 193.48,
+   "end": 194.99,
+   "speech": 1.33,
+   "expected": 1.23,
+   "gain_db": -5.3,
+   "flag": ""
+  },
+  {
+   "id": "s0139",
+   "text": "وَأُمِّي مِنْ أَسْوَان.",
+   "start": 197.97,
+   "end": 200.47,
+   "speech": 2.33,
+   "expected": 1.31,
+   "gain_db": -2.0,
+   "flag": "CHECK-LENGTH"
+  },
+  {
+   "id": "s0140",
+   "text": "أَهْلًا بِكَ يَا مُؤْمِنَة.",
+   "start": 203.63,
+   "end": 205.41,
+   "speech": 1.62,
+   "expected": 1.55,
+   "gain_db": -4.2,
+   "flag": ""
+  },
+  {
+   "id": "s0141",
+   "text": "مَسَاءُ النُّورِ يَا رَؤُوف.",
+   "start": 208.51,
+   "end": 210.33,
+   "speech": 1.57,
+   "expected": 1.71,
+   "gain_db": -6.0,
+   "flag": ""
+  },
+  {
+   "id": "s0150",
+   "text": "مَعَ السَّلَامَةِ",
+   "start": 213.59,
+   "end": 214.59,
+   "speech": 0.81,
+   "expected": 1.0,
+   "gain_db": -6.0,
+   "flag": ""
+  },
+  {
+   "id": "s0151",
+   "text": "أَهْلًا وَسَهْلًا",
+   "start": 217.88,
+   "end": 219.05,
+   "speech": 1.0,
+   "expected": 1.0,
+   "gain_db": -6.0,
+   "flag": ""
+  },
+  {
+   "id": "s0152",
+   "text": "لَا مُشْكِلَةَ",
+   "start": 222.27,
+   "end": 223.53,
+   "speech": 0.96,
+   "expected": 0.84,
+   "gain_db": -5.6,
+   "flag": ""
+  },
+  {
+   "id": "s0153",
+   "text": "أَهْلًا وَسَهْلًا.",
+   "start": 226.65,
+   "end": 227.75,
+   "speech": 1.02,
+   "expected": 1.07,
+   "gain_db": -4.8,
+   "flag": ""
+  }
+ ]
+}

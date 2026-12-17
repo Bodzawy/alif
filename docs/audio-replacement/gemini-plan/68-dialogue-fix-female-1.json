@@ -1,0 +1,32 @@
+{
+ "batch": "_dialogue-fix-female-1",
+ "items": [
+  {
+   "id": "d2-f1-012",
+   "kind": "dialogue",
+   "voice": "female-1",
+   "text": "مَنْ هُنَّ؟ مَا أَسْمَاؤُهُنَّ؟",
+   "lines": [
+    "u3-b-q3"
+   ]
+  },
+  {
+   "id": "d2-f1-008",
+   "kind": "dialogue",
+   "voice": "female-1",
+   "text": "مَنْ هُوَ؟ مَا اسْمُهُ؟",
+   "lines": [
+    "u3-a-q1"
+   ]
+  },
+  {
+   "id": "d2-f1-021",
+   "kind": "dialogue",
+   "voice": "female-1",
+   "text": "هَذِهِ مِحْفَظَةُ زَيْد. هَذِهِ مِحْفَظَتُهُ.",
+   "lines": [
+    "u5-ks-2"
+   ]
+  }
+ ]
+}

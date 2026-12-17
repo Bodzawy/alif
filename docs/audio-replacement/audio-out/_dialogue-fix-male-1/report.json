@@ -1,0 +1,74 @@
+{
+ "batch": "_dialogue-fix-male-1",
+ "texts": 6,
+ "audio_seconds": 13.05,
+ "detect": [
+  "-40",
+  "prose"
+ ],
+ "min_border_gap": 0.68,
+ "speed_scale": 1.0,
+ "warnings": [],
+ "clips": [
+  {
+   "id": "d2-m1-006",
+   "text": "مَنْ أَنْتَ؟",
+   "start": 0.0,
+   "end": 0.81,
+   "speech": 0.69,
+   "expected": 0.78,
+   "gain_db": -5.3,
+   "flag": ""
+  },
+  {
+   "id": "d2-m1-011",
+   "text": "مَنْ أَنْتَ؟ مَا اسْمُكَ؟",
+   "start": 1.31,
+   "end": 2.88,
+   "speech": 1.39,
+   "expected": 1.42,
+   "gain_db": -4.6,
+   "flag": ""
+  },
+  {
+   "id": "d2-m1-022",
+   "text": "صَبَاحُ الْخَيْر. أَنَا اسْمِي أَحْمَد. وَأَنْتَ مَا اسْمُكَ؟",
+   "start": 3.46,
+   "end": 6.79,
+   "speech": 3.15,
+   "expected": 3.24,
+   "gain_db": -5.2,
+   "flag": ""
+  },
+  {
+   "id": "d2-m1-039",
+   "text": "هَلْ هَذِهِ حَقِيبَتُكَ؟",
+   "start": 7.34,
+   "end": 8.91,
+   "speech": 1.38,
+   "expected": 1.32,
+   "gain_db": -5.0,
+   "flag": ""
+  },
+  {
+   "id": "d2-m1-010",
+   "text": "مَنْ أَنْتُنَّ؟",
+   "start": 9.44,
+   "end": 10.42,
+   "speech": 0.8,
+   "expected": 0.87,
+   "gain_db": -6.0,
+   "flag": ""
+  },
+  {
+   "id": "d2-m1-015",
+   "text": "مَنْ أَنْتُنَّ؟ مَا أَسْمَاؤُكُنَّ؟",
+   "start": 11.01,
+   "end": 13.05,
+   "speech": 1.98,
+   "expected": 1.78,
+   "gain_db": -6.0,
+   "flag": ""
+  }
+ ]
+}
