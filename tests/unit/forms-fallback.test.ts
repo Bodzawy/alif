@@ -37,7 +37,7 @@ describe("Formen without recordings", () => {
 
   it("the Alif lesson: only its words (not recorded), in the lesson voice; the list is only lesson texts", () => {
     const texts = formsFallbackTexts(formsOf("alif"));
-    expect(texts).toEqual({ ana: "أَنَا", saala: "سَأَلَ", saba: "سَبَأَ", qaraa: "قَرَأَ", ras: "رَأْس" });
+    expect(texts).toEqual({ ana: "أَنَا", saala: "سَأَلَ", saba: "سَبَأَ", qaraa: "قَرَأَ", ras: "رَأْسٌ" });
     for (const text of Object.values(texts)) {
       expect(isAllowedTtsText(text), text).toBe(true);
       expect(buildSsml(text)).toContain(`<voice name="${TTS_VOICE}">`);

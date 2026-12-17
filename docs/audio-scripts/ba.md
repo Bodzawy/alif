@@ -133,20 +133,20 @@ Leave about 2 seconds of silence between lines. Do not add anything.
 ### Lines (in this order)
 
 ```
-بِطَاقَة
-شِبَّاك
-كَلْب
-كِتَاب
-نَبْق
+بِطَاقَةٌ
+شُبَّاكٌ
+كَلْبٌ
+كِتَابٌ
+نَبْقٌ
 ```
 
 ### File names (same order)
 
-1. `bitaqa.wav` – بِطَاقَة (Karte)
-2. `shubbak.wav` – شِبَّاك (Fenster)
-3. `kalb.wav` – كَلْب (Hund)
-4. `kitab.wav` – كِتَاب (Buch)
-5. `nabq.wav` – نَبْق (Nabk-Frucht)
+1. `bitaqa.wav` – بِطَاقَةٌ (Karte)
+2. `shubbak.wav` – شُبَّاكٌ (Fenster)
+3. `kalb.wav` – كَلْبٌ (Hund)
+4. `kitab.wav` – كِتَابٌ (Buch)
+5. `nabq.wav` – نَبْقٌ (Nabk-Frucht)
 
 ---
 
@@ -157,29 +157,29 @@ Folder: `public/audio/a1/ba/uebungen/` (WAV). Same style instructions as section
 ### Lines (in this order)
 
 ```
-بَنَات
-بَيْت
+بَنَاتٌ
+بَيْتٌ
 بَابْ
-بِنْت
-بِئْر
-بِطَاقَة
-بُنْدُقِيَّة
-بُرْتُقَال
-بُرْج
+بِنْتٌ
+بِئْرٌ
+بِطَاقَةٌ
+بُنْدُقِيَّةٌ
+بُرْتُقَالٌ
+بُرْجٌ
 أَبْ
-نَبْق
+نَبْقٌ
 ```
 
 ### File names (same order)
 
-1. `banat.wav` – بَنَات (Mädchen (Plural))
-2. `bayt.wav` – بَيْت (Haus)
+1. `banat.wav` – بَنَاتٌ (Mädchen (Plural))
+2. `bayt.wav` – بَيْتٌ (Haus)
 3. `bab.wav` – بَابْ (Tür)
-4. `bint.wav` – بِنْت (Mädchen)
-5. `bir.wav` – بِئْر (Brunnen)
-6. `bitaqa.wav` – بِطَاقَة (Karte)
-7. `bunduqiyya.wav` – بُنْدُقِيَّة (Gewehr)
-8. `burtuqal.wav` – بُرْتُقَال (Orangen)
-9. `burj.wav` – بُرْج (Turm)
+4. `bint.wav` – بِنْتٌ (Mädchen)
+5. `bir.wav` – بِئْرٌ (Brunnen)
+6. `bitaqa.wav` – بِطَاقَةٌ (Karte)
+7. `bunduqiyya.wav` – بُنْدُقِيَّةٌ (Gewehr)
+8. `burtuqal.wav` – بُرْتُقَالٌ (Orangen)
+9. `burj.wav` – بُرْجٌ (Turm)
 10. `ab.wav` – أَبْ (Vater)
-11. `nabq.wav` – نَبْق (Nabk-Frucht)
+11. `nabq.wav` – نَبْقٌ (Nabk-Frucht)

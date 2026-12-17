@@ -133,20 +133,20 @@ Leave about 2 seconds of silence between lines. Do not add anything.
 ### Lines (in this order)
 
 ```
-تِلِيفُونُ
-كِتَاب
-بِنْت
-بَنَات
-فَتْق
+تِلِيفُونٌ
+كِتَابٌ
+بِنْتٌ
+بَنَاتٌ
+فَتْقٌ
 ```
 
 ### File names (same order)
 
-1. `tilifun.wav` – تِلِيفُونُ (Telefon)
-2. `kitab.wav` – كِتَاب (Buch)
-3. `bint.wav` – بِنْت (Mädchen)
-4. `banat.wav` – بَنَات (Mädchen (Plural))
-5. `fatq.wav` – فَتْق (Riss)
+1. `tilifun.wav` – تِلِيفُونٌ (Telefon)
+2. `kitab.wav` – كِتَابٌ (Buch)
+3. `bint.wav` – بِنْتٌ (Mädchen)
+4. `banat.wav` – بَنَاتٌ (Mädchen (Plural))
+5. `fatq.wav` – فَتْقٌ (Riss)
 
 ---
 
@@ -157,27 +157,27 @@ Folder: `public/audio/a1/ta/uebungen/` (WAV). Same style instructions as section
 ### Lines (in this order)
 
 ```
-فَتْق
-تِين
-تَاج
-تَمْر
-تِمْثَال
-تُونَة
-تِلِيفُونُ
-تُفَّاحَة
-تُوت
-تَلّ
+فَتْقٌ
+تِينٌ
+تَاجٌ
+تَمْرٌ
+تِمْثَالٌ
+تُونَةٌ
+تِلِيفُونٌ
+تُفَّاحَةٌ
+تُوتٌ
+تَلٌّ
 ```
 
 ### File names (same order)
 
-1. `fatq.wav` – فَتْق (Riss)
-2. `tin.wav` – تِين (Feigen)
-3. `taj.wav` – تَاج (Krone)
-4. `tamr.wav` – تَمْر (Datteln)
-5. `timthal.wav` – تِمْثَال (Statue)
-6. `tuna.wav` – تُونَة (Thunfisch)
-7. `tilifun.wav` – تِلِيفُونُ (Telefon)
-8. `tuffaha.wav` – تُفَّاحَة (Apfel)
-9. `tut.wav` – تُوت (Beeren)
-10. `tall.wav` – تَلّ (Hügel)
+1. `fatq.wav` – فَتْقٌ (Riss)
+2. `tin.wav` – تِينٌ (Feigen)
+3. `taj.wav` – تَاجٌ (Krone)
+4. `tamr.wav` – تَمْرٌ (Datteln)
+5. `timthal.wav` – تِمْثَالٌ (Statue)
+6. `tuna.wav` – تُونَةٌ (Thunfisch)
+7. `tilifun.wav` – تِلِيفُونٌ (Telefon)
+8. `tuffaha.wav` – تُفَّاحَةٌ (Apfel)
+9. `tut.wav` – تُوتٌ (Beeren)
+10. `tall.wav` – تَلٌّ (Hügel)

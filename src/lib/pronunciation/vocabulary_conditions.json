@@ -12828,8 +12828,7 @@
     "excellent": {
       "conditions": [
         "azure_accuracy >= 70",
-        "iqra_phonemes contains ['h','n','n|nn']",
-        "iqra_phonemes ends with ['n|nn']"
+        "iqra_phonemes contains ['h','n']"
       ],
       "message": "ممتاز 👏 نطقت كلمة هناء بشكل صحيح"
     },
@@ -12838,22 +12837,6 @@
         "azure_accuracy >= 70",
         "iqra_phonemes is not empty",
         "iqra_phonemes does not contain ['h','n']"
-      ],
-      "message": "حاول مرة أخرى، انتبه لأصوات كلمة هناء"
-    },
-    "said_without_tanwin": {
-      "conditions": [
-        "azure_accuracy >= 70",
-        "iqra_phonemes is not empty",
-        "iqra_phonemes does not end with ['n|nn']"
-      ],
-      "message": "حاول مرة أخرى، لا تنسَ التنوين في آخر كلمة هناء"
-    },
-    "said_wrong_sound_n": {
-      "conditions": [
-        "azure_accuracy >= 70",
-        "iqra_phonemes is not empty",
-        "iqra_phonemes does not contain ['h','n','n|nn']"
       ],
       "message": "حاول مرة أخرى، انتبه لأصوات كلمة هناء"
     },
@@ -17702,7 +17685,8 @@
     "excellent": {
       "conditions": [
         "azure_accuracy >= 70",
-        "iqra_phonemes contains ['m']"
+        "iqra_phonemes contains ['m']",
+        "iqra_phonemes ends with ['n|nn']"
       ],
       "message": "ممتاز 👏 نطقت كلمة مائة بشكل صحيح"
     },
@@ -17713,6 +17697,14 @@
         "iqra_phonemes does not contain ['m']"
       ],
       "message": "حاول مرة أخرى، انتبه لأصوات كلمة مائة"
+    },
+    "said_without_tanwin": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not end with ['n|nn']"
+      ],
+      "message": "حاول مرة أخرى، لا تنسَ التنوين في آخر كلمة مائة"
     },
     "needs_improvement": {
       "conditions": [
@@ -18223,7 +18215,8 @@
     "excellent": {
       "conditions": [
         "azure_accuracy >= 70",
-        "iqra_phonemes contains ['l','m']"
+        "iqra_phonemes contains ['l','m']",
+        "iqra_phonemes ends with ['n|nn']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ثلاثمائة بشكل صحيح"
     },
@@ -18234,6 +18227,14 @@
         "iqra_phonemes does not contain ['l','m']"
       ],
       "message": "حاول مرة أخرى، انتبه لأصوات كلمة ثلاثمائة"
+    },
+    "said_without_tanwin": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not end with ['n|nn']"
+      ],
+      "message": "حاول مرة أخرى، لا تنسَ التنوين في آخر كلمة ثلاثمائة"
     },
     "needs_improvement": {
       "conditions": [
@@ -30267,7 +30268,8 @@
     "excellent": {
       "conditions": [
         "azure_accuracy >= 70",
-        "iqra_phonemes contains ['t','r|rr','m']"
+        "iqra_phonemes contains ['t','r|rr','m']",
+        "iqra_phonemes ends with ['n|nn']"
       ],
       "message": "ممتاز 👏 نطقت كلمة ترام بشكل صحيح"
     },
@@ -30278,6 +30280,14 @@
         "iqra_phonemes does not contain ['t','r|rr','m']"
       ],
       "message": "حاول مرة أخرى، انتبه لأصوات كلمة ترام"
+    },
+    "said_without_tanwin": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not end with ['n|nn']"
+      ],
+      "message": "حاول مرة أخرى، لا تنسَ التنوين في آخر كلمة ترام"
     },
     "needs_improvement": {
       "conditions": [
@@ -30315,7 +30325,8 @@
     "excellent": {
       "conditions": [
         "azure_accuracy >= 70",
-        "iqra_phonemes contains ['j','n','d','l']"
+        "iqra_phonemes contains ['j','n','d','l','n|nn']",
+        "iqra_phonemes ends with ['n|nn']"
       ],
       "message": "ممتاز 👏 نطقت كلمة جندول بشكل صحيح"
     },
@@ -30324,6 +30335,22 @@
         "azure_accuracy >= 70",
         "iqra_phonemes is not empty",
         "iqra_phonemes does not contain ['j','n','d','l']"
+      ],
+      "message": "حاول مرة أخرى، انتبه لأصوات كلمة جندول"
+    },
+    "said_without_tanwin": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not end with ['n|nn']"
+      ],
+      "message": "حاول مرة أخرى، لا تنسَ التنوين في آخر كلمة جندول"
+    },
+    "said_wrong_sound_n": {
+      "conditions": [
+        "azure_accuracy >= 70",
+        "iqra_phonemes is not empty",
+        "iqra_phonemes does not contain ['j','n','d','l','n|nn']"
       ],
       "message": "حاول مرة أخرى، انتبه لأصوات كلمة جندول"
     },

@@ -836,9 +836,9 @@ const TRANSPORT_MORE: WordGroup = {
   title: "Die Bilder des Buches",
   titleArabic: "كَلِمَاتٌ مُفِيدَةٌ",
   words: [
-    word("a2-3-m10", "تْرَام", "die Straßenbahn"),
+    word("a2-3-m10", "تْرَامٌ", "die Straßenbahn"),
     word("a2-3-m11", "تُوك تُوك", "das Tuk-Tuk"),
-    word("a2-3-m12", "جُنْدُول", "die Gondel"),
+    word("a2-3-m12", "جُنْدُولٌ", "die Gondel"),
     word("a2-3-m13", "قِطَارٌ مِغْنَاطِيسِيٌّ", "die Magnetschwebebahn"),
     word("a2-3-m14", "فِيرِي", "die Fähre"),
   ],

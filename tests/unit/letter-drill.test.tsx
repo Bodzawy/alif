@@ -90,7 +90,7 @@ describe("A0 hands-free letter drill", () => {
     await waitFor(() => expect(screen.getByTestId("drill")).toHaveAttribute("data-state", "listening"));
     expect(getUserMedia).toHaveBeenCalledTimes(1);
     // The letter's name is spoken before the microphone opens.
-    expect(tts.speak).toHaveBeenCalledWith("أَلِف");
+    expect(tts.speak).toHaveBeenCalledWith("أَلِفٌ");
     expect(tts.speak.mock.invocationCallOrder[0]).toBeLessThan(getUserMedia.mock.invocationCallOrder[0]!);
     expect(screen.queryAllByRole("button")).toHaveLength(0);
     expect(screen.queryByText(/Aufnehmen|Anhören|Nochmal|Weiter$/)).toBeNull();
@@ -105,8 +105,8 @@ describe("A0 hands-free letter drill", () => {
 
     await speak();
     await waitFor(() => expect(screen.getByTestId("drill-feedback")).toHaveAttribute("data-result", "incorrect"));
-    expect(screen.getByTestId("drill-target")).toHaveTextContent("بَاء");
-    expect(tts.speak).toHaveBeenLastCalledWith("بَاء");
+    expect(screen.getByTestId("drill-target")).toHaveTextContent("بَاءٌ");
+    expect(tts.speak).toHaveBeenLastCalledWith("بَاءٌ");
     expect(screen.queryByText(/حاول مرة أخرى|Nochmal versuchen/)).toBeNull();
 
     await speak();
@@ -125,7 +125,7 @@ describe("A0 hands-free letter drill", () => {
     await waitFor(() => expect(screen.getByTestId("drill")).toHaveAttribute("data-state", "listening"));
     expect(screen.queryByTestId("drill-attempt")).toBeNull();
     // Spoken before each of the three attempts on ب, then once for ت.
-    expect(tts.speak.mock.calls.map(([text]) => text)).toEqual(["بَاء", "بَاء", "بَاء", "مُمْتَاز", "تَاء"]);
+    expect(tts.speak.mock.calls.map(([text]) => text)).toEqual(["بَاءٌ", "بَاءٌ", "بَاءٌ", "مُمْتَاز", "تَاءٌ"]);
     expect(fetchMock.mock.calls.map(([, init]) => (init.body as FormData).get("target"))).toEqual(["باء", "باء", "باء"]);
   });
 

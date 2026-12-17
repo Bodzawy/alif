@@ -48,7 +48,7 @@ describe("A1 · Schritt 3 Formen – content (lesson book only)", () => {
 
   it("sorts exactly five words; alone and held are computed", () => {
     const sort = Object.fromEntries(forms.sort.map((w) => [w.arabic, isHamzaHeld(splitTiles(w.arabic)) ? "held" : "alone"]));
-    expect(sort).toEqual({ "أَنَا": "alone", "قَرَأَ": "alone", "رَأْس": "alone", "سَأَلَ": "held", "سَبَأَ": "held" });
+    expect(sort).toEqual({ "أَنَا": "alone", "قَرَأَ": "alone", "رَأْسٌ": "alone", "سَأَلَ": "held", "سَبَأَ": "held" });
     expect(forms.sort.map((w) => [w.german, w.audio])).toEqual([["ich", "ana"], ["er fragte", "saala"], ["Saba (Königreich)", "saba"], ["er las", "qaraa"], ["Kopf", "ras"]]);
     // Pictures for every concrete word; "Saba (Königreich)" has none.
     expect([...forms.build, ...forms.sort].filter((w) => w.image).map((w) => w.id)).toEqual(["ana", "saala", "qaraa", "ana", "saala", "qaraa", "ras"]);

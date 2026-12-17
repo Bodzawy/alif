@@ -10,9 +10,11 @@ import { tanwinTransliteration, tanwinWord, withTanwin } from "@/lib/arabic/tanw
 // of "Wo steht der Buchstabe?". What is shown is what is spoken – and what a
 // recording is filed under (recorded-manifest.json). The transliteration gets
 // -un / -an / -in; the pronunciation target stays the pausal word without harakat.
+// Since 2026-12-16 (the doctor: a word on its own takes its Tanwin) also the words of
+// "Formen" and the sukun words of "Wo steht …" (their Sukun is inside the word).
 // Unchanged on purpose: spelling, letter completion (Ergänzen / Hören), tables,
-// sound comparison, dialogues and the sukun words of "Wo steht …" – their pausal
-// spelling is the exercise. Words that cannot take Tanwin are in NO_TANWIN.
+// sound comparison and dialogues – their pausal spelling is the exercise (a dictation
+// whose answer is the last letter with Sukun: بَابْ). Words that cannot take Tanwin are in NO_TANWIN.
 // From Lektion 2 on, a word in pause is spoken and shown with its Tanwin in more steps, as in
 // Lektion 1: Ergänzen / Hören (shownGap), Buchstabieren, Quiz, tables, Wörter finden and
 // the one-word expressions (laterStep). A word with a written final vowel (كَتَبَ, مَكْتَبُهُ,
@@ -54,7 +56,25 @@ function step(s: A1Step): A1Step {
     }
     case "positions": {
       const items = mapped(s.positions.items, (item) => (withTanwin(item.word) !== item.word ? { ...item, word: withTanwin(item.word) } : item));
-      return items === s.positions.items ? s : { ...s, positions: { ...s.positions, items } };
+      // The sukun words too: their Sukun is inside the word (حَرْب → حَرْبٌ; أَنْتَ has its vowel and stays).
+      const { sukun } = s.positions;
+      const more = sukun.more ? mapped(sukun.more, (m) => (pausalTanwin(m.word) !== m.word ? { ...m, word: pausalTanwin(m.word) } : m)) : undefined;
+      const nextSukun = pausalTanwin(sukun.word) !== sukun.word || more !== sukun.more ? { ...sukun, word: pausalTanwin(sukun.word), ...(more ? { more } : {}) } : sukun;
+      return items === s.positions.items && nextSukun === sukun ? s : { ...s, positions: { ...s.positions, items, sukun: nextSukun } };
+    }
+    case "forms": {
+      // The words of Formen (explain, build, sort): what is shown is what is spoken (formsFallbackTexts).
+      // One new object per word, so explain, build and sort keep sharing the same words.
+      const done = new Map<object, object>();
+      const word = <W extends { arabic: string }>(w: W): W => {
+        if (pausalTanwin(w.arabic) === w.arabic) return w;
+        if (!done.has(w)) done.set(w, { ...w, arabic: pausalTanwin(w.arabic) });
+        return done.get(w) as W;
+      };
+      const { explain, build, sort } = s.forms;
+      const shown = mapped(explain, word);
+      const next = { explain: shown, build: build === explain ? shown : mapped(build, word), sort: mapped(sort, word) };
+      return next.explain === explain && next.build === build && next.sort === sort ? s : { ...s, forms: { ...s.forms, ...next } };
     }
     default:
       return s;
@@ -119,6 +139,23 @@ function laterStep(s: A1Step): A1Step {
       });
       return tables === s.tables ? s : { ...s, tables };
     }
+    case "cloze": {
+      // A line that is one word to pick (the word of a picture, the weather word) – or the example word given –
+      // is a word on its own, with its Tanwin; an option of two words (بَارِد جِدًّا) stays.
+      const one = (w: string) => (/\s/.test(w.trim()) ? w : pausalTanwin(w));
+      const items = mapped(s.items, (item) => {
+        const lines = mapped(item.lines, (line) => {
+          const [part] = line.parts;
+          if (line.parts.length !== 1 || part === undefined) return line;
+          if (typeof part === "string") return item.lines.length === 1 && one(part) !== part ? { ...line, parts: [one(part)] } : line;
+          const options = mapped(part.options, one);
+          const accept = mapped(part.accept, one);
+          return options === part.options && accept === part.accept ? line : { ...line, parts: [{ ...part, options, accept }] };
+        });
+        return lines === item.lines ? item : { ...item, lines };
+      });
+      return items === s.items ? s : { ...s, items };
+    }
     case "word-pick": {
       if (!s.pick.words) return s;
       const words = mapped(s.pick.words, (word) => (pausalTanwin(word.arabic) !== word.arabic ? { ...word, arabic: pausalTanwin(word.arabic) } : word));
@@ -145,8 +182,11 @@ export function vocabularyTanwin(unit: A1Unit): A1Unit {
   return lessons === unit.lessons ? unit : { ...unit, lessons };
 }
 
-/** An A0 → Wörter lesson with its word cards in their Tanwin form. */
+/** An A0 → Wörter lesson with its word cards – and the letter's name (بَاءٌ, 2026-12-16) – in their Tanwin form. */
 export function lessonVocabularyTanwin(lesson: Lesson): Lesson {
   const vocabulary = mapped(lesson.vocabulary, card);
-  return vocabulary === lesson.vocabulary ? lesson : { ...lesson, vocabulary };
+  const { letter } = lesson;
+  const name = withTanwin(letter.exercise.modelText);
+  const nextLetter = name === letter.exercise.modelText ? letter : { ...letter, nameArabic: withTanwin(letter.nameArabic), exercise: { ...letter.exercise, modelText: name } };
+  return vocabulary === lesson.vocabulary && nextLetter === letter ? lesson : { ...lesson, vocabulary, letter: nextLetter };
 }

@@ -45,7 +45,7 @@ const LETTERS: Record<string, Expected> = {
       [["tilifun", "تِلِيفُون", "Telefon"], ["timthal", "تِمْثَال", "Statue"], ["tin", "تِين", "Feigen"]],
       [["tuffaha", "تُفَّاحَة", "Apfel"], ["tut", "تُوت", "Beeren"], ["tuna", "تُونَة", "Thunfisch"]],
     ],
-    forms: [["tilifun", "تِلِيفُونُ", "Telefon"], ["kitab", "كِتَاب", "Buch"], ["bint", "بِنْت", "Mädchen"], ["banat", "بَنَات", "Mädchen (Plural)"], ["fatq", "فَتْق", "Riss"]],
+    forms: [["tilifun", "تِلِيفُونٌ", "Telefon"], ["kitab", "كِتَابٌ", "Buch"], ["bint", "بِنْتٌ", "Mädchen"], ["banat", "بَنَاتٌ", "Mädchen (Plural)"], ["fatq", "فَتْقٌ", "Riss"]],
     neighbors: ["ل", "ي", "ف", "ن", "ا"],
     strokes: "-dd",
     orderHint: "Zuerst das Ta, dann die Punkte.",
@@ -59,7 +59,7 @@ const LETTERS: Record<string, Expected> = {
       [["thiyab", "ثِيَاب", "Kleider"], ["thimar", "ثِمَار", "Früchte"], ["thiqab", "ثِقَاب", "Streichhölzer"]],
       [["thuluth", "ثُلُث", "Drittel"], ["thuban", "ثُعْبَان", "Schlange"], ["thuqb", "ثُقْب", "Loch"]],
     ],
-    forms: [["thawb", "ثَوْب", "Gewand"], ["aththulatha", "الثُّلَاثَاءُ", "Dienstag"], ["thuluth", "ثُلُث", "Drittel"], ["athath", "أَثَاث", "Möbel"], ["athna", "أَثْنَاءَ", "während"]],
+    forms: [["thawb", "ثَوْبٌ", "Gewand"], ["aththulatha", "الثُّلَاثَاءُ", "Dienstag"], ["thuluth", "ثُلُثٌ", "Drittel"], ["athath", "أَثَاثٌ", "Möbel"], ["athna", "أَثْنَاءَ", "während"]],
     neighbors: ["ب", "ل", "ن", "ا"],
     strokes: "-ddd",
     orderHint: "Zuerst das Tha, dann die Punkte.",
@@ -73,7 +73,7 @@ const LETTERS: Record<string, Expected> = {
       [["jilbab", "جِلْبَاب", "Gewand"], ["jibal", "جِبَال", "Berge"], ["jimal", "جِمَال", "Kamele"]],
       [["junud", "جُنُود", "Soldaten"], ["jubn", "جُبْن", "Käse"], ["jundiyy", "جُنْدِيّ", "Soldat"]],
     ],
-    forms: [["jimal", "جِمَال", "Kamele"], ["aljundi", "الْجُنْدِي", "der Soldat"], ["nudj", "نُضْج", "Reife"], ["faraj", "فَرَج", "Erleichterung"], ["ajmal", "أَجْمَل", "schöner"]],
+    forms: [["jimal", "جِمَالٌ", "Kamele"], ["aljundi", "الْجُنْدِي", "der Soldat"], ["nudj", "نُضْجٌ", "Reife"], ["faraj", "فَرَجٌ", "Erleichterung"], ["ajmal", "أَجْمَل", "schöner"]],
     neighbors: ["م", "ل", "ن", "ي", "ا"],
     strokes: "--d",
     orderHint: "Zuerst den Strich oben, dann den Bogen, dann den Punkt.",
@@ -87,7 +87,7 @@ const LETTERS: Record<string, Expected> = {
       [["hisan", "حِصَان", "Pferd"], ["hidha", "حِذَاء", "Schuh"], ["hijara", "حِجَارَة", "Steine"]],
       [["hut", "حُوت", "Wal"], ["hujra", "حُجْرَة", "Zimmer"], ["hubub", "حُبُوب", "Körner"]],
     ],
-    forms: [["himar", "حِمَار", "Esel"], ["alhafla", "الْحَفْلَة", "die Feier"], ["nasaha", "نَصَحَ", "er riet"], ["farih", "فَرِح", "froh"], ["ahmar", "أَحْمَر", "rot"]],
+    forms: [["himar", "حِمَارٌ", "Esel"], ["alhafla", "الْحَفْلَة", "die Feier"], ["nasaha", "نَصَحَ", "er riet"], ["farih", "فَرِحٌ", "froh"], ["ahmar", "أَحْمَر", "rot"]],
     neighbors: ["م", "ل", "ف", "ن", "ا"],
     strokes: "--",
     orderHint: "Zuerst den Strich oben, dann den Bogen.",
@@ -101,7 +101,7 @@ const LETTERS: Record<string, Expected> = {
       [["khiyar", "خِيَار", "Gurke"], ["khitab", "خِطَاب", "Brief"], ["khiyam", "خِيَام", "Zelte"]],
       [["khudar", "خُضَار", "Gemüse"], ["khudha", "خُوذَة", "Helm"], ["khubz", "خُبْز", "Brot"]],
     ],
-    forms: [["khiyar", "خِيَار", "Gurke"], ["alkhubz", "الْخُبْز", "das Brot"], ["tabakh", "طَبَخَ", "er kochte"], ["farkh", "فَرْخ", "Küken"], ["nakhla", "نَخْلَة", "Palme"]],
+    forms: [["khiyar", "خِيَارٌ", "Gurke"], ["alkhubz", "الْخُبْز", "das Brot"], ["tabakh", "طَبَخَ", "er kochte"], ["farkh", "فَرْخٌ", "Küken"], ["nakhla", "نَخْلَةٌ", "Palme"]],
     neighbors: ["ي", "ل", "ب", "ط", "ا"],
     strokes: "--d",
     orderHint: "Zuerst den Strich oben, dann den Bogen, dann den Punkt.",
@@ -298,7 +298,7 @@ describe("long words (more than five tiles) get the narrow tiles; Alif and Ba ke
     };
     expect(long("alif")).toEqual([]);
     expect(long("ba")).toEqual([]);
-    expect(new Set(Object.keys(LETTERS).flatMap(long))).toEqual(new Set(["تِلِيفُونُ", "الثُّلَاثَاءُ", "الْجُنْدِي", "الْحَفْلَة"]));
+    expect(new Set(Object.keys(LETTERS).flatMap(long))).toEqual(new Set(["تِلِيفُونٌ", "الثُّلَاثَاءُ", "الْجُنْدِي", "الْحَفْلَة"]));
   });
 });
 

@@ -133,19 +133,19 @@ Leave about 2 seconds of silence between lines. Do not add anything.
 ### Lines (in this order)
 
 ```
-ثَوْب
+ثَوْبٌ
 الثُّلَاثَاءُ
-ثُلُث
-أَثَاث
+ثُلُثٌ
+أَثَاثٌ
 أَثْنَاءَ
 ```
 
 ### File names (same order)
 
-1. `thawb.wav` – ثَوْب (Gewand)
+1. `thawb.wav` – ثَوْبٌ (Gewand)
 2. `aththulatha.wav` – الثُّلَاثَاءُ (Dienstag)
-3. `thuluth.wav` – ثُلُث (Drittel)
-4. `athath.wav` – أَثَاث (Möbel)
+3. `thuluth.wav` – ثُلُثٌ (Drittel)
+4. `athath.wav` – أَثَاثٌ (Möbel)
 5. `athna.wav` – أَثْنَاءَ (während)
 
 ---
@@ -157,27 +157,27 @@ Folder: `public/audio/a1/tha/uebungen/` (WAV). Same style instructions as sectio
 ### Lines (in this order)
 
 ```
-ثَلَاثَة
-ثِمَار
-ثَوْم
-ثِيَاب
-ثُعْبَان
-ثُلُث
-ثُقْب
-ثَوْب
-ثِقَاب
+ثَلَاثَةٌ
+ثِمَارٌ
+ثَوْمٌ
+ثِيَابٌ
+ثُعْبَانٌ
+ثُلُثٌ
+ثُقْبٌ
+ثَوْبٌ
+ثِقَابٌ
 أَثْنَاء
 ```
 
 ### File names (same order)
 
-1. `thalatha.wav` – ثَلَاثَة (drei)
-2. `thimar.wav` – ثِمَار (Früchte)
-3. `thawm.wav` – ثَوْم (Knoblauch)
-4. `thiyab.wav` – ثِيَاب (Kleider)
-5. `thuban.wav` – ثُعْبَان (Schlange)
-6. `thuluth.wav` – ثُلُث (Drittel)
-7. `thuqb.wav` – ثُقْب (Loch)
-8. `thawb.wav` – ثَوْب (Gewand)
-9. `thiqab.wav` – ثِقَاب (Streichhölzer)
+1. `thalatha.wav` – ثَلَاثَةٌ (drei)
+2. `thimar.wav` – ثِمَارٌ (Früchte)
+3. `thawm.wav` – ثَوْمٌ (Knoblauch)
+4. `thiyab.wav` – ثِيَابٌ (Kleider)
+5. `thuban.wav` – ثُعْبَانٌ (Schlange)
+6. `thuluth.wav` – ثُلُثٌ (Drittel)
+7. `thuqb.wav` – ثُقْبٌ (Loch)
+8. `thawb.wav` – ثَوْبٌ (Gewand)
+9. `thiqab.wav` – ثِقَابٌ (Streichhölzer)
 10. `athna.wav` – أَثْنَاء (während)

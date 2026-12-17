@@ -108,12 +108,12 @@ describe("Ba – lesson data", () => {
     expect(forms.audioBase).toBe("/audio/a1/ba/formen");
     expect(forms.explain).toBe(forms.build);
     expect(forms.explain.map((w) => [w.audio, w.arabic, w.german, analyzeWord(w.arabic, "ب").form])).toEqual([
-      ["bitaqa", "بِطَاقَة", "Karte", "start"],
-      ["shubbak", "شِبَّاك", "Fenster", "middle"],
-      ["kalb", "كَلْب", "Hund", "end"],
-      ["kitab", "كِتَاب", "Buch", "separate"],
+      ["bitaqa", "بِطَاقَةٌ", "Karte", "start"],
+      ["shubbak", "شُبَّاكٌ", "Fenster", "middle"],
+      ["kalb", "كَلْبٌ", "Hund", "end"],
+      ["kitab", "كِتَابٌ", "Buch", "separate"],
     ]);
-    expect(forms.sort.map((w) => w.arabic)).toEqual(["بِطَاقَة", "شِبَّاك", "كَلْب", "كِتَاب", "نَبْق"]);
+    expect(forms.sort.map((w) => w.arabic)).toEqual(["بِطَاقَةٌ", "شُبَّاكٌ", "كَلْبٌ", "كِتَابٌ", "نَبْقٌ"]);
     expect(analyzeWord("نَبْق", "ب").form).toBe("middle");
   });
 

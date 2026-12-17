@@ -27,7 +27,7 @@ export const a1Ba = letterLesson({
   },
   forms: {
     start: ["bitaqa", "بِطَاقَة", "Karte"],
-    middle: ["shubbak", "شِبَّاك", "Fenster"],
+    middle: ["shubbak", "شُبَّاك", "Fenster"],
     end: ["kalb", "كَلْب", "Hund"],
     separate: ["kitab", "كِتَاب", "Buch"],
     sukun: ["nabq", "نَبْق", "Nabk-Frucht"],

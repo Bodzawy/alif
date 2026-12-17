@@ -1446,9 +1446,10 @@ describe("the Tanwin at the end (ALIF Pronunciation only)", () => {
       expect(Boolean(rules.said_without_tanwin), target).toBe(Boolean(ending));
       if (!CHECK_TANWIN) expect(rules.said_wrong_sound_n, target).toBeUndefined();
     }
-    // مِائَةٌ in the list of numbers, مِائَة in "١٠٠ – مِائَة" (يوم, شارع, ثلاثة, يمين have their Tanwin everywhere since Lektion 2 speaks it).
-    for (const mixed of ["مائة"]) expect(TANWIN_END[mixed], mixed).toBeUndefined();
-    for (const now of ["يوم", "شارع", "ثلاثة", "يمين"]) expect(TANWIN_END[now], now).toBeDefined();
+    // يوم, شارع, ثلاثة, يمين have their Tanwin everywhere since Lektion 2 speaks it; مائة since "١٠٠ – مِائَةٌ" (2026-12-16: a word on its own).
+    for (const now of ["يوم", "شارع", "ثلاثة", "يمين", "مائة"]) expect(TANWIN_END[now], now).toBeDefined();
+    // هَنَاء is a female name (a diptote): no Tanwin since 2026-12-16.
+    expect(TANWIN_END["هناء"]).toBeUndefined();
     expect(TANWIN_END["شكرا"]).toBe("['n|nn']");
     expect(TANWIN_END["تين"]).toBe(N_FINAL_END);
   });

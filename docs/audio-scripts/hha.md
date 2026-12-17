@@ -133,19 +133,19 @@ Leave about 2 seconds of silence between lines. Do not add anything.
 ### Lines (in this order)
 
 ```
-حِمَار
+حِمَارٌ
 الْحَفْلَة
 نَصَحَ
-فَرِح
+فَرِحٌ
 أَحْمَر
 ```
 
 ### File names (same order)
 
-1. `himar.wav` – حِمَار (Esel)
+1. `himar.wav` – حِمَارٌ (Esel)
 2. `alhafla.wav` – الْحَفْلَة (die Feier)
 3. `nasaha.wav` – نَصَحَ (er riet)
-4. `farih.wav` – فَرِح (froh)
+4. `farih.wav` – فَرِحٌ (froh)
 5. `ahmar.wav` – أَحْمَر (rot)
 
 ---
@@ -157,27 +157,27 @@ Folder: `public/audio/a1/hha/uebungen/` (WAV). Same style instructions as sectio
 ### Lines (in this order)
 
 ```
-حِصَان
-حَقِيبَة
-حُبُوب
-حِذَاء
-حَدِيقَة
-حُوت
-حِجَارَة
-حُجْرَة
-حَفْلَة
+حِصَانٌ
+حَقِيبَةٌ
+حُبُوبٌ
+حِذَاءٌ
+حَدِيقَةٌ
+حُوتٌ
+حِجَارَةٌ
+حُجْرَةٌ
+حَفْلَةٌ
 أَحْمَر
 ```
 
 ### File names (same order)
 
-1. `hisan.wav` – حِصَان (Pferd)
-2. `haqiba.wav` – حَقِيبَة (Tasche)
-3. `hubub.wav` – حُبُوب (Körner)
-4. `hidha.wav` – حِذَاء (Schuh)
-5. `hadiqa.wav` – حَدِيقَة (Garten)
-6. `hut.wav` – حُوت (Wal)
-7. `hijara.wav` – حِجَارَة (Steine)
-8. `hujra.wav` – حُجْرَة (Zimmer)
-9. `hafla.wav` – حَفْلَة (Feier)
+1. `hisan.wav` – حِصَانٌ (Pferd)
+2. `haqiba.wav` – حَقِيبَةٌ (Tasche)
+3. `hubub.wav` – حُبُوبٌ (Körner)
+4. `hidha.wav` – حِذَاءٌ (Schuh)
+5. `hadiqa.wav` – حَدِيقَةٌ (Garten)
+6. `hut.wav` – حُوتٌ (Wal)
+7. `hijara.wav` – حِجَارَةٌ (Steine)
+8. `hujra.wav` – حُجْرَةٌ (Zimmer)
+9. `hafla.wav` – حَفْلَةٌ (Feier)
 10. `ahmar.wav` – أَحْمَر (rot)

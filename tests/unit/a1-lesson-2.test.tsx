@@ -280,15 +280,15 @@ describe("(٢) كتابة + (٣) النطق مع السكون", () => {
       return [...p.items.map((i) => [i.label, i.shape, i.word]), ["sukun", p.sukun.glyph, p.sukun.word]];
     };
     // The example words are shown and spoken with Tanwin (a verb such as أَخَذَ has none); the Sukun word keeps its pausal form.
-    expect(table("dal")).toEqual([["فِي أَوَّلِ الْكَلِمَةِ", "د", "دُولَابٌ"], ["فِي آخِرِ الْكَلِمَةِ", "ـد", "فَرِيدٌ"], ["مُنْفَصِلَة", "د", "دُرْجٌ"], ["sukun", "دْ", "مَدْرَسَة"]]);
-    expect(table("dhal")).toEqual([["فِي أَوَّلِ الْكَلِمَةِ", "ذ", "ذَقْنٌ"], ["فِي آخِرِ الْكَلِمَةِ", "ـذ", "أَخَذَ"], ["مُنْفَصِلَة", "ذ", "ذُرَةٌ"], ["sukun", "ذْ", "إِذْن"]]);
-    expect(table("waw")).toEqual([["فِي أَوَّلِ الْكَلِمَةِ", "و", "وَلَدٌ"], ["فِي الْمُنْتَصَفِ", "ـو", "وُصُولٌ"], ["فِي آخِرِ الْكَلِمَةِ", "ـو", "عَفْوٌ"], ["مُنْفَصِلَة", "و", "دَوَاءٌ"], ["sukun", "وْ", "ثَوْر"]]);
+    expect(table("dal")).toEqual([["فِي أَوَّلِ الْكَلِمَةِ", "د", "دُولَابٌ"], ["فِي آخِرِ الْكَلِمَةِ", "ـد", "فَرِيدٌ"], ["مُنْفَصِلَة", "د", "دُرْجٌ"], ["sukun", "دْ", "مَدْرَسَةٌ"]]);
+    expect(table("dhal")).toEqual([["فِي أَوَّلِ الْكَلِمَةِ", "ذ", "ذَقْنٌ"], ["فِي آخِرِ الْكَلِمَةِ", "ـذ", "أَخَذَ"], ["مُنْفَصِلَة", "ذ", "ذُرَةٌ"], ["sukun", "ذْ", "إِذْنٌ"]]);
+    expect(table("waw")).toEqual([["فِي أَوَّلِ الْكَلِمَةِ", "و", "وَلَدٌ"], ["فِي الْمُنْتَصَفِ", "ـو", "وُصُولٌ"], ["فِي آخِرِ الْكَلِمَةِ", "ـو", "عَفْوٌ"], ["مُنْفَصِلَة", "و", "دَوَاءٌ"], ["sukun", "وْ", "ثَوْرٌ"]]);
   });
 
-  it("ي (with a Hand): the Formen step with the book's words يَد، يَمِين، يُوسُفِي، مَجْدِي and بَيْت", () => {
+  it("ي (with a Hand): the Formen step with the book's words يَدٌ، يَمِينٌ، يُوسُفِيٌّ، مَجْدِي and بَيْتٌ (a word on its own has its Tanwin)", () => {
     const forms = stepOf(entry("ya"), "step-2", "forms").forms;
-    expect(forms.explain.map((w) => w.arabic)).toEqual(["يَد", "يَمِين", "يُوسُفِي", "مَجْدِي"]);
-    expect(forms.sort.map((w) => w.arabic)).toEqual(["يَد", "يَمِين", "يُوسُفِي", "مَجْدِي", "بَيْت"]);
+    expect(forms.explain.map((w) => w.arabic)).toEqual(["يَدٌ", "يَمِينٌ", "يُوسُفِيٌّ", "مَجْدِي"]);
+    expect(forms.sort.map((w) => w.arabic)).toEqual(["يَدٌ", "يَمِينٌ", "يُوسُفِيٌّ", "مَجْدِي", "بَيْتٌ"]);
     expect(forms.letter?.glyph).toBe("ي");
   });
 
@@ -685,7 +685,7 @@ describe("audio texts", () => {
     for (const lesson of a1Unit2.lessons) {
       for (const exercise of a1LessonExercises(lesson)) expect(isAllowedTtsText(exercise.modelText), exercise.modelText).toBe(true);
     }
-    for (const text of ["دُولَابٌ", "مَدْرَسَة", "بَب", "يَاسَمِنُ", "تُوتٌ", "مَسَاءُ الْخَيْرِ", "بِي", "تَاجٌ"]) expect(texts, text).toContain(text);
+    for (const text of ["دُولَابٌ", "مَدْرَسَةٌ", "بَب", "يَاسَمِنُ", "تُوتٌ", "مَسَاءُ الْخَيْرِ", "بِي", "تَاجٌ"]) expect(texts, text).toContain(text);
     expect(isAllowedTtsText("ein beliebiger Text")).toBe(false);
   });
 });

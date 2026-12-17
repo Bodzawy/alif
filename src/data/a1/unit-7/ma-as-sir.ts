@@ -1,5 +1,6 @@
 import type { A1Lesson, A1Word, ClozePart, Dialogue, DialogueSpeaker, PhraseItem, QuizItem } from "@/data/types";
 import { bigNumberWord, priceWords, toArabicDigits } from "@/lib/arabic/numbers";
+import { withTanwin } from "@/lib/arabic/tanwin";
 import { transliterate } from "@/lib/arabic/transliterate";
 
 import { unvocalised } from "../letter-lesson";
@@ -21,7 +22,9 @@ const CURRENCY: Array<[arabic: string, german: string]> = [
   ["عَشَرَة جُنَيْهَات", "zehn Pfund"], ["أَحَدَ عَشَرَ جُنَيْهًا", "elf Pfund"],
 ];
 const BIG: Array<[number, string]> = [[100, "hundert"], [101, "hunderteins"], [200, "zweihundert"], [300, "dreihundert"], [1000, "tausend"], [2000, "zweitausend"], [3000, "dreitausend"], [10000, "zehntausend"], [11000, "elftausend"], [12000, "zwölftausend"], [13000, "dreizehntausend"], [20000, "zwanzigtausend"]];
-const bigWord = (n: number) => (n === 11000 ? "أَحَدَ عَشَرَ أَلْفًا" : n === 12000 ? "اثْنَا عَشَرَ أَلْفًا" : n === 13000 ? "ثَلَاثَةَ عَشَرَ أَلْفًا" : n === 20000 ? "عِشْرُونَ أَلْفًا" : n === 10000 ? "عَشَرَةُ آلَافٍ" : bigNumberWord(n));
+// A number that is one word (مِائَةٌ, أَلْفٌ) takes its Tanwin on its own (2026-12-16); مِائَتَان / أَلْفَان stay.
+const oneWord = (w: string) => (/\s/.test(w) ? w : withTanwin(w));
+const bigWord = (n: number) => (n === 11000 ? "أَحَدَ عَشَرَ أَلْفًا" : n === 12000 ? "اثْنَا عَشَرَ أَلْفًا" : n === 13000 ? "ثَلَاثَةَ عَشَرَ أَلْفًا" : n === 20000 ? "عِشْرُونَ أَلْفًا" : n === 10000 ? "عَشَرَةُ آلَافٍ" : oneWord(bigNumberWord(n)));
 
 export const shopDialogue: Dialogue = {
   id: "shop-prices",

@@ -133,20 +133,20 @@ Leave about 2 seconds of silence between lines. Do not add anything.
 ### Lines (in this order)
 
 ```
-خِيَار
+خِيَارٌ
 الْخُبْز
 طَبَخَ
-فَرْخ
-نَخْلَة
+فَرْخٌ
+نَخْلَةٌ
 ```
 
 ### File names (same order)
 
-1. `khiyar.wav` – خِيَار (Gurke)
+1. `khiyar.wav` – خِيَارٌ (Gurke)
 2. `alkhubz.wav` – الْخُبْز (das Brot)
 3. `tabakh.wav` – طَبَخَ (er kochte)
-4. `farkh.wav` – فَرْخ (Küken)
-5. `nakhla.wav` – نَخْلَة (Palme)
+4. `farkh.wav` – فَرْخٌ (Küken)
+5. `nakhla.wav` – نَخْلَةٌ (Palme)
 
 ---
 
@@ -157,27 +157,27 @@ Folder: `public/audio/a1/kha/uebungen/` (WAV). Same style instructions as sectio
 ### Lines (in this order)
 
 ```
-خَس
-خَمْسَة
-خِطَاب
-خُبْز
-خُضَار
-خُوذَة
-خَاتَم
-خِيَام
-خِيَار
-نَخْلَة
+خَسٌّ
+خَمْسَةٌ
+خِطَابٌ
+خُبْزٌ
+خُضَارٌ
+خُوذَةٌ
+خَاتَمٌ
+خِيَامٌ
+خِيَارٌ
+نَخْلَةٌ
 ```
 
 ### File names (same order)
 
-1. `khas.wav` – خَس (Salat)
-2. `khamsa.wav` – خَمْسَة (fünf)
-3. `khitab.wav` – خِطَاب (Brief)
-4. `khubz.wav` – خُبْز (Brot)
-5. `khudar.wav` – خُضَار (Gemüse)
-6. `khudha.wav` – خُوذَة (Helm)
-7. `khatam.wav` – خَاتَم (Ring)
-8. `khiyam.wav` – خِيَام (Zelte)
-9. `khiyar.wav` – خِيَار (Gurke)
-10. `nakhla.wav` – نَخْلَة (Palme)
+1. `khas.wav` – خَسٌّ (Salat)
+2. `khamsa.wav` – خَمْسَةٌ (fünf)
+3. `khitab.wav` – خِطَابٌ (Brief)
+4. `khubz.wav` – خُبْزٌ (Brot)
+5. `khudar.wav` – خُضَارٌ (Gemüse)
+6. `khudha.wav` – خُوذَةٌ (Helm)
+7. `khatam.wav` – خَاتَمٌ (Ring)
+8. `khiyam.wav` – خِيَامٌ (Zelte)
+9. `khiyar.wav` – خِيَارٌ (Gurke)
+10. `nakhla.wav` – نَخْلَةٌ (Palme)

@@ -26,7 +26,7 @@ export const a1Ta = letterLesson({
     ],
   },
   forms: {
-    start: ["tilifun", "تِلِيفُونُ", "Telefon"],
+    start: ["tilifun", "تِلِيفُون", "Telefon"],
     middle: ["kitab", "كِتَاب", "Buch"],
     end: ["bint", "بِنْت", "Mädchen"],
     separate: ["banat", "بَنَات", "Mädchen (Plural)"],

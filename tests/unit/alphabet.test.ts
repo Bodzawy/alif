@@ -7,7 +7,8 @@ import { isAllowedTarget, isAllowedTtsText } from "@/lib/pronunciation/targets";
 import { LETTER_RULES } from "@/lib/pronunciation/rules";
 
 const EXPECTED_ORDER = "أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي".split(" ");
-const EXPECTED_NAMES = "أَلِف بَاء تَاء ثَاء جِيم حَاء خَاء دَال ذَال رَاء زَاي سِين شِين صَاد ضَاد طَاء ظَاء عَيْن غَيْن فَاء قَاف كَاف لَام مِيم نُون هَاء وَاو يَاء".split(" ");
+// A letter's name on its own takes its Tanwin (the doctor, 2026-12-16).
+const EXPECTED_NAMES = "أَلِفٌ بَاءٌ تَاءٌ ثَاءٌ جِيمٌ حَاءٌ خَاءٌ دَالٌ ذَالٌ رَاءٌ زَايٌ سِينٌ شِينٌ صَادٌ ضَادٌ طَاءٌ ظَاءٌ عَيْنٌ غَيْنٌ فَاءٌ قَافٌ كَافٌ لَامٌ مِيمٌ نُونٌ هَاءٌ وَاوٌ يَاءٌ".split(" ");
 const IDS = ALPHABET.map((letter) => letter.id);
 
 describe("A0 alphabet data", () => {

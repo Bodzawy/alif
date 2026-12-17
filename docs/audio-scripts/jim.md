@@ -133,19 +133,19 @@ Leave about 2 seconds of silence between lines. Do not add anything.
 ### Lines (in this order)
 
 ```
-جِمَال
+جِمَالٌ
 الْجُنْدِي
-نُضْج
-فَرَج
+نُضْجٌ
+فَرَجٌ
 أَجْمَل
 ```
 
 ### File names (same order)
 
-1. `jimal.wav` – جِمَال (Kamele)
+1. `jimal.wav` – جِمَالٌ (Kamele)
 2. `aljundi.wav` – الْجُنْدِي (der Soldat)
-3. `nudj.wav` – نُضْج (Reife)
-4. `faraj.wav` – فَرَج (Erleichterung)
+3. `nudj.wav` – نُضْجٌ (Reife)
+4. `faraj.wav` – فَرَجٌ (Erleichterung)
 5. `ajmal.wav` – أَجْمَل (schöner)
 
 ---
@@ -157,27 +157,27 @@ Folder: `public/audio/a1/jim/uebungen/` (WAV). Same style instructions as sectio
 ### Lines (in this order)
 
 ```
-جَرِيدَة
-جِلْبَاب
-جِبَال
-جُنُود
-جُبْن
-جُنْدِيّ
-جِمَال
-جَمَل
-جَرَس
+جَرِيدَةٌ
+جِلْبَابٌ
+جِبَالٌ
+جُنُودٌ
+جُبْنٌ
+جُنْدِيٌّ
+جِمَالٌ
+جَمَلٌ
+جَرَسٌ
 أَجْمَل
 ```
 
 ### File names (same order)
 
-1. `jarida.wav` – جَرِيدَة (Zeitung)
-2. `jilbab.wav` – جِلْبَاب (Gewand)
-3. `jibal.wav` – جِبَال (Berge)
-4. `junud.wav` – جُنُود (Soldaten)
-5. `jubn.wav` – جُبْن (Käse)
-6. `jundiyy.wav` – جُنْدِيّ (Soldat)
-7. `jimal.wav` – جِمَال (Kamele)
-8. `jamal.wav` – جَمَل (Kamel)
-9. `jaras.wav` – جَرَس (Glocke)
+1. `jarida.wav` – جَرِيدَةٌ (Zeitung)
+2. `jilbab.wav` – جِلْبَابٌ (Gewand)
+3. `jibal.wav` – جِبَالٌ (Berge)
+4. `junud.wav` – جُنُودٌ (Soldaten)
+5. `jubn.wav` – جُبْنٌ (Käse)
+6. `jundiyy.wav` – جُنْدِيٌّ (Soldat)
+7. `jimal.wav` – جِمَالٌ (Kamele)
+8. `jamal.wav` – جَمَلٌ (Kamel)
+9. `jaras.wav` – جَرَسٌ (Glocke)
 10. `ajmal.wav` – أَجْمَل (schöner)

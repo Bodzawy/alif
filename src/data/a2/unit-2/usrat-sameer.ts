@@ -144,7 +144,7 @@ const RULE_1_2: TableBlock[] = [
       [cell("الدُّكْتُور سَمِير", "Doktor Samir"), label("اسْمٌ (عَلَمٌ)", "Eigenname"), cell("طَبِيبٌ", "Arzt"), label("مُفْرَدٌ", "Einzelwort")],
       [cell("هُوَ", "er"), label("ضَمِيرٌ", "Pronomen"), cell("سَيَّارَتُهُ جَدِيدَةٌ", "sein Auto ist neu"), label("جُمْلَةٌ اسْمِيَّةٌ", "Nominalsatz")],
       [cell("هِيَ", "sie"), label("ضَمِيرٌ", "Pronomen"), cell("لَا تُحِبُّ الْكُمْبْيُوتَرَ", "sie mag den Computer nicht"), label("جُمْلَةٌ فِعْلِيَّةٌ", "Verbalsatz")],
-      [cell("سَمِير", "Samir"), label("اسْمُ عَلَمٍ", "Eigenname"), cell("رَجُلٌ غَنِيٌّ", "ein reicher Mann"), label("مُفْرَدٌ + (صِفَةٌ)", "Einzelwort + Adjektiv")],
+      [cell("سَمِيرٌ", "Samir"), label("اسْمُ عَلَمٍ", "Eigenname"), cell("رَجُلٌ غَنِيٌّ", "ein reicher Mann"), label("مُفْرَدٌ + (صِفَةٌ)", "Einzelwort + Adjektiv")],
       [cell("هَذِهِ", "diese"), label("اسْمُ إِشَارَةٍ", "Demonstrativ"), cell("ابْنَتُهُمُ الصَّغِيرَةُ", "ihre kleine Tochter"), label("مُفْرَدٌ + (صِفَةٌ)", "Einzelwort + Adjektiv")],
       [cell("كَلْبُهَا", "ihr Hund"), label("اسْمٌ نَكِرَةٌ + ضَمِيرٌ", "Nomen (unbestimmt) + Pronomen"), cell("أَبْيَضُ", "weiß"), label("مُفْرَدٌ", "Einzelwort")],
     ],

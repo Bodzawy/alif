@@ -138,7 +138,7 @@ describe("exercise lists exactly as in the book (samples)", () => {
     const ha = stepOf(entry("lesson-5", "ha"), "step-2", "positions").positions;
     expect(ha.rule?.german).toContain("keine zwei Punkte");
     // With Tanwin where a noun takes it (not the particles عِنْدَه, مَعَ, nor الْعَلَم with its article).
-    expect(ha.items.map((i) => i.word)).toEqual(["هَرَمٌ", "سِهَامٌ", "وَجْهٌ", "عِنْدَه"]);
+    expect(ha.items.map((i) => i.word)).toEqual(["هَرَمٌ", "سِهَام", "وَجْهٌ", "عِنْدَه"]);
     expect(stepOf(entry("lesson-5", "ain"), "step-2", "positions").positions.items.map((i) => i.word)).toEqual(["عَلَمٌ", "الْعَلَم", "مَعَ", "وَدَعٌ"]);
   });
 });

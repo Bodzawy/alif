@@ -69,24 +69,39 @@ describe("vocabulary words with Tanwin", () => {
     for (const word of ["أَخَذَ", "نَطَقَ", "قِفْ", "مِنْ", "مَعَ", "عِنْدَه", "عَفَاف", "شُبَاط"]) expect(NO_TANWIN.has(word), word).toBe(true);
   });
 
-  it("left as they are (the very same data): spelling, letter completion, tables, comparison, dialogues …; and the Sukun words", () => {
+  it("left as they are (the very same data): spelling, letter completion, tables, comparison, dialogues …", () => {
     const raw = [a1Unit1, a1Unit2, a1Unit3, a1Unit4, a1Unit5, a1Unit6, a1Unit7, a1Unit8, a1Unit9, a1Unit10, a1Unit11, a1Unit12, a1Unit13, a1Unit14, a1Unit15, a1Unit16, a1Unit17, a1Unit18, a1Unit19, a1Unit20];
     let checked = 0;
     raw.forEach((unit, u) =>
       unit.lessons.forEach((lesson, l) =>
         lesson.steps.forEach((step, s) => {
           const shown = A1_LEVEL.units[u]!.lessons[l]!.steps[s]!;
-          // From Lektion 2 on, Ergänzen, Buchstabieren, Quiz, tables, Wörter finden and the expressions get the Tanwin too.
-          const later = unit.number >= 2 && ["gaps", "spell", "quiz", "table", "word-pick", "phrases"].includes(step.kind);
-          if (!["words", "sound-words", "match", "positions"].includes(step.kind) && !later) {
+          // From Lektion 2 on, Ergänzen, Buchstabieren, Quiz, tables, Wörter finden, the expressions and a cloze's one-word lines get the Tanwin too.
+          const later = unit.number >= 2 && ["gaps", "spell", "quiz", "table", "word-pick", "phrases", "cloze"].includes(step.kind);
+          if (!["words", "sound-words", "match", "positions", "forms"].includes(step.kind) && !later) {
             expect(shown, `${unit.slug}/${lesson.slug}/${step.slug}`).toBe(step);
             checked++;
           }
-          if (step.kind === "positions" && shown.kind === "positions") expect(shown.positions.sukun).toBe(step.positions.sukun);
         })
       )
     );
-    expect(checked).toBeGreaterThan(200);
+    expect(checked).toBeGreaterThan(120);
+  });
+
+  it("a word on its own has its Tanwin (2026-12-16): the words of Formen, the Sukun word of «Wo steht …», a cloze's one-word line", () => {
+    const step = (unit: string, entry: string, slug: string) => getA1Lesson(unit, entry)!.steps.find((s) => s.slug === slug)!;
+    const forms = step("lesson-1", "ba", "step-2");
+    if (forms.kind !== "forms") throw new Error();
+    expect(forms.forms.sort.map((w) => w.arabic)).toEqual(["بِطَاقَةٌ", "شُبَّاكٌ", "كَلْبٌ", "كِتَابٌ", "نَبْقٌ"]);
+    // a written final vowel, the article or a diptote stays (سَبَأَ, الْخُبْز, أَجْمَل)
+    const alif = A1_LEVEL.units[0]!.lessons.flatMap((l) => l.steps).flatMap((s) => (s.kind === "forms" ? [...s.forms.explain, ...s.forms.sort] : [])).map((w) => w.arabic);
+    expect(alif).toEqual(expect.arrayContaining(["سَبَأَ", "الْخُبْز", "أَجْمَل", "تِلِيفُونٌ"]));
+    const positions = A1_LEVEL.units.flatMap((u) => u.lessons.flatMap((l) => l.steps)).flatMap((s) => (s.kind === "positions" ? [s.positions.sukun.word] : []));
+    expect(positions).toEqual(expect.arrayContaining(["حَرْبٌ", "مَدْرَسَةٌ", "أَنْتَ", "الْبَرَازِيل"]));
+    const labels = step("lesson-8", "hadhihi-hujrati", "step-17");
+    if (labels.kind !== "cloze") throw new Error(labels.kind);
+    expect(labels.items.map((i) => i.lines[0]!.parts[0])).toEqual(expect.arrayContaining(["صُورَةٌ", expect.objectContaining({ accept: ["سَلَّةٌ"] })]));
+    for (const name of ["مُفِيدَة", "هَنَاء", "سِهَام", "يَاسَمِين"]) expect(NO_TANWIN.has(name), name).toBe(true);
   });
 });
 
