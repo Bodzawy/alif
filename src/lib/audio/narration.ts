@@ -25,7 +25,7 @@ export type Narrator = {
   /** Plays one file and tells how it went (for animations that wait for the narration). */
   playClip: (name: string) => Promise<ClipResult>;
   /** Plays any audio URL (e.g. text-to-speech) through the same element, mute and interruption rules. */
-  playUrl: (url: string) => Promise<ClipResult>;
+  playUrl: (url: string, onStart?: () => void) => Promise<ClipResult>;
   /** Call from a tap handler: allows the following clips to play without another tap (iOS). */
   unlock: () => void;
   stop: () => void;
@@ -91,14 +91,14 @@ export function createNarrator({
     return url ? playSource(url) : "skipped";
   }
 
-  function playSource(url: string): Promise<ClipResult> {
+  function playSource(url: string, onStart?: () => void): Promise<ClipResult> {
     return new Promise((resolve) => {
       const el = audio();
       let finished = false;
       const done = (result: ClipResult) => {
         if (finished) return;
         finished = true;
-        el.onended = el.onerror = null;
+        el.onended = el.onerror = el.onplaying = null;
         if (current === done) current = null;
         if (result !== "ended") el.pause();
         resolve(result);
@@ -106,6 +106,7 @@ export function createNarrator({
       current = done;
       el.onended = () => done("ended");
       el.onerror = () => done("skipped");
+      el.onplaying = () => onStart?.();
       el.src = url;
       // Autoplay refused or decoding failed: skip quietly.
       el.play()?.catch?.(() => done("skipped"));
@@ -131,11 +132,11 @@ export function createNarrator({
       if (muted || (!files.has(name) && !fallback)) return "skipped";
       return playOne(name);
     },
-    async playUrl(url) {
+    async playUrl(url, onStart) {
       generation += 1;
       stopCurrent();
       if (muted) return "skipped";
-      return playSource(url);
+      return playSource(url, onStart);
     },
     unlock() {
       const el = audio();
