@@ -106,7 +106,7 @@ export function WordPickStep({ pick, progressKey }: { pick: WordPick; progressKe
         data-target={t.target ? "true" : "false"}
         data-tone={state ?? ""}
         className={cn(
-          "rounded-xl px-1.5 font-arabic text-4xl font-bold leading-[2] transition focus-ring disabled:cursor-default",
+          "rounded-xl px-1.5 font-arabic text-4xl font-bold leading-[2.2] transition focus-ring disabled:cursor-default",
           state === "selected" && "text-primary underline decoration-primary decoration-[3px] underline-offset-[10px]",
           state === "right" && "text-success underline decoration-success decoration-[3px] underline-offset-[10px]",
           state === "wrong" && "text-destructive underline decoration-destructive decoration-[3px] underline-offset-[10px]",

@@ -184,6 +184,7 @@ const sp = (id: string, name: string, voice: DialogueSpeaker["voice"], alt: stri
 export const ahmadAbdullah: Dialogue = {
   id: "ahmad-abdullah",
   intro: "Bild 1: Im Büro. Ahmad begrüßt Abdullah und fragt, woher er kommt.",
+  scene: { src: "/images/a1/unit-3/office-greeting.svg", alt: "Im Büro: Ahmad im Anzug begrüßt Abdullah im weißen Gewand mit Ghutra per Handschlag." },
   speakers: [sp("ahmad", "Ahmad", "male-1", "Ahmad, ein Mann im Anzug mit Brille"), sp("abdullah", "Abdullah", "male-2", "Abdullah, ein Mann mit Kopftuch (Ghutra)")],
   lines: lines([
     ["u3-ah-1", "ahmad", "صَبَاحُ الْخَيْر. أَنَا اسْمِي أَحْمَد. وَأَنْتَ مَا اسْمُكَ؟", "صباح الخير أنا اسمي أحمد وأنت ما اسمك", "Ṣabāḥu l-khayr. Ana -smī Aḥmad. Wa-anta ma-smuka?", "Guten Morgen. Ich heiße Ahmad. Und wie heißt du?", "Im Buch auch höflicher: مَا اسْمُ سِيَادَتِكَ؟ – Wie ist Ihr Name?"],
@@ -199,6 +200,7 @@ export const ahmadAbdullah: Dialogue = {
 export const faridaHana: Dialogue = {
   id: "farida-hana",
   intro: "Bild 2: Am Abend. Farida begrüßt Hana an der Tür und fragt, woher sie kommt.",
+  scene: { src: "/images/a1/unit-3/door-evening.svg", alt: "Am Abend vor einer Tür: Farida mit Kopftuch begrüßt Hana mit Handtasche." },
   speakers: [sp("farida", "Farida", "female-1", "Farida, eine Frau mit Kopftuch"), sp("hana", "Hana", "female-2", "Hana, eine Frau mit kurzen Haaren und Handtasche")],
   lines: lines([
     ["u3-fh-1", "farida", "مَسَاءُ الْخَيْر. أَنَا اسْمِي فَرِيدَة. وَأَنْتِ مَا اسْمُكِ؟", "مساء الخير أنا اسمي فريدة وأنت ما اسمك", "Masāʾu l-khayr. Ana -smī Farīda. Wa-anti ma-smuki?", "Guten Abend. Ich heiße Farida. Und wie heißt du?", "Im Buch auch höflicher: مَا اسْمُ سِيَادَتِكِ؟ – Wie ist Ihr Name?"],

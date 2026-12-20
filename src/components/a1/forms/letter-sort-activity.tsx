@@ -140,7 +140,7 @@ export function LetterSortActivity({ letter, words, narrator, onComplete }: { le
             )}
           >
             <span dir="ltr" className="text-sm font-semibold">{t(BASKET_LABEL[form])}</span>
-            <span lang="ar" dir="rtl" className="font-arabic text-5xl font-bold leading-[1.6] text-primary">{formGlyph(letter.glyph, form)}</span>
+            <span lang="ar" dir="rtl" className="font-arabic text-5xl font-bold leading-[2.2] text-primary">{formGlyph(letter.glyph, form)}</span>
           </button>
         ))}
       </div>

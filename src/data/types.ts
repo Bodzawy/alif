@@ -361,6 +361,8 @@ export type MatchContent = {
   pronouns?: { title: string; options: string[] };
   /** Each row is laid out right to left, so the pair reads in Arabic order: the prompt first (on the right), the chosen answer after it (on the left). */
   rtl?: boolean;
+  /** The book's picture the sentences are about (e.g. a beach with names), shown large above the matching. */
+  image?: { src: string; alt: string };
   prompts: MatchPrompt[];
   options: MatchOption[];
 };
@@ -776,8 +778,8 @@ export type ClozePart = string | { options: string[]; /** Every option that is r
 
 export type ClozeItem = {
   id: string;
-  /** The book's picture of the situation (optional). */
-  image?: { src: string; alt: string };
+  /** The book's picture of the situation (optional). `wide`: a big picture (e.g. a family with names) shown above the item instead of a small one beside it. */
+  image?: { src: string; alt: string; wide?: boolean };
   /** German hint, e.g. "Ein Mann fragt drei Frauen." */
   hint?: string;
   /** The lines (speaker label "أ" / "ب"), each a sequence of text and gaps. */

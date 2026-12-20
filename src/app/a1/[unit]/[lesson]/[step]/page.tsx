@@ -26,8 +26,10 @@ import { PositionsStep } from "@/components/a1/positions/positions-step";
 import { hasWideTable } from "@/components/a1/table/layout";
 import { TableStep } from "@/components/a1/table/table-step";
 import { WordPickStep } from "@/components/a1/word-pick/word-pick-step";
+import { InstructionArabic } from "@/components/a1/instruction-arabic";
+import { StepSidebar } from "@/components/a1/step-sidebar";
 import { buttonClasses } from "@/components/ui/button";
-import { T, TMixed, TPillTitle } from "@/i18n/use-locale";
+import { T, TMixed } from "@/i18n/use-locale";
 import { A1_LEVEL, a1Entries, a1LessonHref, a1StepHref, a1StepKey, a1UnitHref, getA1Unit, nextA1Entry } from "@/data/a1";
 import type { A1Step } from "@/data/types";
 import { cn } from "@/lib/utils";
@@ -80,22 +82,13 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
   const writing = step.kind === "worksheet" || (step.kind === "phrases" && step.reading) ? writingContext(lesson) : { lexicon: [], adjectives: [] };
 
   return (
-    <div
-      className={cn(
-        "container py-6 sm:py-10",
-        step.kind === "dialogue" || step.kind === "letter-find" || step.kind === "word-pick" || step.kind === "spell"
-          ? "max-w-3xl"
-          : step.kind === "table" && hasWideTable(step.tables)
-            ? "max-w-5xl"
-          : step.kind === "phrases" || step.kind === "positions" || step.kind === "compare" || step.kind === "table" || step.kind === "quiz" || step.kind === "cloze" || step.kind === "order" || step.kind === "sentences" || step.kind === "worksheet"
-            ? "max-w-4xl"
-            : step.kind === "forms" || step.kind === "gaps"
-              ? "max-w-3xl"
-              : step.kind === "writing" || step.kind === "match"
-                ? "max-w-5xl"
-                : "max-w-7xl"
-      )}
-    >
+    <div className="container max-w-7xl py-6 sm:py-10">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+      <StepSidebar
+        current={index}
+        items={lesson.steps.map((item) => ({ slug: item.slug, title: item.title, href: a1StepHref(unit, lesson, item.slug), progressKey: a1StepKey(unit, lesson, item.slug) }))}
+      />
+      <div className="min-w-0 flex-1">
       <nav aria-label="Brotkrumen" className="mb-4 flex items-center justify-between gap-2 text-sm text-muted-foreground">
         <Link href={a1UnitHref(unit)} className="inline-flex items-center gap-1 rounded-md hover:text-foreground focus-ring" data-testid="back-to-unit">
           <ArrowLeft className="h-4 w-4" aria-hidden /> <T params={{ n: unit.number }}>{"Lektion {n}"}</T>
@@ -105,43 +98,56 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
         </span>
       </nav>
 
-      <header className="mb-6 text-center">
-        <p className="text-sm font-semibold text-muted-foreground">
-          {A1_LEVEL.code} · <T params={{ n: unit.number }}>{"Lektion {n}"}</T> · <T>{unit.titleGerman}</T>
-        </p>
-        <h1 lang="ar" dir="rtl" className="mt-2 font-arabic text-4xl font-bold leading-[1.9] text-primary sm:text-5xl" data-testid="lesson-title">
+      <header className="mb-6 rounded-[2rem] border bg-gradient-to-b from-primary-soft/70 to-card px-4 py-6 text-center shadow-sm sm:px-8">
+        <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold sm:text-sm">
+          <span className="rounded-full bg-primary px-3 py-1 text-primary-foreground">{A1_LEVEL.code}</span>
+          <span className="rounded-full border bg-card px-3 py-1 text-muted-foreground">
+            <T params={{ n: unit.number }}>{"Lektion {n}"}</T>
+          </span>
+          <span className="text-muted-foreground">
+            <T>{unit.titleGerman}</T>
+          </span>
+        </div>
+        <h1 lang="ar" dir="rtl" className="mt-4 font-arabic text-4xl font-bold leading-[2.2] text-primary sm:text-5xl" data-testid="lesson-title">
           {unit.title}
         </h1>
-        <p className="mt-1 inline-flex items-center gap-2 rounded-full bg-primary-soft px-4 py-1 font-semibold text-primary" data-testid="entry-title">
-          <span lang="ar" dir="rtl" className="font-arabic text-2xl leading-[1.6]">{lesson.label}</span> <T>{lesson.labelGerman}</T>
+        <p className="mx-auto mt-2 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-lg font-semibold text-foreground/80" data-testid="entry-title">
+          {lesson.label !== unit.title && (
+            <>
+              <span lang="ar" dir="rtl" className="rounded-full bg-primary-soft px-4 font-arabic text-2xl leading-[2.2] text-primary">{lesson.label}</span>{" "}
+            </>
+          )}
+          <span>
+            <T>{lesson.labelGerman}</T>
+          </span>
         </p>
-        <ol className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Schritte">
-          {lesson.steps.map((item, i) => (
-            <li key={item.slug}>
-              <Link
-                href={a1StepHref(unit, lesson, item.slug)}
-                aria-current={i === index ? "step" : undefined}
-                data-testid={`step-tab-${item.slug}`}
-                className={cn(
-                  "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition focus-ring",
-                  i === index ? "border-primary bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
-                )}
-              >
-                <span className="font-bold">{i + 1}</span> <TPillTitle title={item.title} />
-              </Link>
-            </li>
-          ))}
-        </ol>
       </header>
 
+      <div className="rounded-[2rem] border bg-card p-4 shadow-sm sm:p-8" data-testid="step-frame">
+      <div
+        className={cn(
+          "mx-auto",
+        step.kind === "dialogue" || step.kind === "letter-find" || step.kind === "word-pick" || step.kind === "spell"
+            ? "max-w-3xl"
+            : step.kind === "table" && hasWideTable(step.tables)
+              ? "max-w-5xl"
+            : step.kind === "phrases" || step.kind === "positions" || step.kind === "compare" || step.kind === "table" || step.kind === "quiz" || step.kind === "cloze" || step.kind === "order" || step.kind === "sentences" || step.kind === "worksheet"
+              ? "max-w-4xl"
+              : step.kind === "forms" || step.kind === "gaps"
+                ? "max-w-3xl"
+                : step.kind === "writing" || step.kind === "match"
+                  ? "max-w-5xl"
+                  : "max-w-none"
+        )}
+      >
       {step.instruction && (
         <div className="mb-6 rounded-3xl border border-primary/15 bg-primary-soft/60 px-4 py-4 text-center sm:px-6" data-testid="step-instruction">
           {step.instruction.arabic && (
-            <p lang="ar" dir="rtl" className="font-arabic text-2xl font-bold leading-[1.9] text-primary sm:text-3xl" data-testid="step-instruction-arabic">
-              {step.instruction.arabic}
-            </p>
+            <div lang="ar" dir="rtl" data-testid="step-instruction-arabic">
+              <InstructionArabic arabic={step.instruction.arabic} />
+            </div>
           )}
-          <p className="mt-1 font-semibold" data-testid="step-instruction-german">
+          <p className="mt-3 font-semibold" data-testid="step-instruction-german">
             <TMixed text={step.instruction.german} />
           </p>
           {step.instruction.note && (
@@ -194,8 +200,11 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
         <GapsStep gaps={step.gaps} availableAudio={availableAudio(step.gaps.audioBase)} progressKey={progressKey} />
       )}
 
+      </div>
+      </div>
+
       {(
-        <div className="mt-10 flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
+        <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
           {previous ? (
             <Link href={a1StepHref(unit, lesson, previous.slug)} className={buttonClasses({ variant: "secondary", size: "lg" })} data-testid="step-prev">
               <ArrowLeft className="h-5 w-5" aria-hidden /> <T>Zurück:</T> <T>{navLabel(previous)}</T>
@@ -228,6 +237,8 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
           )}
         </div>
       )}
+      </div>
+      </div>
     </div>
   );
 }

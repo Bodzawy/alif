@@ -5,13 +5,13 @@
 @layer base {
   :root {
     color-scheme: light;
-    --background: 40 38% 97%;          /* warm sand */
+    --background: 40 38% 97%;          /* warm cream */
     --foreground: 200 32% 12%;         /* ink */
     --card: 0 0% 100%;
     --card-foreground: 200 32% 12%;
-    --primary: 174 64% 27%;            /* deep teal */
+    --primary: 201 78% 34%;            /* sky blue */
     --primary-foreground: 0 0% 100%;
-    --primary-soft: 168 42% 92%;
+    --primary-soft: 200 75% 94%;
     --accent: 36 92% 50%;              /* saffron */
     --accent-foreground: 30 60% 14%;
     --accent-soft: 42 96% 92%;
@@ -27,7 +27,7 @@
     --muted: 40 22% 94%;
     --muted-foreground: 200 10% 38%;
     --border: 36 18% 87%;
-    --ring: 174 64% 32%;
+    --ring: 201 78% 40%;
   }
 
   * {
@@ -61,7 +61,7 @@
 
   /* Arabic islands inside the German (LTR) interface. */
   [lang="ar"] {
-    font-family: "Noto Naskh Arabic", "Geeza Pro", serif;
+    font-family: "Scheherazade New", "Noto Naskh Arabic", "Geeza Pro", serif;
   }
 }
 
@@ -164,4 +164,12 @@ html[dir="rtl"] :is(.lucide-arrow-left, .lucide-arrow-right) {
   .animate-crossfade-in {
     animation-duration: 400ms !important;
   }
+}
+
+/* The vowel signs of the Arabic font are tall: with a smaller line height they run into the line above.
+   (!important: the size classes – text-4xl, sm:text-5xl – set their own line height and come later.
+   Single-line signs that need no room use leading-none and are left alone.) */
+.font-arabic:not(.leading-none),
+[lang="ar"]:not(html):not(body):not(.leading-none) {
+  line-height: 1.7 !important;
 }

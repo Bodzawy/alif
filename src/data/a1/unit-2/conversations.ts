@@ -21,6 +21,7 @@ const sp = (id: string, name: string, voice: DialogueSpeaker["voice"], alt: stri
 export const wajdiDialogue: Dialogue = {
   id: "shadi-wajdi",
   intro: "Schadi sucht Wagdi. Er fragt zuerst Walid, dann Wagdi.",
+  scene: { src: `${IMG}/shadi-wajdi-scene.svg`, alt: "Schadi fragt zuerst Walid und dann Wagdi, ob er Wagdi ist." },
   speakers: [
     sp("shadi", "Schadi", "male-1", "Schadi, ein Mann mit dunkler Jacke"),
     sp("walid", "Walid", "male-2", "Walid, ein junger Mann mit Hemd"),
@@ -38,6 +39,7 @@ export const wajdiDialogue: Dialogue = {
 export const suziDialogue: Dialogue = {
   id: "teriz-suzi",
   intro: "Teresa sucht Susi. Sie fragt zuerst Esther, dann Susi.",
+  scene: { src: `${IMG}/teriz-suzi-scene.svg`, alt: "Teresa fragt zuerst Esther und dann Susi, ob sie Susi ist." },
   speakers: [
     sp("teriz", "Teresa", "female-1", "Teresa, eine Frau mit Locken und Brille"),
     sp("ester", "Esther", "female-2", "Esther, eine junge Frau mit langen Haaren"),
@@ -290,6 +292,7 @@ const QUESTIONS: Array<[a: string, aTarget: string, aTranslit: string, aGerman: 
 const presentation = (variant: "a" | "b"): Dialogue => ({
   id: `man-anta-${variant}`,
   intro: variant === "a" ? "Ein junger Mann fragt einen Mann, eine Frau, zwei Männer, zwei Frauen, drei Männer und drei Frauen: Wer bist du / seid ihr?" : "Dieselben Begegnungen – jetzt fragt er auch nach dem Namen.",
+  scene: { src: `${IMG}/meet-scene.svg`, alt: "Ein junger Mann fragt einen Mann, eine Frau, zwei Männer, zwei Frauen, drei Männer und drei Frauen: Wer bist du / seid ihr?" },
   speakers: [ASKER, ...groupSpeakers] as Dialogue["speakers"],
   roles: [
     { id: "asker", name: "Der Fragende", speakers: ["asker"], avatar: ASKER.avatar },

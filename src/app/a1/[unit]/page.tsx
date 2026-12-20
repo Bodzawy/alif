@@ -45,7 +45,7 @@ export default async function A1UnitPage({ params }: { params: Promise<Params> }
           {A1_LEVEL.code} · <T params={{ n: unit.number }}>{"Lektion {n}"}</T> · <T>{unit.titleGerman}</T>
         </p>
         <p lang="ar" dir="rtl" className="mt-3 font-arabic text-2xl text-muted-foreground">{unit.bookLabel ?? arabicLessonLabel(unit.number)}</p>
-        <h1 lang="ar" dir="rtl" className="font-arabic text-5xl font-bold leading-[1.8] text-primary" data-testid="unit-title">
+        <h1 lang="ar" dir="rtl" className="font-arabic text-5xl font-bold leading-[2.2] text-primary" data-testid="unit-title">
           {unit.title}
         </h1>
       </header>
@@ -69,7 +69,7 @@ export default async function A1UnitPage({ params }: { params: Promise<Params> }
               ) : lesson.kind === "topic" ? (
                 <AudioLines className="h-8 w-8 text-primary" aria-hidden />
               ) : null}
-              <span lang="ar" className={lesson.kind === "letter" ? "font-arabic text-6xl font-bold leading-[1.6] text-primary" : "font-arabic text-3xl font-bold leading-[1.8] text-primary"} data-testid={`unit-entry-${lesson.slug}-label`}>
+              <span lang="ar" className={lesson.kind === "letter" ? "font-arabic text-6xl font-bold leading-[2.2] text-primary" : "font-arabic text-3xl font-bold leading-[2.2] text-primary"} data-testid={`unit-entry-${lesson.slug}-label`}>
                 {lesson.label}
               </span>
               <span dir="ltr" className="font-semibold">

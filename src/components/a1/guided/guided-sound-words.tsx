@@ -14,7 +14,6 @@ import { GERMAN_CUES } from "@/lib/pronunciation/cues";
 import { T, useT } from "@/i18n/use-locale";
 import { localSpeechUrl, speechUrl } from "@/lib/tts/player";
 import { cn } from "@/lib/utils";
-import { IqraHeard } from "@/components/pronunciation/iqra-heard";
 
 import { evaluateUtterance } from "./evaluate";
 import { useGuidedFlow, type BlockMark, type GuidedBlock, type GuidedDeps } from "./guided-flow";
@@ -111,8 +110,6 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
   const [confirmRestart, setConfirmRestart] = useState(false);
   /** Why the last answer of a block was wrong (shown while that block is active). */
   const [feedback, setFeedback] = useState<{ id: string; feedback: StudentFeedback } | null>(null);
-  /** The last attempt, right or wrong: what IQRA heard stays visible until the next one (for the team). */
-  const [heard, setHeard] = useState<{ text: string; feedback: StudentFeedback } | null>(null);
   const narrator = useRef<Narrator | null>(null);
   const mic = useRef<GuidedMic | null>(null);
   const frames = useRef(new Map<string, HTMLDivElement>());
@@ -169,7 +166,6 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
         if (next) void speechUrl(next.text, next.voice, next.line).catch(() => undefined);
         return evaluateUtterance(utterance, block.target, signal, (result) => {
           setFeedback(result.passed ? null : { id: block.id, feedback: result });
-          setHeard({ text: block.text, feedback: result });
         });
       },
     };
@@ -218,7 +214,6 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
 
   async function restart() {
     setConfirmRestart(false);
-    setHeard(null);
     narrator.current?.unlock();
     // At the end the microphone was released; this tap may open it again.
     if (!mic.current) {
@@ -320,35 +315,6 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
             <Loader2 className="h-5 w-5 motion-safe:animate-spin" aria-hidden />
           </span>
         )}
-        {isActive && mode === "guided" && !confirmRestart && (
-          // Over the picture (an overlay with the picture's 4:3 shape), vertically centred on it.
-          <div
-            dir="ltr"
-            data-testid="guided-arrows"
-            className={cn("pointer-events-none absolute inset-x-0 flex items-center justify-between px-2", arrows === "picture" ? "top-0 aspect-[4/3] max-h-full" : "bottom-3")}
-          >
-            <Button
-              variant="secondary"
-              onClick={flow.forward}
-              disabled={!flow.nextBlock}
-              aria-label={t("Nächstes Wort")}
-              data-testid="guided-arrow-next"
-              className="pointer-events-auto w-11 rounded-full bg-card/90 px-0 shadow backdrop-blur disabled:opacity-0"
-            >
-              <ChevronLeft className="h-6 w-6" aria-hidden />
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={flow.previous}
-              disabled={!flow.previousBlock}
-              aria-label={t("Vorheriges Wort")}
-              data-testid="guided-arrow-previous"
-              className="pointer-events-auto w-11 rounded-full bg-card/90 px-0 shadow backdrop-blur disabled:opacity-0"
-            >
-              <ChevronRight className="h-6 w-6" aria-hidden />
-            </Button>
-          </div>
-        )}
         {isActive && caption && (
           <span data-testid="guided-caption" dir="ltr" className="pointer-events-none absolute -bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-card px-3 py-1 text-sm font-semibold shadow">
             {stage === "play" || stage === "focus" ? <Volume2 className="h-4 w-4 text-primary" aria-hidden /> : null}
@@ -429,9 +395,6 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
               <p className="font-semibold">{feedback.feedback.analysisUnavailable ? t("Nicht eindeutig") : t(feedback.feedback.headline)}</p>
               <p>{feedback.feedback.analysisUnavailable ? t("Deine Aussprache konnte gerade nicht bewertet werden. Versuch es gleich noch einmal.") : t(feedback.feedback.tip)}</p>
             </div>
-          )}
-          {heard && !confirmRestart && (
-            <IqraHeard feedback={heard.feedback} word={heard.text} className="pointer-events-auto max-w-sm animate-fade-in bg-card/95 shadow-sm" testId="guided-iqra" />
           )}
           {flow.canSkip && !confirmRestart && (
             <Button variant="secondary" onClick={flow.skip} data-testid="guided-skip" className="pointer-events-auto animate-fade-in">

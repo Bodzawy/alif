@@ -78,7 +78,7 @@ export function WritePart({
 
       {example && (
         <div dir="rtl" className="flex items-baseline justify-between gap-4 border-b px-5 py-3 sm:px-7">
-          <p lang="ar" className="font-arabic text-2xl font-bold leading-[1.8] text-muted-foreground">
+          <p lang="ar" className="font-arabic text-2xl font-bold leading-[2.2] text-muted-foreground">
             {example}
           </p>
           <p dir="ltr" className="text-sm font-medium text-muted-foreground">
@@ -103,7 +103,7 @@ export function WritePart({
                 onChange={(event) => edit(i, () => event.target.value)}
                 aria-label={`Text ${i + 1}`}
                 data-testid={`write-sentence-${i}`}
-                className={cn("min-h-20 w-full resize-y rounded-2xl border bg-background px-4 py-2 font-arabic text-2xl font-bold leading-[1.9] transition focus-ring", focus === i && "border-primary")}
+                className={cn("min-h-20 w-full resize-y rounded-2xl border bg-background px-4 py-2 font-arabic text-2xl font-bold leading-[2.2] transition focus-ring", focus === i && "border-primary")}
               />
               {verdicts[i] && <VerdictNote level={verdicts[i]!.level} messages={verdicts[i]!.messages} model={model} testId={`write-verdict-${i}`} />}
             </SheetRow>

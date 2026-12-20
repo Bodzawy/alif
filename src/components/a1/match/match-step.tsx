@@ -104,6 +104,8 @@ export function MatchStep({ match, progressKey }: { match: MatchContent; progres
         )}
       </div>
 
+      {match.image && <Image src={match.image.src} alt={match.image.alt} width={1200} height={760} unoptimized className="mx-auto mb-6 h-auto w-full max-w-2xl rounded-3xl border bg-card" data-testid="match-image" />}
+
       <div className="grid gap-6 lg:grid-cols-2">
         <section aria-label={match.promptTitle}>
           <h2 className="mb-2 text-sm font-bold text-muted-foreground">{match.promptTitle}</h2>
@@ -169,7 +171,7 @@ export function MatchStep({ match, progressKey }: { match: MatchContent; progres
                   {p.result && solved && (
                     <div className="mt-1 flex items-center justify-end gap-2 pr-2" data-testid={`match-result-${p.id}`}>
                       <span className="text-sm text-muted-foreground">{p.result.german}</span>
-                      <span lang="ar" className="font-arabic text-3xl font-bold leading-[1.8] text-success">
+                      <span lang="ar" className="font-arabic text-3xl font-bold leading-[2.2] text-success">
                         {p.result.arabic}
                       </span>
                       <ListenButton text={p.result.arabic} compact label={`Anhören: ${p.result.german}`} />

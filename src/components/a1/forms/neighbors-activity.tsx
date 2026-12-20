@@ -69,7 +69,7 @@ export function NeighborsActivity({ neighbors, narrator, onComplete }: { neighbo
         {zone("left")}
         <div className="flex min-h-32 min-w-28 items-center justify-center" data-testid="alif-center" data-pair={pair ? pair.letter : ""} data-holds={pair ? pair.holds : undefined}>
           {!pair ? (
-            <span lang="ar" className="font-arabic text-8xl font-bold leading-[1.6] text-primary">{ALIF}</span>
+            <span lang="ar" className="font-arabic text-8xl font-bold leading-[2.2] text-primary">{ALIF}</span>
           ) : pair.holds ? (
             <ShapedWord key={pair.letter} tiles={[pair.letter, ALIF]} highlight className="animate-fade-in text-8xl leading-[1.6] text-foreground" testId="pair" />
           ) : (

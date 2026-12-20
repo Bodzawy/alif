@@ -17,6 +17,28 @@ const sorted = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare
 const sp = (id: string, name: string, voice: DialogueSpeaker["voice"], alt: string): DialogueSpeaker => ({ id, name, voice, avatar: { src: `${IMG}/${id}.svg`, alt } });
 const phrase = (id: string, arabic: string, german: string): PhraseItem => ({ id, arabic, transliteration: transliterate(arabic), german, exercise: { id, target: unvocalised(arabic).replace(/[.؟?!،,:()–-]/g, " ").replace(/\s+/g, " ").trim(), modelText: arabic } });
 
+/** The lessons' pictures (drawn by scripts/pictures/l19.cjs and l20.cjs). */
+const PIC_ALT: Record<string, string> = {
+  "essam-family": "Essams Familienfoto: vorne auf dem Sofa Khadija, Großvater Salih und Großmutter Zainab; dahinter der Vater Mahmud und die Mutter Fatima; links Tarek, rechts Essam.",
+  "essam-jobs": "Die Berufe in Essams Familie: Großvater Salih ist Ingenieur, Vater Mahmud Offizier, Bruder Tarek Buchhalter, Großmutter Zainab Direktorin, Mutter Fatima Lehrerin, Schwester Khadija Krankenschwester, Essam Anwalt.",
+  "t3-engineer": "Ein Ingenieur arbeitet an elektronischen Geräten.",
+  "t3-nurse": "Eine Krankenschwester trägt ein Tablett mit Medikamenten.",
+  "t3-actor": "Ein Schauspieler spielt auf der Bühne.",
+  "t3-lawyer": "Ein Anwalt spricht im Gericht.",
+  "t3-pilot": "Ein Pilot sitzt im Cockpit eines Flugzeugs.",
+  "t3-teacher": "Eine Lehrerin zeigt den Schülern etwas an der Tafel.",
+  "adil-family": "Adils Familie im Wohnzimmer: Samiha, Adil, Nima, Salah, Duaa und Wail.",
+  "hanaa-shirin": "Hanaa (mit Kopftuch) zeigt Schirin ein Foto: Hinter Hanaa steht ihr Mann Emad, daneben ihr Sohn Samir.",
+  thermometer: "Ein Thermometer von –15 bis 45 Grad: 0 sehr kalt, 10 kalt, 20 mild, 30 warm, 40 heiß. Es zeigt 30 Grad.",
+  "salwa-imad": "Im Büro an der Kaffeemaschine: Emad und Salwa trinken Kaffee. Emad denkt an seine Reise: Er steht im Schnee in Tokio, im Mantel, mit Mütze, Schal und Handschuhen.",
+  "w-symbols": "Die Wetterzeichen des Wetterberichts: sonnig, bewölkt, Regen, Schnee, Sturm, heiß.",
+  "w-pair-1": "Zwei Bilder: rechts (1) und links (2).",
+  "w-pair-2": "Zwei Bilder: rechts (1) und links (2).",
+  "w-pair-3": "Zwei Bilder: rechts (1) und links (2).",
+  "w-pair-4": "Zwei Bilder: rechts (1) und links (2).",
+};
+const pic = (name: string) => ({ src: `${IMG}/${name}.svg`, alt: PIC_ALT[name]! });
+
 const ESSAM: Array<[string, string]> = [
   ["أُسْرَتِي جَمِيلَةٌ. هَذِهِ هِيَ صُورَةُ أُسْرَتِي.", "Meine Familie ist schön. Das ist das Foto meiner Familie."],
   ["أَنَا اسْمِي عِصَام وَأَبِي اسْمُهُ مَحْمُود وَأُمِّي اسْمُهَا فَاطِمَة، خَدِيجَة هِيَ أُخْتِي، طَارِق أَخِي الْكَبِيرُ.", "Ich heiße Essam, mein Vater heißt Mahmud, meine Mutter Fatima; Khadija ist meine Schwester, Tarek mein großer Bruder."],
@@ -93,7 +115,7 @@ const ADIL: Array<[a: string, rel: string, b: string, pr: string, short: string]
 const SHORTS = ADIL.map((a) => a[4]);
 const ADIL_ITEMS: ClozeItem[] = ADIL.map(([a, rel, b, pr, short], n) => ({
   id: `adil-${n + 1}`,
-  image: n === 0 ? { src: `${IMG}/adil-family.svg`, alt: "Adils Familie auf dem Sofa: Samiha, Adil, Nima, Salah, Duaa, Wail" } : undefined,
+  image: n === 0 ? { ...pic("adil-family"), wide: true } : undefined,
   lines: [{ label: String(n + 1), parts: n === 0 ? [`${a} ${rel} ${b}. ${pr} ${short}.`] : [`${a} `, kin(rel), ` ${b}. ${pr} `, gap([`${short}.`], sorted([short, SHORTS[(n + 2) % 12]!, SHORTS[(n + 5) % 12]!]).map((s) => `${s}.`))] }],
 }));
 
@@ -115,6 +137,8 @@ const T3: Array<[q: string, a: string, wrong: string[], de: string]> = [
   ["مَا عَمَلُ أُخْتِ مَاجِدَة؟", "أُخْتُ مَاجِدَة مُدَرِّسَةٌ.", ["أُخْتُ مَاجِدَة مُمَرِّضَةٌ.", "أُخْتُ مَاجِدَة مُدِيرَةٌ."], "Eine Lehrerin an der Tafel"],
 ];
 
+const T3_PIC = ["t3-engineer", "t3-nurse", "t3-actor", "t3-lawyer", "t3-pilot", "t3-teacher"];
+
 const T4: Array<[q: string, hint: string, a: string, wrong: string[]]> = [
   ["هَلْ وَالِدُ نَبِيل طَبِيبٌ؟", "", "لَا، وَالِدُ نَبِيل لَيْسَ طَبِيبًا. هُوَ مُهَنْدِسٌ.", []],
   ["هَلْ زَوْجُ فَاطِمَة مُدَرِّسٌ؟", "مُحَامٍ", "لَا، زَوْجُ فَاطِمَة لَيْسَ مُدَرِّسًا. هُوَ مُحَامٍ.", ["لَا، زَوْجُ فَاطِمَة لَيْسَ مُدَرِّسٌ. هُوَ مُحَامٍ.", "نَعَمْ، زَوْجُ فَاطِمَة مُدَرِّسٌ."]],
@@ -130,6 +154,7 @@ const T4: Array<[q: string, hint: string, a: string, wrong: string[]]> = [
 export const hanaShirin: Dialogue = {
   id: "hana-shirin",
   intro: "Schirin und Hanaa sehen sich ein Foto an: Wer steht hinter Hanaa?",
+  scene: pic("hanaa-shirin"),
   speakers: [sp("shirin", "Schirin", "female-2", "Schirin, eine junge Frau"), sp("hanaa", "Hanaa", "female-1", "Hanaa, eine Frau mit Kopftuch")],
   lines: lines([
     ["u10-h-1", "shirin", "مَنْ يَقِفُ خَلْفَكِ فِي الصُّورَةِ يَا هَنَاء؟", "من يقف خلفك في الصورة يا هناء", "Man yaqifu khalfaki fi ṣ-ṣūrati yā Hanāʾ?", "Wer steht auf dem Foto hinter dir, Hanaa?"],
@@ -177,9 +202,9 @@ export const a1Usra: A1Lesson = {
   label: "أَنَا وَأُسْرَتِي",
   labelGerman: "Ich und meine Familie",
   steps: [
-    { kind: "phrases", slug: "step-1", title: "Essams Familie", navLabel: "Text", instruction: { arabic: "تَقْدِيمٌ (١ أ): أَنَا وَأُسْرَتِي · اِقْرَأِ النَّصَّ وَاكْتُبِ اسْمَ الشَّخْصِ.", german: "Lies den Text über Essams Familie und sprich nach.", note: "Auf dem Foto im Buch: جَدّ – جَدَّة – أَب (زَوْج) – أُمّ (زَوْجَة) – ابْن / أَخ – ابْنَة / أُخْت." }, groups: [{ id: "essam", title: "أُسْرَتِي", items: ESSAM.map(([a, g], n) => phrase(`essam-${n + 1}`, a, g)) }] },
+    { kind: "phrases", slug: "step-1", title: "Essams Familie", navLabel: "Text", instruction: { arabic: "تَقْدِيمٌ (١ أ): أَنَا وَأُسْرَتِي · اِقْرَأِ النَّصَّ وَاكْتُبِ اسْمَ الشَّخْصِ.", german: "Lies den Text über Essams Familie und sprich nach.", note: "Auf dem Foto im Buch: جَدّ – جَدَّة – أَب (زَوْج) – أُمّ (زَوْجَة) – ابْن / أَخ – ابْنَة / أُخْت." }, groups: [{ id: "essam", title: "أُسْرَتِي", image: pic("essam-family"), items: ESSAM.map(([a, g], n) => phrase(`essam-${n + 1}`, a, g)) }] },
     { kind: "cloze", slug: "step-2", title: "Wer ist wer?", navLabel: "Fragen", instruction: { arabic: "اِقْرَأْ مَرَّةً أُخْرَى وَاكْتُبْ:", german: "Ergänze die Verwandtschaftswörter: Großvater, Vater, Sohn …" }, items: ESSAM_ITEMS },
-    { kind: "phrases", slug: "step-3", title: "Familie und Beruf", navLabel: "Berufe", instruction: { arabic: "تَقْدِيمٌ (١ ب): أُسْرَتِي وَالْعَمَلُ · ١) اِسْمَعِ السُّؤَالَ وَكَرِّرِ الْإِجَابَةَ: مَا عَمَلُ جَدِّكَ / مَا عَمَلُكَ؟", german: "Hör zu und sprich nach: die Berufe in Essams Familie." }, groups: [{ id: "jobs", title: "مَا عَمَلُ …؟", items: JOBS.map(([a, g], n) => phrase(`job-${n + 1}`, a, g)) }] },
+    { kind: "phrases", slug: "step-3", title: "Familie und Beruf", navLabel: "Berufe", instruction: { arabic: "تَقْدِيمٌ (١ ب): أُسْرَتِي وَالْعَمَلُ · ١) اِسْمَعِ السُّؤَالَ وَكَرِّرِ الْإِجَابَةَ: مَا عَمَلُ جَدِّكَ / مَا عَمَلُكَ؟", german: "Hör zu und sprich nach: die Berufe in Essams Familie." }, groups: [{ id: "jobs", title: "مَا عَمَلُ …؟", image: pic("essam-jobs"), items: JOBS.map(([a, g], n) => phrase(`job-${n + 1}`, a, g)) }] },
     { kind: "dialogue", mode: "listen", slug: "step-4", title: "Anhören: Wer arbeitet?", navLabel: "Anhören", instruction: { arabic: "٢) اِسْمَعِ السُّؤَالَ وَالْإِجَابَةَ عَنْ عَائِلَةِ عِصَام:", german: "Hör die Fragen und Antworten über Essams Familie." }, dialogue: essamFamily },
     { kind: "dialogue", mode: "repeat", slug: "step-5", title: "Nachsprechen", navLabel: "Nachsprechen", instruction: { arabic: "٢) اِسْمَعِ السُّؤَالَ وَالْإِجَابَةَ.", german: "Sprich jede Zeile nach." }, dialogue: essamFamily },
     {
@@ -221,7 +246,7 @@ export const a1Usra: A1Lesson = {
       title: "Übung 3: Was ist sein Beruf?",
       navLabel: "Übung 3",
       instruction: { arabic: "تَدْرِيبٌ (٣): ثُنَائِيَّاتٌ: تَبَادَلُوا الْأَسْئِلَةَ وَاكْتُبُوا الْإِجَابَةَ كَالْمِثَالِ: مَا عَمَلُ وَالِدِ عَلِيّ؟ وَالِدُ عَلِيّ مُهَنْدِسٌ.", german: "Übung 3: Frage und Antwort zu jedem Bild.", note: "Nützliche Wörter: مُمَثِّل (Schauspieler) – طَيَّار (Pilot)." },
-      items: T3.map(([q, a, wrong, de], n) => ({ id: `t3-${n + 1}`, hint: de, lines: [{ label: "س", parts: [q] }, { label: "ج", parts: n === 0 ? [a] : [gap([a], sorted([a, ...wrong]))] }] })),
+      items: T3.map(([q, a, wrong, de], n) => ({ id: `t3-${n + 1}`, hint: de, image: pic(T3_PIC[n]!), lines: [{ label: "س", parts: [q] }, { label: "ج", parts: n === 0 ? [a] : [gap([a], sorted([a, ...wrong]))] }] })),
     },
     {
       kind: "cloze",
@@ -298,6 +323,7 @@ export const salwaImad: Dialogue = {
   id: "salwa-imad",
   intro: "Im Büro: Salwa fragt Emad nach seiner Reise.",
   speakers: [sp("salwa", "Salwa", "female-1", "Salwa, eine Kollegin"), sp("imad", "Emad", "male-1", "Emad mit einer Tasse Kaffee")],
+  scene: pic("salwa-imad"),
   lines: lines([
     ["u10-s-1", "salwa", "إِلَى أَيْنَ تُسَافِرُ فِي رِحْلَتِكَ يَا عِمَاد؟", "إلى أين تسافر في رحلتك يا عماد", "Ilā ayna tusāfiru fī riḥlatika yā ʿImād?", "Wohin reist du, Emad?"],
     ["u10-s-2", "imad", "أَنَا أُسَافِرُ إِلَى الْيَابَانِ.", "أنا أسافر إلى اليابان", "Ana usāfiru ila l-Yābān.", "Ich reise nach Japan."],
@@ -352,7 +378,7 @@ export const a1Taqs: A1Lesson = {
       navLabel: "Jahreszeiten",
       instruction: { arabic: "٢) كَمْ دَرَجَةُ الْحَرَارَةِ؟ ٠ = صِفْر / –٣ = ثَلَاثَةٌ تَحْتَ الصِّفْرِ · ٣) حَالَةُ الطَّقْسِ فِي الْعَالَمِ الْعَرَبِيِّ فِي فُصُولِ السَّنَةِ الْمُخْتَلِفَةِ.", german: "Die Temperatur, die Jahreszeiten mit ihrem Wetter und die Monate. Hör zu und sprich nach.", note: "Auf dem Thermometer: ٤٠ حَارّ – ٣٠ دَافِئ – ٢٠ مُعْتَدِل – ١٠ بَارِد – ٠ بَارِد جِدًّا." },
       groups: [
-        { id: "temp", title: "دَرَجَةُ الْحَرَارَةِ", items: [["كَمْ دَرَجَةُ الْحَرَارَةِ الْيَوْمَ؟", "Wie viel Grad sind es heute?"], ["دَرَجَةُ الْحَرَارَةِ ثَلَاثُونَ دَرَجَةً مِئَوِيَّةً.", "Es sind 30 Grad Celsius."], ["صِفْر", "null"], ["أَرْبَعَةٌ تَحْتَ الصِّفْرِ", "vier unter null"]].map(([a, g], n) => phrase(`temp-${n + 1}`, a!, g!)) },
+        { id: "temp", title: "دَرَجَةُ الْحَرَارَةِ", image: pic("thermometer"), items: [["كَمْ دَرَجَةُ الْحَرَارَةِ الْيَوْمَ؟", "Wie viel Grad sind es heute?"], ["دَرَجَةُ الْحَرَارَةِ ثَلَاثُونَ دَرَجَةً مِئَوِيَّةً.", "Es sind 30 Grad Celsius."], ["صِفْر", "null"], ["أَرْبَعَةٌ تَحْتَ الصِّفْرِ", "vier unter null"]].map(([a, g], n) => phrase(`temp-${n + 1}`, a!, g!)) },
         { id: "seasons", title: "فُصُولُ السَّنَةِ", items: SEASONS.map(([id, a, g, , weather]) => phrase(`season-${id}`, `${a}: ${weather}`, `${g}`)) },
         { id: "months", title: "شُهُورُ السَّنَةِ", items: MONTHS.map(([a, g], n) => phrase(`month-${n + 1}`, a, g)) },
       ],
@@ -380,11 +406,11 @@ export const a1Taqs: A1Lesson = {
       slug: "step-5",
       title: "Übung 1: Wie ist das Wetter?",
       navLabel: "Übung 1",
-      instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): أَجِبْ تَحْتَ الصُّورَةِ: مَا حَالَةُ الطَّقْسِ الْيَوْمَ؟ طَالِب (أ): كَيْفَ حَالَةُ الطَّقْسِ الْيَوْمَ؟ طَالِب (ب): الطَّقْسُ الْيَوْمَ بَارِدٌ.", german: "Übung 1: Jedes Bild hat zwei Hälften – antworte für jede Hälfte.", note: "Die Bilder des Buchs: staubig / heiß, bewölkt / regnerisch, stürmisch / kalt, mild / heiß. Übung 2 mit dem Partner abwechselnd." },
+      instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): أَجِبْ تَحْتَ الصُّورَةِ: مَا حَالَةُ الطَّقْسِ الْيَوْمَ؟ طَالِب (أ): كَيْفَ حَالَةُ الطَّقْسِ الْيَوْمَ؟ طَالِب (ب): الطَّقْسُ الْيَوْمَ بَارِدٌ.", german: "Übung 1: Jedes Bild hat zwei Hälften – antworte zuerst für die rechte (1), dann für die linke (2).", note: "Übung 2 mit dem Partner abwechselnd." },
       items: ([["mutrib", "harr"], ["ghaim", "mumtir"], ["asif", "barid"], ["mutadil", "harr"]] as Array<[string, string]>).map(([a, b], n) => {
         const wa = WEATHER.find((w) => w[0] === a)!; const wb = WEATHER.find((w) => w[0] === b)!;
         const opts = (r: string) => sorted([r, ...WEATHER.map((w) => w[1]).filter((x) => x !== r).slice(n, n + 2)]).map((x) => `${x}.`);
-        return { id: `t1-${n + 1}`, image: { src: WIMG(a), alt: wa[2] }, lines: [{ label: n % 2 ? "مَا حَالَةُ الطَّقْسِ الْيَوْمَ؟" : "كَيْفَ حَالَةُ الطَّقْسِ الْيَوْمَ؟", parts: ["الطَّقْسُ الْيَوْمَ ", gap([`${wa[1]}.`], opts(wa[1]))] }, { label: "", parts: ["وَ… الطَّقْسُ ", gap([`${wb[1]}.`], opts(wb[1]))] }] } satisfies ClozeItem;
+        return { id: `t1-${n + 1}`, image: { ...pic(`w-pair-${n + 1}`), wide: true }, lines: [{ label: n % 2 ? "مَا حَالَةُ الطَّقْسِ الْيَوْمَ؟" : "كَيْفَ حَالَةُ الطَّقْسِ الْيَوْمَ؟", parts: ["الطَّقْسُ الْيَوْمَ ", gap([`${wa[1]}.`], opts(wa[1]))] }, { label: "", parts: ["وَ… الطَّقْسُ ", gap([`${wb[1]}.`], opts(wb[1]))] }] } satisfies ClozeItem;
       }),
     },
     {
@@ -426,7 +452,7 @@ export const a1Taqs: A1Lesson = {
       items: REPORT.map(([city, weather, , text], n) => {
         const wrong = ["ثَلْج", "مُشْمِس", "عَاصِف", "مُمْطِر", "حَارّ", "غَائِم"].find((w) => !weather.includes(w))!;
         const options = sorted([weather[0]!, wrong]);
-        return { id: `rw-${n + 1}`, arabic: city, spoken: text, questions: [{ prompt: "Das Wetter (morgens):", options, answer: options.indexOf(weather[0]!) }] } satisfies QuizItem;
+        return { id: `rw-${n + 1}`, arabic: city, spoken: text, image: { ...pic("w-symbols"), wide: true }, questions: [{ prompt: "Das Wetter (morgens):", options, answer: options.indexOf(weather[0]!) }] } satisfies QuizItem;
       }),
     },
     { kind: "dialogue", mode: "listen", slug: "step-10", title: "Übung 6: Emads Reise", navLabel: "Übung 6 (hören)", instruction: { arabic: "تَدْرِيبٌ (٦): اُنْظُرْ إِلَى الصُّورَةِ: أَيْنَ سَلْوَى وَعِمَاد؟ اِقْرَأِ الْحِوَارَ وَأَجِبْ.", german: "Übung 6: Wohin reist Emad – und was zieht er an?", note: "Nützliche Wörter: قُبَّعَة (Mütze) – قُفَّاز (Handschuh) – مِعْطَف (Mantel)." }, dialogue: salwaImad },
@@ -456,7 +482,7 @@ export const a1Taqs: A1Lesson = {
       instruction: { arabic: "الْمُحَادَثَةُ · تَدْرِيبٌ (٢): ١) مَا حَالَةُ الطَّقْسِ فِي كُلِّ صُورَةٍ. عَبِّرْ لِزَمِيلِكَ عَنْ كُلِّ صُورَةٍ وَمَاذَا يَلْبَسُ كُلُّ شَخْصٍ؟", german: "Wie ist das Wetter in jedem Bild? (Frühling, Strand im Sommer, Regen, Sturm im Herbst)", note: "Die Umfragen der „المحادثة“ (تدريب ١ und ٣: Wetter im Land der Mitschüler, Geburtstage) und تدريب ٤ (Website) brauchen eine Klasse." },
       items: ([["الرَّبِيع", "الْجَوُّ مُعْتَدِلٌ."], ["الصَّيْف", "الْجَوُّ حَارٌّ وَمُشْمِسٌ."], ["الشِّتَاء", "الْجَوُّ مُمْطِرٌ."], ["الْخَرِيف", "الْجَوُّ عَاصِفٌ."]] as Array<[string, string]>).map(([season, a], n, all) => {
         const options = sorted(all.map((x) => x[1]));
-        return { id: `talk-${n + 1}`, arabic: `صُورَةٌ: ${season}`, questions: [{ prompt: "حَالَةُ الطَّقْسِ:", options, answer: options.indexOf(a) }] };
+        return { id: `talk-${n + 1}`, arabic: `صُورَةٌ: ${season}`, image: { src: WIMG(`season-${["rabi", "sayf", "shita", "kharif"][n]}`), alt: season, wide: true }, questions: [{ prompt: "حَالَةُ الطَّقْسِ:", options, answer: options.indexOf(a) }] };
       }),
     },
     {

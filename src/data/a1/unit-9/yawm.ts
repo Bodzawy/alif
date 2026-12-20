@@ -18,6 +18,54 @@ const sorted = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare
 const sp = (id: string, name: string, voice: DialogueSpeaker["voice"], alt: string): DialogueSpeaker => ({ id, name, voice, avatar: { src: `${IMG}/${id}.svg`, alt } });
 const phrase = (id: string, arabic: string, german: string): PhraseItem => ({ id, arabic, transliteration: transliterate(arabic), german, exercise: { id, target: unvocalised(arabic).replace(/[.؟?!،,:()–-]/g, " ").replace(/\s+/g, " ").trim(), modelText: arabic } });
 
+/** The lesson's pictures (drawn by scripts/pictures/l17.cjs) and their descriptions. */
+const PIC_ALT: Record<string, string> = {
+  "basim-01": "Basim wacht um sechs Uhr morgens auf, streckt sich und gähnt.",
+  "basim-02": "Basim trinkt um Viertel nach sechs Kaffee und liest die Zeitung.",
+  "basim-03": "Basim frühstückt um halb sieben: Eier, Brot, Tee und Saft.",
+  "basim-04": "Basim wäscht sich um sieben Uhr das Gesicht.",
+  "basim-05": "Basim zieht sich um Viertel nach sieben an: Hemd, Krawatte, Jackett.",
+  "basim-06": "Basim steigt um halb acht in sein Auto.",
+  "basim-07": "Basim fährt um Viertel vor acht mit dem Auto zur Arbeit.",
+  "basim-08": "Basim isst um ein Uhr zu Mittag: Reis, Huhn und Salat.",
+  "basim-09": "Basim arbeitet im Büro bis vier Uhr.",
+  "basim-10": "Basim fährt um halb fünf nach Hause.",
+  "basim-11": "Basim sieht um acht Uhr abends fern.",
+  "basim-12": "Basim isst um halb neun zu Abend.",
+  "basim-13": "Basim schläft um elf Uhr nachts.",
+  "ali-01": "Ali trinkt Kaffee.",
+  "ali-02": "Ali liest die Zeitung.",
+  "ali-03": "Ali wacht auf und reibt sich die Augen.",
+  "ali-04": "Ali geht zur Arbeit.",
+  "ali-05": "Ali wäscht sich das Gesicht.",
+  "ali-06": "Ali frühstückt: Bohnen (Ful), Brot und Tee.",
+  "ali-07": "Ali isst zu Mittag.",
+  "ali-08": "Ali arbeitet: Er ist Tischler und sägt ein Brett.",
+  "ali-09": "Ali steigt in den Bus.",
+  "t2-1": "Eine Frau trinkt Tee im Sessel.",
+  "t2-2": "Eine Frau liest um neun Uhr ein Buch.",
+  "t2-3": "Ein Mann zieht sich an: Er zieht sein Jackett zurecht.",
+  "t2-4": "Ein Mann sieht fern.",
+  "t2-5": "Eine Mutter frühstückt mit ihrem kleinen Sohn.",
+  "t2-6": "Ein Mann fährt Auto.",
+  "t2-7": "Ein Mann schläft.",
+  "t2-8": "Ein Mann isst zu Mittag.",
+  "t3-read": "Jemand liest im Bett ein Buch.",
+  "t3-drink": "Jemand trinkt etwas: Kaffee, Tee, Milch oder Saft.",
+  "t3-breakfast": "Jemand frühstückt am Morgen.",
+  "safaa": "Safaa ist Lehrerin: Sie zeigt den Schülern eine Karte an der Tafel.",
+  "house-magdy": "Magdy duscht.",
+  "house-samira": "Samira kocht in der Küche.",
+  "house-uday": "Uday schläft.",
+  "house-ziyad": "Ziyad frühstückt.",
+  "house-hani": "Hani sieht fern.",
+  "house-majida": "Majida zieht sich an.",
+  "house-mustafa": "Mustafa lernt am Schreibtisch.",
+  "house-jihad": "Jihad fährt mit dem Auto aus der Garage.",
+  "texts": "Bild 1: ein Lehrer an der Tafel. Bild 2: eine Sekretärin am Schreibtisch. Bild 3: eine Ärztin untersucht einen Jungen.",
+};
+const pic = (name: string, wide = false) => ({ src: `${IMG}/day/${name}.svg`, alt: PIC_ALT[name]!, ...(wide ? { wide: true } : {}) });
+
 /** The verbs of the book's tables: he, I, you (m), you (f), she. */
 export const VERBS: Array<[huwa: string, ana: string, anta: string, anti: string, hiya: string, de: string]> = [
   ["يَسْتَيْقِظُ", "أَسْتَيْقِظُ", "تَسْتَيْقِظُ", "تَسْتَيْقِظِينَ", "تَسْتَيْقِظُ", "aufwachen"],
@@ -111,7 +159,7 @@ const T3: Array<[pronoun: string, object: string, verbs: [string, string, string
 const SAFAA_BOX = ["تَعْمَلُ", "تُفْطِرُ", "تَرْجِعُ", "تَذْهَبُ", "تُشَاهِدُ", "تَقْرَأُ", "تَنَامُ", "تَسْتَيْقِظُ", "تَتَغَدَّى", "تَتَعَشَّى", "تَرْكَبُ"];
 const box = (right: string) => gap([right], sorted(SAFAA_BOX));
 const SAFAA: ClozeItem[] = [
-  { id: "s1", lines: [{ label: "", parts: ["صَفَاء ", gap(["مُدَرِّسَةٌ"], ["مُدَرِّسَةٌ", "طَالِبَةٌ"]), " فِي مَدْرَسَةِ السَّيِّدَةِ عَائِشَةَ. هِيَ ", box("تَذْهَبُ"), " إِلَى الْعَمَلِ كُلَّ يَوْمٍ."] }] },
+  { id: "s1", image: pic("safaa"), lines: [{ label: "", parts: ["صَفَاء ", gap(["مُدَرِّسَةٌ"], ["مُدَرِّسَةٌ", "طَالِبَةٌ"]), " فِي مَدْرَسَةِ السَّيِّدَةِ عَائِشَةَ. هِيَ ", box("تَذْهَبُ"), " إِلَى الْعَمَلِ كُلَّ يَوْمٍ."] }] },
   { id: "s2", lines: [{ label: "", parts: ["الْعُطْلَةُ الْأُسْبُوعِيَّةُ يَوْمَيِ الْجُمْعَةِ وَالسَّبْتِ."] }] },
   { id: "s3", lines: [{ label: "", parts: ["هِيَ ", box("تَسْتَيْقِظُ"), " السَّاعَةَ السَّادِسَةَ صَبَاحًا وَ", box("تُفْطِرُ"), " ثُمَّ ", box("تَرْكَبُ"), " السَّيَّارَةَ إِلَى الْعَمَلِ السَّاعَةَ ٧,٣٠."] }] },
   { id: "s4", lines: [{ label: "", parts: ["وَصَفَاء ", box("تَتَغَدَّى"), " فِي الْمَدْرَسَةِ السَّاعَةَ ١٢ ظُهْرًا."] }] },
@@ -149,6 +197,8 @@ const PICTURE7: Array<[name: string, right: string, wrong: string[]]> = [
   ["مُصْطَفَى", "يُذَاكِرُ الْآنَ.", ["يَنَامُ الْآنَ.", "يَأْخُذُ حَمَّامًا الْآنَ."]],
   ["جِهَاد", "يَرْكَبُ السَّيَّارَةَ الْآنَ.", ["يُذَاكِرُ الْآنَ.", "يُفْطِرُ الْآنَ."]],
 ];
+
+const HOUSE = ["house-magdy", "house-samira", "house-uday", "house-ziyad", "house-hani", "house-majida", "house-mustafa", "house-jihad"];
 
 /** تدريب ٨: the three texts (listening 12–14). */
 const TEXTS: Array<[id: string, title: string, lines: string[], picture: number]> = [
@@ -189,10 +239,10 @@ export const a1Yawm: A1Lesson = {
       slug: "step-1",
       title: "Basims Tag",
       navLabel: "Basims Tag",
-      instruction: { arabic: "تَقْدِيمٌ (١): يَوْمٌ فِي حَيَاةِ بَاسِم · أ) اِقْرَأِ الْقِصَّةَ. مَاذَا يَفْعَلُ بَاسِم كُلَّ يَوْمٍ؟", german: "Lies, was Basim jeden Tag macht – und wann. Hör jeden Satz und wähle die Uhrzeit (sie steht im Buch auf den Uhren).", note: "Die Uhrzeiten sind aus den Uhren der Bilder abgelesen; das erste Bild nennt ٦ صَبَاحًا." },
+      instruction: { arabic: "تَقْدِيمٌ (١): يَوْمٌ فِي حَيَاةِ بَاسِم · أ) اِقْرَأِ الْقِصَّةَ. مَاذَا يَفْعَلُ بَاسِم كُلَّ يَوْمٍ؟", german: "Lies, was Basim jeden Tag macht – und wann. Hör jeden Satz und wähle die Uhrzeit: Sie steht auf der Uhr im Bild.", note: "Die Uhrzeiten sind die der Uhren im Buch; das erste Bild nennt ٦ صَبَاحًا." },
       items: DAY.map(([sentence, time, timeWords, de], n) => {
         const options = sorted([time, DAY_TIMES[(n + 3) % DAY.length]!, DAY_TIMES[(n + 6) % DAY.length]!]);
-        return { id: `day-${n + 1}`, arabic: `${sentence} السَّاعَةَ …`, spoken: `${sentence} السَّاعَةَ ${timeWords}.`, german: de, questions: [{ prompt: "Wann?", options, answer: options.indexOf(time) }] } satisfies QuizItem;
+        return { id: `day-${n + 1}`, arabic: `${sentence} السَّاعَةَ …`, spoken: `${sentence} السَّاعَةَ ${timeWords}.`, german: de, image: pic(`basim-${String(n + 1).padStart(2, "0")}`, true), questions: [{ prompt: "Wann?", options, answer: options.indexOf(time) }] } satisfies QuizItem;
       }),
     },
     {
@@ -236,8 +286,8 @@ export const a1Yawm: A1Lesson = {
       slug: "step-7",
       title: "Übung 1: Was macht Ali jetzt?",
       navLabel: "Übung 1",
-      instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): ١) اُكْتُبْ جُمْلَةً تَحْتَ كُلِّ صُورَةٍ. مَاذَا يَفْعَلُ عَلِي الْآنَ؟", german: "Übung 1: Was macht Ali jetzt? Wähle den Satz zum Bild (Reihenfolge wie im Buch).", note: "Die Bilder des Buchs zeigen dieselben Tätigkeiten wie Basims Tag; die erste Antwort gibt das Buch vor." },
-      items: ALI.map(([right, wrong], n) => ({ id: `ali-${n + 1}`, lines: [{ label: String(n + 1), parts: n === 0 ? [right] : [gap([right], sorted([right, ...wrong]))] }] })),
+      instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): ١) اُكْتُبْ جُمْلَةً تَحْتَ كُلِّ صُورَةٍ. مَاذَا يَفْعَلُ عَلِي الْآنَ؟", german: "Übung 1: Was macht Ali jetzt? Wähle den Satz zum Bild (Reihenfolge wie im Buch).", note: "Die Bilder zeigen dieselben Tätigkeiten wie Basims Tag; die erste Antwort gibt das Buch vor." },
+      items: ALI.map(([right, wrong], n) => ({ id: `ali-${n + 1}`, image: pic(`ali-${String(n + 1).padStart(2, "0")}`), lines: [{ label: String(n + 1), parts: n === 0 ? [right] : [gap([right], sorted([right, ...wrong]))] }] })),
     },
     {
       kind: "cloze",
@@ -245,7 +295,7 @@ export const a1Yawm: A1Lesson = {
       title: "Übung 2: Ein Satz zu jedem Bild",
       navLabel: "Übung 2",
       instruction: { arabic: "تَدْرِيبٌ (٢): ١) اُكْتُبْ جُمْلَةً تَحْتَ كُلِّ صُورَةٍ.", german: "Übung 2: Ein Satz zu jedem Bild – mit der Person, die darunter steht." },
-      items: T2.map(([pronoun, right, wrong, de], n) => ({ id: `t2-${n + 1}`, hint: de, lines: [{ label: pronoun, parts: wrong.length === 0 ? [right] : [gap([right], sorted([right, ...wrong]))] }] })),
+      items: T2.map(([pronoun, right, wrong, de], n) => ({ id: `t2-${n + 1}`, hint: de, image: pic(`t2-${n + 1}`), lines: [{ label: pronoun, parts: wrong.length === 0 ? [right] : [gap([right], sorted([right, ...wrong]))] }] })),
     },
     {
       kind: "quiz",
@@ -255,7 +305,7 @@ export const a1Yawm: A1Lesson = {
       instruction: { arabic: "تَدْرِيبٌ (٣): ١) اُكْتُبْ جُمْلَةً صَحِيحَةً.", german: "Übung 3: Welche Verbform passt zur Person? (lesen, trinken, frühstücken)" },
       items: T3.map(([pronoun, object, verbs], n) => {
         const options = sorted(verbs.slice(0, 4));
-        return { id: `t3-${n + 1}`, arabic: `${pronoun} … ${object}`, spoken: `${pronoun} ${verbs[0]} ${object}`, questions: [{ prompt: "Das Verb:", options, answer: options.indexOf(verbs[0]) }] } satisfies QuizItem;
+        return { id: `t3-${n + 1}`, arabic: `${pronoun} … ${object}`, image: pic(["t3-read", "t3-drink", "t3-breakfast"][Math.floor(n / 5)]!), spoken: `${pronoun} ${verbs[0]} ${object}`, questions: [{ prompt: "Das Verb:", options, answer: options.indexOf(verbs[0]) }] } satisfies QuizItem;
       }),
     },
     {
@@ -264,7 +314,7 @@ export const a1Yawm: A1Lesson = {
       title: "Übung 4: Safaas Tag – richtig oder falsch?",
       navLabel: "Übung 4 (hören)",
       instruction: { arabic: "تَدْرِيبٌ (٤): ١) اِسْمَعْ: مَاذَا تَعْمَلُ صَفَاء كُلَّ يَوْمٍ؟ ٢) اِسْمَعْ مَرَّةً أُخْرَى وَاكْتُبْ (✓) أَوْ (×).", german: "Übung 4: Hör, was Safaa jeden Tag macht. Richtig oder falsch?", note: "Nützliches Wort: عُطْلَةٌ أُسْبُوعِيَّةٌ (Wochenende). Der Hörtext ist der vollständige Text aus Teil 3." },
-      items: SAFAA_TRUE.map(([s, ok], n) => ({ id: `safaa-${n + 1}`, arabic: s, spoken: n === 0 ? SAFAA_TEXT : s.replace("٧,٣٠", "السَّابِعَةَ وَالنِّصْفَ").replace("٨:١٥", "الثَّامِنَةَ وَالرُّبْعَ").replace("٥ أَيَّامٍ", "خَمْسَةَ أَيَّامٍ"), questions: [{ prompt: "(✓) oder (×)?", options: ["✓ richtig", "× falsch"], answer: ok ? 0 : 1 }] })),
+      items: SAFAA_TRUE.map(([s, ok], n) => ({ id: `safaa-${n + 1}`, arabic: s, ...(n === 0 ? { image: pic("safaa", true) } : {}), spoken: n === 0 ? SAFAA_TEXT : s.replace("٧,٣٠", "السَّابِعَةَ وَالنِّصْفَ").replace("٨:١٥", "الثَّامِنَةَ وَالرُّبْعَ").replace("٥ أَيَّامٍ", "خَمْسَةَ أَيَّامٍ"), questions: [{ prompt: "(✓) oder (×)?", options: ["✓ richtig", "× falsch"], answer: ok ? 0 : 1 }] })),
     },
     { kind: "cloze", slug: "step-11", title: "Übung 4 (3): Safaas Tag ergänzen", navLabel: "Übung 4 (Text)", instruction: { arabic: "٣) أَكْمِلِ النَّصَّ بِالْكَلِمَاتِ الْآتِيَةِ: تَعْمَلُ – تُفْطِرُ – تَرْجِعُ – تَذْهَبُ – تُشَاهِدُ – تَقْرَأُ – تَنَامُ – تَسْتَيْقِظُ – تَتَغَدَّى – تَتَعَشَّى – تَرْكَبُ · صَحِّحْ مِنَ الِاسْتِمَاعِ.", german: "Ergänze den Text mit den Wörtern aus dem Kasten. Prüfe danach mit dem Hörtext.", note: "Wo zwei Verben passen könnten, gilt die Reihenfolge des Hörtexts." }, items: SAFAA },
     {
@@ -283,7 +333,7 @@ export const a1Yawm: A1Lesson = {
       instruction: { arabic: "تَدْرِيبٌ (٧): ١) اُنْظُرْ إِلَى الصُّورَةِ وَاسْأَلْ زَمِيلَكَ: أَيْنَ مَجْدِي؟ مَاذَا يَفْعَلُ الْآنَ؟ ٢) اُكْتُبْ جُمَلًا عَنْ كُلِّ صُورَةٍ تَصِفُ مَا فِي الصُّورَةِ. مِثَال: ١ – مَجْدِي يَأْخُذُ حَمَّامًا الْآنَ. الْحَمَّامُ كَبِيرٌ. الْحَوْضُ خَلْفَ الْبَابِ. الْمِنْشَفَةُ عَلَى الْكُرْسِيِّ.", german: "Übung 7: Ein Haus, acht Zimmer: Was macht jede Person gerade?", note: "Nützliche Wörter: يَطْبُخُ (kocht) – يُذَاكِرُ (lernt) – يَأْخُذُ حَمَّامًا (duscht, badet). Die weiteren Sätze zu jedem Bild schreibst du frei." },
       items: PICTURE7.map(([name, right, wrong], n) => {
         const options = n === 0 ? [right] : sorted([right, ...wrong]);
-        return { id: `p7-${n + 1}`, arabic: `مَاذَا يَفْعَلُ ${name} الْآنَ؟`, german: n === 0 ? "Beispiel im Buch" : undefined, spoken: `${name} ${right}`, questions: [{ prompt: name, options, answer: options.indexOf(right) }] } satisfies QuizItem;
+        return { id: `p7-${n + 1}`, arabic: `مَاذَا يَفْعَلُ ${name} الْآنَ؟`, image: pic(HOUSE[n]!, true), german: n === 0 ? "Beispiel im Buch" : undefined, spoken: `${name} ${right}`, questions: [{ prompt: name, options, answer: options.indexOf(right) }] } satisfies QuizItem;
       }),
     },
     ...TEXTS.map(([id, title, sentences], n) => ({
@@ -302,7 +352,7 @@ export const a1Yawm: A1Lesson = {
       title: "Übung 8: welches Bild?",
       navLabel: "Übung 8 (Bilder)",
       instruction: { arabic: "١) … وَاكْتُبْ رَقْمَ الصُّورَةِ الْمُنَاسِبِ أَمَامَ النَّصِّ الصَّحِيحِ.", german: "Welches Bild gehört zu welchem Text? Bild 1: ein Lehrer an der Tafel – Bild 2: eine Sekretärin am Schreibtisch – Bild 3: eine Ärztin mit einem Kind." },
-      items: TEXTS.map(([id, title, sentences, picture]) => ({ id: `pic-${id}`, arabic: `${title} ${sentences[0]}`, questions: [{ prompt: "Das Bild:", options: ["(١) مُدَرِّسٌ", "(٢) سِكْرِتِيرَةٌ", "(٣) طَبِيبَةٌ"], answer: picture - 1 }] })),
+      items: TEXTS.map(([id, title, sentences, picture], n) => ({ id: `pic-${id}`, arabic: `${title} ${sentences[0]}`, ...(n === 0 ? { image: pic("texts", true) } : {}), questions: [{ prompt: "Das Bild:", options: ["(١) مُدَرِّسٌ", "(٢) سِكْرِتِيرَةٌ", "(٣) طَبِيبَةٌ"], answer: picture - 1 }] })),
     },
     { kind: "cloze", slug: "step-18", title: "Übung 8 (2): Fragen zu Mustafa", navLabel: "Übung 8 (Fragen)", instruction: { arabic: "٢) تَبَادَلْ مَعَ زَمِيلِكَ أَسْئِلَةً عَنْ كُلِّ نَصٍّ كَالْمِثَالِ: ١ – مَاذَا يَعْمَلُ مُصْطَفَى؟ ٢ – مَتَى يَسْتَيْقِظُ؟ …", german: "Antworte auf die Fragen des Buchs zu Mustafas Text (ج).", note: "Die Umfrage der „المحادثة“ (Fragen an vier Mitschüler, eine Tabelle, ein Text über deinen Tag) braucht eine Klasse." }, items: MUSTAFA_Q },
   ],
@@ -311,9 +361,35 @@ export const a1Yawm: A1Lesson = {
 // ---------------------------------------------------------------------------
 // تقديم (٢): الْإِجَازَةُ الْأُسْبُوعِيَّةُ
 
+/** Lesson 18's pictures (drawn by scripts/pictures/l18.cjs). */
+const PIC18_ALT: Record<string, string> = {
+  "hala-husain": "Hala und Husain denken an ihr Wochenende. Hala: putzen, lesen, lernen, Tennis – am Samstag besucht sie ihre Eltern. Husain: nicht putzen, nicht lernen, sondern Kino und Musik – am Samstag Restaurant und Fernsehen.",
+  "emad-fawwaz": "Samstag: Emad sitzt noch im Bett, liest und hört Musik. Fawwaz steht auf dem Tennisplatz und ruft ihn an.",
+  "aliya-1": "Aliya ist Lehrerin: Sie arbeitet in der Schule und zeigt an der Tafel.",
+  "aliya-2": "Aliya sitzt gemütlich im Sessel und hört Radio.",
+  "aliya-3": "Aliya besucht ihre Freundin: Sie steht mit einem Geschenk an der Tür.",
+  "ijaza-1": "Ein Mann sitzt im Sessel und hört Musik – er schläft nicht.",
+  "ijaza-2": "Midhat sitzt zu Hause im Sessel und sieht fern.",
+  "ijaza-3": "Nabila spielt Tennis.",
+  "ijaza-4": "Eine Frau sitzt am Tisch und schreibt einen Brief.",
+  "ijaza-5": "Majida sitzt im Sessel und liest ein Buch.",
+  "ijaza-6": "Eine Frau putzt den Boden mit Bürste und Eimer.",
+  "asmaa-run": "Eine Frau läuft auf der Laufbahn.",
+  "asmaa-tv": "Eine Frau sitzt bequem im Sessel vor dem Fernseher.",
+  "family-house": "Das Haus der Familie as-Sabahi: oben Hassan in der Dusche, Khalid steht aus dem Bett auf, Karima wäscht sich das Gesicht, Fatima zieht sich an; unten frühstücken Mazin und Majida in der Küche, Alaa spielt mit Bauklötzen, Nabila sitzt im Wohnzimmer.",
+  "fam-hassan": "Hassan duscht im Bad.",
+  "fam-khalid": "Khalid steht aus dem Bett auf.",
+  "fam-karima": "Karima wäscht sich im Bad das Gesicht.",
+  "fam-fatima": "Fatima zieht sich im Schlafzimmer an.",
+  "fam-kitchen": "Mazin und Majida frühstücken in der Küche, der kleine Alaa spielt.",
+  "fam-nabila": "Nabila sitzt im Wohnzimmer.",
+};
+const pic18 = (name: string, wide = false) => ({ src: `${IMG}/ijaza/${name}.svg`, alt: PIC18_ALT[name]!, ...(wide ? { wide: true } : {}) });
+
 export const halaHusain: Dialogue = {
   id: "hala-husain",
   intro: "Hala und Husain erzählen, was sie am Wochenende machen.",
+  scene: { src: `${IMG}/ijaza/hala-husain.svg`, alt: PIC18_ALT["hala-husain"]! },
   speakers: [sp("husain", "Husain", "male-2", "Husain, ein junger Mann"), sp("hala", "Hala", "female-1", "Hala, eine junge Frau")],
   lines: lines([
     ["u9-hh-1", "husain", "مَاذَا تَفْعَلِينَ فِي الْإِجَازَةِ يَا هَالَة؟", "ماذا تفعلين في الإجازة يا هالة", "Mādhā tafʿalīna fi l-ijāzati yā Hāla?", "Was machst du im Urlaub, Hala?"],
@@ -335,6 +411,7 @@ const NEG_VERBS: Array<[huwa: string, ana: string, anta: string, anti: string, h
 export const emadFawwaz: Dialogue = {
   id: "emad-fawwaz",
   intro: "Samstag: Fawwaz ruft vom Tennisplatz aus Emad an, der noch im Bett liegt.",
+  scene: { src: `${IMG}/ijaza/emad-fawwaz.svg`, alt: PIC18_ALT["emad-fawwaz"]! },
   speakers: [sp("fawwaz", "Fawwaz", "male-1", "Fawwaz auf dem Tennisplatz"), sp("imad", "Emad", "male-2", "Emad im Bett")],
   lines: lines([
     ["u9-ef-1", "fawwaz", "السَّلَامُ عَلَيْكُمْ يَا عِمَاد. الْيَوْمَ السَّبْتُ. هَلْ تَذْهَبُ مَعِي إِلَى النَّادِي؟", "السلام عليكم يا عماد اليوم السبت هل تذهب معي إلى النادي", "As-salāmu ʿalaykum yā ʿImād. Al-yawma s-sabt. Hal tadhhabu maʿī ila n-nādī?", "Hallo Emad. Heute ist Samstag. Kommst du mit in den Klub?"],
@@ -404,6 +481,9 @@ const FAMILY: Array<[q: string, a: string, wrong: string[]]> = [
   ["مَاذَا يَفْعَلُ عَلَاءٌ؟", "يَلْعَبُ.", ["يَنَامُ.", "يَقْرَأُ."]],
 ];
 
+/** The part of the house picture for each question (the first question shows the whole house). */
+const FAMILY_PIC = ["family-house", "fam-fatima", "fam-karima", "fam-karima", "fam-khalid", "fam-khalid", "fam-hassan", "fam-hassan", "fam-nabila", "fam-kitchen", "fam-kitchen", "fam-kitchen", "fam-kitchen"];
+
 export const a1Ijaza: A1Lesson = {
   slug: "al-ijaza",
   kind: "phrase",
@@ -448,9 +528,9 @@ export const a1Ijaza: A1Lesson = {
       navLabel: "Übung 1",
       instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): أَجِبْ عَنِ السُّؤَالِ مِنَ الصُّورَةِ: مَاذَا تَفْعَلُ عَالِيَة الْآنَ؟ اُكْتُبِ الْإِجَابَةَ كَامِلَةً.", german: "Übung 1: Nein – sie macht etwas anderes. Antworte zu den drei Bildern (Lehrerin an der Tafel, Radio hören, Besuch an der Tür)." },
       items: [
-        { id: "coffee", lines: [{ label: "", parts: ["هَلْ تَشْرَبُ الْقَهْوَةَ؟"] }, { label: "", parts: ["لَا، هِيَ لَا ", gap(["تَشْرَبُ الْقَهْوَةَ."], ["تَشْرَبُ الْقَهْوَةَ.", "يَشْرَبُ الْقَهْوَةَ."]), " هِيَ ", gap(["تَعْمَلُ فِي الْمَدْرَسَةِ.", "تَدْرُسُ."], ["تَعْمَلُ فِي الْمَدْرَسَةِ.", "تَنَامُ.", "تَسْمَعُ الرَّادْيُو."])] }] },
-        { id: "tennis", lines: [{ label: "", parts: ["هَلْ تَلْعَبُ التِّنِسَ؟"] }, { label: "", parts: ["لَا، هِيَ لَا ", gap(["تَلْعَبُ التِّنِسَ."], ["تَلْعَبُ التِّنِسَ.", "يَلْعَبُ التِّنِسَ."]), " هِيَ ", gap(["تَسْمَعُ الرَّادْيُو."], ["تَسْمَعُ الرَّادْيُو.", "تَزُورُ صَدِيقَتَهَا.", "تُنَظِّفُ الْبَيْتَ."])] }] },
-        { id: "radio", lines: [{ label: "", parts: ["هَلْ تَسْمَعُ الرَّادْيُو؟"] }, { label: "", parts: ["لَا، هِيَ لَا ", gap(["تَسْمَعُ الرَّادْيُو."], ["تَسْمَعُ الرَّادْيُو.", "يَسْمَعُ الرَّادْيُو."]), " هِيَ ", gap(["تَزُورُ صَدِيقَتَهَا."], ["تَزُورُ صَدِيقَتَهَا.", "تَلْعَبُ التِّنِسَ.", "تَنَامُ."])] }] },
+        { id: "coffee", image: pic18("aliya-1"), lines: [{ label: "", parts: ["هَلْ تَشْرَبُ الْقَهْوَةَ؟"] }, { label: "", parts: ["لَا، هِيَ لَا ", gap(["تَشْرَبُ الْقَهْوَةَ."], ["تَشْرَبُ الْقَهْوَةَ.", "يَشْرَبُ الْقَهْوَةَ."]), " هِيَ ", gap(["تَعْمَلُ فِي الْمَدْرَسَةِ.", "تَدْرُسُ."], ["تَعْمَلُ فِي الْمَدْرَسَةِ.", "تَنَامُ.", "تَسْمَعُ الرَّادْيُو."])] }] },
+        { id: "tennis", image: pic18("aliya-2"), lines: [{ label: "", parts: ["هَلْ تَلْعَبُ التِّنِسَ؟"] }, { label: "", parts: ["لَا، هِيَ لَا ", gap(["تَلْعَبُ التِّنِسَ."], ["تَلْعَبُ التِّنِسَ.", "يَلْعَبُ التِّنِسَ."]), " هِيَ ", gap(["تَسْمَعُ الرَّادْيُو."], ["تَسْمَعُ الرَّادْيُو.", "تَزُورُ صَدِيقَتَهَا.", "تُنَظِّفُ الْبَيْتَ."])] }] },
+        { id: "radio", image: pic18("aliya-3"), lines: [{ label: "", parts: ["هَلْ تَسْمَعُ الرَّادْيُو؟"] }, { label: "", parts: ["لَا، هِيَ لَا ", gap(["تَسْمَعُ الرَّادْيُو."], ["تَسْمَعُ الرَّادْيُو.", "يَسْمَعُ الرَّادْيُو."]), " هِيَ ", gap(["تَزُورُ صَدِيقَتَهَا."], ["تَزُورُ صَدِيقَتَهَا.", "تَلْعَبُ التِّنِسَ.", "تَنَامُ."])] }] },
       ],
     },
     {
@@ -460,12 +540,12 @@ export const a1Ijaza: A1Lesson = {
       navLabel: "Übung 2",
       instruction: { arabic: "تَدْرِيبٌ (٢): فِي الْإِجَازَةِ · أَكْمِلِ الْإِجَابَةَ.", german: "Übung 2: Ergänze die Antworten zu den sechs Bildern (Musik hören, fernsehen, Tennis, schreiben, lesen, putzen).", note: "Übung 3 im Buch („اُدْخُلْ إِلَى الْمَوْقِعِ“) ist auf der Website des Verlags." },
       items: [
-        { id: "i1", lines: [{ label: "١", parts: ["هَلْ أَنَا أَنَامُ الْآنَ؟"] }, { label: "", parts: ["لَا، أَنْتَ لَا ", gap(["تَنَامُ الْآنَ."], ["تَنَامُ الْآنَ.", "تَنَامِينَ الْآنَ.", "يَنَامُ الْآنَ."]), " أَنْتَ ", gap(["تَسْمَعُ الْمُوسِيقَى."], ["تَسْمَعُ الْمُوسِيقَى.", "تُشَاهِدُ التِّلِيفِزْيُونَ."])] }] },
-        { id: "i2", lines: [{ label: "٢", parts: ["هَلْ مِدْحَت يَرْكَبُ الْأُوتُوبِيسَ؟"] }, { label: "", parts: ["لَا، ", gap(["مِدْحَت لَا يَرْكَبُ الْأُوتُوبِيسَ."], ["مِدْحَت لَا يَرْكَبُ الْأُوتُوبِيسَ.", "مِدْحَت لَا تَرْكَبُ الْأُوتُوبِيسَ."]), " هُوَ ", gap(["يُشَاهِدُ التِّلِيفِزْيُونَ."], ["يُشَاهِدُ التِّلِيفِزْيُونَ.", "يَلْعَبُ التِّنِسَ."])] }] },
-        { id: "i3", lines: [{ label: "٣", parts: ["هَلْ نَبِيلَة تَدْرُسُ؟"] }, { label: "", parts: ["لَا، ", gap(["نَبِيلَة لَا تَدْرُسُ."], ["نَبِيلَة لَا تَدْرُسُ.", "نَبِيلَة لَا يَدْرُسُ."]), " هِيَ ", gap(["تَلْعَبُ التِّنِسَ."], ["تَلْعَبُ التِّنِسَ.", "تَقْرَأُ كِتَابًا."])] }] },
-        { id: "i4", lines: [{ label: "٤", parts: ["هَلْ أَنْتِ تَسْمَعِينَ الْمُوسِيقَى الْآنَ؟"] }, { label: "", parts: ["لَا، أَنَا ", gap(["لَا أَسْمَعُ الْمُوسِيقَى."], ["لَا أَسْمَعُ الْمُوسِيقَى.", "لَا تَسْمَعِينَ الْمُوسِيقَى."]), " أَنَا ", gap(["أَكْتُبُ."], ["أَكْتُبُ.", "أَنَامُ."])] }] },
-        { id: "i5", lines: [{ label: "٥", parts: ["هَلْ مَاجِدَة تَزُورُ صَدِيقَتَهَا؟"] }, { label: "", parts: ["لَا، ", gap(["مَاجِدَة لَا تَزُورُ صَدِيقَتَهَا."], ["مَاجِدَة لَا تَزُورُ صَدِيقَتَهَا.", "مَاجِدَة لَا يَزُورُ صَدِيقَتَهَا."]), " هِيَ ", gap(["تَقْرَأُ كِتَابًا."], ["تَقْرَأُ كِتَابًا.", "تُنَظِّفُ الْبَيْتَ."])] }] },
-        { id: "i6", lines: [{ label: "٦", parts: ["هَلْ أَنْتِ تَلْعَبِينَ التِّنِسَ الْآنَ؟"] }, { label: "", parts: ["لَا، أَنَا ", gap(["لَا أَلْعَبُ التِّنِسَ."], ["لَا أَلْعَبُ التِّنِسَ.", "لَا تَلْعَبِينَ التِّنِسَ."]), " أَنَا ", gap(["أُنَظِّفُ الْبَيْتَ."], ["أُنَظِّفُ الْبَيْتَ.", "أَقْرَأُ كِتَابًا."])] }] },
+        { id: "i1", image: pic18("ijaza-1"), lines: [{ label: "١", parts: ["هَلْ أَنَا أَنَامُ الْآنَ؟"] }, { label: "", parts: ["لَا، أَنْتَ لَا ", gap(["تَنَامُ الْآنَ."], ["تَنَامُ الْآنَ.", "تَنَامِينَ الْآنَ.", "يَنَامُ الْآنَ."]), " أَنْتَ ", gap(["تَسْمَعُ الْمُوسِيقَى."], ["تَسْمَعُ الْمُوسِيقَى.", "تُشَاهِدُ التِّلِيفِزْيُونَ."])] }] },
+        { id: "i2", image: pic18("ijaza-2"), lines: [{ label: "٢", parts: ["هَلْ مِدْحَت يَرْكَبُ الْأُوتُوبِيسَ؟"] }, { label: "", parts: ["لَا، ", gap(["مِدْحَت لَا يَرْكَبُ الْأُوتُوبِيسَ."], ["مِدْحَت لَا يَرْكَبُ الْأُوتُوبِيسَ.", "مِدْحَت لَا تَرْكَبُ الْأُوتُوبِيسَ."]), " هُوَ ", gap(["يُشَاهِدُ التِّلِيفِزْيُونَ."], ["يُشَاهِدُ التِّلِيفِزْيُونَ.", "يَلْعَبُ التِّنِسَ."])] }] },
+        { id: "i3", image: pic18("ijaza-3"), lines: [{ label: "٣", parts: ["هَلْ نَبِيلَة تَدْرُسُ؟"] }, { label: "", parts: ["لَا، ", gap(["نَبِيلَة لَا تَدْرُسُ."], ["نَبِيلَة لَا تَدْرُسُ.", "نَبِيلَة لَا يَدْرُسُ."]), " هِيَ ", gap(["تَلْعَبُ التِّنِسَ."], ["تَلْعَبُ التِّنِسَ.", "تَقْرَأُ كِتَابًا."])] }] },
+        { id: "i4", image: pic18("ijaza-4"), lines: [{ label: "٤", parts: ["هَلْ أَنْتِ تَسْمَعِينَ الْمُوسِيقَى الْآنَ؟"] }, { label: "", parts: ["لَا، أَنَا ", gap(["لَا أَسْمَعُ الْمُوسِيقَى."], ["لَا أَسْمَعُ الْمُوسِيقَى.", "لَا تَسْمَعِينَ الْمُوسِيقَى."]), " أَنَا ", gap(["أَكْتُبُ."], ["أَكْتُبُ.", "أَنَامُ."])] }] },
+        { id: "i5", image: pic18("ijaza-5"), lines: [{ label: "٥", parts: ["هَلْ مَاجِدَة تَزُورُ صَدِيقَتَهَا؟"] }, { label: "", parts: ["لَا، ", gap(["مَاجِدَة لَا تَزُورُ صَدِيقَتَهَا."], ["مَاجِدَة لَا تَزُورُ صَدِيقَتَهَا.", "مَاجِدَة لَا يَزُورُ صَدِيقَتَهَا."]), " هِيَ ", gap(["تَقْرَأُ كِتَابًا."], ["تَقْرَأُ كِتَابًا.", "تُنَظِّفُ الْبَيْتَ."])] }] },
+        { id: "i6", image: pic18("ijaza-6"), lines: [{ label: "٦", parts: ["هَلْ أَنْتِ تَلْعَبِينَ التِّنِسَ الْآنَ؟"] }, { label: "", parts: ["لَا، أَنَا ", gap(["لَا أَلْعَبُ التِّنِسَ."], ["لَا أَلْعَبُ التِّنِسَ.", "لَا تَلْعَبِينَ التِّنِسَ."]), " أَنَا ", gap(["أُنَظِّفُ الْبَيْتَ."], ["أُنَظِّفُ الْبَيْتَ.", "أَقْرَأُ كِتَابًا."])] }] },
       ],
     },
     { kind: "dialogue", mode: "listen", slug: "step-7", title: "Übung 4: Samstag", navLabel: "Übung 4 (hören)", instruction: { arabic: "تَدْرِيبٌ (٤): يَوْمُ السَّبْتِ · ١) اِسْمَعِ الْحِوَارَ وَأَجِبْ: أَيْنَ عِمَاد الْآنَ؟", german: "Übung 4: Hör zu – wo ist Emad jetzt?", note: "Nützliche Wörter: يُحِبُّ (mag) – يَجْرِي (läuft) – يَجْلِسُ (sitzt). Der Hörtext steht im Buch auf S. 264." }, dialogue: emadFawwaz },
@@ -489,7 +569,7 @@ export const a1Ijaza: A1Lesson = {
       navLabel: "Übung 5 (Fragen)",
       instruction: { arabic: "٢) ضَعْ عَلَامَةَ (✓) عَلَى الصُّورَةِ الصَّحِيحَةِ: مَاذَا تَفْعَلُ السَّيِّدَةُ أَسْمَاءُ فِي إِجَازَتِهَا الْأُسْبُوعِيَّةِ؟ ٤) اُكْتُبْ (✓) أَمْ (×) وَأَجِبْ كِتَابَةً إِجَابَةً كَامِلَةً.", german: "Was macht Frau Asmaa am Wochenende? Und: richtig oder falsch?", note: "Teil 5 (drei Zeilen über einen Freund oder Nachbarn) schreibst du frei." },
       items: [
-        { id: "picture", arabic: "مَاذَا تَفْعَلُ السَّيِّدَةُ أَسْمَاءُ فِي إِجَازَتِهَا الْأُسْبُوعِيَّةِ؟", questions: [{ prompt: "Das richtige Bild:", options: ["Sie läuft auf der Laufbahn.", "Sie sitzt vor dem Fernseher."], answer: 1 }] },
+        { id: "picture", arabic: "مَاذَا تَفْعَلُ السَّيِّدَةُ أَسْمَاءُ فِي إِجَازَتِهَا الْأُسْبُوعِيَّةِ؟", questions: [{ prompt: "Das richtige Bild:", options: [pic18("asmaa-run").src, pic18("asmaa-tv").src], answer: 1 }] },
         { id: "a", arabic: "أ – أَسْمَاءُ تُنَظِّفُ الْبَيْتَ وَتَطْبُخُ.", questions: [{ prompt: "(✓) oder (×)?", options: ["✓", "×"], answer: 1 }] },
         { id: "b", arabic: "ب – هِيَ تَسْتَيْقِظُ مُبَكِّرًا فِي الْإِجَازَةِ.", questions: [{ prompt: "(✓) oder (×)?", options: ["✓", "×"], answer: 1 }] },
         { id: "c", arabic: "ج – هِيَ تُقَابِلُ صَدِيقَاتِهَا.", questions: [{ prompt: "(✓) oder (×)?", options: ["✓", "×"], answer: 1 }] },
@@ -504,7 +584,7 @@ export const a1Ijaza: A1Lesson = {
       instruction: { arabic: "الْمُحَادَثَةُ: عَائِلَةُ السَّيِّدِ مَازِن الصَّبَاحِي · اُنْظُرْ إِلَى الصُّورَةِ. تَبَادَلْ مَعَ زَمِيلِكَ الْأَسْئِلَةَ وَالْإِجَابَاتِ: مَاذَا يَفْعَلُ كُلُّ شَخْصٍ الْآنَ؟ · اِقْرَأِ النَّصَّ: هَذَا مَنْزِلُ السَّيِّدِ مَازِن الصَّبَاحِي وَزَوْجَتِهِ مَاجِدَة. هُوَ كُوَيْتِيٌّ، بَيْتُهُ كَبِيرٌ وَعَائِلَتُهُ كَبِيرَةٌ أَيْضًا.", german: "Das Haus der Familie as-Sabahi: Was macht jeder gerade, und wo ist er?", note: "Nützliche Wörter: يَصْعَدُ (geht hinauf) – يَنْزِلُ (geht hinunter) – يَنْهَضُ مِنْ فِرَاشِهِ (steht auf) – كَبِير / صَغِير – يَسْتَحِمُّ (badet) – عَائِلَة (Familie). Die Antworten sind aus dem Bild abgelesen." },
       items: FAMILY.map(([q, a, wrong], n) => {
         const options = sorted([a, ...wrong]);
-        return { id: `fam-${n + 1}`, arabic: q, questions: [{ prompt: "Die Antwort:", options, answer: options.indexOf(a) }] } satisfies QuizItem;
+        return { id: `fam-${n + 1}`, arabic: q, image: pic18(FAMILY_PIC[n]!, n === 0), questions: [{ prompt: "Die Antwort:", options, answer: options.indexOf(a) }] } satisfies QuizItem;
       }),
     },
     {

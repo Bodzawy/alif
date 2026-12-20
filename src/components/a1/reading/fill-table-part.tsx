@@ -60,7 +60,7 @@ export function FillTablePart({ first, columns, rows, rowLabels, example, task, 
           <tbody>
             {Array.from({ length: rows }, (_, r) => (
               <tr key={r} className="border-b last:border-b-0" data-level={verdicts[r]?.level}>
-                <td className="px-3 py-2 font-arabic text-lg font-bold leading-[1.7] text-muted-foreground">{rowLabels?.[r] ?? arabicNumber(r + 1)}</td>
+                <td className="px-3 py-2 font-arabic text-lg font-bold leading-[2.2] text-muted-foreground">{rowLabels?.[r] ?? arabicNumber(r + 1)}</td>
                 {columns.map((column, c) => (
                   <td key={column} className="border-s p-1.5">
                     <input

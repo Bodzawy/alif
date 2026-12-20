@@ -53,7 +53,7 @@ export default function A2Page() {
           <section key={group.id} aria-labelledby={`a2-group-${group.id}`} data-testid={`a2-group-${group.id}`}>
             <div className="mb-4 flex items-center gap-3 border-b pb-2 sm:border-0 sm:pb-0">
               <h2 id={`a2-group-${group.id}`} className="flex min-w-0 flex-wrap items-baseline gap-x-2">
-                <span lang="ar" dir="rtl" className="font-arabic text-xl font-bold leading-[1.6] text-foreground">
+                <span lang="ar" dir="rtl" className="font-arabic text-xl font-bold leading-[2.2] text-foreground">
                   {group.arabic}
                 </span>
                 <span className="text-sm font-medium text-muted-foreground">
@@ -83,7 +83,7 @@ export default function A2Page() {
                         <span className="whitespace-nowrap rounded-full bg-primary-soft px-3 py-1 text-sm font-medium text-primary">{parts(unit.lessons.length)}</span>
                       </div>
 
-                      <h3 lang="ar" dir="rtl" className="mt-3 line-clamp-2 min-h-[3.2em] text-right font-arabic text-[1.75rem] font-bold leading-[1.6] text-primary">
+                      <h3 lang="ar" dir="rtl" className="mt-3 line-clamp-2 min-h-[3.2em] text-right font-arabic text-[1.75rem] font-bold leading-[2.2] text-primary">
                         {unit.title}
                       </h3>
 

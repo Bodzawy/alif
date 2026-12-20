@@ -10,6 +10,9 @@ import { lines } from "../sabah-al-khayr";
 //   "صَدِيقِي زَيْد", ٥: the listening text of p. 159), المحادثة تدريب ١–٣ (class).
 
 const IMG = "/images/a1/unit-5";
+const pic = (name: string, alt: string) => ({ src: `${IMG}/${name}.svg`, alt });
+const CLASS_TABLE = { ...pic("class-table", "Khalids Klasse: Alle stehen um einen Tisch voller Sachen; Khalid hebt ein Buch hoch und fragt, wessen es ist."), wide: true };
+const ZAID_ROOM = pic("zaid-room", "In Zaids Zimmer: Gäste in Sesseln, ein Schreibtisch mit Teller, Becher, Flasche und Taschenmesser, links Kamera und Schuhe, rechts eine Brille, Papiere auf dem Boden.");
 const gap = (accept: string[], options: string[]): ClozePart => ({ accept, options });
 const sorted = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b, "ar"));
 const sp = (id: string, name: string, voice: DialogueSpeaker["voice"], alt: string): DialogueSpeaker => ({ id, name, voice, avatar: { src: `${IMG}/${id}.svg`, alt } });
@@ -22,15 +25,15 @@ const SUFFIX: Record<string, [string, string]> = {
 
 /** The presentation: [question, answer, short answer] – the gaps of the book (rows 2–4 leave the thing open: Alif uses كِتَاب). */
 const PRESENTATION: ClozeItem[] = [
-  { id: "p1", hint: "Beispiel im Buch", lines: [{ label: "١", parts: ["مِفْتَاحُ مَنْ هَذَا؟"] }, { label: "", parts: ["هَذَا مِفْتَاحُ مَاجِدَة."] }, { label: "", parts: ["هَذَا مِفْتَاحُهَا."] }] },
-  { id: "p2", hint: "Wail – ein Mann", lines: [{ label: "٢", parts: ["كِتَابُ مَنْ هَذَا؟"] }, { label: "", parts: ["هَذَا كِتَابُ وَائِل."] }, { label: "", parts: [gap(["هَذَا كِتَابُهُ."], sorted(["هَذَا كِتَابُهُ.", "هَذَا كِتَابُهَا.", "هَذَا كِتَابِي."]))] }] },
-  { id: "p3", hint: "du (ein Mann)", lines: [{ label: "٣", parts: ["كِتَابُ مَنْ هَذَا؟"] }, { label: "", parts: ["هَذَا كِتَابُ … أَنْتَ."] }, { label: "", parts: [gap(["هَذَا كِتَابُكَ."], sorted(["هَذَا كِتَابُكَ.", "هَذَا كِتَابِي.", "هَذَا كِتَابُهُ."]))] }] },
-  { id: "p4", hint: "ich", lines: [{ label: "٤", parts: ["كِتَابُ مَنْ هَذَا؟"] }, { label: "", parts: ["هَذَا كِتَابُ … أَنَا."] }, { label: "", parts: [gap(["هَذَا كِتَابِي."], sorted(["هَذَا كِتَابِي.", "هَذَا كِتَابُكَ.", "هَذَا كِتَابُنَا."]))] }] },
-  { id: "p5", hint: "Walaa und Suad – zwei Frauen", lines: [{ label: "٥", parts: ["طَاوِلَةُ مَنْ هَذِهِ؟"] }, { label: "", parts: ["هَذِهِ ", gap(["طَاوِلَةُ"], ["طَاوِلَةُ", "طَاوِلَتُهُمَا"]), " وَلَاء وَسُعَاد."] }, { label: "", parts: ["هَذِهِ ", gap(["طَاوِلَتُهُمَا."], sorted(["طَاوِلَتُهُمَا.", "طَاوِلَتُهُنَّ.", "طَاوِلَتُهَا."]))] }] },
-  { id: "p6", hint: "Adil und Talal – zwei Männer", lines: [{ label: "٦", parts: ["أَوْرَاقُ مَنْ هَذِهِ؟"] }, { label: "", parts: ["هَذِهِ ", gap(["أَوْرَاقُ"], ["أَوْرَاقُ", "أَوْرَاقُهُمَا"]), " عَادِل وَطَلَال."] }, { label: "", parts: ["هَذِهِ ", gap(["أَوْرَاقُهُمَا."], sorted(["أَوْرَاقُهُمَا.", "أَوْرَاقُهُمْ.", "أَوْرَاقُهُ."]))] }] },
-  { id: "p7", hint: "Muhammad, Nagi und Ibrahim – drei Männer", lines: [{ label: "٧", parts: ["صُوَرُ مَنْ هَذِهِ؟"] }, { label: "", parts: ["هَذِهِ ", gap(["صُوَرُ"], ["صُوَرُ", "صُوَرُهُمْ"]), " مُحَمَّد وَنَاجِي وَإِبْرَاهِيم."] }, { label: "", parts: ["هَذِهِ ", gap(["صُوَرُهُمْ."], sorted(["صُوَرُهُمْ.", "صُوَرُهُنَّ.", "صُوَرُهُمَا."]))] }] },
-  { id: "p8", hint: "Alyaa, Amina und Nada – drei Frauen", lines: [{ label: "٨", parts: ["كَرَاسِي مَنْ هَذِهِ؟"] }, { label: "", parts: ["هَذِهِ ", gap(["كَرَاسِي"], ["كَرَاسِي", "كَرَاسِيهِنَّ"]), " عَلْيَاء وَأَمِينَة وَنَدَى."] }, { label: "", parts: ["هَذِهِ ", gap(["كَرَاسِيهِنَّ."], sorted(["كَرَاسِيهِنَّ.", "كَرَاسِيهِمْ.", "كَرَاسِيهَا."]))] }] },
-  { id: "p9", hint: "wir", lines: [{ label: "٩", parts: ["فَصْلُ مَنْ هَذَا؟"] }, { label: "", parts: ["هَذَا ", gap(["فَصْلُ"], ["فَصْلُ", "فَصْلُنَا"]), " نَحْنُ."] }, { label: "", parts: ["هَذَا ", gap(["فَصْلُنَا."], sorted(["فَصْلُنَا.", "فَصْلِي.", "فَصْلُكُمْ."]))] }] },
+  { id: "p1", image: CLASS_TABLE, hint: "Beispiel im Buch", lines: [{ label: "١", parts: ["مِفْتَاحُ مَنْ هَذَا؟"] }, { label: "", parts: ["هَذَا مِفْتَاحُ مَاجِدَة."] }, { label: "", parts: ["هَذَا مِفْتَاحُهَا."] }] },
+  { id: "p2", image: CLASS_TABLE, hint: "Wail – ein Mann", lines: [{ label: "٢", parts: ["كِتَابُ مَنْ هَذَا؟"] }, { label: "", parts: ["هَذَا كِتَابُ وَائِل."] }, { label: "", parts: [gap(["هَذَا كِتَابُهُ."], sorted(["هَذَا كِتَابُهُ.", "هَذَا كِتَابُهَا.", "هَذَا كِتَابِي."]))] }] },
+  { id: "p3", image: CLASS_TABLE, hint: "du (ein Mann)", lines: [{ label: "٣", parts: ["كِتَابُ مَنْ هَذَا؟"] }, { label: "", parts: ["هَذَا كِتَابُ … أَنْتَ."] }, { label: "", parts: [gap(["هَذَا كِتَابُكَ."], sorted(["هَذَا كِتَابُكَ.", "هَذَا كِتَابِي.", "هَذَا كِتَابُهُ."]))] }] },
+  { id: "p4", image: CLASS_TABLE, hint: "ich", lines: [{ label: "٤", parts: ["كِتَابُ مَنْ هَذَا؟"] }, { label: "", parts: ["هَذَا كِتَابُ … أَنَا."] }, { label: "", parts: [gap(["هَذَا كِتَابِي."], sorted(["هَذَا كِتَابِي.", "هَذَا كِتَابُكَ.", "هَذَا كِتَابُنَا."]))] }] },
+  { id: "p5", image: CLASS_TABLE, hint: "Walaa und Suad – zwei Frauen", lines: [{ label: "٥", parts: ["طَاوِلَةُ مَنْ هَذِهِ؟"] }, { label: "", parts: ["هَذِهِ ", gap(["طَاوِلَةُ"], ["طَاوِلَةُ", "طَاوِلَتُهُمَا"]), " وَلَاء وَسُعَاد."] }, { label: "", parts: ["هَذِهِ ", gap(["طَاوِلَتُهُمَا."], sorted(["طَاوِلَتُهُمَا.", "طَاوِلَتُهُنَّ.", "طَاوِلَتُهَا."]))] }] },
+  { id: "p6", image: CLASS_TABLE, hint: "Adil und Talal – zwei Männer", lines: [{ label: "٦", parts: ["أَوْرَاقُ مَنْ هَذِهِ؟"] }, { label: "", parts: ["هَذِهِ ", gap(["أَوْرَاقُ"], ["أَوْرَاقُ", "أَوْرَاقُهُمَا"]), " عَادِل وَطَلَال."] }, { label: "", parts: ["هَذِهِ ", gap(["أَوْرَاقُهُمَا."], sorted(["أَوْرَاقُهُمَا.", "أَوْرَاقُهُمْ.", "أَوْرَاقُهُ."]))] }] },
+  { id: "p7", image: CLASS_TABLE, hint: "Muhammad, Nagi und Ibrahim – drei Männer", lines: [{ label: "٧", parts: ["صُوَرُ مَنْ هَذِهِ؟"] }, { label: "", parts: ["هَذِهِ ", gap(["صُوَرُ"], ["صُوَرُ", "صُوَرُهُمْ"]), " مُحَمَّد وَنَاجِي وَإِبْرَاهِيم."] }, { label: "", parts: ["هَذِهِ ", gap(["صُوَرُهُمْ."], sorted(["صُوَرُهُمْ.", "صُوَرُهُنَّ.", "صُوَرُهُمَا."]))] }] },
+  { id: "p8", image: CLASS_TABLE, hint: "Alyaa, Amina und Nada – drei Frauen", lines: [{ label: "٨", parts: ["كَرَاسِي مَنْ هَذِهِ؟"] }, { label: "", parts: ["هَذِهِ ", gap(["كَرَاسِي"], ["كَرَاسِي", "كَرَاسِيهِنَّ"]), " عَلْيَاء وَأَمِينَة وَنَدَى."] }, { label: "", parts: ["هَذِهِ ", gap(["كَرَاسِيهِنَّ."], sorted(["كَرَاسِيهِنَّ.", "كَرَاسِيهِمْ.", "كَرَاسِيهَا."]))] }] },
+  { id: "p9", image: CLASS_TABLE, hint: "wir", lines: [{ label: "٩", parts: ["فَصْلُ مَنْ هَذَا؟"] }, { label: "", parts: ["هَذَا ", gap(["فَصْلُ"], ["فَصْلُ", "فَصْلُنَا"]), " نَحْنُ."] }, { label: "", parts: ["هَذَا ", gap(["فَصْلُنَا."], sorted(["فَصْلُنَا.", "فَصْلِي.", "فَصْلُكُمْ."]))] }] },
 ];
 
 /** لاحظ القواعد (٢): كِتَابُ مَنْ هَذَا؟ (masculine) – حَقِيبَةُ مَنْ هَذِهِ؟ (feminine), by pronoun. */
@@ -165,17 +168,18 @@ const ZAID_MATCH: MatchContent = {
   ],
 };
 const ZAID_CLOZE: ClozeItem[] = [
-  { id: "q1", lines: [{ label: "١", parts: ["بَيْتُ مَنْ هَذَا؟"] }, { label: "", parts: [gap(["هَذَا بَيْتُ زَيْد."], ["هَذَا بَيْتُ زَيْد.", "هَذَا بَيْتُ خَالِد.", "هَذَا بَيْتُ عَلَاء."])] }] },
-  { id: "q2", lines: [{ label: "٢", parts: ["هَذَا مَكْتَبُ زَيْد. هَذَا ", gap(["مَكْتَبُهُ."], ["مَكْتَبُهُ.", "مَكْتَبِي.", "مَكْتَبُهُمْ."])] }] },
-  { id: "q3", lines: [{ label: "٣", parts: ["زَيْد زَمِيلُ خَالِد. هُوَ زَمِيلُهُ."] }, { label: "", parts: ["زَيْد زَمِيلُ ", gap(["عَلَاء"], ["عَلَاء", "زَيْد"]), " وَ", gap(["طَلَال."], ["طَلَال.", "خَالِد."]), " هُوَ ", gap(["زَمِيلُهُمَا."], ["زَمِيلُهُمَا.", "زَمِيلُهُ.", "زَمِيلُهُنَّ."])] }] },
-  { id: "q4", lines: [{ label: "٤", parts: ["زَيْد صَدِيقُ ", gap(["شَيْمَاء"], ["شَيْمَاء", "خَالِد"]), " وَ", gap(["سَمَر."], ["سَمَر.", "طَلَال."]), " هُوَ ", gap(["صَدِيقُهُمَا."], ["صَدِيقُهُمَا.", "صَدِيقُهَا.", "صَدِيقُهُمْ."])] }, { label: "", parts: ["زَيْد صَدِيقُ خَالِد. هُوَ ", gap(["صَدِيقُهُ."], ["صَدِيقُهُ.", "صَدِيقِي.", "صَدِيقُهَا."])] }] },
-  { id: "q5", lines: [{ label: "٥", parts: ["مِنْ أَيْنَ زَيْد؟"] }, { label: "", parts: ["زَيْد مِنَ ", gap(["الْكُوَيْتِ."], ["الْكُوَيْتِ.", "الْقَاهِرَةِ.", "مِصْرَ."]), " هُوَ ", gap(["كُوَيْتِيّ."], ["كُوَيْتِيّ.", "مِصْرِيّ.", "كُوَيْتِيَّة."])] }] },
+  { id: "q1", image: { ...ZAID_ROOM, wide: true }, lines: [{ label: "١", parts: ["بَيْتُ مَنْ هَذَا؟"] }, { label: "", parts: [gap(["هَذَا بَيْتُ زَيْد."], ["هَذَا بَيْتُ زَيْد.", "هَذَا بَيْتُ خَالِد.", "هَذَا بَيْتُ عَلَاء."])] }] },
+  { id: "q2", image: { ...ZAID_ROOM, wide: true }, lines: [{ label: "٢", parts: ["هَذَا مَكْتَبُ زَيْد. هَذَا ", gap(["مَكْتَبُهُ."], ["مَكْتَبُهُ.", "مَكْتَبِي.", "مَكْتَبُهُمْ."])] }] },
+  { id: "q3", image: { ...ZAID_ROOM, wide: true }, lines: [{ label: "٣", parts: ["زَيْد زَمِيلُ خَالِد. هُوَ زَمِيلُهُ."] }, { label: "", parts: ["زَيْد زَمِيلُ ", gap(["عَلَاء"], ["عَلَاء", "زَيْد"]), " وَ", gap(["طَلَال."], ["طَلَال.", "خَالِد."]), " هُوَ ", gap(["زَمِيلُهُمَا."], ["زَمِيلُهُمَا.", "زَمِيلُهُ.", "زَمِيلُهُنَّ."])] }] },
+  { id: "q4", image: { ...ZAID_ROOM, wide: true }, lines: [{ label: "٤", parts: ["زَيْد صَدِيقُ ", gap(["شَيْمَاء"], ["شَيْمَاء", "خَالِد"]), " وَ", gap(["سَمَر."], ["سَمَر.", "طَلَال."]), " هُوَ ", gap(["صَدِيقُهُمَا."], ["صَدِيقُهُمَا.", "صَدِيقُهَا.", "صَدِيقُهُمْ."])] }, { label: "", parts: ["زَيْد صَدِيقُ خَالِد. هُوَ ", gap(["صَدِيقُهُ."], ["صَدِيقُهُ.", "صَدِيقِي.", "صَدِيقُهَا."])] }] },
+  { id: "q5", image: { ...ZAID_ROOM, wide: true }, lines: [{ label: "٥", parts: ["مِنْ أَيْنَ زَيْد؟"] }, { label: "", parts: ["زَيْد مِنَ ", gap(["الْكُوَيْتِ."], ["الْكُوَيْتِ.", "الْقَاهِرَةِ.", "مِصْرَ."]), " هُوَ ", gap(["كُوَيْتِيّ."], ["كُوَيْتِيّ.", "مِصْرِيّ.", "كُوَيْتِيَّة."])] }] },
 ];
 
 const sk = (id: string, name: string, voice: DialogueSpeaker["voice"], alt: string) => sp(id, name, voice, alt);
 export const khalidShaimaa: Dialogue = {
   id: "khalid-shaimaa",
   intro: "In Zaids Zimmer: Khalid fragt Schaimaa, wem die Dinge gehören.",
+  scene: ZAID_ROOM,
   speakers: [sk("khalid", "Khalid", "male-1", "Khalid, ein junger Mann"), sk("shaimaa", "Schaimaa", "female-1", "Schaimaa, eine junge Frau")],
   lines: lines([
     ["u5-ks-1", "khalid", "مِحْفَظَةُ مَنْ هَذِهِ؟ هَذِهِ مِحْفَظَةُ مَنْ؟", "محفظة من هذه هذه محفظة من", "Miḥfaẓatu man hādhihi? Hādhihi miḥfaẓatu man?", "Wessen Brieftasche ist das?"],
@@ -208,6 +212,7 @@ const T6_ITEMS: ClozeItem[] = T6.map(([thing, m, owner, poss, de], n) => {
   const stem = poss.replace(/(هُمَا|هُ|هَا)$/, "");
   return {
     id: `t6-${n + 1}`,
+    image: { ...ZAID_ROOM, wide: true },
     hint: `${de} – ${owner === "زَيْد وَخَالِد" ? "Zaid und Khalid" : owner}`,
     lines: [
       { label: "س", parts: n === 0 ? [`${thing} مَنْ ${d}؟`] : [gap([`${thing} مَنْ ${d}؟`], [`${thing} مَنْ هَذَا؟`, `${thing} مَنْ هَذِهِ؟`])] },
@@ -284,7 +289,7 @@ export const a1KitabMan: A1Lesson = {
       title: "Übung 4: Text „صَدِيقِي زَيْد“",
       navLabel: "Text lesen",
       instruction: { arabic: "تَدْرِيبٌ (٤): صَدِيقِي زَيْد · اُنْظُرْ إِلَى الصُّورَةِ وَاقْرَأِ النَّصَّ ثُمَّ أَجِبْ: مَنِ الْكَاتِبُ؟", german: "Übung 4: Lies den Text Satz für Satz, hör ihn an und lies laut. Wer schreibt den Text? (Khalid)", note: "Nützliche Wörter: زَمِيل (Kommilitone) – صَدِيق (Freund) – جَامِعَة (Universität) – أَيْضًا (auch)." },
-      groups: [{ id: "zaid", title: "صَدِيقِي زَيْد", items: ZAID.map(([a, g], n) => phrase(`zaid-${n + 1}`, a, g)) }],
+      groups: [{ id: "zaid", title: "صَدِيقِي زَيْد", image: ZAID_ROOM, items: ZAID.map(([a, g], n) => phrase(`zaid-${n + 1}`, a, g)) }],
     },
     { kind: "cloze", slug: "step-9", title: "Übung 4: Fragen zum Text", navLabel: "Übung 4 (1–5)", instruction: { arabic: "١ – اِقْرَأْ مَرَّةً أُخْرَى وَأَجِبْ: بَيْتُ مَنْ هَذَا؟ ٢ – أَكْمِلْ … ٥ – مِنْ أَيْنَ زَيْد؟", german: "Übung 4, Fragen 1–5: Antworte mit dem Text." }, items: ZAID_CLOZE },
     { kind: "match", slug: "step-10", title: "Übung 4: Sätze verbinden", navLabel: "Übung 4 (6)", instruction: { arabic: "٦ – صِلْ (أ) مَعَ (ب) لِتُكَوِّنَ جُمْلَةً كَامِلَةً. صَحِّحْ مِنَ النَّصِّ.", german: "Übung 4, Frage 6: Verbinde (أ) und (ب) zu einem Satz aus dem Text.", note: "„هُوَ صَدِيقُ“ steht zweimal: beide Freundespaare passen." }, match: ZAID_MATCH },

@@ -33,7 +33,7 @@ const speaker = (id: string, name: string, voice: DialogueSpeaker["voice"], alt:
 export const majidFatimaDialogue: Dialogue = {
   id: "majid-fatima",
   intro: "Majid und Fatima begrüßen sich am Morgen und fragen nach dem Namen.",
-  speakers: [speaker("majid", "Majid", "male-1", "Majid, ein Mann mit kurzem Bart und orangem Hemd"), speaker("fatima", "Fatima", "female-2", "Fatima, eine Frau mit orangem Kopftuch und Brille")],
+  speakers: [speaker("majid", "Majid", "male-1", "Majid, ein Mann mit kurzem Bart und orangem Hemd"), speaker("fatima", "Fatima", "female-2", "Fatima, eine Frau mit Brille und orangem Oberteil")],
   lines: lines([
     ["t-sabah-al-khayr", "majid", "صَبَاحُ الْخَيْرِ.", "صباح الخير", "Ṣabāḥu l-khayri.", "Guten Morgen!"],
     ["t-sabah-an-nur", "fatima", "صَبَاحُ النُّورِ.", "صباح النور", "Ṣabāḥu n-nūri.", "Guten Morgen!", "Morgen des Lichts"],

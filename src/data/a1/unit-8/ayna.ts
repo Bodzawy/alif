@@ -18,6 +18,15 @@ const sp = (id: string, name: string, voice: DialogueSpeaker["voice"], alt: stri
 const phrase = (id: string, arabic: string, german: string): PhraseItem => ({ id, arabic, transliteration: transliterate(arabic), german, exercise: { id, target: unvocalised(arabic).replace(/[.؟?!،,:()–-]/g, " ").replace(/\s+/g, " ").trim(), modelText: arabic } });
 const word = (id: string, arabic: string, german: string, src: string): A1Word => ({ id, arabic, german, transliteration: transliterate(arabic), image: { src, alt: german }, exercise: { id, target: unvocalised(arabic).replace(/[()]/g, "").replace(/\s+/g, " ").trim(), modelText: arabic } });
 
+const pic = (name: string, alt: string) => ({ src: `${IMG}/${name}.svg`, alt });
+const PLACES_ALT = [
+  "Drei Orte am Flughafen: Gepäckausgabe, Zoll, Passkontrolle.",
+  "Drei Orte am Flughafen: Toiletten, Ankunftshalle, Duty-free.",
+  "Drei Orte am Flughafen: Gate, Transitbereich, Gepäckwaage.",
+  "Drei Orte am Flughafen: Sicherheitsbüro, Touristenbüro, Information.",
+];
+const BOARD_PIC = { ...pic("airport-board", "Die Hinweistafel des Flughafens: elf Orte mit ihrer Lage."), wide: true };
+
 const PREPS = ["فَوْقَ", "تَحْتَ", "أَمَامَ", "خَلْفَ", "بَيْنَ", "فِي", "عَلَى", "مَعَ", "بِجَانِبِ"];
 const prepGap = (accept: string[]) => gap(accept, sorted([...accept, ...PREPS.filter((p) => !accept.includes(p)).slice(0, 3)]));
 
@@ -36,7 +45,7 @@ const ROOM: Array<[thing: string, prep: string[], where: string, de: string]> = 
 const ROOM_ITEMS: ClozeItem[] = ROOM.map(([thing, prep, where, de], n) => ({
   id: `r${n + 1}`,
   hint: de.split(" – ")[0],
-  image: n === 0 ? { src: `${IMG}/living-room.svg`, alt: "Ein Wohnzimmer: Ahmad liest Zeitung, Mustafa sucht auf dem Boden" } : undefined,
+  image: { ...pic("living-room", "Ein Wohnzimmer: Ahmad liest Zeitung, Mustafa sucht auf dem Boden."), wide: true },
   lines: [{ label: "س", parts: [`أَيْنَ ${thing.replace(/ُ$/, "")}؟`] }, { label: "ج", parts: [`${thing} `, prepGap(prep), ` ${where}`] }],
 }));
 
@@ -46,6 +55,7 @@ const PREP_WORDS: Array<[string, string]> = [["فَوْقَ", "über, auf"], ["�
 export const storeDialogue: Dialogue = {
   id: "store",
   intro: "Im Kaufhaus: Eine Kundin fragt den Verkäufer, wo die Abteilungen sind.",
+  scene: pic("store-scene", "Im Kaufhaus: Eine Kundin mit Kopftuch fragt den Verkäufer hinter dem Tresen nach den Abteilungen."),
   speakers: [sp("bai", "Der Verkäufer", "male-1", "Ein Verkäufer"), sp("zabuna", "Die Kundin", "female-1", "Eine Kundin mit Kopftuch")],
   lines: lines([
     ["u8-st-1", "bai", "أَنَا فِي الْخِدْمَةِ.", "أنا في الخدمة", "Ana fi l-khidma.", "Ich stehe zu Diensten."],
@@ -100,6 +110,7 @@ const BOARD_WHERE = BOARD.map((b) => b[1]);
 export const partyDialogue: Dialogue = {
   id: "party",
   intro: "Salims Geburtstagsfeier: Hamid, Salims Freund aus Libyen, fragt nach Salims Freunden.",
+  scene: pic("party", "Die Geburtstagsfeier: Gäste mit Luftballons; nur Ziyad, Abla, Salwa und Samih tragen ein Namensschild."),
   speakers: [sp("hamid", "Hamid", "male-2", "Hamid, ein junger Mann"), sp("salim", "Salim", "male-1", "Salim, der Gastgeber")],
   lines: lines([
     ["u8-p-1", "hamid", "مَنْ بَيْنَ سَلْوَى وَعَبْلَة؟", "من بين سلوى وعبلة", "Man bayna Salwā wa-ʿAbla?", "Wer ist zwischen Salwa und Abla?"],
@@ -119,6 +130,7 @@ const PARTY_PLACES = ["بَيْنَ سَلْوَى وَعَبْلَة", "أَم�
 export const airportDialogue: Dialogue = {
   id: "airport-info",
   intro: "An der Flughafen-Information: Eine Reisende fragt nach dem Duty-free.",
+  scene: pic("airport-info-scene", "An der Flughafen-Information: Ein Angestellter in Uniform zeigt einer Reisenden mit Koffer den Weg."),
   speakers: [sp("rakiba", "Die Reisende", "female-2", "Eine Reisende"), sp("muwazzaf", "Der Angestellte", "male-1", "Ein Angestellter in Uniform")],
   lines: lines([
     ["u8-a-1", "rakiba", "لَوْ سَمَحْتَ، أَيْنَ السُّوقُ الْحُرَّةُ؟", "لو سمحت أين السوق الحرة", "Law samaḥta, ayna s-sūqu l-ḥurra?", "Entschuldigung, wo ist der Duty-free?"],
@@ -138,16 +150,16 @@ export const a1Ayna: A1Lesson = {
       slug: "step-1",
       title: "Wo? – die Präpositionen",
       navLabel: "Präpositionen",
-      instruction: { arabic: "تَقْدِيمٌ (١): أَيْنَ الْحَقِيبَةُ؟ ١) اُنْظُرْ إِلَى الصُّورَةِ وَكَرِّرْ بَعْدَ الْمُدَرِّسِ.", german: "Hör zu und sprich nach: die Wörter, die sagen, wo etwas ist." },
-      groups: [{ id: "preps", title: "أَمَام – خَلْف – فِي – مَعَ – بَيْنَ – بِجَانِب – عَلَى – فَوْق – تَحْت", items: PREP_WORDS.map(([a, g], n) => phrase(`prep-${n + 1}`, a, g)) }],
+      instruction: { arabic: "تَقْدِيمٌ (١): أَيْنَ الْحَقِيبَةُ؟\n١) اُنْظُرْ إِلَى الصُّورَةِ.", german: "Schau auf das Bild: Diese Wörter sagen, wo etwas ist. Du kannst sie dir anhören und selbst sprechen." },
+      groups: [{ id: "preps", title: "أَمَام – خَلْف – فِي – مَعَ – بَيْنَ – بِجَانِب – عَلَى – فَوْق – تَحْت", image: pic("living-room", "Ein Wohnzimmer: Ahmad liest Zeitung, Mustafa sucht auf dem Boden."), items: PREP_WORDS.map(([a, g], n) => phrase(`prep-${n + 1}`, a, g)) }],
     },
-    { kind: "cloze", slug: "step-2", title: "Wo ist …? – im Wohnzimmer", navLabel: "Wohnzimmer", instruction: { arabic: "١) اُنْظُرْ إِلَى الصُّورَةِ وَكَرِّرْ بَعْدَ الْمُدَرِّسِ. اُكْتُبْ أَمَاكِنَ الْأَشْيَاءِ.", german: "Schau auf das Bild: Mustafa sucht seine Sachen. Wo ist was? Ergänze die Präposition.", note: "Wo zwei Wörter zum Bild passen (auf / über, hinter / neben), ist beides richtig." }, items: ROOM_ITEMS },
+    { kind: "cloze", slug: "step-2", title: "Wo ist …? – im Wohnzimmer", navLabel: "Wohnzimmer", instruction: { arabic: "١) اُنْظُرْ إِلَى الصُّورَةِ. اُكْتُبْ أَمَاكِنَ الْأَشْيَاءِ.", german: "Schau auf das Bild: Mustafa sucht seine Sachen. Wo ist was? Ergänze die Präposition.", note: "Wo zwei Wörter zum Bild passen (auf / über, hinter / neben), ist beides richtig." }, items: ROOM_ITEMS },
     {
       kind: "phrases",
       slug: "step-3",
       title: "Nachsprechen: Wo ist …?",
       navLabel: "Nachsprechen",
-      instruction: { arabic: "١) … وَكَرِّرْ بَعْدَ الْمُدَرِّسِ.", german: "Sprich die Fragen und Antworten nach." },
+      instruction: { arabic: "كَرِّرْ بَعْدَ الْمُدَرِّسِ.", german: "Sprich die Fragen und Antworten nach." },
       groups: [{ id: "room", title: "أَيْنَ …؟", items: ROOM.map(([thing, prep, where, de], n) => phrase(`room-${n + 1}`, `${thing} ${prep[0]} ${where}`, de)) }],
     },
     {
@@ -195,7 +207,7 @@ export const a1Ayna: A1Lesson = {
         [["قِسْمُ الْكَامِيرَاتِ", "بِجَانِبِ الْخَزِينَةِ"], ["قِسْمُ الثَّلَّاجَاتِ", "أَمَامَ حَمَّامِ السَّيِّدَاتِ"], ["قِسْمُ التِّلِفِزْيُونَاتِ", "خَلْفَ قِسْمِ الثَّلَّاجَاتِ"], ["قِسْمُ الْغَسَّالَاتِ", "بَيْنَ حَمَّامِ السَّيِّدَاتِ وَحَمَّامِ الرِّجَالِ"], ["الْكَافِتِيرْيَا", "خَلْفَ قِسْمِ الْكُمْبِيُوتَرَاتِ"]] as Array<[string, string]>
       ).map(([what, where], n, all) => {
         const options = sorted(all.map((a) => a[1]));
-        return { id: `dept-${n + 1}`, arabic: `أَيْنَ ${what}؟`, questions: [{ prompt: "Wo?", options, answer: options.indexOf(where) }] };
+        return { id: `dept-${n + 1}`, arabic: `أَيْنَ ${what}؟`, image: { ...pic("store-plan", "Der Plan des Kaufhaus-Stockwerks: Rolltreppe in der Mitte, Damentoilette oben links, Kasse oben rechts, Aufzug rechts, Herrentoilette unten links, Cafeteria unten; die leeren Kästchen sind die Abteilungen."), wide: true }, questions: [{ prompt: "Wo?", options, answer: options.indexOf(where) }] };
       }),
     },
     { kind: "dialogue", mode: "roleplay", slug: "step-8", title: "Übung 3: Rollenspiel", navLabel: "Übung 3 (Rolle)", instruction: { arabic: "٢) تَبَادَلْ حِوَارًا مُمَاثِلًا مَعَ زَمِيلِكَ.", german: "Spiel die Unterhaltung: Verkäufer oder Kundin." }, dialogue: storeDialogue },
@@ -205,7 +217,7 @@ export const a1Ayna: A1Lesson = {
       title: "Übung 4: In der Küche",
       navLabel: "Übung 4",
       instruction: { arabic: "تَدْرِيبٌ (٤): فِي الْمَطْبَخِ · هَذَا مَطْبَخُ نَدَى. مَطْبَخُهَا وَاسِعٌ وَجَمِيلٌ. هَذَا هِشَام زَوْجُ نَدَى. ١) اُكْتُبْ جُمَلًا لِأَسْئِلَةِ هِشَام عَنِ الْأَشْيَاءِ الَّتِي عَلَيْهَا أَرْقَامٌ فِي الْمَطْبَخِ.", german: "Übung 4: Hischam fragt seine Frau Nada, wo die Sachen in der Küche sind. Antworte mit dem Bild.", note: "Nützliche Wörter: سِكِّين (Messer) – فِنْجَان (Tasse) – مِنْشَفَة (Handtuch) – خُبْز (Brot) – طَبَق (Teller) – سَلَّةُ مُهْمَلَاتٍ (Mülleimer) – عُلْبَةُ لَبَنٍ (Milchpackung) – مِكْنَسَة (Besen) – زُجَاجَةُ مَاءٍ (Wasserflasche). Die ersten beiden Antworten stehen im Buch." },
-      items: KITCHEN.map(([q, thing, prep, where], n) => ({ id: `k${n + 1}`, lines: [{ label: "طَالِب (أ)", parts: [q] }, { label: "طَالِب (ب)", parts: n < 2 ? [`${thing} ${prep[0]} ${where}`] : [`${thing} `, prepGap(prep), ` ${where}`] }] })),
+      items: KITCHEN.map(([q, thing, prep, where], n) => ({ id: `k${n + 1}`, image: { ...pic("kitchen", "Nadas Küche mit den nummerierten Sachen: 1 Messer, 2 Teetasse, 3 Brot, 4 Mülleimer, 5 Besen, 6 Milchpackung, 7 Kühlschrank."), wide: true }, lines: [{ label: "طَالِب (أ)", parts: [q] }, { label: "طَالِب (ب)", parts: n < 2 ? [`${thing} ${prep[0]} ${where}`] : [`${thing} `, prepGap(prep), ` ${where}`] }] })),
     },
     {
       kind: "phrases",
@@ -213,7 +225,7 @@ export const a1Ayna: A1Lesson = {
       title: "Übung 5: Am Flughafen",
       navLabel: "Übung 5 (Orte)",
       instruction: { arabic: "تَدْرِيبٌ (٥): فِي الْمَطَارِ · ١) اِقْرَأْ أَسْمَاءَ هَذِهِ الْأَمَاكِنِ فِي الْمَطَارِ.", german: "Übung 5: Lies die Namen der Orte am Flughafen und sprich nach." },
-      groups: [{ id: "airport", title: "فِي الْمَطَارِ", items: AIRPORT.map(([a, g], n) => phrase(`air-${n + 1}`, a, g)) }],
+      groups: [0, 1, 2, 3].map((k) => ({ id: `airport-${k + 1}`, title: k === 0 ? "فِي الْمَطَارِ" : "فِي الْمَطَارِ (" + (k + 1) + ")", image: pic(`places-${k + 1}`, PLACES_ALT[k]!), items: AIRPORT.slice(k * 3, k * 3 + 3).map(([a, g], n) => phrase(`air-${k * 3 + n + 1}`, a, g)) })),
     },
     {
       kind: "quiz",
@@ -223,7 +235,7 @@ export const a1Ayna: A1Lesson = {
       instruction: { arabic: "٢) اِقْرَأْ لَوْحَةَ إِرْشَادَاتِ الْمَطَارِ.", german: "Lies die Hinweistafel des Flughafens: Wo ist …?" },
       items: BOARD.map(([name, where], n) => {
         const options = sorted([where, BOARD_WHERE[(n + 3) % BOARD.length]!, BOARD_WHERE[(n + 7) % BOARD.length]!]);
-        return { id: `board-${n + 1}`, arabic: `أَيْنَ ${name}؟`, questions: [{ prompt: "Wo?", options, answer: options.indexOf(where) }] };
+        return { id: `board-${n + 1}`, arabic: `أَيْنَ ${name}؟`, image: BOARD_PIC, questions: [{ prompt: "Wo?", options, answer: options.indexOf(where) }] };
       }),
     },
     {
@@ -234,6 +246,7 @@ export const a1Ayna: A1Lesson = {
       instruction: { arabic: "٣) اُتْرُكْ رِسَالَةً لِصَدِيقِكَ فِي مَكْتَبِ الِاسْتِعْلَامَاتِ أَوْ رِسَالَةً تِلِيفُونِيَّةً عَنْ مَكَانِكَ كَالْمِثَالِ: عَزِيزِي خَالِد: أَنَا فِي السُّوقِ الْحُرَّةِ، بِالدَّوْرِ الثَّالِثِ بِجَانِبِ مَكْتَبِ السِّيَاحَةِ. الطَّائِرَةُ السَّاعَةَ ٩,١٠ بِالضَّبْطِ، بَوَّابَة رَقْم ٦١. لَا تَتَأَخَّرْ! وَلِيد", german: "Ergänze die Nachricht mit der Hinweistafel: Wo bist du?", note: "„لَا تَتَأَخَّرْ“ = Komm nicht zu spät! Ort und Uhrzeit wählst du frei; hier: die Transithalle." },
       items: [{
         id: "note",
+        image: BOARD_PIC,
         lines: [
           { label: "", parts: ["عَزِيزِي خَالِد:"] },
           { label: "", parts: ["أَنَا فِي صَالَةِ التَّرَانْزِيت، ", gap(["بِالدَّوْرِ الثَّانِي"], ["بِالدَّوْرِ الثَّانِي", "بِالدَّوْرِ الثَّالِثِ", "بِالدَّوْرِ الْأَرْضِيِّ"]), " ", gap(["بِجَانِبِ"], ["بِجَانِبِ", "تَحْتَ", "خَلْفَ"]), " الْكَافِتِيرْيَا رَقْم (١)."] },
@@ -250,7 +263,7 @@ export const a1Ayna: A1Lesson = {
       instruction: { arabic: "١) اِسْمَعْ وَاكْتُبِ اسْمَ الشَّخْصِ. ٢) اِسْمَعْ وَاكْتُبْ فِي الْجَدْوَلِ مَكَانَ الْأَصْدِقَاءِ. مِثَال: ١ مَاجِد – بَيْنَ سَلْوَى وَعَبْلَة", german: "Wer ist wo? Wähle den Ort jeder Person." },
       items: PARTY_NAMES.map((name, n) => {
         const options = sorted(PARTY_PLACES);
-        return { id: `party-${n + 1}`, arabic: name, german: n === 0 ? "Beispiel im Buch" : undefined, questions: [{ prompt: "الْمَكَانُ:", options, answer: options.indexOf(PARTY_PLACES[n]!) }] };
+        return { id: `party-${n + 1}`, arabic: name, german: n === 0 ? "Beispiel im Buch" : undefined, image: { ...pic("party", "Die Geburtstagsfeier mit den Namensschildern von Ziyad, Abla, Salwa und Samih."), wide: true }, questions: [{ prompt: "الْمَكَانُ:", options, answer: options.indexOf(PARTY_PLACES[n]!) }] };
       }),
     },
     { kind: "dialogue", mode: "listen", slug: "step-15", title: "Gespräch: An der Information", navLabel: "Gespräch (hören)", instruction: { arabic: "الْمُحَادَثَةُ: ١) اِسْتَخْدِمْ أَسْمَاءَ الْأَمَاكِنِ فِي تَدْرِيبِ ٤ وَلَوْحَةَ إِرْشَادَاتِ الْمَطَارِ لِتَسْأَلَ عَنْ بَعْضِ الْأَمَاكِنِ كَالْمِثَالِ: (طَالِب (أ) مُوَظَّفُ اسْتِعْلَامَاتِ الْمَطَارِ وَطَالِب (ب) رَاكِبٌ)", german: "Hör das Beispiel: Eine Reisende fragt an der Information nach dem Duty-free." }, dialogue: airportDialogue },
@@ -280,6 +293,7 @@ const DIRECTIONS: Array<[string, string]> = [
 export const touristDialogue: Dialogue = {
   id: "tourist",
   intro: "Eine Touristin fragt einen Mann nach dem Weg zur Post.",
+  scene: pic("tourist-scene", "Auf der Straße: Eine Touristin mit Stadtplan und Kamera fragt einen Mann nach dem Weg; er zeigt die Richtung."),
   speakers: [sp("saiha", "Die Touristin", "female-1", "Eine Touristin mit Stadtplan und Kamera"), sp("rajul", "Der Mann", "male-1", "Ein Mann auf der Straße")],
   lines: lines([
     ["u8-t-1", "saiha", "لَوْ سَمَحْتَ، أَيْنَ مَكْتَبُ الْبَرِيدِ؟", "لو سمحت أين مكتب البريد", "Law samaḥta, ayna maktabu l-barīd?", "Entschuldigung, wo ist die Post?"],
@@ -323,15 +337,15 @@ const MAP_MATCH: MatchContent = {
 };
 
 const SHADI_Q: ClozeItem[] = [
-  { id: "addr", lines: [{ label: "١", parts: ["عُنْوَانُ شَادِي: ", gap(["٦٥"], ["٦٥", "٤٦", "٣"]), " شَارِعُ ", gap(["الثَّوْرَةِ"], ["الثَّوْرَةِ", "أَحْمَد حُسَيْن", "الْمُهَنْدِسِين"]), "، الدَّوْرُ ", gap(["الثَّالِثُ"], ["الثَّالِثُ", "الثَّانِي", "الْأَوَّلُ"]), "، شَقَّةُ رَقْم ", gap(["٤٦"], ["٤٦", "٦٥", "١٢"])] }] },
-  { id: "way", lines: [{ label: "٢", parts: ["طَرِيقَةُ الْوُصُولِ: ", gap(["اُدْخُلْ شَارِعَ أَحْمَد حُسَيْن – اسْتَمِرَّ فِي الشَّارِعِ حَتَّى التَّقَاطُعِ – الْعِمَارَةُ عَلَى النَّاصِيَةِ."], ["اُدْخُلْ شَارِعَ أَحْمَد حُسَيْن – اسْتَمِرَّ فِي الشَّارِعِ حَتَّى التَّقَاطُعِ – الْعِمَارَةُ عَلَى النَّاصِيَةِ.", "اُدْخُلْ شَارِعَ الثَّوْرَةِ – الْعِمَارَةُ خَلْفَ الْمَسْجِدِ.", "الْعِمَارَةُ أَمَامَ الْمَسْجِدِ فِي شَارِعِ مُصْطَفَى مَحْمُود."])] }] },
-  { id: "where", lines: [{ label: "٣", parts: ["الْعِمَارَةُ ", gap(["بِجَانِبِ مَسْجِدِ الصِّدِّيقِ أَمَامَ الْمَرْكَزِ التِّجَارِيِّ."], ["بِجَانِبِ مَسْجِدِ الصِّدِّيقِ أَمَامَ الْمَرْكَزِ التِّجَارِيِّ.", "خَلْفَ الْمَرْكَزِ التِّجَارِيِّ.", "بَيْنَ الْمَسْجِدِ وَالْمَدْرَسَةِ."])] }] },
+  { id: "addr", image: { ...pic("shadi-map", "Der Plan zu Schadis Nachricht: Platz, Einkaufszentrum oben, as-Siddiq-Moschee unten, Schadis Haus an der Ecke."), wide: true }, lines: [{ label: "١", parts: ["عُنْوَانُ شَادِي: ", gap(["٦٥"], ["٦٥", "٤٦", "٣"]), " شَارِعُ ", gap(["الثَّوْرَةِ"], ["الثَّوْرَةِ", "أَحْمَد حُسَيْن", "الْمُهَنْدِسِين"]), "، الدَّوْرُ ", gap(["الثَّالِثُ"], ["الثَّالِثُ", "الثَّانِي", "الْأَوَّلُ"]), "، شَقَّةُ رَقْم ", gap(["٤٦"], ["٤٦", "٦٥", "١٢"])] }] },
+  { id: "way", image: { ...pic("shadi-map", "Der Plan zu Schadis Nachricht: Platz, Einkaufszentrum oben, as-Siddiq-Moschee unten, Schadis Haus an der Ecke."), wide: true }, lines: [{ label: "٢", parts: ["طَرِيقَةُ الْوُصُولِ: ", gap(["اُدْخُلْ شَارِعَ أَحْمَد حُسَيْن – اسْتَمِرَّ فِي الشَّارِعِ حَتَّى التَّقَاطُعِ – الْعِمَارَةُ عَلَى النَّاصِيَةِ."], ["اُدْخُلْ شَارِعَ أَحْمَد حُسَيْن – اسْتَمِرَّ فِي الشَّارِعِ حَتَّى التَّقَاطُعِ – الْعِمَارَةُ عَلَى النَّاصِيَةِ.", "اُدْخُلْ شَارِعَ الثَّوْرَةِ – الْعِمَارَةُ خَلْفَ الْمَسْجِدِ.", "الْعِمَارَةُ أَمَامَ الْمَسْجِدِ فِي شَارِعِ مُصْطَفَى مَحْمُود."])] }] },
+  { id: "where", image: { ...pic("shadi-map", "Der Plan zu Schadis Nachricht: Platz, Einkaufszentrum oben, as-Siddiq-Moschee unten, Schadis Haus an der Ecke."), wide: true }, lines: [{ label: "٣", parts: ["الْعِمَارَةُ ", gap(["بِجَانِبِ مَسْجِدِ الصِّدِّيقِ أَمَامَ الْمَرْكَزِ التِّجَارِيِّ."], ["بِجَانِبِ مَسْجِدِ الصِّدِّيقِ أَمَامَ الْمَرْكَزِ التِّجَارِيِّ.", "خَلْفَ الْمَرْكَزِ التِّجَارِيِّ.", "بَيْنَ الْمَسْجِدِ وَالْمَدْرَسَةِ."])] }] },
 ];
 
 const PARTY_INVITE: ClozeItem[] = [
-  { id: "when", lines: [{ label: "", parts: ["مَوْعِدُ الْحَفْلَةِ: يَوْمَ ", gap(["الْخَمِيسِ"], ["الْخَمِيسِ", "الْجُمْعَةِ", "السَّبْتِ"]), " السَّاعَةَ ", gap(["السَّادِسَةَ مَسَاءً."], ["السَّادِسَةَ مَسَاءً.", "السَّادِسَةَ صَبَاحًا.", "السَّابِعَةَ مَسَاءً."])] }] },
-  { id: "way", lines: [{ label: "١", parts: ["وَصْفُ الطَّرِيقِ: الْبَيْتُ فِي آخِرِ شَارِعِ مُصْطَفَى مَحْمُود ", gap(["بِجِوَارِ مُسْتَشْفَى الْحُرِّيَّةِ"], ["بِجِوَارِ مُسْتَشْفَى الْحُرِّيَّةِ", "خَلْفَ مُسْتَشْفَى الْحُرِّيَّةِ"]), "، أَمَامَ صَيْدَلِيَّةِ النُّورِ ", gap(["بَعْدَ التَّقَاطُعِ"], ["بَعْدَ التَّقَاطُعِ", "قَبْلَ التَّقَاطُعِ"]), " مَعَ شَارِعِ أَحْمَد رَجَب."] }] },
-  { id: "addr", lines: [{ label: "٢", parts: ["الْعُنْوَانُ: شَارِعُ مُصْطَفَى مَحْمُود – الدَّوْرُ ", gap(["الثَّانِي"], ["الثَّانِي", "الثَّالِثُ"]), "، شَقَّةُ ", gap(["١٢"], ["١٢", "٢١"]), " – مَحْمُول: ", gap(["٠١٢٢٤٥٦٧٤٩"], ["٠١٢٢٤٥٦٧٤٩", "٠١٢٢٤٦٥٧٤٩"])] }] },
+  { id: "when", image: { ...pic("invitation", "Die Einladungskarte: Donnerstag um sechs Uhr abends, Wegbeschreibung, Adresse und Handynummer."), wide: true }, lines: [{ label: "", parts: ["مَوْعِدُ الْحَفْلَةِ: يَوْمَ ", gap(["الْخَمِيسِ"], ["الْخَمِيسِ", "الْجُمْعَةِ", "السَّبْتِ"]), " السَّاعَةَ ", gap(["السَّادِسَةَ مَسَاءً."], ["السَّادِسَةَ مَسَاءً.", "السَّادِسَةَ صَبَاحًا.", "السَّابِعَةَ مَسَاءً."])] }] },
+  { id: "way", image: { ...pic("invitation", "Die Einladungskarte: Donnerstag um sechs Uhr abends, Wegbeschreibung, Adresse und Handynummer."), wide: true }, lines: [{ label: "١", parts: ["وَصْفُ الطَّرِيقِ: الْبَيْتُ فِي آخِرِ شَارِعِ مُصْطَفَى مَحْمُود ", gap(["بِجِوَارِ مُسْتَشْفَى الْحُرِّيَّةِ"], ["بِجِوَارِ مُسْتَشْفَى الْحُرِّيَّةِ", "خَلْفَ مُسْتَشْفَى الْحُرِّيَّةِ"]), "، أَمَامَ صَيْدَلِيَّةِ النُّورِ ", gap(["بَعْدَ التَّقَاطُعِ"], ["بَعْدَ التَّقَاطُعِ", "قَبْلَ التَّقَاطُعِ"]), " مَعَ شَارِعِ أَحْمَد رَجَب."] }] },
+  { id: "addr", image: { ...pic("invitation", "Die Einladungskarte: Donnerstag um sechs Uhr abends, Wegbeschreibung, Adresse und Handynummer."), wide: true }, lines: [{ label: "٢", parts: ["الْعُنْوَانُ: شَارِعُ مُصْطَفَى مَحْمُود – الدَّوْرُ ", gap(["الثَّانِي"], ["الثَّانِي", "الثَّالِثُ"]), "، شَقَّةُ ", gap(["١٢"], ["١٢", "٢١"]), " – مَحْمُول: ", gap(["٠١٢٢٤٥٦٧٤٩"], ["٠١٢٢٤٥٦٧٤٩", "٠١٢٢٤٦٥٧٤٩"])] }] },
 ];
 
 /** المحادثة ٢: places in Mohandessin / Dokki on the map of p. 244. */
@@ -357,9 +371,9 @@ export const a1AynaSaydaliyya: A1Lesson = {
       title: "Die Nummer auf dem Stadtplan",
       navLabel: "Stadtplan",
       instruction: { arabic: "اُكْتُبِ الرَّقْمَ أَمَامَ الِاسْمِ: --- مَكْتَبُ بَرِيدٍ --- صَيْدَلِيَّة --- مَغْسَلَة --- مَقْهًى --- مَسْجِد --- كَنِيسَة --- مَطْعَم --- مَسْرَح · اِسْمَعْ لِتُصَحِّحَ إِجَابَتَكَ.", german: "Welche Nummer hat jeder Ort auf dem Stadtplan des Buchs? (Die Pfeile zeigen von den Bildern zu den Nummern.)", note: "Auf dem Plan: Ramses-, Kleopatra-, Misr-und-Sudan-, Damaskus-, Libanon-Straße. Die Nummern sind aus den Pfeilen des Buchs abgelesen." },
-      items: PLACES.map(([n, id, a, g]) => ({ id: `num-${id}`, arabic: a, german: g, image: { src: `${IMG}/${id}.svg`, alt: g }, questions: [{ prompt: "Die Nummer:", options: ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨"], answer: n - 1 }] })),
+      items: PLACES.map(([n, id, a, g]) => ({ id: `num-${id}`, arabic: a, german: g, image: { ...pic("city-map", "Ein Stadtplan mit acht Nummern: Postamt (1), Apotheke (2), Wäscherei (3), Café (4), Moschee (5), Kirche (6), Restaurant (7), Theater (8)."), wide: true }, questions: [{ prompt: "Die Nummer:", options: ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨"], answer: n - 1 }] })),
     },
-    { kind: "phrases", slug: "step-3", title: "Den Weg beschreiben", navLabel: "Wegwörter", instruction: { arabic: "اُدْرُسِ الْكَلِمَاتِ:", german: "Lerne die Wörter für den Weg – hör zu und sprich nach." }, groups: [{ id: "dirs", title: "وَصْفُ الطَّرِيقِ", items: DIRECTIONS.map(([a, g], n) => phrase(`dir-${n + 1}`, a, g)) }] },
+    { kind: "phrases", slug: "step-3", title: "Den Weg beschreiben", navLabel: "Wegwörter", instruction: { arabic: "اُدْرُسِ الْكَلِمَاتِ:", german: "Lerne die Wörter für den Weg – hör zu und sprich nach." }, groups: [{ id: "dirs", title: "وَصْفُ الطَّرِيقِ", image: pic("directions", "Eine Kreuzung mit den Wegwörtern: Platz, geradeaus, rechts, links, einbiegen, Ecke, vor und nach der Kreuzung."), items: DIRECTIONS.map(([a, g], n) => phrase(`dir-${n + 1}`, a, g)) }] },
     { kind: "dialogue", mode: "listen", slug: "step-4", title: "Anhören: Wo ist die Post?", navLabel: "Anhören", instruction: { arabic: "اُنْظُرْ إِلَى الْخَرِيطَةِ السَّابِقَةِ · ٢) اِقْرَأِ الْحِوَارَ، ثُمَّ أَجِبْ: «أَيْنَ السَّائِحَةُ؟»", german: "Schau auf den Stadtplan und hör zu: Wo ist die Touristin?", note: "Die Touristin fragt nach der Post – der Mann beschreibt aber den Weg zur Apotheke; so steht es im Buch. Danach: „Wo ist die Apotheke?“" }, dialogue: touristDialogue },
     { kind: "dialogue", mode: "repeat", slug: "step-5", title: "Nachsprechen", navLabel: "Nachsprechen", instruction: { arabic: "كَرِّرِ الْحِوَارَ مَعَ زَمِيلِكَ وَأَجِبْ أَيْنَ الصَّيْدَلِيَّةُ؟", german: "Sprich jede Zeile nach." }, dialogue: touristDialogue },
     { kind: "dialogue", mode: "roleplay", slug: "step-6", title: "Rollenspiel", navLabel: "Rollenspiel", instruction: { arabic: "كَرِّرِ الْحِوَارَ مَعَ زَمِيلِكَ.", german: "Spiel die Touristin oder den Mann." }, dialogue: touristDialogue },
@@ -407,7 +421,7 @@ export const a1AynaSaydaliyya: A1Lesson = {
       instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): اُكْتُبْ أَسْمَاءَ هَذِهِ الْأَمَاكِنِ.", german: "Übung 1: Schreib den Namen jedes Orts – Beispiel im Buch: هَذَا مَسْجِد.", note: "Nützliche Wörter: قِسْمُ الْبُولِيسِ – الْمَتْحَف – مَحَطَّةُ أُوتُوبِيس – مَسْجِد." },
       items: T1_PLACES.map(([id, a, g], n) => ({ id: `t1-${id}`, image: { src: `${IMG}/${id}.svg`, alt: g }, lines: [{ label: "", parts: n === 0 ? [`هَذَا ${a}`] : [gap([a], sorted([a, T1_OPTIONS[(n + 1) % 6]!, T1_OPTIONS[(n + 3) % 6]!]))] }] })),
     },
-    { kind: "match", slug: "step-9", title: "Übung 2: Wo liegt es auf dem Plan?", navLabel: "Übung 2", instruction: { arabic: "تَدْرِيبٌ (٢): ١) صِلْ جُمْلَةَ (أ) مَعَ (ب) حَسَبَ الْخَرِيطَةِ.", german: "Übung 2: Verbinde jeden Ort (أ) mit seiner Lage auf dem Plan (ب).", note: "Nützliche Wörter: سِفَارَة (Botschaft) – حَلَّاق (Friseur) – جَامِعَة (Universität) – حَدِيقَة (Park) – كَنِيسَة (Kirche). Teil 2 (nach den anderen Orten fragen) braucht einen Partner; Übung 3 ist auf der Website des Verlags." }, match: MAP_MATCH },
+    { kind: "match", slug: "step-9", title: "Übung 2: Wo liegt es auf dem Plan?", navLabel: "Übung 2", instruction: { arabic: "تَدْرِيبٌ (٢): ١) صِلْ جُمْلَةَ (أ) مَعَ (ب) حَسَبَ الْخَرِيطَةِ.", german: "Übung 2: Verbinde jeden Ort (أ) mit seiner Lage auf dem Plan (ب).", note: "Nützliche Wörter: سِفَارَة (Botschaft) – حَلَّاق (Friseur) – جَامِعَة (Universität) – حَدِيقَة (Park) – كَنِيسَة (Kirche). Teil 2 (nach den anderen Orten fragen) braucht einen Partner; Übung 3 ist auf der Website des Verlags." }, match: { ...MAP_MATCH, image: pic("block-map", "Ein Plan mit nummerierten Straßen: Botschaft, Einkaufszentren, Universität, Café, Busbahnhof, Moschee, Schule, Friseur, Wäscherei, Apotheke, Cafeteria, Kirche, Bibliothek, Museum, Kino, Postamt, Supermarkt, Polizeiwache, Park, Krankenhaus.") } },
     {
       kind: "phrases",
       slug: "step-10",
@@ -417,6 +431,7 @@ export const a1AynaSaydaliyya: A1Lesson = {
       groups: [{
         id: "shadi",
         title: "عَزِيزِي مُفْدِي",
+        image: pic("shadi-map", "Der Plan zu Schadis Nachricht: Platz, Einkaufszentrum oben, as-Siddiq-Moschee unten, Schadis Haus an der Ecke."),
         items: [
           ["بَيْتِي الْجَدِيدُ فِي مِنْطَقَةِ الْمُهَنْدِسِين بِالْقَاهِرَةِ.", "Mein neues Haus ist im Viertel al-Muhandisin in Kairo."],
           ["عُنْوَانِي ٦٥ شَارِعُ الثَّوْرَةِ، الدَّوْرُ الثَّالِثُ، شَقَّةُ ٤٦.", "Meine Adresse: ath-Thaura-Straße 65, dritter Stock, Wohnung 46."],
@@ -434,7 +449,7 @@ export const a1AynaSaydaliyya: A1Lesson = {
       title: "Gespräch 1: Hier ist mein Haus",
       navLabel: "Gespräch 1",
       instruction: { arabic: "الْمُحَادَثَةُ · تَدْرِيبٌ (١): هُنَا بَيْتِي · ١) صِفْ طَرِيقَ بَيْتِكَ لِزَمِيلِكَ. اِسْتَخْدِمِ الْخَرِيطَةَ.", german: "Gespräch 1: Auf dem Plan steht „أَنْتَ هُنَا“ (du bist hier) und „بَيْتِي“ (mein Haus). Welche Beschreibung führt zum Haus?", note: "Auf dem Plan: Ramses-Straße mit zwei Plätzen; das Haus liegt hinter dem zweiten Platz neben der Apotheke. Teil 2 und 3 (dein eigenes Haus) brauchen einen Partner." },
-      items: [{ id: "home", arabic: "صِفْ طَرِيقَ بَيْتِكَ.", questions: [{ prompt: "Der Weg:", options: ["اُدْخُلْ فِي شَارِعِ رَمْسِيس، لِفَّ الْمَيْدَانَ الْأَوَّلَ وَالثَّانِيَ، بَيْتِي بِجَانِبِ الصَّيْدَلِيَّةِ.", "اُدْخُلْ يَمِينًا، بَيْتِي أَمَامَ الْمُسْتَشْفَى.", "بَيْتِي خَلْفَ قِسْمِ الْبُولِيسِ."], answer: 0 }] }],
+      items: [{ id: "home", image: { ...pic("my-house-map", "Ein Plan zum Wegbeschreiben: zwei Plätze in der Ramses-Straße, oben „mein Haus“, links oben „Du bist hier“."), wide: true }, arabic: "صِفْ طَرِيقَ بَيْتِكَ.", questions: [{ prompt: "Der Weg:", options: ["اُدْخُلْ فِي شَارِعِ رَمْسِيس، لِفَّ الْمَيْدَانَ الْأَوَّلَ وَالثَّانِيَ، بَيْتِي بِجَانِبِ الصَّيْدَلِيَّةِ.", "اُدْخُلْ يَمِينًا، بَيْتِي أَمَامَ الْمُسْتَشْفَى.", "بَيْتِي خَلْفَ قِسْمِ الْبُولِيسِ."], answer: 0 }] }],
     },
     {
       kind: "quiz",
@@ -444,7 +459,7 @@ export const a1AynaSaydaliyya: A1Lesson = {
       instruction: { arabic: "تَدْرِيبٌ (٢): تَبَادَلُوا السُّؤَالَ عَنْ هَذِهِ الْأَمَاكِنِ ثُمَّ اكْتُبُوا الْإِجَابَةَ أَمَامَ كُلِّ مَكَانٍ. اِسْتَخْدِمُوا الْخَرِيطَةَ التَّالِيَةَ لِوَصْفِ هَذِهِ الْأَمَاكِنِ.", german: "Gespräch 2: Wo ist …? Antworte mit dem Stadtplan (Mohandessin, Dokki, Giza) im Buch, S. 244.", note: "Die Antworten sind aus dem Stadtplan des Buchs (englisch beschriftet) abgelesen." },
       items: CITY.map(([q, a, wrong], n) => {
         const options = sorted([a, ...wrong]);
-        return { id: `city-${n + 1}`, arabic: q, questions: [{ prompt: "Wo?", options, answer: options.indexOf(a) }] };
+        return { id: `city-${n + 1}`, arabic: q, image: { ...pic("city-areas", "Ein Stadtplan von Kairo: al-Muhandisin oben, ad-Duqqi in der Mitte, al-Gisa unten, rechts der Nil."), wide: true }, questions: [{ prompt: "Wo?", options, answer: options.indexOf(a) }] };
       }),
     },
     {

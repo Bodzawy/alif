@@ -48,7 +48,7 @@ export function QuizList({ items, progressKey }: { items: QuizItem[]; progressKe
               <SheetRow number={arabicNumber(numberOf(i))} state={itemRight ? "right" : "open"} ruled={!item.section && i > 0}>
                 <div className="flex items-start justify-between gap-3">
                   {item.show !== false && (
-                    <p lang="ar" className="font-arabic text-2xl font-bold leading-[1.8] sm:text-3xl" data-testid={`quiz-word-${item.id}`}>
+                    <p lang="ar" className="font-arabic text-2xl font-bold leading-[2.2] sm:text-3xl" data-testid={`quiz-word-${item.id}`}>
                       {item.arabic}
                     </p>
                   )}
@@ -88,7 +88,7 @@ export function QuizList({ items, progressKey }: { items: QuizItem[]; progressKe
                               aria-pressed={picked}
                               data-testid={`quiz-${item.id}-${n}-option-${o}`}
                               className={cn(
-                                "flex min-h-12 items-center justify-between gap-3 rounded-2xl border px-4 py-2 text-start font-arabic text-xl font-bold leading-[1.7] transition focus-ring sm:text-2xl",
+                                "flex min-h-12 items-center justify-between gap-3 rounded-2xl border px-4 py-2 text-start font-arabic text-xl font-bold leading-[2.2] transition focus-ring sm:text-2xl",
                                 short && "min-w-32 justify-center",
                                 picked ? (ok ? "border-success bg-success-soft text-success" : "border-destructive bg-destructive/10 text-destructive") : "bg-background hover:border-primary/50 hover:bg-primary-soft/50"
                               )}

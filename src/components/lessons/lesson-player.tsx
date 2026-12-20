@@ -134,7 +134,7 @@ export function LessonPlayer({
         <div className="mb-5">
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">Schritt 2 · Wortschatz</p>
           <h2 id="vocab-heading" className="mt-3 flex items-center gap-2 text-2xl font-bold tracking-tight">
-            Wörter mit <span lang="ar" dir="rtl" className="inline-block font-arabic text-3xl leading-[1.6] text-primary">{lesson.letter.glyph}</span>
+            Wörter mit <span lang="ar" dir="rtl" className="inline-block font-arabic text-3xl leading-[2.2] text-primary">{lesson.letter.glyph}</span>
           </h2>
           <p className="mt-1 text-muted-foreground">Hör dir jedes Wort an, sprich es nach und erhalte direkt Feedback.</p>
         </div>

@@ -15,7 +15,7 @@ export const arabicNumber = (n: number | string) => String(n).replace(/\d/g, (d)
 
 /** A word tile (a choice, a word to put in order): one size and one shape everywhere. */
 export const tileClass =
-  "min-h-11 rounded-xl border bg-background px-3 font-arabic text-2xl font-bold leading-[1.7] transition focus-ring enabled:hover:border-primary enabled:hover:bg-primary-soft";
+  "min-h-11 rounded-xl border bg-background px-3 font-arabic text-2xl font-bold leading-[2.2] transition focus-ring enabled:hover:border-primary enabled:hover:bg-primary-soft";
 
 export function Sheet({ children, testId }: { children: ReactNode; testId?: string }) {
   return (
@@ -48,7 +48,7 @@ export function SheetHeader({ label, done, ratio, testId }: { label: string; don
 export function TaskBand({ arabic, german, first, testId }: { arabic: string; german: string; first?: boolean; testId?: string }) {
   return (
     <div dir="rtl" className={cn("flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 bg-primary-soft/50 px-5 py-3 sm:px-7", !first && "border-t")} data-testid={testId}>
-      <p lang="ar" className="font-arabic text-2xl font-bold leading-[1.7] text-primary">
+      <p lang="ar" className="font-arabic text-2xl font-bold leading-[2.2] text-primary">
         {arabic}
       </p>
       <p dir="ltr" className="text-sm font-medium text-muted-foreground">
@@ -110,7 +110,7 @@ export function VerdictNote({ level, messages, model, testId }: { level: "ok" | 
         <span dir="ltr">{messages.join(" ")}</span>
       </p>
       {model && (
-        <p dir="rtl" className="mt-2 border-t border-current/15 pt-2 font-arabic text-xl font-bold leading-[1.8] text-foreground">
+        <p dir="rtl" className="mt-2 border-t border-current/15 pt-2 font-arabic text-xl font-bold leading-[2.2] text-foreground">
           <span dir="ltr" className="me-2 font-sans text-xs font-semibold text-muted-foreground">
             Beispiel:
           </span>

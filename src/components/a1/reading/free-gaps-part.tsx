@@ -64,7 +64,7 @@ export function FreeGapsPart({ items, task, check, progressKey }: { items: FreeG
           return (
             <div key={item.id} role="listitem">
               <SheetRow number={item.number} state={result && result.level !== "wrong" ? "right" : "open"} ruled={i > 0} testId={`free-gaps-${item.id}`}>
-                <p lang="ar" dir="rtl" className="flex flex-wrap items-baseline gap-x-2 gap-y-3 font-arabic text-2xl font-bold leading-[1.9] sm:text-3xl">
+                <p lang="ar" dir="rtl" className="flex flex-wrap items-baseline gap-x-2 gap-y-3 font-arabic text-2xl font-bold leading-[2.2] sm:text-3xl">
                   {item.parts.map((part, n) =>
                     part === null ? (
                       <input

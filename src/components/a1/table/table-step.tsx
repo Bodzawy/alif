@@ -78,7 +78,7 @@ function CellBody({ cell }: { cell: TableCell }) {
 function ColumnHeading({ column }: { column: TableBlock["columns"][number] }) {
   return (
     <>
-      <span lang="ar" className="block font-arabic text-xl font-bold leading-[1.8] text-primary">
+      <span lang="ar" className="block font-arabic text-xl font-bold leading-[2.2] text-primary">
         {column.arabic}
       </span>
       <span dir="ltr" className="block text-xs font-semibold text-muted-foreground">
@@ -120,7 +120,7 @@ export function TableStep({ tables, quiz, progressKey, animation }: { tables: Ta
           const show = stack ? SWITCH[stack] : null;
           return (
             <section key={table.id} aria-labelledby={`table-${table.id}`} data-testid={`table-${table.id}`} data-stack={stack ?? "none"}>
-              <p lang="ar" dir="rtl" className="text-right font-arabic text-2xl font-bold leading-[1.9] text-primary">
+              <p lang="ar" dir="rtl" className="text-right font-arabic text-2xl font-bold leading-[2.2] text-primary">
                 {table.titleArabic}
               </p>
               <h2 id={`table-${table.id}`} className="text-lg font-bold">
@@ -234,7 +234,7 @@ export function TableStep({ tables, quiz, progressKey, animation }: { tables: Ta
                       aria-pressed={chosen === i}
                       data-testid={`quiz-${q.id}-option-${i}`}
                       className={cn(
-                        "min-h-12 rounded-2xl border bg-card px-4 font-arabic text-2xl font-bold leading-[1.9] transition focus-ring hover:bg-muted",
+                        "min-h-12 rounded-2xl border bg-card px-4 font-arabic text-2xl font-bold leading-[2.2] transition focus-ring hover:bg-muted",
                         chosen === i && (i === q.answer ? "border-success bg-success-soft text-success" : "border-destructive bg-destructive/10 text-destructive")
                       )}
                     >

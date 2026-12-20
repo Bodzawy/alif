@@ -11,6 +11,8 @@ import { lines } from "../sabah-al-khayr";
 // general review of units 1–5, تدريب ١–١٤.
 
 const IMG = "/images/a1/unit-5";
+const pic = (name: string, alt: string) => ({ src: `${IMG}/${name}.svg`, alt });
+const BEACH = pic("beach-nadim", "Am Strand in Beirut: Nadim und Aliya vor dem Sonnenschirm, daneben Nadims Eltern und Aliyas Mutter.");
 const gap = (accept: string[], options: string[]): ClozePart => ({ accept, options });
 const sorted = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b, "ar"));
 const sp = (id: string, name: string, voice: DialogueSpeaker["voice"], alt: string): DialogueSpeaker => ({ id, name, voice, avatar: { src: `${IMG}/${id}.svg`, alt } });
@@ -23,6 +25,7 @@ const STUDENT_F = sp("taliba", "Die Schülerin", "female-1", "Eine Schülerin mi
 export const presentationA: Dialogue = {
   id: "hal-hadhihi-a",
   intro: "Der Lehrer hält Dinge hoch und fragt.",
+  scene: pic("class-a", "Im Klassenzimmer: Der Lehrer hält eine Tasche hoch und fragt, was das ist; ein Schüler und eine Schülerin antworten."),
   speakers: [TEACHER, STUDENT_M, STUDENT_F],
   lines: lines([
     ["u5-a-1", "mudarris", "هَلْ هَذِهِ نَظَّارَةٌ؟", "هل هذه نظارة", "Hal hādhihi naẓẓāra?", "Ist das eine Brille?"],
@@ -36,6 +39,7 @@ export const presentationA: Dialogue = {
 export const presentationB: Dialogue = {
   id: "hal-hadhihi-b",
   intro: "Jetzt fragt der Lehrer: Ist das deine Tasche? Ist das dein Stift?",
+  scene: pic("class-b", "Im Klassenzimmer: Der Lehrer hält einen Stift hoch und fragt, wem er gehört."),
   speakers: [TEACHER, STUDENT_M, STUDENT_F],
   lines: lines([
     ["u5-b-1", "mudarris", "هَلْ هَذِهِ حَقِيبَتُكَ؟", "هل هذه حقيبتك", "Hal hādhihi ḥaqībatuka?", "Ist das deine Tasche?"],
@@ -114,13 +118,13 @@ const NADIM: Array<[arabic: string, german: string]> = [
   ["هِيَ لَيْسَتْ لُبْنَانِيَّةً، هِيَ سُورِيَّةٌ أَيْضًا وَهَذِهِ أُسْرَتُهَا.", "Sie ist keine Libanesin, sie ist auch Syrerin, und das ist ihre Familie."],
 ];
 const NADIM_Q: ClozeItem[] = [
-  { id: "n1", lines: [{ label: "١", parts: ["هَذِهِ صُورَةُ مَنْ؟"] }, { label: "", parts: ["هَذِهِ ", gap(["صُورَةُ أُسْرَةِ نَدِيم."], ["صُورَةُ أُسْرَةِ نَدِيم.", "صُورَةُ أُسْرَةِ عَالِيَة.", "صُورَةُ سَلْوَى."]), " هَذِهِ ", gap(["صُورَةُ أُسْرَتِهِ."], ["صُورَةُ أُسْرَتِهِ.", "صُورَةُ أُسْرَتِهَا.", "صُورَةُ أُسْرَتِي."])] }] },
-  { id: "n2", lines: [{ label: "٢", parts: ["مِنْ أَيْنَ هُوَ؟"] }, { label: "", parts: ["هُوَ مِنْ ", gap(["لُبْنَانَ."], ["لُبْنَانَ.", "سُورِيَا.", "بَيْرُوتَ."]), " هُوَ ", gap(["لُبْنَانِيٌّ."], ["لُبْنَانِيٌّ.", "سُورِيٌّ.", "لُبْنَانِيَّةٌ."])] }] },
-  { id: "n3", lines: [{ label: "٣", parts: ["هَلْ أُمُّهُ لُبْنَانِيَّةٌ؟"] }, { label: "", parts: [gap(["لَا، هِيَ لَيْسَتْ لُبْنَانِيَّةً، هِيَ سُورِيَّةٌ."], ["لَا، هِيَ لَيْسَتْ لُبْنَانِيَّةً، هِيَ سُورِيَّةٌ.", "نَعَمْ، هِيَ لُبْنَانِيَّةٌ.", "لَا، هُوَ لَيْسَ لُبْنَانِيًّا."])] }] },
-  { id: "n4", lines: [{ label: "٤", parts: ["مِنْ أَيْنَ هِيَ؟"] }, { label: "", parts: ["هِيَ مِنْ ", gap(["سُورِيَا."], ["سُورِيَا.", "لُبْنَانَ.", "مِصْرَ."])] }] },
-  { id: "n5", lines: [{ label: "٥", parts: ["مَا اسْمُ صَدِيقَتِهِمْ؟"] }, { label: "", parts: ["اسْمُهَا ", gap(["عَالِيَة."], ["عَالِيَة.", "سَلْوَى.", "نَدِيم."])] }] },
-  { id: "n6", lines: [{ label: "٦", parts: ["هَلْ صَدِيقَتُهُمْ لُبْنَانِيَّةٌ؟"] }, { label: "", parts: [gap(["لَا، هِيَ لَيْسَتْ لُبْنَانِيَّةً، هِيَ سُورِيَّةٌ."], ["لَا، هِيَ لَيْسَتْ لُبْنَانِيَّةً، هِيَ سُورِيَّةٌ.", "نَعَمْ، هِيَ لُبْنَانِيَّةٌ."])] }] },
-  { id: "n7", lines: [{ label: "٧", parts: ["أَيْنَ هُمْ فِي الصُّورَةِ؟"] }, { label: "", parts: ["هُمْ ", gap(["عَلَى الشَّاطِئِ."], ["عَلَى الشَّاطِئِ.", "فِي الْبَيْتِ.", "فِي الْفَصْلِ."])] }] },
+  { id: "n1", image: { ...BEACH, wide: true }, lines: [{ label: "١", parts: ["هَذِهِ صُورَةُ مَنْ؟"] }, { label: "", parts: ["هَذِهِ ", gap(["صُورَةُ أُسْرَةِ نَدِيم."], ["صُورَةُ أُسْرَةِ نَدِيم.", "صُورَةُ أُسْرَةِ عَالِيَة.", "صُورَةُ سَلْوَى."]), " هَذِهِ ", gap(["صُورَةُ أُسْرَتِهِ."], ["صُورَةُ أُسْرَتِهِ.", "صُورَةُ أُسْرَتِهَا.", "صُورَةُ أُسْرَتِي."])] }] },
+  { id: "n2", image: { ...BEACH, wide: true }, lines: [{ label: "٢", parts: ["مِنْ أَيْنَ هُوَ؟"] }, { label: "", parts: ["هُوَ مِنْ ", gap(["لُبْنَانَ."], ["لُبْنَانَ.", "سُورِيَا.", "بَيْرُوتَ."]), " هُوَ ", gap(["لُبْنَانِيٌّ."], ["لُبْنَانِيٌّ.", "سُورِيٌّ.", "لُبْنَانِيَّةٌ."])] }] },
+  { id: "n3", image: { ...BEACH, wide: true }, lines: [{ label: "٣", parts: ["هَلْ أُمُّهُ لُبْنَانِيَّةٌ؟"] }, { label: "", parts: [gap(["لَا، هِيَ لَيْسَتْ لُبْنَانِيَّةً، هِيَ سُورِيَّةٌ."], ["لَا، هِيَ لَيْسَتْ لُبْنَانِيَّةً، هِيَ سُورِيَّةٌ.", "نَعَمْ، هِيَ لُبْنَانِيَّةٌ.", "لَا، هُوَ لَيْسَ لُبْنَانِيًّا."])] }] },
+  { id: "n4", image: { ...BEACH, wide: true }, lines: [{ label: "٤", parts: ["مِنْ أَيْنَ هِيَ؟"] }, { label: "", parts: ["هِيَ مِنْ ", gap(["سُورِيَا."], ["سُورِيَا.", "لُبْنَانَ.", "مِصْرَ."])] }] },
+  { id: "n5", image: { ...BEACH, wide: true }, lines: [{ label: "٥", parts: ["مَا اسْمُ صَدِيقَتِهِمْ؟"] }, { label: "", parts: ["اسْمُهَا ", gap(["عَالِيَة."], ["عَالِيَة.", "سَلْوَى.", "نَدِيم."])] }] },
+  { id: "n6", image: { ...BEACH, wide: true }, lines: [{ label: "٦", parts: ["هَلْ صَدِيقَتُهُمْ لُبْنَانِيَّةٌ؟"] }, { label: "", parts: [gap(["لَا، هِيَ لَيْسَتْ لُبْنَانِيَّةً، هِيَ سُورِيَّةٌ."], ["لَا، هِيَ لَيْسَتْ لُبْنَانِيَّةً، هِيَ سُورِيَّةٌ.", "نَعَمْ، هِيَ لُبْنَانِيَّةٌ."])] }] },
+  { id: "n7", image: { ...BEACH, wide: true }, lines: [{ label: "٧", parts: ["أَيْنَ هُمْ فِي الصُّورَةِ؟"] }, { label: "", parts: ["هُمْ ", gap(["عَلَى الشَّاطِئِ."], ["عَلَى الشَّاطِئِ.", "فِي الْبَيْتِ.", "فِي الْفَصْلِ."])] }] },
 ];
 
 /** تدريب ٨: Majid on the beach – the blanks of the book; names and places are free. */
@@ -142,6 +146,7 @@ const QUESTIONS: ClozeItem[] = [
 export const nadimAliya: Dialogue = {
   id: "nadim-aliya",
   intro: "Am Strand: Nadim fragt Aliya nach dem Sonnenschirm und dem Spielzeug.",
+  scene: pic("nadim-aliya-scene", "Am Strand: Nadim zeigt auf den Sonnenschirm und fragt Aliya, wem er gehört."),
   speakers: [sp("nadim", "Nadim", "male-2", "Nadim, ein Junge in Badehose"), sp("aliya", "Aliya", "female-2", "Aliya, ein Mädchen auf dem Handtuch")],
   lines: lines([
     ["u5-na-1", "nadim", "يَا عَالِيَةُ! هَلْ هَذِهِ شَمْسِيَّتُكُمْ؟", "يا عالية هل هذه شمسيتكم", "Yā ʿĀliyatu! Hal hādhihi shamsiyyatukum?", "Aliya! Ist das euer Sonnenschirm?"],
@@ -237,7 +242,7 @@ export const a1HalHadhihi: A1Lesson = {
       title: "Übung 6: Text „عَلَى الشَّاطِئِ“",
       navLabel: "Text lesen",
       instruction: { arabic: "تَدْرِيبٌ (٦): عَلَى الشَّاطِئِ · اِقْرَأِ النَّصَّ ثُمَّ أَجِبْ عَنْ هَذِهِ الْأَسْئِلَةِ.", german: "Übung 6: Lies den Text Satz für Satz, hör ihn an und lies laut.", note: "Nützliche Wörter: أُسْرَة (Familie) – عَلَى الشَّاطِئِ (am Strand)." },
-      groups: [{ id: "nadim", title: "عَلَى الشَّاطِئِ", items: NADIM.map(([a, g], n) => phrase(`nadim-${n + 1}`, a, g)) }],
+      groups: [{ id: "nadim", title: "عَلَى الشَّاطِئِ", image: BEACH, items: NADIM.map(([a, g], n) => phrase(`nadim-${n + 1}`, a, g)) }],
     },
     { kind: "cloze", slug: "step-12", title: "Übung 6: Fragen zum Text", navLabel: "Übung 6 (Fragen)", instruction: { arabic: "١ – هَذِهِ صُورَةُ مَنْ؟ … ٧ – أَيْنَ هُمْ فِي الصُّورَةِ؟", german: "Übung 6: Antworte auf die sieben Fragen zum Text.", note: "Übung 7 im Buch („اُدْخُلْ إِلَى الْمَوْقِعِ“) ist auf der Website des Verlags." }, items: NADIM_Q },
     { kind: "cloze", slug: "step-13", title: "Übung 8: Majid am Strand", navLabel: "Übung 8", instruction: { arabic: "تَدْرِيبٌ (٨): مَاجِد عَلَى الشَّاطِئِ · ١ – اِمْلَأِ الْفَرَاغَ بِكَلِمَةٍ مُنَاسِبَةٍ.", german: "Übung 8: Fülle die Lücken – so wie Nadim über sich schreibt.", note: "Wo das Buch Namen oder Länder offen lässt, ist jede passende Wahl richtig." }, items: MAJID },
@@ -496,7 +501,7 @@ const R9: QuizItem[] = ([
   const d = m ? "هَذَا" : "هَذِهِ";
   const stem = thing.endsWith("ة") ? thing.replace(/ة$/, "تُ") : `${thing}ُ`;
   const opts = [`نَعَمْ، ${d} ${stem}هُ.`, `نَعَمْ، ${d} ${stem}هَا.`];
-  return { id: `r9-${n + 1}`, arabic: `هَلْ ${d} ${thing} ${owner === "mahmud" ? "مَحْمُود" : "سُعَاد"}؟`, german: `${de} – ${owner === "mahmud" ? "auf Mahmuds Tisch" : "bei Suad"}`, questions: [{ prompt: "Die Antwort:", options: opts, answer: owner === "mahmud" ? 0 : 1 }] };
+  return { id: `r9-${n + 1}`, image: { ...pic("desks-mahmud-suad", "Zwei Schreibtische: rechts Mahmud mit Aktentasche, Brieftasche, Stift, Notizbuch und Telefon; links Suad mit Buch, Brille, Schlüsseln und Regenschirm."), wide: true }, arabic: `هَلْ ${d} ${thing} ${owner === "mahmud" ? "مَحْمُود" : "سُعَاد"}؟`, german: `${de} – ${owner === "mahmud" ? "auf Mahmuds Tisch" : "bei Suad"}`, questions: [{ prompt: "Die Antwort:", options: opts, answer: owner === "mahmud" ? 0 : 1 }] };
 });
 
 /** تدريب ٨: put the words of the question in order. */

@@ -101,11 +101,14 @@ const yesNoItem = ([shown, asked]: [string, string], n: number): ClozeItem => {
   };
 };
 
+const SHOP_PIC = { src: `${IMG}/shop-scene.svg`, alt: "Im Laden „Alles für das Haus“: ein Kunde fragt den Verkäufer; Fahrrad, Schrank, Teddybär, Ball, Fernseher, Telefon und Bücher." };
+const OFFICE_PIC = { src: `${IMG}/office-scene.svg`, alt: "Im Büro: Eine Angestellte mit Brille telefoniert, ein Kunde zeigt ihr einen Hefter und fragt nach dem Namen." };
 const sp = (id: string, name: string, voice: DialogueSpeaker["voice"], alt: string): DialogueSpeaker => ({ id, name, voice, avatar: { src: `${IMG}/${id}.svg`, alt } });
 
 export const shopDialogue: Dialogue = {
   id: "shop",
   intro: "Im Laden „كُلُّ شَيْءٍ لِلْبَيْتِ“ (Alles für das Haus): ein Kunde fragt den Verkäufer.",
+  scene: SHOP_PIC,
   speakers: [sp("zabun", "Der Kunde", "male-1", "Ein junger Mann, der Kunde"), sp("bai", "Der Verkäufer", "male-2", "Ein Verkäufer mit Schnurrbart hinter der Theke")],
   lines: lines([
     ["u4-sh-1", "zabun", "مِنْ أَيْنَ هَذِهِ الدَّرَّاجَةُ؟", "من أين هذه الدراجة", "Min ayna hādhihi d-darrāja?", "Woher kommt dieses Fahrrad?"],
@@ -117,6 +120,7 @@ export const shopDialogue: Dialogue = {
 export const spellingDialogue: Dialogue = {
   id: "spelling",
   intro: "Im Büro: Ein Kunde zeigt der Angestellten etwas und fragt, wie es auf Arabisch heißt.",
+  scene: OFFICE_PIC,
   speakers: [sp("amil", "Der Kunde", "male-1", "Ein Mann mit Hemd, er hält einen Hefter"), sp("muwazzafa", "Die Angestellte", "female-1", "Eine Angestellte mit Brille am Telefon")],
   lines: lines([
     ["u4-sp-1", "amil", "لَوْ سَمَحْتِ، مَا هَذِهِ؟ مَا الِاسْمُ بِالْعَرَبِيَّةِ؟", "لو سمحت ما هذه ما الاسم بالعربية", "Law samaḥti, mā hādhihi? Ma-smu bi-l-ʿarabiyya?", "Entschuldigung, was ist das? Wie heißt es auf Arabisch?"],
@@ -186,6 +190,7 @@ const SHOP: Array<[thing: string, def: string, m: boolean, de: string]> = [
 const SHOP_ITEMS: ClozeItem[] = SHOP.map(([thing, def, m, de], n) => ({
   id: `shop-${n + 1}`,
   hint: de,
+  image: { ...SHOP_PIC, wide: true },
   lines: [
     { label: "زَبُون", parts: ["مِنْ أَيْنَ ", gap([`${m ? "هَذَا" : "هَذِهِ"} ${def}؟`], [`هَذَا ${def}؟`, `هَذِهِ ${def}؟`])] },
     { label: "بَائِع", parts: [`${m ? "هَذَا" : "هَذِهِ"} ${def} `, freeCountry(thing, m)] },

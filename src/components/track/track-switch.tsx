@@ -138,7 +138,7 @@ export function TrackDialog() {
                     <span className="block text-lg font-bold">
                       {info.name} – {info.level}
                     </span>
-                    <span lang="ar" dir="rtl" className="mt-1 block text-start font-arabic text-lg leading-relaxed text-primary">
+                    <span lang="ar" dir="rtl" className="mt-1 block text-start font-arabic text-lg leading-[2.2] text-primary">
                       {info.arabic}
                     </span>
                     <span className="mt-1 block text-sm text-muted-foreground">{t(info.german)}</span>

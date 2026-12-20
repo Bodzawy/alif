@@ -156,7 +156,7 @@ export function RuleAnimationPanel({ animation, stepId }: { animation: RuleAnima
           const labelDelay = rowOrders.length ? Math.max(...rowOrders) * SEG_STEP_MS : 0;
           return (
             <div key={`${epoch}-${r}`} className="text-center">
-              <p dir="rtl" lang="ar" className="font-arabic text-3xl font-bold leading-[2.1] sm:text-4xl" data-testid={`rule-row-${r}`}>
+              <p dir="rtl" lang="ar" className="font-arabic text-3xl font-bold leading-[2.2] sm:text-4xl" data-testid={`rule-row-${r}`}>
                 {row.segs.map((seg, i) => {
                   const key = rowKeys[i]!;
                   const order = freshOrder.get(key);

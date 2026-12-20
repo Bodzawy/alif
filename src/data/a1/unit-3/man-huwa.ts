@@ -20,6 +20,7 @@ const ANSWER = sp("answer-m", "Der Antwortende", "male-1", "Ein junger Mann mit 
 export const manHuwaA: Dialogue = {
   id: "man-huwa-a",
   intro: "Eine Frau und ein Mann zeigen auf Leute: auf einen Mann, auf zwei Männer, auf drei Männer. Wer ist das? Wie heißt er?",
+  scene: { src: `${IMG}/who-men.svg`, alt: "Eine Frau und ein Mann zeigen auf einen, zwei und drei Männer." },
   speakers: [ASKER, ANSWER],
   lines: lines([
     ["u3-a-q1", "asker-f", "مَنْ هُوَ؟ مَا اسْمُهُ؟", "من هو ما اسمه", "Man huwa? Ma-smuhu?", "Wer ist er? Wie heißt er?"],
@@ -35,6 +36,7 @@ export const manHuwaA: Dialogue = {
 export const manHiyaB: Dialogue = {
   id: "man-hiya-b",
   intro: "Jetzt zeigen sie auf Frauen: auf eine Frau, auf zwei Frauen, auf drei Frauen. Wer ist das? Wie heißt sie?",
+  scene: { src: `${IMG}/who-women.svg`, alt: "Eine Frau und ein Mann zeigen auf eine, zwei und drei Frauen." },
   speakers: [ASKER, ANSWER],
   lines: lines([
     ["u3-b-q1", "asker-f", "مَنْ هِيَ؟ مَا اسْمُهَا؟", "من هي ما اسمها", "Man hiya? Ma-smuhā?", "Wer ist sie? Wie heißt sie?"],

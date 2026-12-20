@@ -4,8 +4,21 @@ import type { A1Lesson, ClozeItem, ClozePart, MatchContent, QuizItem } from "@/d
 // 323–333): تدريب ١ (clocks), ٢ (times), ٣ (flights – info gap), ٤ (questions
 // to pictures), ٥ (descriptions), ٦ (weather – info gap), ٧ (the beach), ٨ (the
 // living room), ٩ (Huwaida and her father at the weekend).
+// The pictures of ٣–٩ are drawn by scripts/pictures/r10.cjs.
 
 const IMG = "/images/a1/unit-6";
+const RIMG = "/images/a1/unit-10/review";
+const PIC_ALT: Record<string, string> = {
+  "e4-1": "Es regnet: Eine Frau mit Kopftuch und ein Mädchen gehen mit Regenschirmen über die nasse Straße.",
+  "e4-2": "Am Morgen: Rauf sitzt am Tisch am Fenster und frühstückt – Tee, Eier, Brot. Die Uhr zeigt sieben.",
+  "e4-3": "Ali sitzt im Schlafanzug im Bett, streckt sich und gähnt; der Wecker klingelt.",
+  "e4-4": "In der Klasse: Mustafa sitzt vorne und schreibt in sein Heft; die anderen lesen.",
+  "e4-5": "Fatima trägt Shorts und ein T-Shirt mit Blumen; sie steht im Garten.",
+  "e4-6": "Suad sitzt im Sessel und sieht fern, ein kleines Mädchen schaut mit; das Buch liegt zu auf dem Tisch.",
+  beach: "Am Strand: Sayf läuft, Siham schwimmt, Abir und Wail spielen Ball, Tahani liest, Magid schreibt unter dem Sonnenschirm.",
+  living: "Im Wohnzimmer: Sanaa, Shakir, Safwat, Salim, Tamer, Safaa und Alaa – jede Person mit ihrem Namen.",
+};
+const rpic = (name: string, alt = PIC_ALT[name] ?? name) => ({ src: `${RIMG}/${name}.svg`, alt });
 const gap = (accept: string[], options: string[]): ClozePart => ({ accept, options });
 const sorted = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b, "ar"));
 
@@ -63,7 +76,7 @@ const FLIGHTS_B: Array<[q: string, spoken: string, a: string, wrong: string]> = 
 ];
 const flightQuiz = (side: string) => ([q, spoken, a, w]: [string, string, string, string], n: number): QuizItem => {
   const options = sorted([a, w]);
-  return { id: `${side}-${n + 1}`, arabic: q, spoken, show: true, questions: [{ prompt: "Die Antwort deines Partners:", options, answer: options.indexOf(a) }] };
+  return { id: `${side}-${n + 1}`, arabic: q, spoken, show: true, image: { ...rpic(`board-${side}-${n + 1}`, `Die Ankunftstafel von Student (${side === "a" ? "أ" : "ب"}); das gefragte Feld ist markiert.`), wide: true }, questions: [{ prompt: "Die Antwort deines Partners:", options, answer: options.indexOf(a) }] };
 };
 
 /** تدريب ٤: the questions to the pictures – the answers read from them. */
@@ -152,6 +165,7 @@ const LIVING_Q: ClozeItem[] = (
   ] as Array<[string, string, string]>
 ).map(([cue, q, a], n) => ({
   id: `lq-${n + 1}`,
+  image: { ...rpic("living"), wide: true },
   hint: cue,
   lines: [
     { label: "س", parts: [q] },
@@ -166,6 +180,7 @@ const tick = (who: string, subject: string, list: Array<[string, boolean]>): Qui
   list.map(([verb, yes], n) => ({
     id: `${who}-${n + 1}`,
     arabic: `${n + 1} – ${verb}`,
+    image: { ...rpic(`${who}-${n + 1}`, `${subject}: Bild ${n + 1}${yes ? "" : " (mit rotem ×)"}`), wide: true },
     spoken: yes ? `${subject} ${verb.replace(/\.$/, "")} فِي الْإِجَازَةِ.` : `${subject} لَا ${verb.replace(/\.$/, "")} فِي الْإِجَازَةِ.`,
     questions: [{ prompt: "(✓) oder (×)?", options: ["✓", "×"], answer: yes ? 0 : 1 }],
   }));
@@ -191,14 +206,14 @@ export const a1Review10: A1Lesson = {
     { kind: "match", slug: "step-2", title: "Übung 2: Uhrzeiten verbinden", navLabel: "Übung 2", instruction: { arabic: "تَدْرِيبٌ (٢): صِلْ (أ) مَعَ الْوَقْتِ الصَّحِيحِ مِنْ (ب).", german: "Übung 2: Verbinde die Uhrzeit (أ) mit den Wörtern (ب)." }, match: TIMES },
     { kind: "quiz", slug: "step-3", title: "Übung 3 (أ): Ankunftstafel", navLabel: "Übung 3 (أ)", instruction: { arabic: "تَدْرِيبٌ (٣): طَالِب (أ): اِسْأَلْ طَالِب (ب) كَالْحِوَارِ وَاكْتُبِ الْمَعْلُومَاتِ: أ – مَتَى تَصِلُ رِحْلَةُ رَقْمِ ٢٥٩ مِنْ سِيدْنِي؟ ب – السَّاعَةُ ٩:١٥ مَسَاءً. أ – وَمَا رَقْمُ الْبَوَّابَةِ؟ ب – رَقْمُ الْبَوَّابَةِ ١٢.", german: "Übung 3: Du bist Student (أ). Auf deiner Ankunftstafel fehlen Angaben – frag und hör die Antwort.", note: "Die Antworten stehen auf der Tafel von Student (ب)." }, items: FLIGHTS.map(flightQuiz("a")) },
     { kind: "quiz", slug: "step-4", title: "Übung 3 (ب): jetzt fragt der Partner", navLabel: "Übung 3 (ب)", instruction: { arabic: "طَالِب (ب): اِسْأَلْ طَالِب (أ) كَالْحِوَارِ السَّابِقِ وَاكْتُبِ الْمَعْلُومَاتِ النَّاقِصَةَ.", german: "Jetzt bist du Student (ب)." }, items: FLIGHTS_B.map(flightQuiz("b")) },
-    { kind: "cloze", slug: "step-5", title: "Übung 4: Fragen zu den Bildern", navLabel: "Übung 4", instruction: { arabic: "تَدْرِيبٌ (٤): أَجِبْ عَنِ الْأَسْئِلَةِ.", german: "Übung 4: Antworte – mit dem, was das Bild zeigt (Regen, Frühstück, Aufwachen, Schulklasse, Shorts, Fernsehen)." }, items: EX4.map(([q, a, w], n) => ({ id: `e4-${n + 1}`, lines: [{ label: String(n + 1), parts: [q] }, { label: "", parts: [gap([a], sorted([a, ...w]))] }] })) },
+    { kind: "cloze", slug: "step-5", title: "Übung 4: Fragen zu den Bildern", navLabel: "Übung 4", instruction: { arabic: "تَدْرِيبٌ (٤): أَجِبْ عَنِ الْأَسْئِلَةِ.", german: "Übung 4: Antworte – mit dem, was das Bild zeigt." }, items: EX4.map(([q, a, w], n) => ({ id: `e4-${n + 1}`, image: { ...rpic(`e4-${n + 1}`), wide: true }, lines: [{ label: String(n + 1), parts: [q] }, { label: "", parts: [gap([a], sorted([a, ...w]))] }] })) },
     {
       kind: "quiz",
       slug: "step-6",
       title: "Übung 5: die richtige Beschreibung",
       navLabel: "Übung 5",
       instruction: { arabic: "تَدْرِيبٌ (٥): ١) اِخْتَرِ الْإِجَابَةَ الصَّحِيحَةَ وَاكْتُبْهَا تَحْتَ الصُّورَةِ الْمُنَاسِبَةِ.", german: "Übung 5: Welche Beschreibung gehört zu welchem Bild?" },
-      items: EX5.map(([pic, right], n) => ({ id: `e5-${n + 1}`, arabic: pic, show: true, spoken: right, questions: [{ prompt: "Die Beschreibung:", options: EX5_OPTIONS, answer: EX5_OPTIONS.indexOf(right) }] })),
+      items: EX5.map(([pic, right], n) => ({ id: `e5-${n + 1}`, arabic: `الصُّورَةُ (${"١٢٣٤"[n]})`, german: pic.replace(/^\(\S\) /, ""), image: { ...rpic(`e5-${n + 1}`, pic.replace(/^\(\S\) /, "")), wide: true }, show: true, spoken: right, questions: [{ prompt: "Die Beschreibung:", options: EX5_OPTIONS, answer: EX5_OPTIONS.indexOf(right) }] })),
     },
     {
       kind: "quiz",
@@ -209,7 +224,7 @@ export const a1Review10: A1Lesson = {
       items: WEATHER6.map(([q, temp, w, wrongT], n) => {
         const options = sorted([temp, wrongT]);
         const ws = sorted([w, w === "مُشْمِس" ? "مُمْطِر" : "مُشْمِس"]);
-        return { id: `w6-${n + 1}`, arabic: q, show: true, spoken: `الْجَوُّ ${w === "ثَلْج" ? "بَارِدٌ وَثَلْجٌ" : w}، دَرَجَةُ الْحَرَارَةِ ${TEMP_WORD[temp]}.`, questions: [{ prompt: "دَرَجَةُ الْحَرَارَةِ:", options, answer: options.indexOf(temp) }, { prompt: "الطَّقْسُ:", options: ws, answer: ws.indexOf(w) }] } satisfies QuizItem;
+        return { id: `w6-${n + 1}`, arabic: q, show: true, image: { ...rpic(`weather-${n + 1}`, "Die Wettertabelle von Student (أ); das gefragte Feld ist markiert."), wide: true }, spoken: `الْجَوُّ ${w === "ثَلْج" ? "بَارِدٌ وَثَلْجٌ" : w}، دَرَجَةُ الْحَرَارَةِ ${TEMP_WORD[temp]}.`, questions: [{ prompt: "دَرَجَةُ الْحَرَارَةِ:", options, answer: options.indexOf(temp) }, { prompt: "الطَّقْسُ:", options: ws, answer: ws.indexOf(w) }] } satisfies QuizItem;
       }),
     },
     {
@@ -225,11 +240,11 @@ export const a1Review10: A1Lesson = {
         ["مَنْ تَلْبَسُ قُبَّعَةً؟", "عَبِير وَتَهَانِي", ["سِهَام", "مَاجِد"]],
       ] as Array<[string, string, string[]]>).map(([q, a, w], n) => {
         const options = sorted([a, ...w]);
-        return { id: `beach-${n + 1}`, arabic: q, questions: [{ prompt: "Die Antwort:", options, answer: options.indexOf(a) }] };
+        return { id: `beach-${n + 1}`, arabic: q, image: { ...rpic("beach"), wide: true }, questions: [{ prompt: "Die Antwort:", options, answer: options.indexOf(a) }] };
       }),
     },
-    { kind: "match", slug: "step-9", title: "Übung 7 (2): Was macht jeder?", navLabel: "Übung 7 (2)", instruction: { arabic: "٢) مَاذَا يَفْعَلُ كُلٌّ مِنْهُمْ؟ يَجْرِي – يَقْرَأُ – يَكْتُبُ – يَلْعَبُ – يَسْبَحُ", german: "Was macht jeder am Strand? (Sayf läuft, Siham schwimmt, Wail und Abir spielen Ball, Magid schreibt, Tahani liest.)", note: "Die Tätigkeiten sind aus dem Bild abgelesen." }, match: BEACH },
-    { kind: "match", slug: "step-10", title: "Übung 8 (1): Sätze zum Bild", navLabel: "Übung 8 (1)", instruction: { arabic: "تَدْرِيبٌ (٨): ١) صِلِ الْجُمْلَةَ (أ) مَعَ (ب) لِتُكَوِّنَ جُمَلًا عَنِ الصُّورَةِ.", german: "Übung 8: Verbinde die Namen mit den Sätzen zum Bild (Wohnzimmer)." }, match: LIVING },
+    { kind: "match", slug: "step-9", title: "Übung 7 (2): Was macht jeder?", navLabel: "Übung 7 (2)", instruction: { arabic: "٢) مَاذَا يَفْعَلُ كُلٌّ مِنْهُمْ؟ يَجْرِي – يَقْرَأُ – يَكْتُبُ – يَلْعَبُ – يَسْبَحُ", german: "Was macht jeder am Strand? Schau auf das Bild." }, match: { ...BEACH, image: rpic("beach") } },
+    { kind: "match", slug: "step-10", title: "Übung 8 (1): Sätze zum Bild", navLabel: "Übung 8 (1)", instruction: { arabic: "تَدْرِيبٌ (٨): ١) صِلِ الْجُمْلَةَ (أ) مَعَ (ب) لِتُكَوِّنَ جُمَلًا عَنِ الصُّورَةِ.", german: "Übung 8: Verbinde die Namen mit den Sätzen zum Bild (Wohnzimmer)." }, match: { ...LIVING, image: rpic("living") } },
     { kind: "cloze", slug: "step-11", title: "Übung 8 (2): Fragen zum Bild", navLabel: "Übung 8 (2)", instruction: { arabic: "٢) اُكْتُبْ سُؤَالًا عَنِ الْأَشْخَاصِ فِي الصُّورَةِ ثُمَّ أَجِبْ عَنِ السُّؤَالِ. اسْتَخْدِمْ: هَلْ / مَاذَا / مَنْ / أَيْنَ؟ مِثَال: هَلْ سَنَاء تَلْعَبُ؟ – لَا، سَنَاء لَا تَلْعَبُ. – مَاذَا تَفْعَلُ سَنَاء؟ – هِيَ تَتَكَلَّمُ فِي التِّلِيفُونِ.", german: "Frage und Antwort zu den Personen im Bild.", note: "Nr. 6 im Buch nennt „سلمى“; im Bild heißt die schreibende Frau صفاء – so steht es gedruckt." }, items: LIVING_Q },
     { kind: "quiz", slug: "step-12", title: "Übung 9 (1): Huwaidas Wochenende", navLabel: "Übung 9 (1)", instruction: { arabic: "تَدْرِيبٌ (٩): ١) مَاذَا تَعْمَلُ هُوَيْدَا فِي الْإِجَازَةِ الْأُسْبُوعِيَّةِ؟ اخْتَرْ (✓) أَوْ (×). مِثَال: هُوَيْدَا لَا تُشَاهِدُ التِّلِيفِزْيُونَ فِي الْإِجَازَةِ.", german: "Übung 9: Was macht Huwaida am Wochenende? Die Kreuze (×) im Bild zeigen, was sie nicht macht." }, items: tick("huwaida", "هُوَيْدَا", HUWAIDA) },
     { kind: "quiz", slug: "step-13", title: "Übung 9 (2): Das Wochenende ihres Vaters", navLabel: "Übung 9 (2)", instruction: { arabic: "٢) مَاذَا يَفْعَلُ وَالِدُ هُوَيْدَا فِي الْإِجَازَةِ الْأُسْبُوعِيَّةِ؟ اخْتَرْ (✓) أَوْ (×). مِثَال: وَالِدُ هُوَيْدَا يَسْمَعُ الْمُوسِيقَى فِي الْإِجَازَةِ.", german: "Und ihr Vater?" }, items: tick("father", "وَالِدُ هُوَيْدَا", FATHER) },

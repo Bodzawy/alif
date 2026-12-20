@@ -72,7 +72,7 @@ export function SoundWordsStep({ groups, guided }: { groups: WordRow[]; guided?:
             (title || titleArabic) && (
               <header className={cn("text-center", paired ? "lg:col-span-2" : "sm:col-span-2 lg:col-span-3 xl:col-span-4")} data-testid={`word-group-title-${id}`}>
                 {titleArabic && (
-                  <p lang="ar" className="font-arabic text-2xl font-bold leading-[1.8] text-primary">
+                  <p lang="ar" className="font-arabic text-2xl font-bold leading-[2.2] text-primary">
                     {titleArabic}
                   </p>
                 )}

@@ -31,7 +31,7 @@ export function LetterHero({
             dir="rtl"
             data-testid="lesson-letter"
             aria-label={`Der Buchstabe ${letter.name}`}
-            className="select-none font-arabic pt-4 text-[9rem] font-bold leading-[1.45] text-primary sm:text-[11rem]"
+            className="select-none font-arabic pt-4 text-[9rem] font-bold leading-[2.2] text-primary sm:text-[11rem]"
           >
             {letter.glyph}
           </div>

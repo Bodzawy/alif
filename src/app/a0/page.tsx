@@ -61,7 +61,7 @@ export default function A0Page() {
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-soft text-lg font-bold text-primary">{index + 1}</span>
                 <ArrowRight className="h-6 w-6 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-primary" aria-hidden />
               </div>
-              <p lang="ar" dir="rtl" className="mt-5 font-arabic text-5xl font-bold leading-[1.5] text-primary" aria-hidden>
+              <p lang="ar" dir="rtl" className="mt-5 font-arabic text-5xl font-bold leading-[2.2] text-primary" aria-hidden>
                 {part.glyph}
               </p>
               <h2 className="mt-2 flex items-baseline gap-2 text-xl font-bold">

@@ -161,7 +161,7 @@ export function FormsStep({ forms, availableAudio, progressKey }: { forms: Forms
           <div className="flex min-h-80 flex-col items-center justify-center gap-4 rounded-3xl border bg-card p-8 text-center shadow-card" data-testid="start-overlay">
             {letter ? (
               <>
-                <p lang="ar" dir="rtl" className="font-arabic text-5xl font-bold leading-[1.8] sm:text-7xl">
+                <p lang="ar" dir="rtl" className="font-arabic text-5xl font-bold leading-[2.2] sm:text-7xl">
                   {LETTER_FORMS.map((form, i) => (
                     <span key={form}>
                       {i > 0 && " · "}

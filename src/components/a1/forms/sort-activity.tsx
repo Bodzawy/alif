@@ -88,7 +88,7 @@ export function SortActivity({ words, narrator, onComplete }: { words: FormsWord
       )}
     >
       <span className="text-sm font-semibold">{t(label)}</span>
-      <span lang="ar" dir="rtl" className="font-arabic text-5xl font-bold leading-[1.6] text-primary">{glyph}</span>
+      <span lang="ar" dir="rtl" className="font-arabic text-5xl font-bold leading-[2.2] text-primary">{glyph}</span>
     </button>
   );
 

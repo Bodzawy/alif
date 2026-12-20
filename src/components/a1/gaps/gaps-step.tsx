@@ -258,7 +258,7 @@ export function GapsStep({ gaps, availableAudio, progressKey }: { gaps: GapsCont
 
       {!started || !n ? (
         <div className="flex min-h-80 flex-col items-center justify-center gap-4 rounded-3xl border bg-card p-8 text-center shadow-card" data-testid="start-overlay">
-          <p lang="ar" dir="rtl" className="font-arabic text-6xl font-bold leading-[1.6] text-primary">
+          <p lang="ar" dir="rtl" className="font-arabic text-6xl font-bold leading-[2.2] text-primary">
             {gaps.choices.join(" · ")}
           </p>
           <p className="max-w-sm text-muted-foreground">{listen ? t("Hör genau zu und finde den fehlenden Buchstaben.") : t("Welcher Buchstabe fehlt? Finde ihn!")}</p>
@@ -283,7 +283,7 @@ export function GapsStep({ gaps, availableAudio, progressKey }: { gaps: GapsCont
             <Image src={current.item.image.src} alt={t(current.item.image.alt)} width={200} height={150} className="mx-auto mt-4 rounded-2xl" unoptimized data-testid="gap-image" />
           )}
           {current.item.hint && (
-            <p lang="ar" dir="rtl" className="mt-3 font-arabic text-3xl font-bold leading-[1.8] text-muted-foreground" data-testid="gap-hint">
+            <p lang="ar" dir="rtl" className="mt-3 font-arabic text-3xl font-bold leading-[2.2] text-muted-foreground" data-testid="gap-hint">
               {current.item.hint}
             </p>
           )}

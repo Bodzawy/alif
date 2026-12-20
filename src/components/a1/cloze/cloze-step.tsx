@@ -99,7 +99,7 @@ export function ClozeStep({ items, bank, progressKey }: { items: ClozeItem[]; ba
                 disabled={!active}
                 onClick={() => active && choose(active, word)}
                 data-testid={`cloze-bank-${word}`}
-                className="min-h-9 rounded-lg border bg-card px-2.5 font-arabic text-lg font-bold leading-tight transition focus-ring enabled:hover:border-primary enabled:hover:bg-primary-soft disabled:opacity-60"
+                className="min-h-9 rounded-lg border bg-card px-2.5 font-arabic text-lg font-bold leading-[2.2] transition focus-ring enabled:hover:border-primary enabled:hover:bg-primary-soft disabled:opacity-60"
               >
                 <span lang="ar">{word}</span>
               </button>
@@ -127,9 +127,10 @@ export function ClozeStep({ items, bank, progressKey }: { items: ClozeItem[]; ba
                 bank && currentItem === item.id && "z-10 border-primary shadow-lift ring-2 ring-primary motion-safe:scale-[1.03]",
                 bank && currentItem !== null && currentItem !== item.id && verdict !== "right" && "opacity-75"
               )} data-testid={`cloze-${item.id}`} data-verdict={verdict ?? ""}>
+              {item.image?.wide && <Image src={item.image.src} alt={item.image.alt} width={1200} height={700} unoptimized className="mx-auto mb-4 h-auto w-full max-w-xl rounded-2xl border bg-card" data-testid={`cloze-image-${item.id}`} />}
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
                 <span className="text-sm font-bold text-muted-foreground">{i + 1}</span>
-                {item.image && <Image src={item.image.src} alt={item.image.alt} width={200} height={150} unoptimized className="mx-auto rounded-2xl border bg-card sm:mx-0" data-testid={`cloze-image-${item.id}`} />}
+                {item.image && !item.image.wide && <Image src={item.image.src} alt={item.image.alt} width={200} height={150} unoptimized className="mx-auto rounded-2xl border bg-card sm:mx-0" data-testid={`cloze-image-${item.id}`} />}
                 <div className="min-w-0 flex-1">
                   {item.hint && (
                     <p className="mb-2 text-sm text-muted-foreground">

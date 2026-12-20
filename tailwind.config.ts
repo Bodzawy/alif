@@ -18,11 +18,11 @@ const config: Config = {
         muted: { DEFAULT: "hsl(var(--muted))", foreground: "hsl(var(--muted-foreground))" },
         card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },
         // Homepage identity (src/components/home): emerald, gold, navy on cream.
-        brand: { emerald: "#0e5a47", "emerald-dark": "#0a4436", gold: "#c39a45", "gold-soft": "#ead8ad", navy: "#14213d", cream: "#fbf6ec", ivory: "#fffdf8" },
+        brand: { emerald: "#13719c", "emerald-dark": "#0d5679", gold: "#c39a45", "gold-soft": "#ead8ad", navy: "#14213d", cream: "#fbf6ec", ivory: "#fffdf8" },
       },
       borderRadius: { xl: "1rem", "2xl": "1.25rem", "3xl": "1.75rem" },
       fontFamily: {
-        arabic: ['"Noto Naskh Arabic"', '"Geeza Pro"', "serif"],
+        arabic: ['"Scheherazade New"', '"Noto Naskh Arabic"', '"Geeza Pro"', "serif"],
         sans: ["InterVariable", "Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
       },
       boxShadow: {

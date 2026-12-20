@@ -59,7 +59,7 @@ export function VocabularyCard({
         ) : (
           // No picture: the word itself, large, with its meaning.
           <div className="flex h-full w-full flex-col items-center justify-center gap-1 p-4 text-center" data-testid={`vocab-text-${item.id}`} data-broken-image={broken ? item.image?.src : undefined}>
-            <p lang="ar" dir="rtl" aria-hidden className="font-arabic text-6xl font-bold leading-[1.6] text-primary/80">
+            <p lang="ar" dir="rtl" aria-hidden className="font-arabic text-6xl font-bold leading-[2.2] text-primary/80">
               {item.arabic}
             </p>
             <p className="text-base font-semibold text-accent-foreground">{t(item.german)}</p>
@@ -74,7 +74,7 @@ export function VocabularyCard({
 
       <div className="flex flex-1 flex-col gap-4 p-5">
         <div className="text-center">
-          <p lang="ar" dir="rtl" className="font-arabic text-5xl font-bold leading-snug text-primary" data-testid={`vocab-arabic-${item.id}`}>
+          <p lang="ar" dir="rtl" className="font-arabic text-5xl font-bold leading-[2.2] text-primary" data-testid={`vocab-arabic-${item.id}`}>
             {item.arabic}
           </p>
           <p className="mt-1 text-lg font-semibold">{t(item.german)}</p>

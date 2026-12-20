@@ -11,6 +11,8 @@ import { lines } from "../sabah-al-khayr";
 // ٢ (train tickets – info gap), تذكر.
 
 const IMG = "/images/a1/unit-6";
+const pic = (name: string, alt: string) => ({ src: `${IMG}/${name}.svg`, alt });
+const TICKET_PIC = { ...pic("ticket-b", "Die Fahrkarte der ägyptischen Eisenbahn: Alexandria nach Kairo, Zug 926, Wagen 6, Sitz 55, 19:00 Uhr, erste Klasse klimatisiert, 46 Pfund, ausgestellt am 6.9.2008."), wide: true };
 const gap = (accept: string[], options: string[]): ClozePart => ({ accept, options });
 const sorted = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b, "ar"));
 const sp = (id: string, name: string, voice: DialogueSpeaker["voice"], alt: string): DialogueSpeaker => ({ id, name, voice, avatar: { src: `${IMG}/${id}.svg`, alt } });
@@ -85,6 +87,7 @@ const clockSrc = ([h, m]: [number, number]) => clock(h, m).src;
 export const raifMuna: Dialogue = {
   id: "raif-muna",
   intro: "Am Bahnhof: Herr Raif fragt Fräulein Muna nach der Abfahrt des Zuges.",
+  scene: pic("station-scene", "Am Bahnhof: Herr Raif mit Brille steht am Schalter und fragt Fräulein Muna nach der Abfahrt des Zuges."),
   speakers: [sp("raif", "Raif", "male-1", "Herr Raif, ein Reisender mit Brille"), sp("muna", "Muna", "female-1", "Fräulein Muna, eine junge Frau")],
   lines: lines([
     ["u6-rm-1", "raif", "يَا آنِسَة مُنَى، مَا مَوْعِدُ قِيَامِ الْقِطَارِ؟", "يا آنسة منى ما موعد قيام القطار", "Yā ānisa Munā, mā mawʿidu qiyāmi l-qiṭār?", "Fräulein Muna, wann fährt der Zug ab?"],
@@ -98,14 +101,14 @@ const TICKET_B = { from: "الْإِسْكَنْدَرِيَّة", to: "الْق
 const TICKET_A = { from: "سُوهَاج", to: "الْقَاهِرَة", train: "٩٨٣", coach: "٧", seat: "٣٠", time: "الثَّالِثَة عَصْرًا (١٥,٠٠)", cls: "ثَانِيَة مُكَيَّفَة", price: "٣٨ جُنَيْهًا" };
 
 const TICKET_QUESTIONS: ClozeItem[] = [
-  { id: "train", lines: [{ label: "١", parts: ["مَا رَقْمُ الْقِطَارِ؟ ", gap([TICKET_B.train], [TICKET_B.train, "٠٥٥", "٠٦"])] }] },
-  { id: "coach", lines: [{ label: "٢", parts: ["مَا رَقْمُ الْعَرَبَةِ؟ ", gap([TICKET_B.coach], [TICKET_B.coach, "٥٥", "٩٢٦"])] }] },
-  { id: "seat", lines: [{ label: "٣", parts: ["مَا رَقْمُ الْمَقْعَدِ؟ ", gap([TICKET_B.seat], [TICKET_B.seat, "٦", "٤٦"])] }] },
-  { id: "route", lines: [{ label: "٤", parts: ["الرِّحْلَةُ مِنْ ", gap([TICKET_B.from], [TICKET_B.from, TICKET_B.to, "سُوهَاج"]), " إِلَى ", gap([TICKET_B.to], [TICKET_B.to, TICKET_B.from, "أَسْوَان"])] }] },
-  { id: "serial", lines: [{ label: "٥", parts: ["مُسَلْسَلُ التَّذْكِرَةِ: ", gap([TICKET_B.serial], [TICKET_B.serial, "١٣٩٨٤٥٦١٣١", "٠٠٠٠٠٨٣٩٧٩٩٥٨٢"])] }] },
-  { id: "date", lines: [{ label: "٦", parts: ["تَارِيخُ الْإِصْدَارِ: ", gap([TICKET_B.date], [TICKET_B.date, "٧/١١/٢٠٠٨", "٩/٦/٢٠٠٨"])] }] },
-  { id: "class", lines: [{ label: "٧", parts: ["الدَّرَجَةُ: ", gap([TICKET_B.cls], [TICKET_B.cls, "ثَانِيَة مُكَيَّفَة", "ثَالِثَة"])] }] },
-  { id: "price", lines: [{ label: "٨", parts: ["السِّعْرُ: ", gap([TICKET_B.price], [TICKET_B.price, "٣٨ جُنَيْهًا", "٥٥ جُنَيْهًا"])] }] },
+  { id: "train", image: TICKET_PIC, lines: [{ label: "١", parts: ["مَا رَقْمُ الْقِطَارِ؟ ", gap([TICKET_B.train], [TICKET_B.train, "٠٥٥", "٠٦"])] }] },
+  { id: "coach", image: TICKET_PIC, lines: [{ label: "٢", parts: ["مَا رَقْمُ الْعَرَبَةِ؟ ", gap([TICKET_B.coach], [TICKET_B.coach, "٥٥", "٩٢٦"])] }] },
+  { id: "seat", image: TICKET_PIC, lines: [{ label: "٣", parts: ["مَا رَقْمُ الْمَقْعَدِ؟ ", gap([TICKET_B.seat], [TICKET_B.seat, "٦", "٤٦"])] }] },
+  { id: "route", image: TICKET_PIC, lines: [{ label: "٤", parts: ["الرِّحْلَةُ مِنْ ", gap([TICKET_B.from], [TICKET_B.from, TICKET_B.to, "سُوهَاج"]), " إِلَى ", gap([TICKET_B.to], [TICKET_B.to, TICKET_B.from, "أَسْوَان"])] }] },
+  { id: "serial", image: TICKET_PIC, lines: [{ label: "٥", parts: ["مُسَلْسَلُ التَّذْكِرَةِ: ", gap([TICKET_B.serial], [TICKET_B.serial, "١٣٩٨٤٥٦١٣١", "٠٠٠٠٠٨٣٩٧٩٩٥٨٢"])] }] },
+  { id: "date", image: TICKET_PIC, lines: [{ label: "٦", parts: ["تَارِيخُ الْإِصْدَارِ: ", gap([TICKET_B.date], [TICKET_B.date, "٧/١١/٢٠٠٨", "٩/٦/٢٠٠٨"])] }] },
+  { id: "class", image: TICKET_PIC, lines: [{ label: "٧", parts: ["الدَّرَجَةُ: ", gap([TICKET_B.cls], [TICKET_B.cls, "ثَانِيَة مُكَيَّفَة", "ثَالِثَة"])] }] },
+  { id: "price", image: TICKET_PIC, lines: [{ label: "٨", parts: ["السِّعْرُ: ", gap([TICKET_B.price], [TICKET_B.price, "٣٨ جُنَيْهًا", "٥٥ جُنَيْهًا"])] }] },
 ];
 
 /** المحادثة · تدريب ١: Majid Ziyad's diary – student (أ) asks about the appointments on student (ب)'s page. */
@@ -126,6 +129,7 @@ const DIARY_QUIZ: QuizItem[] = DIARY_B.map(([day, date, what, time], n) => {
   const options = sorted([what, WHATS[(n + 3) % WHATS.length]!, WHATS[(n + 6) % WHATS.length]!]);
   return {
     id: `diary-${n + 1}`,
+    image: { ...pic("diary-a", "Die Terminseite von Student (أ): Agenda von Herrn Majid Ziyad, ein Monat mit einigen Terminen; die übrigen Felder sind leer."), wide: true },
     arabic: `مَا الْمَوْعِدُ يَوْمَ ${DAYS[day]![0]} ${toArabicDigits(date)}؟`,
     spoken: spokenDigits(`مَا الْمَوْعِدُ يَوْمَ ${DAYS[day]![0]} ${date}؟ ${DAYS[day]![0]} ${date} مَوْعِدٌ: ${what}، ${time.replace(/[٠-٩]+,[٠-٩]+|[٠-٩]+/, (t) => t)}`.replace(/,/g, " وَ")),
     german: `Termin am ${DAYS[day]![1]}, den ${date}. – ${time}`,
@@ -146,7 +150,7 @@ const TICKET_GAP: QuizItem[] = (
   ] as Array<[string, string, string[]]>
 ).map(([q, right, wrong], n) => {
   const options = sorted([right, ...wrong]);
-  return { id: `ticket-${n + 1}`, arabic: q, spoken: spokenDigits(`${q.replace(/ … /g, " ")}: ${right.replace("→", "إِلَى").replace(/[()]/g, "").replace(/,/g, " وَ")}`), show: true, german: "Frag deinen Partner nach seiner Fahrkarte (Student أ, S. 203).", questions: [{ prompt: "Die Antwort:", options, answer: options.indexOf(right) }] };
+  return { id: `ticket-${n + 1}`, image: TICKET_PIC, arabic: q, spoken: spokenDigits(`${q.replace(/ … /g, " ")}: ${right.replace("→", "إِلَى").replace(/[()]/g, "").replace(/,/g, " وَ")}`), show: true, german: "Frag deinen Partner nach seiner Fahrkarte (Student أ, S. 203).", questions: [{ prompt: "Die Antwort:", options, answer: options.indexOf(right) }] };
 });
 
 /** تذكر (٤): the ordinals 1–20 as the book prints them. */
@@ -170,7 +174,7 @@ export const a1MaAlYawm: A1Lesson = {
       navLabel: "Wochentage",
       instruction: { arabic: "تَقْدِيمٌ (٢): مَا الْيَوْمُ؟ ١ – اِقْرَأْ نَتِيجَةَ الشَّهْرِ.", german: "Lies den Monatskalender: die Wochentage – Sonntag ist der erste Tag der Woche. Hör zu und sprich nach.", note: "Im Kalender: شَهْر (Monat) – يَوْم (Tag) – أُسْبُوع (Woche) – سَنَة (Jahr). Unter einigen Daten steht das Zahlwort: ٢٠ عِشْرُون، ٢١ وَاحِد وَعِشْرُون، ٢٢ اثْنَان وَعِشْرُون، ٣٠ ثَلَاثُون، ٣١ وَاحِد وَثَلَاثُون." },
       groups: [
-        { id: "days", title: "أَيَّامُ الْأُسْبُوعِ", items: DAYS.map(([a, g], n) => phrase(`day-${n + 1}`, a, g)) },
+        { id: "days", title: "أَيَّامُ الْأُسْبُوعِ", image: pic("calendar", "Ein Monatskalender mit 31 Tagen: oben die Wochentage von Sonntag bis Samstag, der 24. ist umrahmt, unter einigen Daten steht das Zahlwort."), items: DAYS.map(([a, g], n) => phrase(`day-${n + 1}`, a, g)) },
         { id: "words", title: "يَوْم – شَهْر – سَنَة – أُسْبُوع", items: [["يَوْم", "Tag"], ["أَيَّام", "Tage"], ["شَهْر", "Monat"], ["سَنَة", "Jahr"], ["أُسْبُوع", "Woche"]].map(([a, g], n) => phrase(`cal-${n + 1}`, a!, g!)) },
       ],
     },
@@ -247,7 +251,7 @@ export const a1MaAlYawm: A1Lesson = {
       title: "Übung 5 (2): Welcher Tag?",
       navLabel: "Übung 5 (Tag)",
       instruction: { arabic: "٢) اِقْرَأْ تَذْكِرَةَ الْقِطَارِ ثُمَّ أَجِبْ: ١ – فِي أَيِّ يَوْمِ الرِّحْلَةُ؟ ضَعْ عَلَامَةَ (✓) عَلَى الْيَوْمِ.", german: "Lies die Fahrkarte (Datum: ٦/٩/٢٠٠٨): An welchem Wochentag ist die Reise?", note: "Der 6. September 2008 war ein Samstag." },
-      items: [{ id: "day", arabic: "فِي أَيِّ يَوْمٍ الرِّحْلَةُ؟", questions: [{ prompt: "Der Tag:", options: DAYS.map((d) => d[0]), answer: 6 }] }],
+      items: [{ id: "day", image: TICKET_PIC, arabic: "فِي أَيِّ يَوْمٍ الرِّحْلَةُ؟", questions: [{ prompt: "Der Tag:", options: DAYS.map((d) => d[0]), answer: 6 }] }],
     },
     { kind: "cloze", slug: "step-11", title: "Übung 5 (3): die Fahrkarte", navLabel: "Übung 5 (Karte)", instruction: { arabic: "٣) اِقْرَأْ مَرَّةً أُخْرَى ثُمَّ أَجِبْ.", german: "Lies die Fahrkarte noch einmal: Zug, Wagen, Sitz, Strecke, Seriennummer, Ausgabedatum, Klasse, Preis.", note: "Die Angaben stehen auf der Fahrkarte im Buch (S. 201): Zug ٠٩٢٦, Wagen ٠٦, Sitz ٠٥٥, Abfahrt ١٩,٠٠." }, items: TICKET_QUESTIONS },
     { kind: "dialogue", mode: "roleplay", slug: "step-12", title: "Übung 5: Rollenspiel", navLabel: "Rollenspiel", instruction: { arabic: "الْأُسْتَاذُ رَائِف وَالْآنِسَةُ مُنَى", german: "Spiel die kurze Unterhaltung als Raif oder Muna." }, dialogue: raifMuna },

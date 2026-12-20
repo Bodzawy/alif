@@ -22,6 +22,7 @@ const speaker = (id: string, name: string, voice: DialogueSpeaker["voice"], alt:
 export const adnanKhalidDialogue: Dialogue = {
   id: "adnan-khalid",
   intro: "Zwei Männer begrüßen sich am Abend: Adnan und Khalid.",
+  scene: { src: `${IMG}/adnan-khalid-scene.svg`, alt: "Am Abend vor der Moschee: Adnan und Khalid in weißen Gewändern begrüßen sich." },
   speakers: [
     speaker("adnan", "Adnan", "male-1", "Adnan, ein Mann mit weißem Gewand und rot-weißem Kopftuch"),
     speaker("khalid", "Khalid", "male-2", "Khalid, ein Mann mit Bart, weißem Gewand und weißem Kopftuch"),
@@ -46,6 +47,7 @@ export const adnanKhalidDialogue: Dialogue = {
 export const nazikDinaDialogue: Dialogue = {
   id: "nazik-dina",
   intro: "Zwei Frauen begrüßen sich am Abend: Nazik und Dina.",
+  scene: { src: `${IMG}/nazik-dina-scene.svg`, alt: "Abends auf der Straße: Nazik mit Kopftuch und Dina mit kurzen Haaren begrüßen sich unter einer Laterne." },
   speakers: [
     speaker("nazik", "Nazik", "female-1", "Nazik, eine Frau mit Kopftuch und Umhängetasche"),
     speaker("dina", "Dina", "female-2", "Dina, eine Frau mit kurzen Haaren und Umhängetasche"),

@@ -12,6 +12,8 @@ import { lines } from "../sabah-al-khayr";
 // different countries – info gap).
 
 const IMG = "/images/a1/unit-7";
+const pic = (name: string, alt: string) => ({ src: `${IMG}/${name}.svg`, alt });
+const WINDOW = { ...pic("shop-window", "Das Schaufenster mit der Preisliste: Anzug 680, Hemd 120, Socken 15,60, Schuhe 170,60, Jacke 650, Tasche 120, Kleid 570,20."), wide: true };
 const gap = (accept: string[], options: string[]): ClozePart => ({ accept, options });
 const sorted = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b, "ar"));
 const sp = (id: string, name: string, voice: DialogueSpeaker["voice"], alt: string): DialogueSpeaker => ({ id, name, voice, avatar: { src: `${IMG}/${id}.svg`, alt } });
@@ -29,6 +31,7 @@ const bigWord = (n: number) => (n === 11000 ? "أَحَدَ عَشَرَ أَل�
 export const shopDialogue: Dialogue = {
   id: "shop-prices",
   intro: "Im Laden: Ein Kunde fragt nach den Preisen.",
+  scene: pic("shop-scene", "Im Laden: Ein junger Kunde fragt den Verkäufer mit Schnurrbart nach den Preisen von Anzug, Stift und Spielzeug."),
   speakers: [sp("zabun", "Der Kunde", "male-2", "Ein junger Mann, der Kunde"), sp("bai", "Der Verkäufer", "male-1", "Ein Verkäufer mit Schnurrbart")],
   lines: lines([
     ["u7-s-1", "zabun", "لَوْ سَمَحْتَ، مَا سِعْرُ هَذِهِ الْبَدْلَةِ؟", "لو سمحت ما سعر هذه البدلة", "Law samaḥta, mā siʿru hādhihi l-badla?", "Entschuldigung, was kostet dieser Anzug?"],
@@ -90,6 +93,7 @@ const LISTEN: Array<[arabic: string, german: string, a: number, b: number, src: 
 export const sellerDialogue: Dialogue = {
   id: "seller-buyer",
   intro: "Im Kleidergeschäft: Ein Käufer fragt die Verkäuferin nach den Preisen.",
+  scene: pic("clothes-shop-scene", "Im Kleidergeschäft: Eine Verkäuferin mit Kopftuch steht hinter dem Tresen, ein Käufer fragt nach den Preisen."),
   speakers: [sp("baia", "Die Verkäuferin", "female-1", "Eine Verkäuferin mit Kopftuch"), sp("mushtari", "Der Käufer", "male-2", "Ein Mann im Anzug")],
   lines: lines([
     ["u7-b-1", "baia", "أَنَا فِي الْخِدْمَةِ.", "أنا في الخدمة", "Ana fi l-khidma.", "Ich stehe zu Diensten."],
@@ -238,10 +242,10 @@ export const a1MaAsSir: A1Lesson = {
       navLabel: "Übung 3 (Preise)",
       instruction: { arabic: "٣ – اِقْرَأِ الْأَسْعَارَ ثُمَّ أَجِبْ.", german: `Lies die Preisliste im Schaufenster: ${LIST.map(([a, p]) => `${a} ${p}`).join(" · ")}.` },
       items: [
-        { id: "jawrab", lines: [{ label: "", parts: ["سِعْرُ الْجَوْرَبِ = ", gap(["١٥,٦٠"], ["١٥,٦٠", "١٢٠,٠٠", "٤٦,٨٠"])] }] },
-        { id: "three", lines: [{ label: "", parts: ["سِعْرُ ٣ جَوَارِب = ", gap(["٤٦,٨٠"], ["٤٦,٨٠", "١٥,٦٠", "٤٥,٦٠"])] }] },
-        { id: "badla", lines: [{ label: "", parts: ["سِعْرُ الْبَدْلَةِ = ", gap(["٦٨٠,٠٠"], ["٦٨٠,٠٠", "٦٥٠,٠٠", "٥٧٠,٢٠"])] }] },
-        { id: "fustan", lines: [{ label: "", parts: ["سِعْرُ الْفُسْتَانِ = ", gap(["٥٧٠,٢٠"], ["٥٧٠,٢٠", "١٧٠,٦٠", "٦٨٠,٠٠"])] }] },
+        { id: "jawrab", image: WINDOW, lines: [{ label: "", parts: ["سِعْرُ الْجَوْرَبِ = ", gap(["١٥,٦٠"], ["١٥,٦٠", "١٢٠,٠٠", "٤٦,٨٠"])] }] },
+        { id: "three", image: WINDOW, lines: [{ label: "", parts: ["سِعْرُ ٣ جَوَارِب = ", gap(["٤٦,٨٠"], ["٤٦,٨٠", "١٥,٦٠", "٤٥,٦٠"])] }] },
+        { id: "badla", image: WINDOW, lines: [{ label: "", parts: ["سِعْرُ الْبَدْلَةِ = ", gap(["٦٨٠,٠٠"], ["٦٨٠,٠٠", "٦٥٠,٠٠", "٥٧٠,٢٠"])] }] },
+        { id: "fustan", image: WINDOW, lines: [{ label: "", parts: ["سِعْرُ الْفُسْتَانِ = ", gap(["٥٧٠,٢٠"], ["٥٧٠,٢٠", "١٧٠,٦٠", "٦٨٠,٠٠"])] }] },
       ],
     },
     {
@@ -254,6 +258,7 @@ export const a1MaAsSir: A1Lesson = {
         [["الْحِذَاءِ", "١٧٠,٦٠", "حِذَاءً"], ["الْجَاكِتِ", "٦٥٠,٠٠", "جَاكِتًا"], ["الْحَقِيبَةِ", "١٢٠,٠٠", "حَقِيبَةً"]] as Array<[string, string, string]>
       ).map(([item, price, obj], n) => ({
         id: `o${n + 1}`,
+        image: WINDOW,
         lines: [
           { label: "طَالِب (أ)", parts: ["مَا سِعْرُ ", gap([`${item}؟`], [`${item}؟`, "الْبَدْلَةِ؟", "الْقَمِيصِ؟"])] },
           { label: "طَالِب (ب)", parts: [`سِعْرُ ${item} `, gap([price], sorted([price, "١٥,٦٠", "٥٧٠,٢٠"]))] },
@@ -315,8 +320,8 @@ export const a1MaAsSir: A1Lesson = {
       navLabel: "Übung 8",
       instruction: { arabic: "تَدْرِيبٌ (٨): اُكْتُبْ شِيكًا بِثَمَنِ أَيِّ مُشْتَرَيَاتٍ اخْتَرْتَهَا مِنْ تَدْرِيبِ (٧). مِثَال: «ثَلَاثُمِائَةٍ وَسِتَّةٌ وَأَرْبَعُونَ جُنَيْهًا فَقَطْ لَا غَيْرَ»", german: "Übung 8: Auf einem Scheck steht der Betrag in Worten. Schreib den Betrag für die vier Hosen aus Übung 7 (394,40 Pfund).", note: "Im Beispiel des Buchs: ٣٤٦ = ثَلَاثُمِائَةٍ وَسِتَّةٌ وَأَرْبَعُونَ جُنَيْهًا." },
       items: [
-        { id: "example", hint: "Beispiel im Buch: ٣٤٦", lines: [{ label: "", parts: ["ثَلَاثُمِائَةٍ وَسِتَّةٌ وَأَرْبَعُونَ جُنَيْهًا فَقَطْ لَا غَيْرَ"] }] },
-        { id: "cheque", hint: "٣٩٤,٤٠", lines: [{ label: "", parts: [gap(["ثَلَاثُمِائَةٍ وَأَرْبَعَةٌ وَتِسْعُونَ جُنَيْهًا وَأَرْبَعُونَ قِرْشًا"], ["ثَلَاثُمِائَةٍ وَأَرْبَعَةٌ وَتِسْعُونَ جُنَيْهًا وَأَرْبَعُونَ قِرْشًا", "ثَلَاثُمِائَةٍ وَتِسْعَةٌ وَأَرْبَعُونَ جُنَيْهًا وَأَرْبَعُونَ قِرْشًا", "أَرْبَعُمِائَةٍ وَأَرْبَعَةٌ وَتِسْعُونَ جُنَيْهًا"]), " فَقَطْ لَا غَيْرَ"] }] },
+        { id: "example", hint: "Beispiel im Buch: ٣٤٦", image: { ...pic("cheque-example", "Ein Scheck über 346 Pfund, in Worten ausgeschrieben."), wide: true }, lines: [{ label: "", parts: ["ثَلَاثُمِائَةٍ وَسِتَّةٌ وَأَرْبَعُونَ جُنَيْهًا فَقَطْ لَا غَيْرَ"] }] },
+        { id: "cheque", hint: "٣٩٤,٤٠", image: { ...pic("cheque-blank", "Ein Scheck über 394,40 Pfund; die Zeile für den Betrag in Worten ist leer."), wide: true }, lines: [{ label: "", parts: [gap(["ثَلَاثُمِائَةٍ وَأَرْبَعَةٌ وَتِسْعُونَ جُنَيْهًا وَأَرْبَعُونَ قِرْشًا"], ["ثَلَاثُمِائَةٍ وَأَرْبَعَةٌ وَتِسْعُونَ جُنَيْهًا وَأَرْبَعُونَ قِرْشًا", "ثَلَاثُمِائَةٍ وَتِسْعَةٌ وَأَرْبَعُونَ جُنَيْهًا وَأَرْبَعُونَ قِرْشًا", "أَرْبَعُمِائَةٍ وَأَرْبَعَةٌ وَتِسْعُونَ جُنَيْهًا"]), " فَقَطْ لَا غَيْرَ"] }] },
       ],
     },
     {

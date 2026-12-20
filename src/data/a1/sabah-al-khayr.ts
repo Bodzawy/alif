@@ -62,9 +62,10 @@ export const menDialogue: Dialogue = {
 export const womenDialogue: Dialogue = {
   id: "nabila-fatima",
   intro: "Zwei Frauen begrüßen sich: Nabila und Fatima.",
+  scene: { src: `${IMG}/women-scene.svg`, alt: "Nabila im lila T-Shirt und Fatima im orangen Oberteil mit Brille begrüßen sich auf der Straße." },
   speakers: [
-    speaker("nabila", "Nabila", "female-1", "Nabila, eine Frau mit lila Kopftuch"),
-    speaker("fatima", "Fatima", "female-2", "Fatima, eine Frau mit orangem Kopftuch und Brille"),
+    speaker("nabila", "Nabila", "female-1", "Nabila, eine Frau mit langen dunklen Haaren und lila T-Shirt"),
+    speaker("fatima", "Fatima", "female-2", "Fatima, eine Frau mit Brille und orangem Oberteil"),
   ],
   lines: lines([
     ["w-sabah-al-khayr", "nabila", "صَبَاحُ الْخَيْرِ.", "صباح الخير", "Ṣabāḥu l-khayri.", "Guten Morgen!"],

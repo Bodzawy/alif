@@ -96,7 +96,7 @@ export function DialogueBubble({
         <p dir="ltr" className={cn("mb-2 text-xs font-semibold", first ? "text-right text-primary" : "text-left text-accent-foreground")} data-testid={`speaker-name-${line.id}`}>
           {label ?? t(speaker.name)}
         </p>
-        <p lang="ar" dir="rtl" className="pt-1 font-arabic text-3xl font-bold leading-[1.9] text-foreground sm:text-4xl" data-testid={`line-arabic-${line.id}`}>
+        <p lang="ar" dir="rtl" className="pt-1 font-arabic text-3xl font-bold leading-[2.2] text-foreground sm:text-4xl" data-testid={`line-arabic-${line.id}`}>
           {line.arabic}
         </p>
         {showTransliteration && (

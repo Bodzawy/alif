@@ -106,7 +106,7 @@ export default async function A2StepPage({ params }: { params: Promise<Params> }
         <p className="text-sm font-semibold text-muted-foreground">
           {A2_LEVEL.code} · <T params={{ n: unit.number }}>{"Lektion {n}"}</T> · <T>{unit.titleGerman}</T>
         </p>
-        <h1 lang="ar" dir="rtl" className="mt-2 font-arabic text-4xl font-bold leading-[1.9] text-primary sm:text-5xl" data-testid="lesson-title">
+        <h1 lang="ar" dir="rtl" className="mt-2 font-arabic text-4xl font-bold leading-[2.2] text-primary sm:text-5xl" data-testid="lesson-title">
           {unit.title}
         </h1>
         <p className="mt-1 inline-flex items-center gap-2 rounded-full bg-primary-soft px-4 py-1 font-semibold text-primary" data-testid="entry-title">
@@ -140,7 +140,7 @@ export default async function A2StepPage({ params }: { params: Promise<Params> }
       {step.instruction && (
         <div className="mb-6 rounded-3xl border border-primary/15 bg-primary-soft/60 px-4 py-4 text-center sm:px-6" data-testid="step-instruction">
           {step.instruction.arabic && (
-            <p lang="ar" dir="rtl" className="font-arabic text-2xl font-bold leading-[1.9] text-primary sm:text-3xl" data-testid="step-instruction-arabic">
+            <p lang="ar" dir="rtl" className="font-arabic text-2xl font-bold leading-[2.2] text-primary sm:text-3xl" data-testid="step-instruction-arabic">
               {step.instruction.arabic}
             </p>
           )}

@@ -64,7 +64,7 @@ export function LetterPractice({ letterId, nextLevelHref }: { letterId: string; 
         <div className="mb-6 flex min-h-6 justify-center" data-testid="letter-status">{hydrated && status !== "available" && <StatusBadge status={status} />}</div>
 
         <div key={letter.id} className="animate-fade-in">
-          <div lang="ar" dir="rtl" data-testid="letter-glyph" className="select-none font-arabic text-[9rem] font-bold leading-[1.45] text-primary sm:text-[11rem]">
+          <div lang="ar" dir="rtl" data-testid="letter-glyph" className="select-none font-arabic text-[9rem] font-bold leading-[2.2] text-primary sm:text-[11rem]">
             {letter.glyph}
           </div>
           <h1 id="letter-name" lang="ar" dir="rtl" data-testid="letter-name" className="font-arabic text-4xl text-foreground">

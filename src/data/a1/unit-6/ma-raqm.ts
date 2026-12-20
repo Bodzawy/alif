@@ -13,6 +13,8 @@ import { lines } from "../sabah-al-khayr";
 // (questions about the card); المحادثة ١ (Diana's form), ٢–٣ (class).
 
 const IMG = "/images/a1/unit-6";
+const pic = (name: string, alt: string) => ({ src: `${IMG}/${name}.svg`, alt });
+const CARD_ALT = "Die Visitenkarte von Dr. Saif Abdullah, Arzt und Chirurg: Adresse Abd-ar-Rahman-ar-Rafii-Straße 12, dritter Stock, Wohnung 3, Gizeh – Kairo; Praxis 79854126, Handy 0186935214.";
 const gap = (accept: string[], options: string[]): ClozePart => ({ accept, options });
 const sorted = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b, "ar"));
 const sp = (id: string, name: string, voice: DialogueSpeaker["voice"], alt: string): DialogueSpeaker => ({ id, name, voice, avatar: { src: `${IMG}/${id}.svg`, alt } });
@@ -36,6 +38,7 @@ const CARD_WORDS: Array<[arabic: string, german: string]> = [
 export const nurseDialogue: Dialogue = {
   id: "patient-nurse",
   intro: "Ein Patient ruft in der Praxis von Dr. Saif Abdullah an und fragt nach seiner Handynummer.",
+  scene: pic("call-man", "Eine Krankenschwester am Schreibtisch nimmt den Anruf eines Mannes entgegen."),
   speakers: [sp("marid", "Der Patient", "male-1", "Ein Mann am Telefon"), sp("mumarrida", "Die Krankenschwester", "female-1", "Eine Krankenschwester am Telefon")],
   lines: lines([
     ["u6-pn-1", "marid", "أَلُو … عِيَادَةُ الدُّكْتُورِ سَيْف عَبْدِ اللهِ؟", "ألو عيادة الدكتور سيف عبد الله", "Alū … ʿiyādatu d-duktūr Sayf ʿAbdi llāh?", "Hallo … die Praxis von Dr. Saif Abdullah?"],
@@ -62,6 +65,7 @@ const CARD_QUIZ: QuizItem[] = CARDS.map((c) => ({
   arabic: `(${c.id === "a" ? "أ" : c.id === "b" ? "ب" : c.id === "c" ? "ج" : c.id === "d" ? "د" : c.id === "e" ? "هـ" : c.id === "f" ? "و" : "ز"}) ${c.who} – ${c.job}`,
   spoken: spokenDigits(c.text),
   german: "Hör zu und wähle die Nummern.",
+  image: { ...pic(`card-${c.id}`, `Visitenkarte (${c.id === "a" ? "أ" : c.id === "b" ? "ب" : c.id === "c" ? "ج" : c.id === "d" ? "د" : c.id === "e" ? "هـ" : c.id === "f" ? "و" : "ز"}): ${c.who}, ${c.job}. Die gesuchten Angaben fehlen auf der Karte.`), wide: true },
   questions: [
     { prompt: "تِلِيفُون", options: pick3(num(c.phone), num(c.wrong[0]!)), answer: pick3(num(c.phone), num(c.wrong[0]!)).indexOf(num(c.phone)) },
     ...(c.mobile ? [{ prompt: "مَحْمُول", options: pick3(num(c.mobile), num(c.wrong[1]!)), answer: pick3(num(c.mobile), num(c.wrong[1]!)).indexOf(num(c.mobile)) }] : []),
@@ -97,7 +101,7 @@ const GAP_B: Array<[q: string, right: string, wrong: string]> = [
 ];
 const gapQuiz = (side: string) => ([q, right, wrong]: [string, string, string], n: number): QuizItem => {
   const options = sorted([right, wrong]);
-  return { id: `${side}-${n + 1}`, arabic: q, spoken: spokenDigits(`${q.replace(/\s*\(.*\)$/, "")} ${right.replace(/،/g, "")}`), german: "Frage – hör die Antwort deines Partners.", show: true, questions: [{ prompt: "Die Antwort:", options, answer: options.indexOf(right) }] };
+  return { id: `${side}-${n + 1}`, arabic: q, spoken: spokenDigits(`${q.replace(/\s*\(.*\)$/, "")} ${right.replace(/،/g, "")}`), german: "Frage – hör die Antwort deines Partners.", show: true, image: { ...pic(`student-${side}`, `Die Karte von Student (${side === "a" ? "أ" : "ب"}): die gepunkteten Stellen fehlen und stehen auf der Karte des Partners.`), wide: true }, questions: [{ prompt: "Die Antwort:", options, answer: options.indexOf(right) }] };
 };
 
 /** تدريب ٣: the arithmetic of the book (1 is the example). */
@@ -120,6 +124,7 @@ const SUM_ITEMS: ClozeItem[] = SUMS.map(([a, op, b], n) => {
 export const callNurse: Dialogue = {
   id: "call-clinic",
   intro: "Dialog 1: Eine Frau ruft in der Praxis von Dr. Adham an-Nadim an.",
+  scene: pic("call-woman", "Eine Krankenschwester am Schreibtisch nimmt den Anruf einer Frau entgegen."),
   speakers: [sp("zubuna", "Die Anruferin", "female-2", "Eine Frau mit langen Haaren am Telefon"), sp("mumarrida", "Die Krankenschwester", "female-1", "Eine Krankenschwester am Schreibtisch")],
   lines: lines([
     ["u6-c1-1", "zubuna", "أَلُو، مَرْحَبًا.", "ألو مرحبا", "Alū, marḥaban.", "Hallo, guten Tag."],
@@ -139,6 +144,7 @@ export const callNurse: Dialogue = {
 export const callHospital: Dialogue = {
   id: "call-hospital",
   intro: "Dialog 2: Ein Mann ruft die Auskunft an und fragt nach der Nummer des Krankenhauses „al-Hayat“.",
+  scene: pic("company-scene", "Bei der Telefonauskunft: Eine Angestellte mit Headset beantwortet den Anruf eines Mannes."),
   speakers: [sp("amil", "Der Anrufer", "male-1", "Ein Mann mit Schnurrbart am Telefon"), sp("amila", "Die Angestellte", "female-2", "Eine Telefonistin mit Headset")],
   lines: lines([
     ["u6-c2-1", "amil", "السَّلَامُ عَلَيْكُمْ.", "السلام عليكم", "As-salāmu ʿalaykum.", "Friede sei mit euch."],
@@ -174,7 +180,7 @@ export const a1MaRaqm: A1Lesson = {
       title: "Die Visitenkarte",
       navLabel: "Karte",
       instruction: { arabic: "تَقْدِيمٌ (١): مَا الرَّقْمُ؟ ١) اِقْرَأْ هَذِهِ الْبِطَاقَةَ وَادْرُسِ الْكَلِمَاتِ الْجَدِيدَةَ.", german: "Lies die Visitenkarte von Dr. Saif Abdullah und lerne die neuen Wörter. Seine Adresse: Abd-ar-Rahman-ar-Rafii-Straße 12, dritter Stock, Wohnung 3, Gizeh – Kairo. Praxis: ٧٩٨٥٤١٢٦, Handy: ٠١٨٦٩٣٥٢١٤." },
-      groups: [{ id: "card", title: "سَيْف عَبْد الله – طَبِيب – جَرَّاح", items: CARD_WORDS.map(([a, g], n) => phrase(`card-${n + 1}`, a, g)) }],
+      groups: [{ id: "card", title: "سَيْف عَبْد الله – طَبِيب – جَرَّاح", image: pic("card-saif", CARD_ALT), items: CARD_WORDS.map(([a, g], n) => phrase(`card-${n + 1}`, a, g)) }],
     },
     {
       kind: "phrases",
@@ -204,9 +210,9 @@ export const a1MaRaqm: A1Lesson = {
       navLabel: "Fragen",
       instruction: { arabic: "١ – كَرِّرْ رَقْمَ الطَّبِيبِ الْمَحْمُولِ مَرَّةً أُخْرَى وَاكْتُبْهُ. ٢ – مَا رَقْمُ الشَّارِعِ؟ ٣ – مَا رَقْمُ الدَّوْرِ؟ مَا رَقْمُ الشَّقَّةِ؟", german: "Antworte mit den Angaben der Karte." },
       items: [
-        { id: "mobile", lines: [{ label: "١", parts: ["رَقْمُ الْمَحْمُولِ: ", gap(["٠١٨٦٩٣٥٢١٤"], ["٠١٨٦٩٣٥٢١٤", "٠١٨٦٩٢٥٢١٤", "٧٩٨٥٤١٢٦"])] }] },
-        { id: "street", lines: [{ label: "٢", parts: ["رَقْمُ الشَّارِعِ: ", gap(["١٢"], ["١٢", "٣", "٢١"])] }] },
-        { id: "floor", lines: [{ label: "٣", parts: ["الدَّوْرُ: ", gap(["الثَّالِث"], ["الثَّالِث", "الثَّانِي", "الْأَوَّل"]), "، رَقْمُ الشَّقَّةِ: ", gap(["٣"], ["٣", "١٢", "٢"])] }] },
+        { id: "mobile", image: { ...pic("card-saif", CARD_ALT), wide: true }, lines: [{ label: "١", parts: ["رَقْمُ الْمَحْمُولِ: ", gap(["٠١٨٦٩٣٥٢١٤"], ["٠١٨٦٩٣٥٢١٤", "٠١٨٦٩٢٥٢١٤", "٧٩٨٥٤١٢٦"])] }] },
+        { id: "street", image: { ...pic("card-saif", CARD_ALT), wide: true }, lines: [{ label: "٢", parts: ["رَقْمُ الشَّارِعِ: ", gap(["١٢"], ["١٢", "٣", "٢١"])] }] },
+        { id: "floor", image: { ...pic("card-saif", CARD_ALT), wide: true }, lines: [{ label: "٣", parts: ["الدَّوْرُ: ", gap(["الثَّالِث"], ["الثَّالِث", "الثَّانِي", "الْأَوَّل"]), "، رَقْمُ الشَّقَّةِ: ", gap(["٣"], ["٣", "١٢", "٢"])] }] },
       ],
     },
     {
@@ -283,6 +289,7 @@ export const a1MaRaqm: A1Lesson = {
       instruction: { arabic: "٤) أَكْمِلْ هَذَا الْحِوَارَ مِثْلَ الْحِوَارَاتِ السَّابِقَةِ مَعَ شَرِكَةِ التِّلِيفُونِ.", german: "Ergänze den Anruf bei der Telefonauskunft – wie in den Dialogen vorher.", note: "Die Nummern lässt das Buch offen; Alif nimmt die Nummern aus Dialog 2 (Krankenhaus al-Hayat → hier al-Schifa)." },
       items: [{
         id: "company",
+        image: { ...pic("company-scene", "Bei der Telefonauskunft: Eine Angestellte mit Headset beantwortet den Anruf eines Mannes."), wide: true },
         lines: [
           { label: "عَمِيل", parts: ["أَلُو، ", gap(["السَّلَامُ عَلَيْكُمْ."], ["السَّلَامُ عَلَيْكُمْ.", "وَعَلَيْكُمُ السَّلَامُ.", "عَفْوًا."])] },
           { label: "عَامِلَة", parts: ["وَعَلَيْكُمُ ", gap(["السَّلَامُ. أَيَّ خِدْمَةٍ؟"], ["السَّلَامُ. أَيَّ خِدْمَةٍ؟", "السَّلَامُ. مَعَ السَّلَامَةِ."])] },
@@ -302,7 +309,7 @@ export const a1MaRaqm: A1Lesson = {
       title: "Übung 6: Hischams Nachricht",
       navLabel: "Übung 6 (lesen)",
       instruction: { arabic: "تَدْرِيبٌ (٦): اِقْرَأْ هَذِهِ الرِّسَالَةَ مِنْ هِشَام لِصَدِيقِهِ غَسَّان. أَجِبْ: مَا اسْمُ الْفُنْدُقِ؟", german: "Übung 6: Lies Hischams Nachricht an seinen Freund Ghassan und sprich sie nach. Wie heißt das Hotel?", note: "Nützliche Wörter: الْوَرْدَةُ الْبَيْضَاءُ (die weiße Rose) – الْآنَ (jetzt) – عَزِيزِي (mein Lieber)." },
-      groups: [{ id: "hisham", title: "عَزِيزِي غَسَّان", items: HISHAM.map(([a, g], n) => phrase(`hisham-${n + 1}`, a, g, spokenDigits(a))) }],
+      groups: [{ id: "hisham", title: "عَزِيزِي غَسَّان", image: pic("hotel-scene", "Im Hotel „Die weiße Rose“: Hischam schreibt am Empfang eine Nachricht an seinen Freund."), items: HISHAM.map(([a, g], n) => phrase(`hisham-${n + 1}`, a, g, spokenDigits(a))) }],
     },
     {
       kind: "cloze",
@@ -325,6 +332,7 @@ export const a1MaRaqm: A1Lesson = {
       instruction: { arabic: "تَدْرِيبٌ (٧): اُكْتُبْ رِسَالَةً قَصِيرَةً إِلَى صَدِيقِكَ / صَدِيقَتِكَ مِثْلَ الرِّسَالَةِ الَّتِي دَرَسْتَهَا، اِسْتَعْمِلْ بِطَاقَةَ الْمَعْهَدِ الدَّوْلِيِّ لِمَلْءِ الْمَعْلُومَاتِ.", german: "Übung 7: Schreib eine kurze Nachricht mit den Angaben der Karte: International Language Institute, 4 Mahmoud Azmy Street, Tel. 3346 3087 / 3302 8358, Fax 3303 5624.", note: "Nützliche Wörter: الْمَعْهَدُ الدَّوْلِيُّ لِلُّغَاتِ (das Internationale Sprachinstitut) – بِطَاقَة = كَارْت (Karte). Den Namen und deine Handynummer wählst du frei – die Handynummer steht nicht auf der Karte." },
       items: [{
         id: "note",
+        image: { ...pic("card-institute", "Die Karte des Internationalen Sprachinstituts: 4 Mahmoud-Azmy-Straße, Telefon 33463087 oder 33028358, Fax 33035624."), wide: true },
         lines: [
           { label: "", parts: [gap(["عَزِيزِي", "عَزِيزَتِي"], ["عَزِيزِي", "عَزِيزَتِي"]), " …،"] },
           { label: "", parts: ["أَنَا ", gap(["الْآنَ"], ["الْآنَ", "شَارِع"]), " فِي الْمَعْهَدِ الدَّوْلِيِّ لِلُّغَاتِ وَرَقْمُ تِلِيفُونِ الْمَعْهَدِ ", gap(["٣٣٤٦٣٠٨٧"], ["٣٣٤٦٣٠٨٧", "٣٣٠٣٥٦٢٤", "١٢٤١١"])] },
@@ -353,12 +361,12 @@ export const a1MaRaqm: A1Lesson = {
       navLabel: "Formular",
       instruction: { arabic: "الْمُحَادَثَةُ · تَدْرِيبٌ (١): اِقْرَأْ هَذِهِ الِاسْتِمَارَةَ ثُمَّ أَجِبْ: ١) مَا اسْمُ الطَّالِبَةِ؟ ٢) مَا اسْمُ جَامِعَتِهَا؟ ٣) ضَعْ عَلَامَةَ ✓ (الِاسْتِمَارَةُ بِهَا): الْعُنْوَان – رَقْم الْمَحْمُول – تَارِيخ الْمِيلَاد. ٥) مَنْ هِيَ دِيَانَا؟", german: "Lies Dianas Anmeldeformular (Familienname: James Wood, Vorname: Diana, Nationalität: Amerikanerin, Beruf: Studentin, Adresse in Kairo: 22 Syria-Straße, al-Muhandisin; Universität: George Washington) und antworte.", note: "Nützliche Wörter: تَارِيخُ الْمِيلَادِ (Geburtsdatum) – بِطَاقَةُ ائْتِمَانٍ (Kreditkarte) – اسْتِمَارَة (Formular) – تَسْجِيل (Anmeldung) – تَخَرُّج (Abschluss). Teil 4, 6 und 7 (eigene Fragen stellen) und Übung 2–3 (dein eigenes Formular, ein Klassenverzeichnis) brauchen deine eigenen Angaben bzw. eine Klasse." },
       items: [
-        { id: "name", arabic: "مَا اسْمُ الطَّالِبَةِ؟", questions: [{ prompt: "Die Antwort:", options: ["دِيَانَا جِيمْس وُود", "جُون دِمْيَان", "عَبْد الله السُّوَيْفِي"], answer: 0 }] },
-        { id: "uni", arabic: "مَا اسْمُ جَامِعَتِهَا؟", questions: [{ prompt: "Die Antwort:", options: ["جَامِعَةُ الْقَاهِرَةِ", "جَامِعَةُ جُورْج وَاشِنْطُن", "الْمَعْهَدُ الدَّوْلِيُّ"], answer: 1 }] },
-        { id: "addr", arabic: "الْعُنْوَانُ", questions: [{ prompt: "Steht es im Formular?", options: ["✓ ja", "✗ nein"], answer: 0 }] },
-        { id: "mobile", arabic: "رَقْمُ الْمَحْمُولِ", questions: [{ prompt: "Steht es im Formular?", options: ["✓ ja", "✗ nein"], answer: 0 }] },
-        { id: "birth", arabic: "تَارِيخُ الْمِيلَادِ", questions: [{ prompt: "Steht es im Formular?", options: ["✓ ja", "✗ nein"], answer: 1 }] },
-        { id: "who", arabic: "مَنْ هِيَ دِيَانَا؟", questions: [{ prompt: "Wer ist Diana? (Sie ist Studentin.)", options: ["(١) eine ältere Frau", "(٢) ein Mann im Anzug", "(٣) ein Mädchen", "(٤) eine junge Frau"], answer: 3 }] },
+        { id: "name", image: { ...pic("diana-form", "Das Anmeldeformular von Diana: Familienname James Wood, Vorname Diana, Amerikanerin, Studentin, Adresse in Kairo 22 Syria-Straße (al-Muhandisin), Handynummer, Universität George Washington. Ein Feld für das Geburtsdatum gibt es nicht."), wide: true }, arabic: "مَا اسْمُ الطَّالِبَةِ؟", questions: [{ prompt: "Die Antwort:", options: ["دِيَانَا جِيمْس وُود", "جُون دِمْيَان", "عَبْد الله السُّوَيْفِي"], answer: 0 }] },
+        { id: "uni", image: { ...pic("diana-form", "Das Anmeldeformular von Diana: Familienname James Wood, Vorname Diana, Amerikanerin, Studentin, Adresse in Kairo 22 Syria-Straße (al-Muhandisin), Handynummer, Universität George Washington. Ein Feld für das Geburtsdatum gibt es nicht."), wide: true }, arabic: "مَا اسْمُ جَامِعَتِهَا؟", questions: [{ prompt: "Die Antwort:", options: ["جَامِعَةُ الْقَاهِرَةِ", "جَامِعَةُ جُورْج وَاشِنْطُن", "الْمَعْهَدُ الدَّوْلِيُّ"], answer: 1 }] },
+        { id: "addr", image: { ...pic("diana-form", "Das Anmeldeformular von Diana: Familienname James Wood, Vorname Diana, Amerikanerin, Studentin, Adresse in Kairo 22 Syria-Straße (al-Muhandisin), Handynummer, Universität George Washington. Ein Feld für das Geburtsdatum gibt es nicht."), wide: true }, arabic: "الْعُنْوَانُ", questions: [{ prompt: "Steht es im Formular?", options: ["✓ ja", "✗ nein"], answer: 0 }] },
+        { id: "mobile", image: { ...pic("diana-form", "Das Anmeldeformular von Diana: Familienname James Wood, Vorname Diana, Amerikanerin, Studentin, Adresse in Kairo 22 Syria-Straße (al-Muhandisin), Handynummer, Universität George Washington. Ein Feld für das Geburtsdatum gibt es nicht."), wide: true }, arabic: "رَقْمُ الْمَحْمُولِ", questions: [{ prompt: "Steht es im Formular?", options: ["✓ ja", "✗ nein"], answer: 0 }] },
+        { id: "birth", image: { ...pic("diana-form", "Das Anmeldeformular von Diana: Familienname James Wood, Vorname Diana, Amerikanerin, Studentin, Adresse in Kairo 22 Syria-Straße (al-Muhandisin), Handynummer, Universität George Washington. Ein Feld für das Geburtsdatum gibt es nicht."), wide: true }, arabic: "تَارِيخُ الْمِيلَادِ", questions: [{ prompt: "Steht es im Formular?", options: ["✓ ja", "✗ nein"], answer: 1 }] },
+        { id: "who", image: { ...pic("diana-scene", "Im Sekretariat des Instituts: Eine Mitarbeiterin hält Dianas Formular, Diana steht daneben."), wide: true }, arabic: "مَنْ هِيَ دِيَانَا؟", questions: [{ prompt: "Wer ist Diana? (Sie ist Studentin.)", options: [1, 2, 3, 4].map((n) => `${IMG}/face-${n}.svg`), answer: 3 }] },
       ],
     },
   ],

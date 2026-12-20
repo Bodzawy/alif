@@ -11,6 +11,7 @@ import { lines } from "../sabah-al-khayr";
 // flat), المحادثة (flat adverts), تذكر.
 
 const IMG = "/images/a1/unit-7";
+const pic = (name: string, alt: string) => ({ src: `${IMG}/${name}.svg`, alt });
 const gap = (accept: string[], options: string[]): ClozePart => ({ accept, options });
 const sorted = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b, "ar"));
 const sp = (id: string, name: string, voice: DialogueSpeaker["voice"], alt: string): DialogueSpeaker => ({ id, name, voice, avatar: { src: `${IMG}/${id}.svg`, alt } });
@@ -57,6 +58,7 @@ const ROOMS: Array<[id: string, title: string, de: string, src: string, things: 
 export const samirSharif: Dialogue = {
   id: "samir-sharif",
   intro: "Samir fragt Scharif nach den Farben in seiner Wohnung.",
+  scene: pic("samir-sharif-scene", "In Scharifs Zimmer: Samir fragt Scharif nach den Farben; das Zimmer ist grün, Bett und Schreibtisch sind weiß."),
   speakers: [sp("samir", "Samir", "male-1", "Samir, ein junger Mann"), sp("sharif", "Scharif", "male-2", "Scharif, ein Mann mit Brille")],
   lines: lines([
     ["u7-ss-1", "samir", "مَا لَوْنُ حُجْرَةِ النَّوْمِ يَا شَرِيفُ؟", "ما لون حجرة النوم يا شريف", "Mā lawnu ḥujrati n-nawmi yā Sharīf?", "Welche Farbe hat das Schlafzimmer, Scharif?"],
@@ -208,6 +210,7 @@ export const a1MaLawn: A1Lesson = {
       groups: [{
         id: "pres",
         title: "تَقْدِيمٌ (٢ أ)",
+        image: pic("teacher-class", "Zwei Bilder aus dem Klassenzimmer: Der Lehrer zeigt einen schwarzen Stift und eine schwarze Tasche, zwei Schüler sitzen vor ihm."),
         items: [
           ["مَا هَذَا؟ هَذَا قَلَمٌ.", "Was ist das? Das ist ein Stift."],
           ["مَا لَوْنُ الْقَلَمِ؟ لَوْنُ الْقَلَمِ أَسْوَدُ.", "Welche Farbe hat der Stift? Der Stift ist schwarz."],

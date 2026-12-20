@@ -318,6 +318,7 @@ export const a1Drills4: A1Lesson = {
         id: `student-${asks}-${letter === "هـ" ? "h" : letter.charCodeAt(0)}`,
         arabic: female ? `مَا اسْمُ طَالِبَةِ ${letter}؟ مَا اسْمُهَا؟` : `مَا اسْمُ طَالِبِ ${letter}؟ مَا اسْمُهُ؟`,
         german: `${asks === 1 ? "Bild 1" : "Bild 2"}: ${female ? "die Studentin" : "der Student"} ${letter}`,
+        image: { src: `${IMG}/library-${asks}.svg`, alt: asks === 1 ? "Bild 1 – die Bibliothek mit den acht Studenten; bei أ، ج، هـ، ح fehlt der Name." : "Bild 2 – die Bibliothek mit den acht Studenten; bei ب، د، و، ز fehlt der Name.", wide: true },
         questions: [{ prompt: female ? "اسْمُهَا …" : "اسْمُهُ …", options: NAMES, answer: NAMES.indexOf(name) }],
       })),
     },
@@ -332,6 +333,7 @@ const sp = (id: string, name: string, voice: DialogueSpeaker["voice"], alt: stri
 export const mustafaYamahu: Dialogue = {
   id: "mustafa-yamahu",
   intro: "Am Flughafen: Mustafa stößt mit Yamahu zusammen und entschuldigt sich.",
+  scene: { src: `${IMG}/airport-scene.svg`, alt: "In der Ankunftshalle: Mustafa ist mit Yamahu zusammengestoßen und entschuldigt sich; hinten hängen Länderschilder." },
   speakers: [sp("mustafa", "Mustafa", "male-1", "Mustafa, ein Mann mit Schnurrbart und Krawatte"), sp("yamahu", "Yamahu", "male-2", "Yamahu, ein Mann mit Brille und Koffer")],
   lines: lines([
     ["u4-my-1", "mustafa", "آه، عَفْوًا … أَنَا آسِفٌ جِدًّا.", "آه عفوا أنا آسف جدا", "Āh, ʿafwan … ana āsifun jiddan.", "Oh, Entschuldigung … es tut mir sehr leid."],
@@ -348,6 +350,7 @@ export const mustafaYamahu: Dialogue = {
 export const planeDialogue: Dialogue = {
   id: "plane",
   intro: "Im Flugzeug: Zwei Frauen unterhalten sich.",
+  scene: { src: `${IMG}/plane-scene.svg`, alt: "Im Flugzeug: Zwei Frauen sitzen nebeneinander am Fenster und unterhalten sich." },
   speakers: [sp("plane-1", "Erste Frau", "female-1", "Eine Frau mit langen dunklen Haaren"), sp("plane-2", "Zweite Frau", "female-2", "Eine Frau mit blonden Locken")],
   lines: lines([
     ["u4-pl-1", "plane-1", "هَلْ أَنْتِ أَمْرِيكِيَّةٌ؟", "هل أنت أمريكية", "Hal anti amrīkiyya?", "Bist du Amerikanerin?"],

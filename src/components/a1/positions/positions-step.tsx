@@ -63,7 +63,7 @@ export function PositionsStep({ positions, progressKey }: { positions: LetterPos
 
       {positions.rule && (
         <div className="mb-5 rounded-3xl border border-primary/15 bg-primary-soft px-4 py-3 text-center" data-testid="positions-rule">
-          <p lang="ar" dir="rtl" className="font-arabic text-2xl font-bold leading-[1.9] text-primary">
+          <p lang="ar" dir="rtl" className="font-arabic text-2xl font-bold leading-[2.2] text-primary">
             {positions.rule.arabic}
           </p>
           <p className="text-sm">{positions.rule.german}</p>
@@ -82,7 +82,7 @@ export function PositionsStep({ positions, progressKey }: { positions: LetterPos
               <p dir="ltr" className="text-xs font-semibold text-muted-foreground">
                 {c.labelGerman}
               </p>
-              <p lang="ar" className="mt-1 font-arabic text-6xl font-bold leading-[1.6] text-primary" data-testid={`position-shape-${c.id}`}>
+              <p lang="ar" className="mt-1 font-arabic text-6xl font-bold leading-[2.2] text-primary" data-testid={`position-shape-${c.id}`}>
                 {c.shape}
               </p>
               <p lang="ar" className="font-arabic text-5xl font-bold leading-[2]" data-testid={`position-word-${c.id}`}>
