@@ -50,7 +50,7 @@ export default defineConfig({
           command: "npx next start -p 3210 -H 127.0.0.1",
           url: "http://127.0.0.1:3210/",
           reuseExistingServer: false,
-          env: { AZURE_SPEECH_KEY: "", AZURE_SPEECH_REGION: "", IQRA_URL: "", INTERNAL_API_KEY: "", ALIF_REQUIRE_LOGIN: "0", ALIF_DB_PATH: ":memory:" },
+          env: { AZURE_SPEECH_KEY: "", AZURE_SPEECH_REGION: "", IQRA_URL: "", INTERNAL_API_KEY: "", ALIF_REQUIRE_LOGIN: "0", ALIF_SHOW_A2: "1", ALIF_DB_PATH: ":memory:" },
         },
         {
           command: "npx next start -p 3211 -H 127.0.0.1",
@@ -63,6 +63,7 @@ export default defineConfig({
             INTERNAL_API_KEY: "e2e-internal-key",
             // The lessons are tested without an account (the account system has its own tests).
             ALIF_REQUIRE_LOGIN: "0",
+            ALIF_SHOW_A2: "1",
             ALIF_DB_PATH: ":memory:",
           },
         },

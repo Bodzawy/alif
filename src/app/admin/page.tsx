@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Download } from "lucide-react";
 
 import { T } from "@/i18n/use-locale";
+import { A2_VISIBLE } from "@/lib/features";
 import { COUNTRY_CODES, countryName } from "@/lib/countries";
 import { listLearners, overview, requireAdmin } from "@/lib/server/admin";
 
@@ -62,7 +63,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             <option value="">–</option>
             <option value="a0">A0</option>
             <option value="a1">A1</option>
-            <option value="a2">A2</option>
+            {A2_VISIBLE && <option value="a2">A2</option>}
           </select>
         </label>
         <button type="submit" className="h-11 rounded-2xl bg-primary px-5 text-sm font-semibold text-primary-foreground focus-ring"><T>Filtern</T></button>
@@ -82,7 +83,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
               <th className="px-4 py-3"><T>Zuletzt aktiv</T></th>
               <th className="px-4 py-3">A0</th>
               <th className="px-4 py-3">A1</th>
-              <th className="px-4 py-3">A2</th>
+              {A2_VISIBLE && <th className="px-4 py-3">A2</th>}
               <th className="px-4 py-3"><T>Ø Punkte</T></th>
             </tr>
           </thead>
@@ -100,19 +101,19 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                 <td className="px-4 py-3">{date(learner.lastSeenAt)}</td>
                 <td className="px-4 py-3 tabular-nums">{learner.done.a0}</td>
                 <td className="px-4 py-3 tabular-nums">{learner.done.a1}</td>
-                <td className="px-4 py-3 tabular-nums">{learner.done.a2}</td>
+                {A2_VISIBLE && <td className="px-4 py-3 tabular-nums">{learner.done.a2}</td>}
                 <td className="px-4 py-3 tabular-nums">{learner.started ? `${learner.average} %` : "–"}</td>
               </tr>
             ))}
             {learners.length === 0 && (
               <tr>
-                <td colSpan={9} className="px-4 py-8 text-center text-muted-foreground"><T>Keine Lernenden gefunden.</T></td>
+                <td colSpan={A2_VISIBLE ? 9 : 8} className="px-4 py-8 text-center text-muted-foreground"><T>Keine Lernenden gefunden.</T></td>
               </tr>
             )}
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-muted-foreground"><T>Die Zahlen unter A0 / A1 / A2 sind abgeschlossene Übungsseiten.</T></p>
+      <p className="text-xs text-muted-foreground"><T>{A2_VISIBLE ? "Die Zahlen unter A0 / A1 / A2 sind abgeschlossene Übungsseiten." : "Die Zahlen unter A0 / A1 sind abgeschlossene Übungsseiten."}</T></p>
     </div>
   );
 }

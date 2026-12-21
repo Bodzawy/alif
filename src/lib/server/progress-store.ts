@@ -1,7 +1,7 @@
 import "server-only";
 
 import { getDb, nowIso } from "./db";
-import { stepInfo } from "./step-info";
+import { LEVELS, stepInfo } from "./step-info";
 
 export type LessonProgress = { passed: string[]; completedAt?: string; skipped?: string[]; introSeenAt?: string };
 export type TrackName = "pronunciation" | "speaking";
@@ -116,7 +116,7 @@ export type LevelSummary = { level: string; started: number; completed: number; 
 
 /** Per level: pages started, pages completed, and the average of the best scores of the started pages. */
 export function summarize(rows: ResultRow[]): LevelSummary[] {
-  return ["a0", "a1", "a2"].map((level) => {
+  return LEVELS.map((entry) => entry.id).map((level) => {
     const own = rows.filter((row) => row.level === level);
     // A page done in both programmes counts once, with its better score.
     const byKey = new Map<string, ResultRow>();

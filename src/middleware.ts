@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { A2_VISIBLE } from "@/lib/features";
 import { readSessionCookie, SESSION_COOKIE } from "@/lib/session-token";
 
 // Alif needs an account: the lessons (and the paid services behind them: speech evaluation, text to speech)
@@ -11,8 +12,10 @@ import { readSessionCookie, SESSION_COOKIE } from "@/lib/session-token";
 const PROTECTED = /^\/(a0|a1|a2|profile|admin)(\/|$)|^\/api\/(pronunciation|tts|check-writing|progress)(\/|$)/;
 
 export async function middleware(request: NextRequest) {
-  if (process.env.ALIF_REQUIRE_LOGIN === "0") return NextResponse.next();
   const { pathname, search } = request.nextUrl;
+  // A2 is hidden (src/lib/features.ts): its pages lead back to the home page.
+  if (!A2_VISIBLE && /^\/a2(\/|$)/.test(pathname)) return NextResponse.redirect(new URL("/", request.url));
+  if (process.env.ALIF_REQUIRE_LOGIN === "0") return NextResponse.next();
   if (!PROTECTED.test(pathname)) return NextResponse.next();
   if (await readSessionCookie(request.cookies.get(SESSION_COOKIE)?.value)) return NextResponse.next();
   if (pathname.startsWith("/api/")) return NextResponse.json({ error: "Bitte melde dich an." }, { status: 401 });

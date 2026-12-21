@@ -2,6 +2,7 @@ import "server-only";
 
 import { A1_LEVEL, a1Entries, a1StepHref, a1StepKey } from "@/data/a1";
 import { A2_LEVEL, a2Entries, a2StepHref, a2StepKey } from "@/data/a2";
+import { A2_VISIBLE } from "@/lib/features";
 import type { A1Step } from "@/data/types";
 
 // What the server knows about an exercise page ("step") from its progress key, e.g. "a1/lesson-1/ba/step-2":
@@ -45,11 +46,14 @@ export function stepInfo(key: string): StepInfo | undefined {
   return byKey.get(key);
 }
 
-export const LEVELS = [
+const ALL_LEVELS = [
   { id: "a0", name: "A0", title: "Buchstaben" },
   { id: "a1", name: A1_LEVEL.code, title: A1_LEVEL.title },
   { id: "a2", name: A2_LEVEL.code, title: A2_LEVEL.title },
 ] as const;
+
+/** The levels shown in the profile and the administration (A2 only while it is visible). */
+export const LEVELS = ALL_LEVELS.filter((level) => level.id !== "a2" || A2_VISIBLE);
 
 /** How many exercise pages each level has (A0's lessons have no steps: counted by what was started). */
 export function stepsInLevel(level: string): number {
