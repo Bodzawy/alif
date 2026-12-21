@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, Globe, Menu, X } from "lucide-react";
+import { Globe, Menu, X } from "lucide-react";
 
+import { AccountMenu } from "@/components/auth/account-menu";
 import { LanguageSwitch } from "@/components/locale/language-switch";
 import { TrackSwitch } from "@/components/track/track-switch";
 import { cn } from "@/lib/utils";
@@ -8,7 +9,6 @@ import { cn } from "@/lib/utils";
 // The homepage header, over the hero: logo and tagline, the page's sections,
 // the programme, the language and "Anmelden". The menus are <details>
 // (no JavaScript); the programme and language switches are client components.
-// Alif has no accounts yet (progress lives in the browser) – the login menu says so.
 
 export const HOME_NAV = [
   { href: "/", label: "Startseite", active: true },
@@ -28,25 +28,6 @@ export function HomeLogo({ className }: { className?: string }) {
         <span className="block text-xs text-brand-navy/70 sm:text-[0.82rem]">Arabisch lernen. Für jedes Alter.</span>
       </span>
     </Link>
-  );
-}
-
-const menuPanel = "absolute right-0 top-[calc(100%+0.5rem)] z-40 w-72 rounded-2xl border border-brand-gold/25 bg-brand-ivory p-4 text-left shadow-[0_20px_40px_-16px_rgb(20_33_61/0.35)]";
-
-function LoginInfo() {
-  return (
-    <details className="group relative" data-testid="login-menu">
-      <summary className="flex h-11 cursor-pointer list-none items-center gap-2 rounded-full bg-brand-emerald px-5 text-[0.95rem] font-semibold text-white shadow-[0_8px_18px_-8px_rgb(14_90_71/0.7)] transition hover:bg-brand-emerald-dark focus-ring [&::-webkit-details-marker]:hidden">
-        Anmelden <ArrowRight className="h-4 w-4" aria-hidden />
-      </summary>
-      <div className={menuPanel} role="note" data-testid="login-info">
-        <p className="font-semibold text-brand-navy">Du brauchst kein Konto.</p>
-        <p className="mt-1 text-sm text-brand-navy/70">Alif speichert deinen Fortschritt in diesem Browser. Eine Anmeldung mit Konto gibt es noch nicht.</p>
-        <Link href="/a0/letters" className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand-emerald px-4 py-2 text-sm font-semibold text-white focus-ring">
-          Direkt loslernen <ArrowRight className="h-4 w-4" aria-hidden />
-        </Link>
-      </div>
-    </details>
   );
 }
 
@@ -75,7 +56,7 @@ export function HomeHeader() {
         <div className="hidden items-center gap-3 lg:flex">
           <TrackSwitch className="h-11" />
           <LanguageSwitch className="h-11" />
-          <LoginInfo />
+          <AccountMenu home />
         </div>
 
         {/* Phones and tablets: one menu with the same links and options. */}
@@ -99,7 +80,7 @@ export function HomeHeader() {
               <p className="flex items-center justify-between gap-2 font-medium text-brand-navy">
                 <Globe className="h-4 w-4" aria-hidden /> <LanguageSwitch />
               </p>
-              <p className="mt-2">Kein Konto nötig – dein Fortschritt bleibt in diesem Browser.</p>
+              <div className="mt-3"><AccountMenu home className="w-full [&>a]:w-full [&>a]:justify-center" /></div>
             </div>
           </div>
         </details>

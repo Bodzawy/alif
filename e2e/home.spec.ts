@@ -53,13 +53,14 @@ test.describe("desktop 1536", () => {
     await expect(page.getByRole("banner")).toContainText("A0"); // the site header on every other page
   });
 
-  test("the language switch offers the five languages; Anmelden says what exists; Jetzt starten opens the alphabet", async ({ page }) => {
+  test("the language switch offers the five languages; Anmelden leads to the log-in page; Jetzt starten opens the alphabet", async ({ page }) => {
     await page.goto("/");
     await page.getByTestId("language-switch").first().click();
     for (const name of ["Deutsch", "English", "Türkçe", "Shqip", "Français"]) await expect(page.getByTestId("language-dialog")).toContainText(name);
     await page.getByTestId("language-close").click();
-    await page.getByTestId("login-menu").locator("summary").click();
-    await expect(page.getByTestId("login-info")).toContainText("Du brauchst kein Konto.");
+    await page.getByTestId("login-link").first().click();
+    await expect(page).toHaveURL(/\/login$/);
+    await page.goBack();
     await page.getByTestId("cta-start").click();
     await expect(page).toHaveURL(/\/a0\/letters$/);
   });

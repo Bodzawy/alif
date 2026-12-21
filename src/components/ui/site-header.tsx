@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { AccountMenu } from "@/components/auth/account-menu";
 import { LanguageSwitch } from "@/components/locale/language-switch";
 import { TrackSwitch } from "@/components/track/track-switch";
 
@@ -25,6 +26,7 @@ export function SiteHeader() {
           </Link>
           <TrackSwitch className="ml-1" />
           <LanguageSwitch />
+          <AccountMenu className="ml-1" />
         </nav>
       </div>
     </header>

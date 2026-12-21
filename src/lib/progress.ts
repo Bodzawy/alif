@@ -205,3 +205,67 @@ export function resetLessonProgress(key: string) {
   delete state[key];
   write(state);
 }
+
+// ---- Accounts: the browser's progress and the server's (src/components/auth/progress-sync.tsx) ----
+
+export const TRACK_STORAGE_KEYS = { pronunciation: STORAGE_KEY, speaking: SPEAKING_STORAGE_KEY } as const;
+
+function readRaw(storageName: string): ProgressState {
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(storageName) ?? "{}") as unknown;
+    return parsed && typeof parsed === "object" ? (parsed as ProgressState) : {};
+  } catch {
+    return {};
+  }
+}
+
+/** Everything the browser has for a programme, whichever programme is chosen now. */
+export function readTrackProgress(track: keyof typeof TRACK_STORAGE_KEYS): ProgressState {
+  return readRaw(TRACK_STORAGE_KEYS[track]);
+}
+
+function mergeLessonProgress(a: LessonProgress | undefined, b: LessonProgress | undefined): LessonProgress {
+  const out: LessonProgress = { passed: [...new Set([...(a?.passed ?? []), ...(b?.passed ?? [])])] };
+  const completedAt = a?.completedAt && b?.completedAt ? (a.completedAt < b.completedAt ? a.completedAt : b.completedAt) : (a?.completedAt ?? b?.completedAt);
+  if (completedAt) out.completedAt = completedAt;
+  const skipped = [...new Set([...(a?.skipped ?? []), ...(b?.skipped ?? [])])].filter((id) => !out.passed.includes(id));
+  if (skipped.length) out.skipped = skipped;
+  const intro = a?.introSeenAt && b?.introSeenAt ? (a.introSeenAt < b.introSeenAt ? a.introSeenAt : b.introSeenAt) : (a?.introSeenAt ?? b?.introSeenAt);
+  if (intro) out.introSeenAt = intro;
+  return out;
+}
+
+/** Adds the server's records to the browser's (nothing is removed); the pages update if something changed. */
+export function mergeTrackProgress(track: keyof typeof TRACK_STORAGE_KEYS, incoming: ProgressState): void {
+  const storageName = TRACK_STORAGE_KEYS[track];
+  const current = readRaw(storageName);
+  let changed = false;
+  const next: ProgressState = { ...current };
+  for (const [key, value] of Object.entries(incoming)) {
+    const merged = mergeLessonProgress(current[key], value);
+    if (JSON.stringify(merged) !== JSON.stringify(current[key])) {
+      next[key] = merged;
+      changed = true;
+    }
+  }
+  if (!changed) return;
+  try {
+    window.localStorage.setItem(storageName, JSON.stringify(next));
+  } catch {
+    return;
+  }
+  listeners.forEach((listener) => listener());
+}
+
+/** Forget one page's progress in this browser ("start again"). */
+export function clearStepProgress(track: keyof typeof TRACK_STORAGE_KEYS, key: string): void {
+  const storageName = TRACK_STORAGE_KEYS[track];
+  const state = { ...readRaw(storageName) };
+  delete state[key];
+  try {
+    window.localStorage.setItem(storageName, JSON.stringify(state));
+  } catch {
+    return;
+  }
+  listeners.forEach((listener) => listener());
+}

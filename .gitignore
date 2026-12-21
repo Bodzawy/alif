@@ -39,3 +39,8 @@ docs/audio-replacement/**/*.wav
 # Raw ChatGPT illustration exports (the app uses the cropped copies in public/images/a2/)
 arabic-adjective-illustrations/
 a2-scenes.zip
+
+# accounts database (local development)
+/data/
+.env.local
+.env.production
