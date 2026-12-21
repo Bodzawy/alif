@@ -29,7 +29,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
           <h1 className="text-3xl font-bold">{user.name}</h1>
           <p className="mt-1 text-muted-foreground" dir="ltr">
             {user.email}
-            {!user.emailVerified && <span className="ml-2 rounded-full bg-warning-soft px-2 py-0.5 text-xs font-semibold text-warning">E-Mail noch nicht bestätigt</span>}
+            {!user.emailVerified && <span className="ml-2 rounded-full bg-warning-soft px-2 py-0.5 text-xs font-semibold text-warning"><T>E-Mail noch nicht bestätigt</T></span>}
           </p>
           <p className="mt-2 text-sm text-muted-foreground">
             {user.country ? countryName(user.country) : ""}

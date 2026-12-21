@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { buttonClasses } from "@/components/ui/button";
-import { T, useLocale, useT } from "@/i18n/use-locale";
+import { T, useLocale, useRichT, useT } from "@/i18n/use-locale";
 import { COUNTRY_CODES, countryName } from "@/lib/countries";
 import { cn } from "@/lib/utils";
 
@@ -113,6 +113,7 @@ export function RegisterForm({ next }: { next: string | null }) {
   const router = useRouter();
   const locale = useLocale();
   const t = useT();
+  const rich = useRichT();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<{ field?: string; message: string }>();
   const countries = useMemo(() => COUNTRY_CODES.map((code) => ({ code, name: countryName(code, locale) })).sort((a, b) => a.name.localeCompare(b.name, locale)), [locale]);
@@ -187,11 +188,13 @@ export function RegisterForm({ next }: { next: string | null }) {
       <label className="flex items-start gap-3 text-sm">
         <input name="consent" type="checkbox" required className="mt-1 h-5 w-5 shrink-0 accent-[hsl(var(--primary))]" />
         <span>
-          <T>Ich habe die</T>{" "}
-          <Link href="/privacy" target="_blank" className="font-semibold text-primary underline-offset-2 hover:underline">
-            <T>Datenschutzerklärung</T>
-          </Link>{" "}
-          <T>gelesen und stimme der Speicherung meiner Daten und meines Lernfortschritts zu.</T>
+          {rich("Ich habe die {link} gelesen und stimme der Speicherung meiner Daten und meines Lernfortschritts zu.", {
+            link: (
+              <Link href="/privacy" target="_blank" className="font-semibold text-primary underline-offset-2 hover:underline">
+                <T>Datenschutzerklärung</T>
+              </Link>
+            ),
+          })}
         </span>
       </label>
       {error && !error.field && (
