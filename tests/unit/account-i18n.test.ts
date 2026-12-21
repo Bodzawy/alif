@@ -4,7 +4,7 @@ import { lookup } from "@/i18n/translate";
 import { LOCALE_ORDER } from "@/lib/locale";
 
 const files = ["src/components/auth/auth-forms.tsx","src/components/auth/account-menu.tsx","src/components/auth/results.tsx","src/components/auth/restart-button.tsx","src/app/login/page.tsx","src/app/register/page.tsx","src/app/forgot-password/page.tsx","src/app/reset-password/page.tsx","src/app/profile/page.tsx","src/app/admin/page.tsx","src/app/admin/learners/[id]/page.tsx","src/app/privacy/page.tsx","src/lib/server/auth.ts","src/app/api/auth/register/route.ts","src/app/api/auth/login/route.ts","src/app/api/auth/reset/route.ts","src/lib/server/http.ts","src/app/api/progress/route.ts","src/middleware.ts","src/components/ui/site-footer.tsx"];
-const skip = new Set(["error","error.message","info.lessonLabel","info.stepTitle","intro","label","label as string","level.title","title",'fieldError("consent")!',"Datenschutz · Alif","Anmelden · Alif","Mein Profil · Alif","Neues Passwort · Alif","Passwort vergessen · Alif","Registrieren · Alif","Verwaltung · Alif","Lernende(r) · Alif","Name / E-Mail","Hinweis"]);
+const skip = new Set(["a0","error","error.message","info.lessonLabel","info.stepTitle","intro","label","label as string","level.title","title",'fieldError("consent")!',"Datenschutz · Alif","Anmelden · Alif","Mein Profil · Alif","Neues Passwort · Alif","Passwort vergessen · Alif","Registrieren · Alif","Verwaltung · Alif","Lernende(r) · Alif","Name / E-Mail","Hinweis"]);
 describe("account texts are translated", () => {
   it("every text in every language", () => {
     const found = new Set<string>();
@@ -19,6 +19,15 @@ describe("account texts are translated", () => {
       for (const m of s.matchAll(/\["([^"]{3,})", "([^"]{3,})"\]/g)) found.add(m[1]!);
       for (const m of s.matchAll(/\[(?:\w+\.\w+), "([^"]+)"\]/g)) found.add(m[1]!);
       for (const m of s.matchAll(/\["(Telefon|Alter|Geschlecht|Land|Registriert|Zuletzt angemeldet|Zuletzt aktiv|Zuletzt bei|Tarif)",/g)) found.add(m[1]!);
+    }
+    // A text chosen by a condition (a ? "x" : "y") counts as its quoted parts; a variable (info.stepTitle) is not a text.
+    for (const text of [...found]) {
+      if (text.includes(" ? ")) {
+        found.delete(text);
+        for (const part of text.matchAll(/"([^"]+)"/g)) found.add(part[1]!);
+        if (/^[^"]*\?\s*"[^"]*$/.test(text)) found.add(text.replace(/^.*?"/, "").replace(/"\s*:.*$/, ""));
+      }
+      if (/^[\w.!()]+$/.test(text) && text.includes(".")) found.delete(text);
     }
     const missing: string[] = [];
     for (const text of found) {

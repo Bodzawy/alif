@@ -55,6 +55,29 @@ const ALL_LEVELS = [
 /** The levels shown in the profile and the administration (A2 only while it is visible). */
 export const LEVELS = ALL_LEVELS.filter((level) => level.id !== "a2" || A2_VISIBLE);
 
+export type LessonInfo = { key: string; level: "a1" | "a2"; unitNumber: number; unitTitle: string; lessonLabel: string; steps: StepInfo[] };
+
+let lessons: Map<string, LessonInfo> | undefined;
+
+/** The lessons (entries) of A1 / A2, each with its exercise pages; the lesson key is the step key without its last part. */
+export function allLessons(): Map<string, LessonInfo> {
+  if (lessons) return lessons;
+  lessons = new Map();
+  for (const step of allSteps()) {
+    const key = step.key.slice(0, step.key.lastIndexOf("/"));
+    const lesson = lessons.get(key) ?? { key, level: step.level, unitNumber: step.unitNumber, unitTitle: step.unitTitle, lessonLabel: step.lessonLabel, steps: [] };
+    lesson.steps.push(step);
+    lessons.set(key, lesson);
+  }
+  return lessons;
+}
+
+export const lessonKeyOf = (stepKey: string) => stepKey.slice(0, stepKey.lastIndexOf("/"));
+
+export function lessonsInLevel(level: string): number {
+  return [...allLessons().values()].filter((lesson) => lesson.level === level).length;
+}
+
 /** How many exercise pages each level has (A0's lessons have no steps: counted by what was started). */
 export function stepsInLevel(level: string): number {
   return allSteps().filter((step) => step.level === level).length;

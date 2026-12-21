@@ -19,7 +19,7 @@ export async function GET(request: Request) {
   if (!user || user.role !== "admin") return new NextResponse("Forbidden", { status: 403 });
   const params = new URL(request.url).searchParams;
   const rows = listLearners({ q: params.get("q") ?? undefined, country: params.get("country") ?? undefined, level: params.get("level") ?? undefined });
-  const header = ["Name", "E-Mail", "Telefon", "Alter", "Geschlecht", "Land", "Registriert", "Zuletzt aktiv", "A0 fertig", "A1 fertig", ...(A2_VISIBLE ? ["A2 fertig"] : []), "Durchschnitt %"];
+  const header = ["Name", "E-Mail", "Telefon", "Alter", "Geschlecht", "Land", "Registriert", "Zuletzt aktiv", "A0 fertig", "A1 Lektionen fertig", ...(A2_VISIBLE ? ["A2 Lektionen fertig"] : []), "Durchschnitt Lektion %"];
   const lines = rows.map((r) => [r.name, r.email, r.phone, r.age, r.gender, r.country, r.createdAt, r.lastSeenAt, r.done.a0, r.done.a1, ...(A2_VISIBLE ? [r.done.a2] : []), r.started ? r.average : ""].map(cell).join(","));
   // The BOM makes Excel read the file as UTF-8 (Arabic names).
   return new NextResponse(`\uFEFF${[header.map(cell).join(","), ...lines].join("\r\n")}`, {

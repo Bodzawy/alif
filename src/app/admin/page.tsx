@@ -84,7 +84,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
               <th className="px-4 py-3">A0</th>
               <th className="px-4 py-3">A1</th>
               {A2_VISIBLE && <th className="px-4 py-3">A2</th>}
-              <th className="px-4 py-3"><T>Ø Punkte</T></th>
+              <th className="px-4 py-3"><T>Ø Lektion</T></th>
             </tr>
           </thead>
           <tbody className="divide-y">
@@ -113,7 +113,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-muted-foreground"><T>{A2_VISIBLE ? "Die Zahlen unter A0 / A1 / A2 sind abgeschlossene Übungsseiten." : "Die Zahlen unter A0 / A1 sind abgeschlossene Übungsseiten."}</T></p>
+      <p className="text-xs text-muted-foreground"><T>{A2_VISIBLE ? "Die Zahlen unter A0 / A1 / A2 sind abgeschlossene Lektionen." : "Die Zahlen unter A0 / A1 sind abgeschlossene Lektionen."}</T></p>
     </div>
   );
 }

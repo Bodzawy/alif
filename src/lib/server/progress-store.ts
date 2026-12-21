@@ -1,7 +1,7 @@
 import "server-only";
 
 import { getDb, nowIso } from "./db";
-import { LEVELS, stepInfo } from "./step-info";
+import { allLessons, LEVELS, lessonKeyOf, stepInfo, type LessonInfo } from "./step-info";
 
 export type LessonProgress = { passed: string[]; completedAt?: string; skipped?: string[]; introSeenAt?: string };
 export type TrackName = "pronunciation" | "speaking";
@@ -112,19 +112,63 @@ export function resultsOf(userId: number): ResultRow[] {
   return getDb().prepare("SELECT track, key, level, total, passed_count, best_score, last_score, attempts, completed_at, updated_at FROM step_results WHERE user_id = ? ORDER BY key").all(userId) as ResultRow[];
 }
 
+export type LessonResult = {
+  key: string;
+  level: string;
+  info?: LessonInfo;
+  totalSteps: number;
+  startedSteps: number;
+  completedSteps: number;
+  /** The lesson's score: the average of the best scores of ALL its exercise pages (a page not started counts 0). */
+  score: number;
+  /** Exercise pages started again with "Neu starten" (all pages together). */
+  restarts: number;
+  completed: boolean;
+  /** The pages worked on, best result of each (a page done in both programmes counts once). */
+  rows: ResultRow[];
+};
+
+/** The results grouped by lesson. A0 has no lessons with pages: each of its records stands for itself. */
+export function lessonResults(rows: ResultRow[]): LessonResult[] {
+  const byKey = new Map<string, ResultRow & { restarts: number }>();
+  for (const row of rows) {
+    const old = byKey.get(row.key);
+    const restarts = row.attempts - 1 + (old?.restarts ?? 0);
+    if (!old || row.best_score > old.best_score || (row.completed_at && !old.completed_at)) byKey.set(row.key, { ...row, completed_at: row.completed_at ?? old?.completed_at ?? null, restarts });
+    else old.restarts = restarts;
+  }
+  const groups = new Map<string, Array<ResultRow & { restarts: number }>>();
+  for (const row of byKey.values()) {
+    const info = stepInfo(row.key);
+    const key = info ? lessonKeyOf(row.key) : row.key;
+    groups.set(key, [...(groups.get(key) ?? []), row]);
+  }
+  return [...groups.entries()].map(([key, own]) => {
+    const info = allLessons().get(key);
+    const total = info?.steps.length ?? 1;
+    const completedSteps = own.filter((row) => row.completed_at).length;
+    return {
+      key,
+      level: own[0]!.level,
+      info,
+      totalSteps: total,
+      startedSteps: own.length,
+      completedSteps,
+      score: Math.round(own.reduce((sum, row) => sum + row.best_score, 0) / total),
+      restarts: own.reduce((sum, row) => sum + row.restarts, 0),
+      completed: completedSteps >= total,
+      rows: own,
+    };
+  });
+}
+
 export type LevelSummary = { level: string; started: number; completed: number; averageBest: number };
 
-/** Per level: pages started, pages completed, and the average of the best scores of the started pages. */
+/** Per level: lessons started, lessons completed, and the average score of the started lessons. */
 export function summarize(rows: ResultRow[]): LevelSummary[] {
+  const lessons = lessonResults(rows);
   return LEVELS.map((entry) => entry.id).map((level) => {
-    const own = rows.filter((row) => row.level === level);
-    // A page done in both programmes counts once, with its better score.
-    const byKey = new Map<string, ResultRow>();
-    for (const row of own) {
-      const old = byKey.get(row.key);
-      if (!old || row.best_score > old.best_score || (row.completed_at && !old.completed_at)) byKey.set(row.key, row);
-    }
-    const unique = [...byKey.values()];
-    return { level, started: unique.length, completed: unique.filter((row) => row.completed_at).length, averageBest: unique.length ? Math.round(unique.reduce((sum, row) => sum + row.best_score, 0) / unique.length) : 0 };
+    const own = lessons.filter((lesson) => lesson.level === level);
+    return { level, started: own.length, completed: own.filter((lesson) => lesson.completed).length, averageBest: own.length ? Math.round(own.reduce((sum, lesson) => sum + lesson.score, 0) / own.length) : 0 };
   });
 }
