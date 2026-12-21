@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -116,7 +116,14 @@ export function RegisterForm({ next }: { next: string | null }) {
   const rich = useRichT();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<{ field?: string; message: string }>();
-  const countries = useMemo(() => COUNTRY_CODES.map((code) => ({ code, name: countryName(code, locale) })).sort((a, b) => a.name.localeCompare(b.name, locale)), [locale]);
+  // The country names come from the browser's own language data, which differs from the server's:
+  // the list is filled in after the page has loaded (otherwise the server's and the browser's HTML do not match).
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => setLoaded(true), []);
+  const countries = useMemo(
+    () => (loaded ? COUNTRY_CODES.map((code) => ({ code, name: countryName(code, locale) })).sort((a, b) => a.name.localeCompare(b.name, locale)) : []),
+    [loaded, locale]
+  );
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
