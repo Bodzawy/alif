@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    color-scheme: light;
+    color-scheme: only light;
     --background: 40 38% 97%;          /* warm cream */
     --foreground: 200 32% 12%;         /* ink */
     --card: 0 0% 100%;
