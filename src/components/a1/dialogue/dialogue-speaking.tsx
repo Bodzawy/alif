@@ -17,6 +17,7 @@ import type { StudentFeedback } from "@/lib/pronunciation/client";
 import { GERMAN_CUES } from "@/lib/pronunciation/cues";
 import { cn } from "@/lib/utils";
 import { IqraHeard } from "@/components/pronunciation/iqra-heard";
+import { useDebug } from "@/components/pronunciation/use-debug";
 
 import { AddresseeBadge, DialogueBubble, DialogueToggles, splitAddressee } from "./dialogue-bubble";
 import { speakLine } from "./speak";
@@ -59,6 +60,7 @@ const NOTE = {
 const noop = () => () => undefined;
 
 export function DialogueSpeaking({ dialogue, mode, progressKey, translation = true }: { dialogue: Dialogue; mode: Mode; progressKey: string; /** false: no German translation under the lines. */ translation?: boolean }) {
+  const debug = useDebug();
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const completed = useSyncExternalStore(subscribeProgress, () => Boolean(getLessonProgress(progressKey).completedAt), () => false);
   const stored = useSyncExternalStore(subscribeProgress, () => getLessonProgress(progressKey), () => null);
@@ -458,7 +460,7 @@ export function DialogueSpeaking({ dialogue, mode, progressKey, translation = tr
                       <p>{feedback.feedback.analysisUnavailable ? t("Deine Aussprache konnte gerade nicht bewertet werden. Versuch es gleich noch einmal.") : t(feedback.feedback.tip)}</p>
                     </div>
                   )}
-                  {heard[line.id] && <IqraHeard feedback={heard[line.id]!} className="mt-2" testId="dialogue-iqra" />}
+                  {debug && heard[line.id] && <IqraHeard feedback={heard[line.id]!} className="mt-2" testId="dialogue-iqra" />}
                 </DialogueBubble>
           );
         })}

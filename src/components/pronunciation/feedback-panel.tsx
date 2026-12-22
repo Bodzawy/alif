@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/use-locale";
 
 import { IqraHeard } from "./iqra-heard";
+import { useDebug } from "./use-debug";
 
 const toneStyles = {
   success: { box: "border-success/30 bg-success-soft", text: "text-success", bar: "bg-success" },
@@ -28,6 +29,7 @@ export function FeedbackPanel({
   /** Learner view (A1): only a short headline and tip – no accuracy, no rule or service message. */
   simple?: boolean;
 }) {
+  const debug = useDebug();
   const t = useT();
   const style = toneStyles[feedback.tone];
   const headline = simple && feedback.passed ? `${t("Ausgezeichnet!")} 👏` : t(feedback.headline);
@@ -79,7 +81,7 @@ export function FeedbackPanel({
         </div>
       )}
 
-      <IqraHeard feedback={feedback} className="mt-3" testId={testId ? `${testId}-iqra` : undefined} />
+      {debug && <IqraHeard feedback={feedback} className="mt-3" testId={testId ? `${testId}-iqra` : undefined} />}
 
       {!feedback.passed && (
         <button
