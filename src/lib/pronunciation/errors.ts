@@ -12,9 +12,6 @@ export type ApiErrorCode =
   | "service_unavailable"
   | "evaluation_failed"
   | "tts_failed"
-  | "login_required"
-  | "free_limit"
-  | "daily_limit"
   | "internal_error";
 
 export const API_ERROR_MESSAGES: Record<ApiErrorCode, string> = {
@@ -28,9 +25,6 @@ export const API_ERROR_MESSAGES: Record<ApiErrorCode, string> = {
   service_unavailable: "Die Aussprache-Bewertung ist vorübergehend nicht erreichbar. Bitte versuche es gleich noch einmal.",
   evaluation_failed: "Deine Aussprache konnte nicht bewertet werden. Bitte versuche es noch einmal.",
   tts_failed: "Die Aussprache konnte nicht abgespielt werden. Bitte versuche es noch einmal.",
-  login_required: "Bitte melde dich an.",
-  free_limit: "Du hast das kostenlose Nutzungslimit erreicht.",
-  daily_limit: "Du hast das Tageslimit erreicht. Bitte versuche es morgen wieder.",
   internal_error: "Ein vorübergehender Serverfehler ist aufgetreten. Bitte versuche es gleich noch einmal.",
 };
 

@@ -2,7 +2,6 @@ import { azureConfig } from "@/lib/pronunciation/config";
 import { apiError } from "@/lib/pronunciation/errors";
 import { isAllowedTtsText } from "@/lib/pronunciation/targets";
 import { clientKey, createRateLimiter } from "@/lib/rate-limit";
-import { guardUsage } from "@/lib/server/usage-guard";
 import { TTS_OUTPUT_FORMAT, buildSsml, isTtsLocale, isTtsVoiceKey } from "@/lib/tts/ssml";
 import { synthesizeTanwinWord } from "@/lib/tts/azure-tanwin";
 import { TANWIN_CUT_MARK, withoutCutTail } from "@/lib/tts/tanwin-cut";
@@ -53,10 +52,6 @@ export async function POST(request: Request) {
     if (rawLang !== undefined && !isTtsLocale(rawLang)) {
       return apiError("invalid_request", 400);
     }
-
-    // Free accounts have a limit on spoken texts (the payment wall, src/lib/server/billing.ts).
-    const usageRefused = await guardUsage("tts");
-    if (usageRefused) return usageRefused;
 
     const ssml = buildSsml(text, voice, isTtsLocale(rawLang) ? rawLang : undefined);
     // A single word with Tanwin: cut at the bookmark so its -un is heard (src/lib/tts/tanwin-cut.ts).

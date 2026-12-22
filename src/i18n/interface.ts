@@ -313,4 +313,6 @@ export const INTERFACE: Translations = table([
   ["Bereit", "Ready", "Hazır", "Gati", "Prêt", "Pronto", "Listo", "جاهز"],
   ["Lerne die arabischen Buchstaben und übe ihre Aussprache.", "Learn the Arabic letters and practise their pronunciation.", "Arap harflerini öğren ve telaffuzlarını çalış.", "Mëso shkronjat arabe dhe ushtro shqiptimin e tyre.", "Apprends les lettres arabes et entraîne ta prononciation.", "Impara le lettere arabe ed esercita la loro pronuncia.", "Aprende las letras árabes y practica su pronunciación.", "تعلّم الحروف العربية وتدرّب على نطقها."],
   ["Lerne die ersten Wörter und nutze die Buchstaben, die du kennst.", "Learn the first words and use the letters you know.", "İlk kelimeleri öğren ve bildiğin harfleri kullan.", "Mëso fjalët e para dhe përdor shkronjat që di.", "Apprends les premiers mots et utilise les lettres que tu connais.", "Impara le prime parole e usa le lettere che conosci.", "Aprende las primeras palabras y usa las letras que ya conoces.", "تعلّم الكلمات الأولى واستخدم الحروف التي تعرفها."],
+  ["Preise", "Prices", "Fiyatlar", "Çmimet", "Tarifs", "Prezzi", "Precios", "الأسعار"],
+  ["Quelle", "Source", "Kaynak", "Burimi", "Source", "Fonte", "Origen", "المصدر"],
 ]);

@@ -8,7 +8,6 @@ import { assessIqra, assessTanwin } from "@/lib/pronunciation/services/models";
 import { checksTanwin } from "@/lib/pronunciation/tanwin-model";
 import { isAllowedTarget } from "@/lib/pronunciation/targets";
 import { clientKey, createRateLimiter } from "@/lib/rate-limit";
-import { guardUsage } from "@/lib/server/usage-guard";
 import { DEFAULT_TRACK, isTrack } from "@/lib/track";
 
 export const runtime = "nodejs";
@@ -97,10 +96,6 @@ export async function POST(request: Request) {
     if (wav.durationMs < MIN_AUDIO_MS) {
       return apiError("audio_too_short", 400);
     }
-
-    // Free accounts have a limit on evaluations (the payment wall, src/lib/server/billing.ts).
-    const usageRefused = await guardUsage("speech");
-    if (usageRefused) return usageRefused;
 
     const audioLog = { durationMs: wav.durationMs, recordedMs: recordedMs(formData.get("recordedMs")) };
 

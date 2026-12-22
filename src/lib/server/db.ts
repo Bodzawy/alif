@@ -70,27 +70,6 @@ CREATE TABLE IF NOT EXISTS step_results (
   PRIMARY KEY (user_id, track, key)
 );
 CREATE INDEX IF NOT EXISTS step_results_level ON step_results(user_id, level);
-CREATE TABLE IF NOT EXISTS purchases (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  level TEXT NOT NULL,
-  amount_cents INTEGER NOT NULL DEFAULT 0,
-  currency TEXT NOT NULL DEFAULT 'eur',
-  source TEXT NOT NULL,
-  stripe_session_id TEXT UNIQUE,
-  starts_at INTEGER NOT NULL,
-  expires_at INTEGER NOT NULL,
-  note TEXT,
-  created_at TEXT NOT NULL
-);
-CREATE INDEX IF NOT EXISTS purchases_user ON purchases(user_id);
-CREATE TABLE IF NOT EXISTS usage (
-  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  day TEXT NOT NULL,
-  kind TEXT NOT NULL,
-  count INTEGER NOT NULL DEFAULT 0,
-  PRIMARY KEY (user_id, day, kind)
-);
 `;
 
 export function getDb(): Database.Database {

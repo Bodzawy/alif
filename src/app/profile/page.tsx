@@ -7,9 +7,7 @@ import { LevelCards, ResultsTable } from "@/components/auth/results";
 import { buttonClasses } from "@/components/ui/button";
 import { T } from "@/i18n/use-locale";
 import { countryName } from "@/lib/countries";
-import { PLANS, type PaidLevel } from "@/lib/billing";
 import { currentUser } from "@/lib/server/auth";
-import { freeLimits, openLevels, paywallOn, usageOf } from "@/lib/server/billing";
 import { resultsOf, summarize } from "@/lib/server/progress-store";
 
 export const metadata: Metadata = { title: "Mein Profil · Alif" };
@@ -48,33 +46,6 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
           </Link>
         )}
       </header>
-
-      {paywallOn() && (
-        <section data-testid="access">
-          <h2 className="mb-3 text-xl font-bold"><T>Dein Zugang</T></h2>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {(Object.keys(PLANS) as PaidLevel[]).map((level) => {
-              const until = openLevels(user.id)[level];
-              return (
-                <div key={level} className="rounded-3xl border bg-card p-4 text-sm">
-                  <p className="font-bold">{PLANS[level].name}</p>
-                  <p className={until ? "text-success" : "text-muted-foreground"}>
-                    {until ? <T params={{ date: new Date(until * 1000).toLocaleDateString("de-DE") }}>{"Freigeschaltet bis {date}"}</T> : <T>Nicht freigeschaltet</T>}
-                  </p>
-                </div>
-              );
-            })}
-            <Link href="/preise" className="flex items-center justify-center rounded-3xl border bg-primary-soft p-4 text-sm font-semibold text-primary hover:bg-primary-soft/70">
-              <T>Zu den Preisen</T>
-            </Link>
-          </div>
-          {Object.keys(openLevels(user.id)).length === 0 && (
-          <p className="mt-2 text-xs text-muted-foreground">
-            <T params={{ used: Math.min(usageOf(user.id).speech, freeLimits().speech), limit: freeLimits().speech }}>{"Genutzt: {used} von {limit} Sprachbewertungen"}</T>
-          </p>
-          )}
-        </section>
-      )}
 
       <section>
         <h2 className="mb-3 text-xl font-bold"><T>Dein Fortschritt</T></h2>

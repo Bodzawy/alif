@@ -7,8 +7,6 @@ import { LevelCards, ResultsTable } from "@/components/auth/results";
 import { T } from "@/i18n/use-locale";
 import { countryName } from "@/lib/countries";
 import { learnerById, requireAdmin } from "@/lib/server/admin";
-import { GrantForm } from "@/components/billing/grant-form";
-import { openLevels, purchasesOf, usageOf } from "@/lib/server/billing";
 import { resultsOf, summarize } from "@/lib/server/progress-store";
 
 export const metadata: Metadata = { title: "Lernende(r) · Alif" };
@@ -48,24 +46,6 @@ export default async function LearnerPage({ params }: { params: Promise<{ id: st
           </div>
         ))}
       </dl>
-      <section data-testid="learner-access">
-        <h2 className="mb-3 text-xl font-bold"><T>Zugang</T></h2>
-        <p className="mb-3 text-sm text-muted-foreground">
-          {Object.entries(openLevels(learner.id)).map(([level, until]) => `${level.toUpperCase()} ${new Date(until * 1000).toLocaleDateString("de-DE")}`).join(" · ") || "–"}
-          {" · "}
-          <T params={{ used: usageOf(learner.id).speech }}>{"Sprachbewertungen genutzt: {used}"}</T>
-        </p>
-        <GrantForm email={learner.email} />
-        {purchasesOf(learner.id).length > 0 && (
-          <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
-            {purchasesOf(learner.id).map((purchase) => (
-              <li key={purchase.id}>
-                {purchase.level.toUpperCase()} · {purchase.source === "stripe" ? `${(purchase.amountCents / 100).toLocaleString("de-DE")} €` : "Admin"} · {new Date(purchase.createdAt).toLocaleDateString("de-DE")} → {new Date(purchase.expiresAt * 1000).toLocaleDateString("de-DE")}
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
       <section>
         <h2 className="mb-3 text-xl font-bold"><T>Fortschritt</T></h2>
         <LevelCards summary={summarize(rows)} />
