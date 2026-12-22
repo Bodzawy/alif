@@ -3,6 +3,7 @@ import { ArrowRight, RotateCcw, Trophy } from "lucide-react";
 
 import { Button, buttonClasses } from "@/components/ui/button";
 import type { Lesson } from "@/data/types";
+import { T } from "@/i18n/use-locale";
 
 export function LessonComplete({
   lesson,
@@ -23,10 +24,9 @@ export function LessonComplete({
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-accent-soft text-accent">
           <Trophy className="h-8 w-8" aria-hidden />
         </div>
-        <h1 className="mt-5 text-3xl font-bold tracking-tight">Lektion {lesson.number} geschafft!</h1>
+        <h1 className="mt-5 text-3xl font-bold tracking-tight"><T params={{ n: lesson.number }}>{"Lektion {n} geschafft!"}</T></h1>
         <p className="mt-2 text-muted-foreground">
-          Du kennst jetzt den Buchstaben <span className="font-semibold text-foreground">{lesson.letter.name}</span> und{" "}
-          {lesson.vocabulary.length} neue Wörter.
+          <T params={{ letter: lesson.letter.name, n: lesson.vocabulary.length }}>{"Du kennst jetzt den Buchstaben {letter} und {n} neue Wörter."}</T>
         </p>
 
         <ul className="mt-6 grid gap-2 text-left sm:grid-cols-2">
@@ -37,7 +37,7 @@ export function LessonComplete({
           {lesson.vocabulary.map((item) => (
             <li key={item.id} className="flex items-center justify-between rounded-2xl bg-muted px-4 py-3">
               <span>
-                <span className="font-medium">{item.german}</span>
+                <span className="font-medium"><T>{item.german}</T></span>
                 <span className="block text-xs italic text-muted-foreground">{item.transliteration}</span>
               </span>
               <span lang="ar" dir="rtl" className="text-2xl text-primary">{item.arabic}</span>
@@ -48,15 +48,15 @@ export function LessonComplete({
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
           <Button variant="secondary" size="lg" onClick={onRepeat}>
             <RotateCcw className="h-4 w-4" aria-hidden />
-            Nochmal üben
+            <T>Nochmal üben</T>
           </Button>
           {nextLessonHref ? (
             <Link href={nextLessonHref} className={buttonClasses({ size: "lg" })}>
-              Nächste Lektion <ArrowRight className="h-5 w-5" aria-hidden />
+              <T>Nächste Lektion</T> <ArrowRight className="h-5 w-5" aria-hidden />
             </Link>
           ) : (
             <Link href={levelHref} className={buttonClasses({ size: "lg" })} data-testid="back-to-level">
-              Zurück zu {levelCode} <ArrowRight className="h-5 w-5" aria-hidden />
+              <T params={{ level: levelCode }}>{"Zurück zu {level}"}</T> <ArrowRight className="h-5 w-5" aria-hidden />
             </Link>
           )}
         </div>

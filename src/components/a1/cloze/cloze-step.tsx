@@ -11,6 +11,7 @@ import { clozeLineText } from "@/lib/arabic/cloze";
 import type { ClozeItem, ClozePart } from "@/data/types";
 import { getLessonProgress, markExercisePassed, markLessonCompleted, subscribeProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
+import { T, useT } from "@/i18n/use-locale";
 
 // Step type "cloze" – the book's "write the missing question / answer /
 // dialogue" (Unit 2): each item is a short exchange (أ / ب) with gaps. Tap a
@@ -27,6 +28,7 @@ const isGap = (part: ClozePart): part is Gap => typeof part !== "string";
 
 
 export function ClozeStep({ items, bank, progressKey }: { items: ClozeItem[]; bank?: string[]; progressKey: string }) {
+  const t = useT();
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const stored = useSyncExternalStore(subscribeProgress, () => getLessonProgress(progressKey), () => null);
   const [filled, setFilled] = useState<Record<string, string>>({});
@@ -78,19 +80,19 @@ export function ClozeStep({ items, bank, progressKey }: { items: ClozeItem[]; ba
   return (
     <div data-testid="cloze-step">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground">{bank ? "Die leuchtende Aufgabe ist dran: tippe in der Box oben das passende Wort an." : "Tippe auf eine Lücke und dann auf das passende Wort."}</p>
+        <p className="text-sm text-muted-foreground"><T>{bank ? "Die leuchtende Aufgabe ist dran: tippe in der Box oben das passende Wort an." : "Tippe auf eine Lücke und dann auf das passende Wort."}</T></p>
         <p className="text-sm font-semibold text-muted-foreground" aria-live="polite" data-testid="cloze-count">
-          {hydrated ? `${doneCount} von ${items.length} richtig` : `${items.length} Aufgaben`}
+          {hydrated ? t("{n} von {total} richtig", { n: doneCount, total: items.length }) : t("{n} Aufgaben", { n: items.length })}
         </p>
       </div>
       {hydrated && (Boolean(stored?.completedAt) || doneCount === items.length) && (
         <p className="mb-4 inline-flex items-center gap-1 rounded-full bg-success px-2.5 py-1 text-xs font-semibold text-success-foreground shadow" data-testid="step-completed">
-          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Geschafft
+          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> <T>Geschafft</T>
         </p>
       )}
       {bank && (
         <div ref={bankRef} className="sticky top-[4.5rem] z-20 mb-5 rounded-3xl border bg-card/95 p-3 shadow-lift backdrop-blur" data-testid="cloze-bank">
-          <p className="mb-2 text-xs font-bold text-muted-foreground">Wörter zur Auswahl</p>
+          <p className="mb-2 text-xs font-bold text-muted-foreground"><T>Wörter zur Auswahl</T></p>
           <div dir="rtl" className="flex max-h-[38vh] flex-wrap gap-1.5 overflow-y-auto sm:max-h-none sm:overflow-visible">
             {bank.map((word) => (
               <button
@@ -152,7 +154,7 @@ export function ClozeStep({ items, bank, progressKey }: { items: ClozeItem[]; ba
                               type="button"
                               onClick={() => setActive(key)}
                               aria-pressed={active === key}
-                              aria-label={value ? `Lücke: ${value}` : "Lücke: leer"}
+                              aria-label={value ? `${t("Lücke")}: ${value}` : t("Lücke: leer")}
                               data-testid={`cloze-gap-${key}`}
                               data-state={bad ? "wrong" : value ? "filled" : "empty"}
                               className={cn(
@@ -187,16 +189,16 @@ export function ClozeStep({ items, bank, progressKey }: { items: ClozeItem[]; ba
                   )}
                   <div className="mt-3 flex flex-wrap items-center gap-3">
                     <Button variant="secondary" onClick={() => check(item)} disabled={!complete || verdict === "right"} className="min-h-12" data-testid={`cloze-check-${item.id}`}>
-                      <SearchCheck className="h-5 w-5" aria-hidden /> Prüfen
+                      <SearchCheck className="h-5 w-5" aria-hidden /> <T>Prüfen</T>
                     </Button>
                     {verdict === "wrong" && (
                       <span role="status" className="text-sm font-semibold text-destructive">
-                        Nicht ganz – tippe auf die rote Lücke und wähle neu.
+                        <T>Nicht ganz – tippe auf die rote Lücke und wähle neu.</T>
                       </span>
                     )}
                     {verdict === "right" && (
                       <span role="status" className="inline-flex items-center gap-1 text-sm font-semibold text-success">
-                        <CheckCircle2 className="h-4 w-4" aria-hidden /> Richtig!
+                        <CheckCircle2 className="h-4 w-4" aria-hidden /> <T>Richtig!</T>
                       </span>
                     )}
                   </div>

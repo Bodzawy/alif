@@ -9,6 +9,7 @@ import type { LetterPositions } from "@/data/types";
 import { positionCards, type PositionCard } from "@/lib/arabic/positions";
 import { getLessonProgress, markExercisePassed, markLessonCompleted, subscribeProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
+import { T, useT } from "@/i18n/use-locale";
 
 // Step type "positions" – the book's "كتابة الحرف" and "النطق مع السكون": where
 // the letter stands in a word (book labels, its printed shape, the book's
@@ -20,6 +21,7 @@ import { cn } from "@/lib/utils";
 const noop = () => () => undefined;
 
 export function PositionsStep({ positions, progressKey }: { positions: LetterPositions; progressKey: string }) {
+  const t = useT();
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const stored = useSyncExternalStore(subscribeProgress, () => getLessonProgress(progressKey), () => null);
   const cards = useMemo(() => positionCards(positions), [positions]);
@@ -50,14 +52,14 @@ export function PositionsStep({ positions, progressKey }: { positions: LetterPos
     <div data-testid="positions-step">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="font-semibold" data-testid="positions-goal">
-          Tippe in jedem Wort auf das{" "}
+          <T>Tippe in jedem Wort auf das</T>{" "}
           <span lang="ar" className="font-arabic text-2xl font-bold text-primary">
             {positions.letter}
           </span>{" "}
           ({positions.name}).
         </p>
         <p className="text-sm text-muted-foreground" aria-live="polite" data-testid="positions-count">
-          {hydrated ? `${count} von ${cards.length} gefunden` : `${cards.length} Wörter`}
+          {hydrated ? t("{n} von {total} gefunden", { n: count, total: cards.length }) : t("{n} Wörter", { n: cards.length })}
         </p>
       </div>
 
@@ -95,7 +97,7 @@ export function PositionsStep({ positions, progressKey }: { positions: LetterPos
               <p dir="ltr" aria-live="polite" className={cn("mt-2 min-h-5 text-sm", ok ? "font-semibold text-success" : "text-destructive")} data-testid={`position-feedback-${c.id}`}>
                 {ok ? (
                   <span className="inline-flex items-center gap-1">
-                    <CheckCircle2 className="h-4 w-4" aria-hidden /> Richtig!
+                    <CheckCircle2 className="h-4 w-4" aria-hidden /> <T>Richtig!</T>
                   </span>
                 ) : (
                   (miss?.message ?? "")
@@ -109,7 +111,7 @@ export function PositionsStep({ positions, progressKey }: { positions: LetterPos
       {done && (
         <div role="status" className="mt-6 flex justify-center" data-testid="step-completed">
           <p className="inline-flex items-center gap-1 rounded-full bg-success px-3 py-1 text-sm font-semibold text-success-foreground shadow">
-            <CheckCircle2 className="h-4 w-4" aria-hidden /> Geschafft – du hast das {positions.letter} in jedem Wort gefunden.
+            <CheckCircle2 className="h-4 w-4" aria-hidden /> <T params={{ letter: positions.letter }}>{"Geschafft – du hast das {letter} in jedem Wort gefunden."}</T>
           </p>
         </div>
       )}

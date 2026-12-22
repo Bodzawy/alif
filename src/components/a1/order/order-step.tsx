@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import type { OrderContent } from "@/data/types";
 import { getLessonProgress, markLessonCompleted, subscribeProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
+import { T, useT } from "@/i18n/use-locale";
 
 // Step type "order" – the book's "اقرأ ورتب الحوار": the lines as printed
 // (with the book's numbers); tap them in the order of the conversation. A line
@@ -20,6 +21,7 @@ const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 const arabicNumber = (n: number) => String(n).replace(/\d/g, (d) => ARABIC_DIGITS[Number(d)]!);
 
 export function OrderStep({ order, progressKey }: { order: OrderContent; progressKey: string }) {
+  const t = useT();
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const completedBefore = useSyncExternalStore(subscribeProgress, () => Boolean(getLessonProgress(progressKey).completedAt), () => false);
   const [chosen, setChosen] = useState<string[]>([]);
@@ -43,10 +45,10 @@ export function OrderStep({ order, progressKey }: { order: OrderContent; progres
   return (
     <div data-testid="order-step">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground">Tippe die Zeilen in der Reihenfolge der Unterhaltung an – zuerst die erste Zeile.</p>
+        <p className="text-sm text-muted-foreground"><T>Tippe die Zeilen in der Reihenfolge der Unterhaltung an – zuerst die erste Zeile.</T></p>
         {hydrated && (completedBefore || done) && (
           <p className="inline-flex items-center gap-1 rounded-full bg-success px-2.5 py-1 text-xs font-semibold text-success-foreground shadow" data-testid="step-completed">
-            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Geschafft
+            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> <T>Geschafft</T>
           </p>
         )}
       </div>
@@ -54,7 +56,7 @@ export function OrderStep({ order, progressKey }: { order: OrderContent; progres
       <div className="grid gap-6 md:grid-cols-2">
         <section aria-labelledby="order-book">
           <h3 id="order-book" className="mb-2 text-sm font-bold text-muted-foreground">
-            Im Buch
+            <T>Im Buch</T>
           </h3>
           <ul className="grid gap-2">
             {order.items.map((item, n) => {
@@ -76,7 +78,7 @@ export function OrderStep({ order, progressKey }: { order: OrderContent; progres
                     <span lang="ar" dir="rtl" className="flex-1 font-arabic text-2xl leading-[1.9]">
                       {arabicNumber(n + 1)}) {item.arabic}
                     </span>
-                    {wrong === item.id && <XCircle className="h-5 w-5 shrink-0 text-destructive" aria-label="passt hier noch nicht" />}
+                    {wrong === item.id && <XCircle className="h-5 w-5 shrink-0 text-destructive" aria-label={t("passt hier noch nicht")} />}
                   </button>
                 </li>
               );
@@ -84,7 +86,7 @@ export function OrderStep({ order, progressKey }: { order: OrderContent; progres
           </ul>
           {wrong && (
             <p className="mt-2 text-sm font-semibold text-destructive" role="status" data-testid="order-wrong">
-              Diese Zeile kommt noch nicht. Lies die Fragen und Antworten noch einmal.
+              <T>Diese Zeile kommt noch nicht. Lies die Fragen und Antworten noch einmal.</T>
             </p>
           )}
         </section>
@@ -92,7 +94,7 @@ export function OrderStep({ order, progressKey }: { order: OrderContent; progres
         <section aria-labelledby="order-dialogue">
           <div className="mb-2 flex items-center justify-between">
             <h3 id="order-dialogue" className="text-sm font-bold text-muted-foreground">
-              Deine Unterhaltung
+              <T>Deine Unterhaltung</T>
             </h3>
             {chosen.length > 0 && (
               <Button
@@ -105,7 +107,7 @@ export function OrderStep({ order, progressKey }: { order: OrderContent; progres
                 }}
                 data-testid="order-reset"
               >
-                <RotateCcw className="h-4 w-4" aria-hidden /> Neu anfangen
+                <RotateCcw className="h-4 w-4" aria-hidden /> <T>Neu anfangen</T>
               </Button>
             )}
           </div>
@@ -126,7 +128,7 @@ export function OrderStep({ order, progressKey }: { order: OrderContent; progres
             })}
             {!done && (
               <li className="rounded-2xl border border-dashed p-3 text-center text-sm text-muted-foreground">
-                {chosen.length === 0 ? "Welche Zeile kommt zuerst?" : "Welche Zeile kommt als Nächstes?"}
+                <T>{chosen.length === 0 ? "Welche Zeile kommt zuerst?" : "Welche Zeile kommt als Nächstes?"}</T>
               </li>
             )}
           </ol>

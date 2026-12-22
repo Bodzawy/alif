@@ -11,6 +11,7 @@ import { AlphabetComplete } from "./alphabet-complete";
 import { StatusBadge } from "./status-badge";
 import { useAlphabetProgress } from "./use-alphabet-progress";
 import { useLetterDrill } from "./use-letter-drill";
+import { T, useT } from "@/i18n/use-locale";
 
 // A0 training round, hands-free: the letter appears and its name is spoken,
 // then the microphone listens, the student speaks, the pronunciation API
@@ -19,6 +20,7 @@ import { useLetterDrill } from "./use-letter-drill";
 // mastered only when the API answered `passed: true`. "Überspringen" is only
 // offered on technical errors and never counts as mastery.
 export function LetterPractice({ letterId, nextLevelHref }: { letterId: string; nextLevelHref: string }) {
+  const t = useT();
   const { hydrated, summary, markMastered, markSkipped } = useAlphabetProgress();
   const startLetter = getAlphabetLetter(letterId)!;
   const locked = summary.statuses[startLetter.id] === "locked";
@@ -42,16 +44,16 @@ export function LetterPractice({ letterId, nextLevelHref }: { letterId: string; 
 
   return (
     <div className="container max-w-2xl py-6 sm:py-10">
-      <nav aria-label="Brotkrumen" className="mb-5 flex items-center justify-between gap-2 text-sm text-muted-foreground">
+      <nav aria-label={t("Brotkrumen")} className="mb-5 flex items-center justify-between gap-2 text-sm text-muted-foreground">
         <Link href={ALPHABET_HREF} className="inline-flex items-center gap-1 rounded-md hover:text-foreground focus-ring">
-          <ArrowLeft className="h-4 w-4" aria-hidden /> {ALPHABET_LEVEL.code} · Alphabet
+          <ArrowLeft className="h-4 w-4" aria-hidden /> {ALPHABET_LEVEL.code} · <T>Alphabet</T>
         </Link>
         <span data-testid="letter-position">
-          Buchstabe {letter.position} von {total}
+          <T params={{ n: letter.position, total }}>{"Buchstabe {n} von {total}"}</T>
         </span>
       </nav>
 
-      <div className="mb-6 h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Gemeisterte Buchstaben" aria-valuemin={0} aria-valuemax={total} aria-valuenow={hydrated ? summary.masteredCount : 0}>
+      <div className="mb-6 h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label={t("Gemeisterte Buchstaben")} aria-valuemin={0} aria-valuemax={total} aria-valuenow={hydrated ? summary.masteredCount : 0}>
         <div className="h-full rounded-full bg-primary transition-all duration-500" style={{ width: `${hydrated ? (summary.masteredCount / total) * 100 : 0}%` }} />
       </div>
 
@@ -77,12 +79,12 @@ export function LetterPractice({ letterId, nextLevelHref }: { letterId: string; 
         ) : locked ? (
           <div data-testid="letter-locked" className="mx-auto mt-8 max-w-sm rounded-2xl bg-muted p-5 text-sm">
             <p className="flex items-center justify-center gap-2 font-semibold">
-              <Lock className="h-4 w-4" aria-hidden /> Dieser Buchstabe ist noch gesperrt.
+              <Lock className="h-4 w-4" aria-hidden /> <T>Dieser Buchstabe ist noch gesperrt.</T>
             </p>
-            <p className="mt-1 text-muted-foreground">Meistere zuerst die Buchstaben davor.</p>
+            <p className="mt-1 text-muted-foreground"><T>Meistere zuerst die Buchstaben davor.</T></p>
             {resume && (
               <Link href={alphabetLetterHref(resume.id)} className={buttonClasses({ size: "md", className: "mt-4" })}>
-                Weiter mit <span lang="ar" className="font-arabic text-xl leading-none">{resume.glyph}</span>
+                <T>Weiter mit</T> <span lang="ar" className="font-arabic text-xl leading-none">{resume.glyph}</span>
               </Link>
             )}
           </div>
@@ -98,6 +100,7 @@ type Drill = ReturnType<typeof useLetterDrill>;
 
 /** What the student sees under the letter: when to speak, and the short result. */
 function DrillPanel({ drill }: { drill: Drill }) {
+  const t = useT();
   const { phase, mic, speaking } = drill;
   const indicator =
     phase === "listening"
@@ -138,16 +141,16 @@ function DrillPanel({ drill }: { drill: Drill }) {
         <div role="alert" data-testid="drill-error" className="w-full animate-fade-in rounded-2xl border border-destructive/25 bg-destructive-soft p-4 text-left text-sm text-destructive">
           <p className="flex items-start gap-2">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-            <span>{drill.error}</span>
+            <span><T>{drill.error ?? ""}</T></span>
           </p>
           <div className="mt-4 flex flex-col gap-2">
             <Button onClick={drill.resume} data-testid="drill-retry" className="w-full">
-              <RotateCcw className="h-4 w-4" aria-hidden /> Erneut versuchen
+              <RotateCcw className="h-4 w-4" aria-hidden /> <T>Erneut versuchen</T>
             </Button>
             <Button variant="ghost" size="sm" onClick={drill.skip} data-testid="letter-skip" className="mx-auto">
-              <SkipForward className="h-4 w-4" aria-hidden /> Überspringen
+              <SkipForward className="h-4 w-4" aria-hidden /> <T>Überspringen</T>
             </Button>
-            <p className="text-center text-xs text-muted-foreground">Der Buchstabe bleibt dann als „nicht gemeistert“ markiert und zählt in dieser Runde 0 Punkte.</p>
+            <p className="text-center text-xs text-muted-foreground"><T>Der Buchstabe bleibt dann als „nicht gemeistert“ markiert und zählt in dieser Runde 0 Punkte.</T></p>
           </div>
         </div>
       ) : phase === "paused" ? (
@@ -158,8 +161,8 @@ function DrillPanel({ drill }: { drill: Drill }) {
           className="flex w-full animate-fade-in flex-col items-center gap-2 rounded-2xl border border-dashed p-5 text-sm text-muted-foreground transition hover:bg-muted focus-ring"
         >
           <Mic className="h-8 w-8 text-primary" aria-hidden />
-          <span className="font-semibold text-foreground">Tippe, wenn du bereit bist</span>
-          {drill.pausedBy === "no_speech" && <span>Ich konnte dich nicht hören. Sprich laut und nah am Mikrofon.</span>}
+          <span className="font-semibold text-foreground"><T>Tippe, wenn du bereit bist</T></span>
+          {drill.pausedBy === "no_speech" && <span><T>Ich konnte dich nicht hören. Sprich laut und nah am Mikrofon.</T></span>}
         </button>
       ) : (
         <ListeningIndicator state={indicator} />
@@ -167,18 +170,18 @@ function DrillPanel({ drill }: { drill: Drill }) {
 
       <p aria-live="polite" className="min-h-5 text-sm text-muted-foreground" data-testid="drill-status">
         {phase === "listening" && drill.unclear && mic !== "processing"
-          ? "Ich habe dich nicht verstanden – sprich noch einmal deutlich."
+          ? t("Ich habe dich nicht verstanden – sprich noch einmal deutlich.")
           : indicator === "listening" || indicator === "speaking"
-            ? "Sprich jetzt den Buchstaben."
+            ? t("Sprich jetzt den Buchstaben.")
             : indicator === "processing"
-              ? "Einen Moment …"
+              ? t("Einen Moment …")
               : indicator === "prompting"
-                ? "Hör zu …"
+                ? t("Hör zu …")
                 : ""}
       </p>
       {drill.attempts > 0 && phase !== "correct" && (
         <p className="text-xs text-muted-foreground" data-testid="drill-attempt">
-          Versuch {drill.attempts + 1}
+          <T params={{ n: drill.attempts + 1 }}>{"Versuch {n}"}</T>
         </p>
       )}
     </div>
@@ -186,10 +189,11 @@ function DrillPanel({ drill }: { drill: Drill }) {
 }
 
 function ListeningIndicator({ state }: { state: string }) {
+  const t = useT();
   const listening = state === "listening" || state === "speaking";
   return (
     <span
-      aria-label={state === "processing" ? "Wird bewertet" : listening ? "Mikrofon hört zu" : "Mikrofon startet"}
+      aria-label={t(state === "processing" ? "Wird bewertet" : listening ? "Mikrofon hört zu" : "Mikrofon startet")}
       role="img"
       className={cn(
         "relative flex h-20 w-20 items-center justify-center rounded-full transition-colors",

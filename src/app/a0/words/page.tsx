@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 
 import { LessonCard } from "@/components/lessons/lesson-card";
 import { A0_LEVEL, WORDS_LEVEL, lessonEntryHref, lessonExercises } from "@/data/curriculum";
+import { T } from "@/i18n/use-locale";
 
 export const metadata: Metadata = {
   title: `${WORDS_LEVEL.code} – ${WORDS_LEVEL.title}`,
@@ -23,8 +24,8 @@ export default function WordsPage() {
       <header className="flex items-center gap-4">
         <span className="rounded-2xl bg-primary px-4 py-3 text-3xl font-bold text-primary-foreground">{A0_LEVEL.code}</span>
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">{level.title}</h1>
-          <p className="mt-1 text-muted-foreground">{level.description}</p>
+          <h1 className="text-3xl font-bold tracking-tight"><T>{level.title}</T></h1>
+          <p className="mt-1 text-muted-foreground"><T>{level.description}</T></p>
         </div>
       </header>
 

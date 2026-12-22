@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react"
 import { MixedText } from "@/components/ui/mixed-text";
 import type { RuleAnimation, RuleFrame, RuleRole, RuleRow } from "@/data/types";
 import { cn } from "@/lib/utils";
+import { T } from "@/i18n/use-locale";
 
 // "Zuschauen" for a grammar rule (A2): the sentence or word is built up on screen,
 // piece by piece – subject, predicate, لَيْسَ, a pronoun ending – each piece in the
@@ -116,7 +117,7 @@ export function RuleAnimationPanel({ animation, stepId }: { animation: RuleAnima
     <section className="mb-8 rounded-3xl border bg-card p-4 shadow-card sm:p-6" aria-labelledby={`rule-animation-${stepId}`} data-testid="rule-animation">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id={`rule-animation-${stepId}`} className="text-lg font-bold">
-          Zuschauen
+          <T>Zuschauen</T>
         </h2>
         {animation.scenes.length > 1 && (
           <div className="flex flex-wrap gap-2" role="group" aria-label="Szene wählen">
@@ -202,15 +203,15 @@ export function RuleAnimationPanel({ animation, stepId }: { animation: RuleAnima
           </button>
           {playing ? (
             <button type="button" onClick={() => setPlaying(false)} aria-label="Pause" data-testid="rule-pause" className="inline-flex h-11 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition focus-ring hover:brightness-110">
-              <Pause className="h-4 w-4" aria-hidden /> Pause
+              <Pause className="h-4 w-4" aria-hidden /> <T>Pause</T>
             </button>
           ) : last ? (
             <button type="button" onClick={() => restart()} aria-label="Nochmal ansehen" data-testid="rule-replay" className="inline-flex h-11 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition focus-ring hover:brightness-110">
-              <RotateCcw className="h-4 w-4" aria-hidden /> Nochmal
+              <RotateCcw className="h-4 w-4" aria-hidden /> <T>Nochmal</T>
             </button>
           ) : (
             <button type="button" onClick={() => setPlaying(true)} aria-label="Abspielen" data-testid="rule-play" className="inline-flex h-11 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition focus-ring hover:brightness-110">
-              <Play className="h-4 w-4" aria-hidden /> Abspielen
+              <Play className="h-4 w-4" aria-hidden /> <T>Abspielen</T>
             </button>
           )}
           <button type="button" onClick={() => step(1)} disabled={last} aria-label="Weiter" data-testid="rule-next" className="inline-flex h-11 w-11 items-center justify-center rounded-full border bg-card transition focus-ring hover:bg-muted disabled:opacity-40">
@@ -218,7 +219,7 @@ export function RuleAnimationPanel({ animation, stepId }: { animation: RuleAnima
           </button>
         </div>
         <p className="text-sm text-muted-foreground" data-testid="rule-progress">
-          Schritt {frameIndex + 1} von {scene.frames.length}
+          <T params={{ n: frameIndex + 1, total: scene.frames.length }}>{"Schritt {n} von {total}"}</T>
         </p>
       </div>
     </section>

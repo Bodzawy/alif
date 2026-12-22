@@ -7,6 +7,7 @@ import type { NumberWord } from "@/data/types";
 import { stem } from "./stem";
 import { getLessonProgress, markExercisePassed, markLessonCompleted, subscribeProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
+import { T, useT } from "@/i18n/use-locale";
 
 // "استخرج من النص المفرد أو الجمع": the learner taps a word of the text and says whether it is a
 // singular or a plural. A right answer lights the word up everywhere in the text and writes the pair
@@ -15,6 +16,7 @@ import { cn } from "@/lib/utils";
 const noop = () => () => undefined;
 
 export function NumberPart({ lines, words, progressKey }: { lines: string[]; words: NumberWord[]; progressKey: string }) {
+  const t = useT();
   const stored = useSyncExternalStore(subscribeProgress, () => getLessonProgress(progressKey), () => null);
   const [selected, setSelected] = useState<number | null>(null);
   const [note, setNote] = useState<string | null>(null);
@@ -89,7 +91,7 @@ export function NumberPart({ lines, words, progressKey }: { lines: string[]; wor
             <span lang="ar" dir="rtl" className="font-arabic text-3xl font-bold">
               {chosen}
             </span>
-            <span className="text-sm font-semibold text-muted-foreground">Einzahl oder Mehrzahl?</span>
+            <span className="text-sm font-semibold text-muted-foreground"><T>Einzahl oder Mehrzahl?</T></span>
             <div className="flex gap-2" dir="rtl">
               <button type="button" onClick={() => answer("singular")} data-testid="number-singular" className="min-h-12 rounded-2xl border bg-background px-5 font-arabic text-2xl font-bold transition focus-ring hover:border-primary hover:bg-primary-soft">
                 مُفْرَدٌ
@@ -100,7 +102,7 @@ export function NumberPart({ lines, words, progressKey }: { lines: string[]; wor
             </div>
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground">Tippe im Text ein Nomen an und sag, ob es Einzahl (مُفْرَدٌ) oder Mehrzahl (جَمْعٌ) ist.</p>
+          <p className="text-sm text-muted-foreground"><T>Tippe im Text ein Nomen an und sag, ob es Einzahl (مُفْرَدٌ) oder Mehrzahl (جَمْعٌ) ist.</T></p>
         )}
         {note && (
           <p className="mt-2 text-sm font-semibold text-muted-foreground" data-testid="number-note">
@@ -110,7 +112,7 @@ export function NumberPart({ lines, words, progressKey }: { lines: string[]; wor
       </div>
 
       <Sheet>
-        <SheetHeader label={`${found.length} von ${required.length} gefunden`} ratio={required.length ? found.length / required.length : 0} done={allFound} testId="number-count" />
+        <SheetHeader label={t("{n} von {total} gefunden", { n: found.length, total: required.length })} ratio={required.length ? found.length / required.length : 0} done={allFound} testId="number-count" />
         <table dir="rtl" className="w-full text-center">
           <thead>
             <tr className="border-b font-arabic text-xl font-bold">

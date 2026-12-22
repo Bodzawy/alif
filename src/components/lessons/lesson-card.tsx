@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 import { LessonStatus } from "./lesson-status";
 import { useLessonUnlocked } from "./use-lesson-unlocked";
+import { T } from "@/i18n/use-locale";
 
 /** One lesson in a level's list: opens the lesson (or its intro), or shows it locked. */
 export function LessonCard({
@@ -38,19 +39,19 @@ export function LessonCard({
         {lesson.letter.glyph}
       </span>
       <span className="min-w-0 flex-1">
-        <span className={cn("text-sm font-semibold", unlocked ? "text-primary" : "text-muted-foreground")}>Lektion {lesson.number}</span>
-        <span className="block text-lg font-bold sm:text-xl">{lesson.title}</span>
-        <span className="mt-1 hidden text-sm text-muted-foreground sm:block">{lesson.subtitle}</span>
+        <span className={cn("text-sm font-semibold", unlocked ? "text-primary" : "text-muted-foreground")}><T params={{ n: lesson.number }}>{"Lektion {n}"}</T></span>
+        <span className="block text-lg font-bold sm:text-xl"><T>{lesson.title}</T></span>
+        <span className="mt-1 hidden text-sm text-muted-foreground sm:block"><T>{lesson.subtitle}</T></span>
         <span className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           {unlocked ? (
             <LessonStatus levelSlug={levelSlug} lessonSlug={lesson.slug} total={total} />
           ) : (
             <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">
-              <Lock className="h-3.5 w-3.5" aria-hidden /> Gesperrt
+              <Lock className="h-3.5 w-3.5" aria-hidden /> <T>Gesperrt</T>
             </span>
           )}
           <span className="inline-flex items-center gap-1">
-            <Clock className="h-3.5 w-3.5" aria-hidden /> ca. {lesson.minutes} Min.
+            <Clock className="h-3.5 w-3.5" aria-hidden /> <T params={{ n: lesson.minutes }}>{"ca. {n} Min."}</T>
           </span>
         </span>
       </span>

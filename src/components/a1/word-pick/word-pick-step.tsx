@@ -10,7 +10,7 @@ import { MADD_NAME, type MaddKind } from "@/lib/arabic/madd";
 import { pickTokens, type PickToken } from "@/lib/arabic/word-pick";
 import { getLessonProgress, markLessonCompleted, subscribeProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
-import { T } from "@/i18n/use-locale";
+import { T, useT } from "@/i18n/use-locale";
 
 // Step type "word-pick" – "ضع خطًّا تحت الكلمات …": tap whole words to underline
 // them. Which words count is computed from the vocalised text
@@ -24,6 +24,7 @@ const noop = () => () => undefined;
 const KINDS: MaddKind[] = ["alif", "waw", "ya"];
 
 export function WordPickStep({ pick, progressKey }: { pick: WordPick; progressKey: string }) {
+  const t = useT();
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const completedBefore = useSyncExternalStore(subscribeProgress, () => Boolean(getLessonProgress(progressKey).completedAt), () => false);
   const tokens = useMemo(() => pickTokens(pick), [pick]);
@@ -122,11 +123,11 @@ export function WordPickStep({ pick, progressKey }: { pick: WordPick; progressKe
     <div data-testid="word-pick" data-done={done ? "true" : "false"}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="font-semibold" data-testid="pick-goal">
-          {pick.goal} <span className="text-muted-foreground">({total} Wörter)</span>
+          {pick.goal} <span className="text-muted-foreground">(<T params={{ n: total }}>{"{n} Wörter"}</T>)</span>
         </p>
         {hydrated && (done || completedBefore) && (
           <p className="inline-flex items-center gap-1 rounded-full bg-success px-2.5 py-1 text-xs font-semibold text-success-foreground shadow" data-testid="step-completed">
-            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Geschafft
+            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> <T>Geschafft</T>
           </p>
         )}
       </div>
@@ -164,20 +165,20 @@ export function WordPickStep({ pick, progressKey }: { pick: WordPick; progressKe
         {checked && !found && (
           <div role="status" className="w-full max-w-xl rounded-2xl border border-warning/30 bg-warning-soft px-4 py-3 text-sm" data-testid="pick-feedback">
             <p className="font-semibold">
-              {right.length} von {total} richtig.{missing.length > 0 && ` Es fehlen noch ${missing.length}.`}
+              <T params={{ n: right.length, total }}>{"{n} von {total} richtig."}</T>{missing.length > 0 && <> <T params={{ n: missing.length }}>{"Es fehlen noch {n}."}</T></>}
             </p>
             {wrong.length > 0 && (
               <p data-testid="pick-wrong">
-                {wrong.length} falsch unterstrichen (rot) – {pick.find === "no-madd" ? "diese Wörter haben einen Dehnungsbuchstaben" : "diese Wörter haben keinen Dehnungsbuchstaben"}. Tippe sie an, um sie zu entfernen.
+                <T params={{ n: wrong.length }}>{pick.find === "no-madd" ? "{n} falsch unterstrichen (rot) – diese Wörter haben einen Dehnungsbuchstaben. Tippe sie an, um sie zu entfernen." : "{n} falsch unterstrichen (rot) – diese Wörter haben keinen Dehnungsbuchstaben. Tippe sie an, um sie zu entfernen."}</T>
               </p>
             )}
           </div>
         )}
 
         {found && askKinds && (
-          <section className="w-full max-w-2xl rounded-3xl border bg-card p-4 text-right shadow-card" aria-label="Welcher Dehnungsbuchstabe?" data-testid="pick-kinds">
+          <section className="w-full max-w-2xl rounded-3xl border bg-card p-4 text-right shadow-card" aria-label={t("Welcher Dehnungsbuchstabe?")} data-testid="pick-kinds">
             <p dir="ltr" className="mb-3 text-center font-semibold">
-              Alle gefunden! Welcher Buchstabe macht den Vokal lang – <span lang="ar" className="font-arabic">ا</span>, <span lang="ar" className="font-arabic">و</span> oder <span lang="ar" className="font-arabic">ي</span>? (Manche Wörter haben zwei.)
+              <T>Alle gefunden! Welcher Buchstabe macht den Vokal lang – ا, و oder ي? (Manche Wörter haben zwei.)</T>
             </p>
             <ul className="flex flex-col gap-2">
               {distinct.map((t) => {
@@ -215,7 +216,7 @@ export function WordPickStep({ pick, progressKey }: { pick: WordPick; progressKe
             {!done && (
               <div className="mt-3 flex justify-center">
                 <Button size="lg" onClick={checkKinds} data-testid="pick-kinds-check" className="min-h-12">
-                  <SearchCheck className="h-5 w-5" aria-hidden /> Prüfen
+                  <SearchCheck className="h-5 w-5" aria-hidden /> <T>Prüfen</T>
                 </Button>
               </div>
             )}
@@ -227,24 +228,24 @@ export function WordPickStep({ pick, progressKey }: { pick: WordPick; progressKe
             <p className="text-3xl font-bold text-success">
               <T>Ausgezeichnet!</T> 👏
             </p>
-            <p className="mt-1 text-muted-foreground">Alles richtig.</p>
+            <p className="mt-1 text-muted-foreground"><T>Alles richtig.</T></p>
           </div>
         )}
 
         <div className="flex flex-wrap justify-center gap-3">
           {!found && (
             <Button size="lg" onClick={check} disabled={selected.size === 0} data-testid="pick-check" className="min-h-12">
-              <SearchCheck className="h-5 w-5" aria-hidden /> Prüfen
+              <SearchCheck className="h-5 w-5" aria-hidden /> <T>Prüfen</T>
             </Button>
           )}
           {checked && !found && !reveal && (
             <Button variant="secondary" size="lg" onClick={() => setReveal(true)} data-testid="pick-reveal" className="min-h-12">
-              <Eye className="h-5 w-5" aria-hidden /> Hilfe: fehlende zeigen
+              <Eye className="h-5 w-5" aria-hidden /> <T>Hilfe: fehlende zeigen</T>
             </Button>
           )}
           {(done || selected.size > 0) && (
             <Button variant="secondary" size="lg" onClick={again} data-testid="pick-again" className="min-h-12">
-              <RotateCcw className="h-5 w-5" aria-hidden /> {done ? "Nochmal" : "Alles löschen"}
+              <RotateCcw className="h-5 w-5" aria-hidden /> <T>{done ? "Nochmal" : "Alles löschen"}</T>
             </Button>
           )}
         </div>

@@ -17,6 +17,7 @@ import { MarkPart } from "./mark-part";
 import { NumberPart } from "./number-part";
 import { WritePart } from "./write-part";
 import type { CheckContext } from "./writing-check";
+import { T } from "@/i18n/use-locale";
 
 // A worksheet page: optionally a text that is only READ (no sound, no microphone; step type "phrases"
 // with `reading`), and below it ALL its tasks on one page, in book order. Every task keeps its own
@@ -49,7 +50,7 @@ export function ReadingStep({ group, parts, lexicon, adjectives, progressKey }: 
     <div className="flex flex-col gap-8" data-testid="reading-step">
       {(allDone || completed) && (
         <p className="inline-flex w-fit items-center gap-1 rounded-full bg-success px-2.5 py-1 text-xs font-semibold text-success-foreground shadow" data-testid="step-completed">
-          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Geschafft
+          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> <T>Geschafft</T>
         </p>
       )}
 

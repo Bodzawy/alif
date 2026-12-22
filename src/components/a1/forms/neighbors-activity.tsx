@@ -58,7 +58,7 @@ export function NeighborsActivity({ neighbors, narrator, onComplete }: { neighbo
         selectedKey !== null ? "border-primary bg-primary-soft/60 text-primary" : "border-border bg-muted/30"
       )}
     >
-      {side === "right" ? "rechts" : "links"}
+      {t(side === "right" ? "rechts" : "links")}
     </button>
   );
 

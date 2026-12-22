@@ -10,6 +10,7 @@ import { getLessonProgress, lessonKey } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 
 import { useLessonProgress } from "./use-lesson-progress";
+import { T, useT } from "@/i18n/use-locale";
 
 function formatTime(seconds: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
@@ -27,6 +28,7 @@ export function LessonIntro({
   video: LessonIntroVideo;
 }) {
   const { markIntroWatched } = useLessonProgress(levelSlug, lesson.slug);
+  const t = useT();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [activeChapter, setActiveChapter] = useState(0);
   const chapters = video.chapters ?? [];
@@ -57,21 +59,21 @@ export function LessonIntro({
 
   return (
     <div className="container max-w-4xl py-6 sm:py-10">
-      <nav aria-label="Brotkrumen" className="mb-5 flex items-center gap-2 text-sm text-muted-foreground">
+      <nav aria-label={t("Brotkrumen")} className="mb-5 flex items-center gap-2 text-sm text-muted-foreground">
         <Link href={`/${levelSlug}`} className="inline-flex items-center gap-1 rounded-md hover:text-foreground focus-ring">
           <ArrowLeft className="h-4 w-4" aria-hidden />
           {levelCode}
         </Link>
         <span aria-hidden>/</span>
-        <span className="font-medium text-foreground">Lektion {lesson.number}</span>
+        <span className="font-medium text-foreground"><T params={{ n: lesson.number }}>{"Lektion {n}"}</T></span>
       </nav>
 
       <header className="mb-6 sm:mb-8">
         <p className="text-sm font-semibold text-primary">
-          {levelCode} · Lektion {lesson.number} · Einführung
+          {levelCode} · <T params={{ n: lesson.number }}>{"Lektion {n}"}</T> · <T>Einführung</T>
         </p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">{lesson.title}</h1>
-        <p className="mt-2 max-w-2xl text-muted-foreground">Schau dir zuerst das kurze Video an – danach geht es direkt mit der Lektion los.</p>
+        <p className="mt-2 max-w-2xl text-muted-foreground"><T>Schau dir zuerst das kurze Video an – danach geht es direkt mit der Lektion los.</T></p>
       </header>
 
       {seenBefore ? (
@@ -81,7 +83,7 @@ export function LessonIntro({
         >
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
             <CheckCircle2 className="h-4 w-4 shrink-0 text-success" aria-hidden />
-            Du hast dieses Video schon gesehen.
+            <T>Du hast dieses Video schon gesehen.</T>
           </p>
           <Link
             href={lessonHref}
@@ -89,7 +91,7 @@ export function LessonIntro({
             data-testid="intro-skip-seen"
           >
             <SkipForward className="h-4 w-4" aria-hidden />
-            Intro überspringen
+            <T>Intro überspringen</T>
           </Link>
         </div>
       ) : null}
@@ -107,7 +109,7 @@ export function LessonIntro({
           className="aspect-video w-full bg-black"
           data-testid="intro-video"
         >
-          Dein Browser kann dieses Video leider nicht abspielen.
+          {t("Dein Browser kann dieses Video leider nicht abspielen.")}
         </video>
       </div>
 
@@ -121,7 +123,7 @@ export function LessonIntro({
             className="order-2 rounded-md px-2 py-1 text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-ring sm:order-1"
             data-testid="intro-skip"
           >
-            Überspringen
+            <T>Überspringen</T>
           </Link>
         )}
         <Link
@@ -130,14 +132,14 @@ export function LessonIntro({
           className={buttonClasses({ size: "lg", className: "order-1 w-full sm:order-2 sm:w-auto" })}
           data-testid="intro-continue"
         >
-          Weiter zur Lektion <ArrowRight className="h-5 w-5" aria-hidden />
+          <T>Weiter zur Lektion</T> <ArrowRight className="h-5 w-5" aria-hidden />
         </Link>
       </div>
 
       {chapters.length > 0 ? (
         <section aria-labelledby="chapters-heading" className="mt-10">
           <h2 id="chapters-heading" className="text-sm font-semibold uppercase tracking-wide text-primary">
-            Kapitel
+            <T>Kapitel</T>
           </h2>
           <ol className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {chapters.map((chapter, index) => {

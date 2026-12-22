@@ -7,12 +7,14 @@ import { markLessonCompleted } from "@/lib/progress";
 
 import { finalVerdict } from "./ai-check";
 import { checkText, type CheckContext, type Verdict } from "./writing-check";
+import { T, useT } from "@/i18n/use-locale";
 
 // A table the learner fills in (e.g. what the partner says about his flat): free text in every cell.
 // "Prüfen" looks at the rows that have something in them (Arabic letters, words of the lesson). The part
 // is done when one row is filled in completely and has no mistake.
 
 export function FillTablePart({ first, columns, rows, rowLabels, example, task, check, progressKey }: { first: string; columns: string[]; rows: number; rowLabels?: string[]; example?: string[]; task?: string; check: CheckContext; progressKey: string }) {
+  const t = useT();
   const firstRow = example ? 1 : 0; // row 0 is the book's example: filled in, not checked
   const [cells, setCells] = useState<Record<string, string>>({});
   const [verdicts, setVerdicts] = useState<Record<number, Verdict>>({});
@@ -44,7 +46,7 @@ export function FillTablePart({ first, columns, rows, rowLabels, example, task, 
 
   return (
     <Sheet testId="fill-table-part">
-      <SheetHeader label={`${good} von ${rows - firstRow} Zeilen geprüft (eine reicht)`} ratio={good / (rows - firstRow)} done={done} testId="fill-table-count" />
+      <SheetHeader label={t("{n} von {total} Zeilen geprüft (eine reicht)", { n: good, total: rows - firstRow })} ratio={good / (rows - firstRow)} done={done} testId="fill-table-count" />
       <div className="overflow-x-auto">
         <table dir="rtl" className="w-full min-w-[32rem] border-collapse text-center">
           <thead>
@@ -88,7 +90,7 @@ export function FillTablePart({ first, columns, rows, rowLabels, example, task, 
           <VerdictNote level={verdict.level} messages={[`Zeile ${Number(r) + 1}: ${verdict.messages.join(" ")}`]} testId={`fill-verdict-${r}`} />
         </div>
       ))}
-      <CheckBar onCheck={() => void runCheck()} disabled={busy} busy={busy}>Trag mindestens eine Zeile ein und tippe dann auf „Prüfen“.</CheckBar>
+      <CheckBar onCheck={() => void runCheck()} disabled={busy} busy={busy}><T>Trag mindestens eine Zeile ein und tippe dann auf „Prüfen“.</T></CheckBar>
     </Sheet>
   );
 }

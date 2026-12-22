@@ -9,6 +9,7 @@ import { Sheet, SheetHeader, SheetRow, TaskBand, arabicNumber } from "@/componen
 import type { QuizItem } from "@/data/types";
 import { getLessonProgress, markLessonCompleted, subscribeProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n/use-locale";
 
 // All the questions of a page on ONE sheet (see worksheet.tsx): the book's task lines as bands, every
 // question as a row (number · question · answers). A wrong answer is marked and can be changed; the
@@ -17,6 +18,7 @@ import { cn } from "@/lib/utils";
 const noop = () => () => undefined;
 
 export function QuizList({ items, progressKey }: { items: QuizItem[]; progressKey: string }) {
+  const t = useT();
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const completedBefore = useSyncExternalStore(subscribeProgress, () => Boolean(getLessonProgress(progressKey).completedAt), () => false);
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -38,7 +40,7 @@ export function QuizList({ items, progressKey }: { items: QuizItem[]; progressKe
 
   return (
     <Sheet testId="quiz-list">
-      <SheetHeader label={`${right} von ${keys.length} richtig`} ratio={keys.length ? right / keys.length : 0} done={hydrated && (completedBefore || right === keys.length)} testId="quiz-count" />
+      <SheetHeader label={t("{n} von {total} richtig", { n: right, total: keys.length })} ratio={keys.length ? right / keys.length : 0} done={hydrated && (completedBefore || right === keys.length)} testId="quiz-count" />
       <div role="list">
         {items.map((item, i) => {
           const itemRight = item.questions.every((q, n) => answers[`${item.id}:${n}`] === q.answer);
@@ -94,7 +96,7 @@ export function QuizList({ items, progressKey }: { items: QuizItem[]; progressKe
                               )}
                             >
                               {option.startsWith("/images/") ? <Image src={option} alt={`Bild ${o + 1}`} width={96} height={72} unoptimized /> : <span lang="ar">{option}</span>}
-                              {picked && (ok ? <Check className="h-5 w-5 shrink-0" aria-label="richtig" /> : <X className="h-5 w-5 shrink-0" aria-label="falsch – wähle neu" />)}
+                              {picked && (ok ? <Check className="h-5 w-5 shrink-0" aria-label={t("richtig")} /> : <X className="h-5 w-5 shrink-0" aria-label={t("falsch – wähle neu")} />)}
                             </button>
                           );
                         })}

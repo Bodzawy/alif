@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 import { finalVerdict } from "./ai-check";
 import { checkText, type CheckContext, type Verdict } from "./writing-check";
+import { T, useT } from "@/i18n/use-locale";
 
 // "اكتب …": the learner writes sentences or a text (typing, or tapping the helper words, which are put
 // into the text that is being written). "Prüfen" says what can be told for sure (Arabic letters, enough
@@ -38,6 +39,7 @@ export function WritePart({
   check: CheckContext;
   progressKey: string;
 }) {
+  const t = useT();
   const [sentences, setSentences] = useState<string[]>(() => Array.from({ length: count }, () => ""));
   const [verdicts, setVerdicts] = useState<Array<Verdict | null>>(() => Array.from({ length: count }, () => null));
   const [focus, setFocus] = useState(0);
@@ -74,7 +76,7 @@ export function WritePart({
 
   return (
     <Sheet testId="write-part">
-      <SheetHeader label={count === 1 ? (done ? "Geprüft" : "Noch nicht geprüft") : `${good} von ${count} ${noun} geprüft und in Ordnung`} ratio={good / count} done={done} testId="write-count" />
+      <SheetHeader label={count === 1 ? t(done ? "Geprüft" : "Noch nicht geprüft") : t("{n} von {total} {what} geprüft und in Ordnung", { n: good, total: count, what: t(noun ?? "") })} ratio={good / count} done={done} testId="write-count" />
 
       {example && (
         <div dir="rtl" className="flex items-baseline justify-between gap-4 border-b px-5 py-3 sm:px-7">
@@ -82,7 +84,7 @@ export function WritePart({
             {example}
           </p>
           <p dir="ltr" className="text-sm font-medium text-muted-foreground">
-            Beispiel
+            <T>Beispiel</T>
           </p>
         </div>
       )}
@@ -113,7 +115,7 @@ export function WritePart({
 
       {words.length > 0 && (
         <div className="border-t bg-muted/30 px-5 py-4 sm:px-7">
-          <p className="mb-2 text-sm font-semibold text-muted-foreground">Wörter zur Hilfe – tippe ein Wort an, es kommt in {count === 1 ? "den Text" : `Satz ${focus + 1}`}:</p>
+          <p className="mb-2 text-sm font-semibold text-muted-foreground">{count === 1 ? t("Wörter zur Hilfe – tippe ein Wort an, es kommt in den Text:") : t("Wörter zur Hilfe – tippe ein Wort an, es kommt in Satz {n}:", { n: focus + 1 })}</p>
           <div dir="rtl" className="flex flex-wrap gap-1.5">
             {words.map((word) => (
               <button key={word} type="button" onClick={() => insert(word)} data-testid={`write-word-${word}`} className={cn(tileClass, "min-h-9 px-2.5 text-lg leading-tight")}>
@@ -123,7 +125,7 @@ export function WritePart({
           </div>
         </div>
       )}
-      <CheckBar onCheck={() => void runCheck()} disabled={busy} busy={busy}>Schreib {count === 1 ? "deinen Text" : "die Sätze"} und tippe dann auf „Prüfen“.</CheckBar>
+      <CheckBar onCheck={() => void runCheck()} disabled={busy} busy={busy}><T>{count === 1 ? "Schreib deinen Text und tippe dann auf „Prüfen“." : "Schreib die Sätze und tippe dann auf „Prüfen“."}</T></CheckBar>
     </Sheet>
   );
 }

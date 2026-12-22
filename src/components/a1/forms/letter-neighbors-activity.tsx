@@ -84,8 +84,8 @@ export function LetterNeighborsActivity({
         selectedKey !== null ? "border-primary bg-primary-soft/60 text-primary" : "border-border bg-muted/30"
       )}
     >
-      <span>{side === "right" ? "rechts" : "links"}</span>
-      <span className="font-normal">{side === "right" ? "davor" : "danach"}</span>
+      <span>{t(side === "right" ? "rechts" : "links")}</span>
+      <span className="font-normal">{t(side === "right" ? "davor" : "danach")}</span>
     </button>
   );
 
@@ -118,7 +118,7 @@ export function LetterNeighborsActivity({
         {last &&
           (last.side === "left" ? (
             <span className="inline-flex items-center gap-1 text-accent-foreground">
-              <Hand className="h-4 w-4 shrink-0 text-accent" aria-hidden /> Das {name} streckt seine Hand aus und hält den nächsten Buchstaben fest.
+              <Hand className="h-4 w-4 shrink-0 text-accent" aria-hidden /> {t("Das {name} streckt seine Hand aus und hält den nächsten Buchstaben fest.", { name })}
             </span>
           ) : last.holds ? (
             <span className="inline-flex items-center gap-1 text-accent-foreground">

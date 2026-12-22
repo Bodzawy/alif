@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import { HomeHeader } from "./home-header";
 import { VideoDialog } from "./video-dialog";
+import { T } from "@/i18n/use-locale";
 
 // The hero: header, headline and the two actions on the left; the arch scene
 // (public/images/home/hero-arch.svg) on the right. The text and buttons are
@@ -27,14 +28,14 @@ export function Hero({ startHref, video }: { startHref: string; video: { src: st
 
       <div className="relative z-10 mx-auto max-w-[92rem] px-4 pb-24 pt-6 sm:px-8 sm:pb-28 lg:px-12 lg:pb-[8.5rem] lg:pt-10 home-hero-inner">
         <div className="max-w-2xl">
-          <p className="text-xs font-medium uppercase tracking-[0.32em] text-brand-navy/60 sm:text-sm">Dein Weg zur arabischen Sprache</p>
+          <p className="text-xs font-medium uppercase tracking-[0.32em] text-brand-navy/60 sm:text-sm"><T>Dein Weg zur arabischen Sprache</T></p>
           <h1 id="hero-heading" className="mt-5 text-[2.75rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-brand-navy sm:text-6xl lg:text-[4.15rem]">
-            Arabisch lernen
+            <T>Arabisch lernen</T>
             <br />
-            <span className="text-brand-emerald">mit Alif.</span>
+            <span className="text-brand-emerald"><T>mit Alif.</T></span>
           </h1>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-brand-navy/70 sm:text-[1.2rem] sm:leading-snug">
-            Ein klarer, strukturierter Lernweg – von den ersten Buchstaben bis zur sicheren Kommunikation.
+            <T>Ein klarer, strukturierter Lernweg – von den ersten Buchstaben bis zur sicheren Kommunikation.</T>
           </p>
           <div className="mt-6 flex flex-col gap-4 sm:flex-row">
             <Link
@@ -42,7 +43,7 @@ export function Hero({ startHref, video }: { startHref: string; video: { src: st
               data-testid="cta-start"
               className="inline-flex h-12 items-center justify-center gap-3 rounded-2xl bg-brand-emerald px-7 text-base font-semibold text-white shadow-[0_12px_24px_-10px_rgb(14_90_71/0.8)] transition hover:bg-brand-emerald-dark focus-ring"
             >
-              Jetzt starten <ArrowRight className="h-5 w-5" aria-hidden />
+              <T>Jetzt starten</T> <ArrowRight className="h-5 w-5" aria-hidden />
             </Link>
             <VideoDialog {...video} />
           </div>

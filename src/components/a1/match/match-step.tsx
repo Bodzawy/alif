@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import type { MatchContent, MatchPrompt } from "@/data/types";
 import { getLessonProgress, markLessonCompleted, subscribeProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
-import { T } from "@/i18n/use-locale";
+import { T, useT } from "@/i18n/use-locale";
 
 // Step type "match" – the book's matching exercises: "write the number of the
 // picture next to the right word" and "connect the letters, then match them
@@ -22,6 +22,7 @@ import { T } from "@/i18n/use-locale";
 const noop = () => () => undefined;
 
 export function MatchStep({ match, progressKey }: { match: MatchContent; progressKey: string }) {
+  const t = useT();
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const completedBefore = useSyncExternalStore(subscribeProgress, () => Boolean(getLessonProgress(progressKey).completedAt), () => false);
   const initial = useMemo(() => Object.fromEntries(match.prompts.filter((p) => p.example).map((p) => [p.id, p.answer])), [match.prompts]);
@@ -95,11 +96,11 @@ export function MatchStep({ match, progressKey }: { match: MatchContent; progres
     <div data-testid="match-step" data-done={done ? "true" : "false"}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">
-          {match.pronouns ? "Tippe auf eine Zeile und wähle dann das Pronomen und den passenden Rest des Satzes." : <>Tippe auf eine Zeile und dann auf {match.options.some((o) => o.image) ? "das passende Bild" : "das passende Wort"}.</>}
+          <T>{match.pronouns ? "Tippe auf eine Zeile und wähle dann das Pronomen und den passenden Rest des Satzes." : match.options.some((o) => o.image) ? "Tippe auf eine Zeile und dann auf das passende Bild." : "Tippe auf eine Zeile und dann auf das passende Wort."}</T>
         </p>
         {hydrated && (done || completedBefore) && (
           <p className="inline-flex items-center gap-1 rounded-full bg-success px-2.5 py-1 text-xs font-semibold text-success-foreground shadow" data-testid="step-completed">
-            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Geschafft
+            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> <T>Geschafft</T>
           </p>
         )}
       </div>
@@ -162,11 +163,11 @@ export function MatchStep({ match, progressKey }: { match: MatchContent; progres
                       lang="ar"
                       dir="rtl"
                     >
-                      {option ? (option.arabic ?? option.label) : wordOptions ? <span className="text-sm font-normal text-muted-foreground" dir="ltr">tippen …</span> : ""}
+                      {option ? (option.arabic ?? option.label) : wordOptions ? <span className="text-sm font-normal text-muted-foreground" dir="ltr"><T>tippen …</T></span> : ""}
                     </span>
-                    {status === "right" && <CheckCircle2 className="h-5 w-5 shrink-0 text-success" aria-label="richtig" />}
-                    {status === "wrong" && <XCircle className="h-5 w-5 shrink-0 text-destructive" aria-label="falsch" />}
-                    {status === "example" && <span className="shrink-0 text-xs text-muted-foreground">Beispiel</span>}
+                    {status === "right" && <CheckCircle2 className="h-5 w-5 shrink-0 text-success" aria-label={t("richtig")} />}
+                    {status === "wrong" && <XCircle className="h-5 w-5 shrink-0 text-destructive" aria-label={t("falsch")} />}
+                    {status === "example" && <span className="shrink-0 text-xs text-muted-foreground"><T>Beispiel</T></span>}
                   </button>
                   {p.result && solved && (
                     <div className="mt-1 flex items-center justify-end gap-2 pr-2" data-testid={`match-result-${p.id}`}>
@@ -238,7 +239,7 @@ export function MatchStep({ match, progressKey }: { match: MatchContent; progres
       <div className="mt-6 flex flex-col items-center gap-3 text-center">
         {checked && !done && (
           <p role="status" className="rounded-2xl border border-warning/30 bg-warning-soft px-4 py-3 text-sm font-semibold" data-testid="match-feedback">
-            {match.prompts.length - wrongCount} von {match.prompts.length} richtig. Tippe auf eine rote Zeile und wähle neu.
+            <T params={{ n: match.prompts.length - wrongCount, total: match.prompts.length }}>{"{n} von {total} richtig. Tippe auf eine rote Zeile und wähle neu."}</T>
           </p>
         )}
         {done && (
@@ -249,11 +250,11 @@ export function MatchStep({ match, progressKey }: { match: MatchContent; progres
         <div className="flex flex-wrap justify-center gap-3">
           {!done && (
             <Button size="lg" onClick={check} disabled={!allAssigned} data-testid="match-check" className="min-h-12">
-              <SearchCheck className="h-5 w-5" aria-hidden /> Prüfen
+              <SearchCheck className="h-5 w-5" aria-hidden /> <T>Prüfen</T>
             </Button>
           )}
           <Button variant="secondary" size="lg" onClick={again} data-testid="match-again" className="min-h-12">
-            <RotateCcw className="h-5 w-5" aria-hidden /> {done ? "Nochmal" : "Alles löschen"}
+            <RotateCcw className="h-5 w-5" aria-hidden /> <T>{done ? "Nochmal" : "Alles löschen"}</T>
           </Button>
         </div>
       </div>

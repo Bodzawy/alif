@@ -8,6 +8,7 @@ import { ListenButton } from "@/components/a1/listen-button";
 import type { QuizItem } from "@/data/types";
 import { getLessonProgress, markLessonCompleted, subscribeProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
+import { T, useT } from "@/i18n/use-locale";
 
 // Step type "quiz" – e.g. Unit 2 · "اسمع المدرس وعين الحرف الأول والأخير":
 // each word with "Anhören" and its questions (German prompt, Arabic tiles).
@@ -17,6 +18,7 @@ import { cn } from "@/lib/utils";
 const noop = () => () => undefined;
 
 export function QuizStep({ items, progressKey }: { items: QuizItem[]; progressKey: string }) {
+  const t = useT();
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const completedBefore = useSyncExternalStore(subscribeProgress, () => Boolean(getLessonProgress(progressKey).completedAt), () => false);
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -33,11 +35,11 @@ export function QuizStep({ items, progressKey }: { items: QuizItem[]; progressKe
     <div data-testid="quiz-step">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm font-semibold text-muted-foreground" aria-live="polite" data-testid="quiz-count">
-          {right} von {keys.length} richtig
+          <T params={{ n: right, total: keys.length }}>{"{n} von {total} richtig"}</T>
         </p>
         {hydrated && (completedBefore || right === keys.length) && (
           <p className="inline-flex items-center gap-1 rounded-full bg-success px-2.5 py-1 text-xs font-semibold text-success-foreground shadow" data-testid="step-completed">
-            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Geschafft
+            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> <T>Geschafft</T>
           </p>
         )}
       </div>
@@ -84,7 +86,7 @@ export function QuizStep({ items, progressKey }: { items: QuizItem[]; progressKe
                       </button>
                     ))}
                     {chosen !== undefined &&
-                      (chosen === q.answer ? <CheckCircle2 className="h-6 w-6 self-center text-success" aria-label="richtig" /> : <XCircle className="h-6 w-6 self-center text-destructive" aria-label="falsch – wähle neu" />)}
+                      (chosen === q.answer ? <CheckCircle2 className="h-6 w-6 self-center text-success" aria-label={t("richtig")} /> : <XCircle className="h-6 w-6 self-center text-destructive" aria-label={t("falsch – wähle neu")} />)}
                   </div>
                 </div>
               );

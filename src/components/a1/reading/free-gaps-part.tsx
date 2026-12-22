@@ -8,6 +8,7 @@ import { markLessonCompleted } from "@/lib/progress";
 
 import { finalVerdict } from "./ai-check";
 import { checkAccepted, checkGap, type CheckContext, type Verdict } from "./writing-check";
+import { T, useT } from "@/i18n/use-locale";
 
 // "أكمل الجمل بكلمات من عندك": sentences with gaps the learner fills with his own words (typing). "Prüfen"
 // checks every gap (Arabic letters, a known word, an adjective that agrees with its noun) and shows a model
@@ -16,6 +17,7 @@ import { checkAccepted, checkGap, type CheckContext, type Verdict } from "./writ
 type Result = { level: Verdict["level"]; messages: string[]; model?: string };
 
 export function FreeGapsPart({ items, task, check, progressKey }: { items: FreeGapItem[]; task?: string; check: CheckContext; progressKey: string }) {
+  const t = useT();
   const [busy, setBusy] = useState(false);
   const [values, setValues] = useState<Record<string, string>>({});
   const [results, setResults] = useState<Record<string, Result>>({});
@@ -57,7 +59,7 @@ export function FreeGapsPart({ items, task, check, progressKey }: { items: FreeG
 
   return (
     <Sheet testId="free-gaps-part">
-      <SheetHeader label={`${doneCount} von ${items.length} Sätzen geprüft und in Ordnung`} ratio={doneCount / items.length} done={done} testId="free-gaps-count" />
+      <SheetHeader label={t("{n} von {total} Sätzen geprüft und in Ordnung", { n: doneCount, total: items.length })} ratio={doneCount / items.length} done={done} testId="free-gaps-count" />
       <div role="list">
         {items.map((item, i) => {
           const result = results[item.id];
@@ -91,7 +93,7 @@ export function FreeGapsPart({ items, task, check, progressKey }: { items: FreeG
           );
         })}
       </div>
-      <CheckBar onCheck={() => void runCheck()} disabled={busy} busy={busy}>Schreib in jede Lücke ein Wort und tippe dann auf „Prüfen“.</CheckBar>
+      <CheckBar onCheck={() => void runCheck()} disabled={busy} busy={busy}><T>Schreib in jede Lücke ein Wort und tippe dann auf „Prüfen“.</T></CheckBar>
     </Sheet>
   );
 }

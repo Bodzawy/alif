@@ -78,7 +78,7 @@ export function LetterSortActivity({ letter, words, narrator, onComplete }: { le
   return (
     <div data-testid="sort-activity" data-variant="letter" className="rounded-3xl border bg-card p-4 text-center shadow-card sm:p-8">
       <p className="text-sm text-muted-foreground" data-testid="sort-progress">
-        Wort {index + 1} von {order.length}
+        <T params={{ n: index + 1, total: order.length }}>{"Wort {n} von {total}"}</T>
       </p>
       <div className="mt-3 flex flex-col items-center gap-2" data-testid="sort-word" data-word={word.id} data-phase={phase} data-expected={expected}>
         {word.image && <Image src={word.image.src} alt={word.image.alt} width={160} height={120} className="rounded-2xl" unoptimized />}

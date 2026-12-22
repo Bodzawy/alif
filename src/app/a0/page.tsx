@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { ALPHABET, ALPHABET_HREF } from "@/data/alphabet";
 import { A0_LEVEL, WORDS_LEVEL } from "@/data/curriculum";
+import { T } from "@/i18n/use-locale";
 
 export const metadata: Metadata = {
   title: `${A0_LEVEL.code} – ${A0_LEVEL.title}`,
@@ -38,14 +39,14 @@ export default function A0Page() {
   return (
     <div className="container max-w-4xl py-8 sm:py-12">
       <Link href="/" className="mb-6 inline-flex items-center gap-1 rounded-md text-sm text-muted-foreground hover:text-foreground focus-ring">
-        <ArrowLeft className="h-4 w-4" aria-hidden /> Startseite
+        <ArrowLeft className="h-4 w-4" aria-hidden /> <T>Startseite</T>
       </Link>
 
       <header className="flex items-center gap-4">
         <span className="rounded-2xl bg-primary px-4 py-3 text-3xl font-bold text-primary-foreground">{A0_LEVEL.code}</span>
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">{A0_LEVEL.title}</h1>
-          <p className="mt-1 text-muted-foreground">{A0_LEVEL.description}</p>
+          <h1 className="text-3xl font-bold tracking-tight"><T>{A0_LEVEL.title}</T></h1>
+          <p className="mt-1 text-muted-foreground"><T>{A0_LEVEL.description}</T></p>
         </div>
       </header>
 
@@ -67,11 +68,11 @@ export default function A0Page() {
               <h2 className="mt-2 flex items-baseline gap-2 text-xl font-bold">
                 <span lang="ar" dir="rtl" className="font-arabic text-2xl">{part.arabic}</span>
                 <span className="text-muted-foreground">·</span>
-                <span>{part.german}</span>
+                <span><T>{part.german}</T></span>
               </h2>
               <p lang="ar" dir="rtl" className="mt-2 text-right font-arabic text-lg leading-relaxed">{part.arabicText}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{part.text}</p>
-              <p className="mt-auto pt-4 text-sm font-medium text-primary">{part.count}</p>
+              <p className="mt-1 text-sm text-muted-foreground"><T>{part.text}</T></p>
+              <p className="mt-auto pt-4 text-sm font-medium text-primary"><T>{part.count}</T></p>
             </Link>
           </li>
         ))}

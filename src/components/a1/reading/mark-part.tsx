@@ -7,6 +7,7 @@ import { getLessonProgress, markExercisePassed, markLessonCompleted, subscribePr
 import { cn } from "@/lib/utils";
 
 import { stem } from "./stem";
+import { useT } from "@/i18n/use-locale";
 
 // "ضع خطا تحت …": the learner taps the words of a text that belong to a group (e.g. the adjectives).
 // A right word lights up everywhere in the text; a wrong one is only told it does not belong. The part is
@@ -15,6 +16,7 @@ import { stem } from "./stem";
 const noop = () => () => undefined;
 
 export function MarkPart({ lines, words, label, progressKey }: { lines: string[]; words: string[]; label: string; progressKey: string }) {
+  const tr = useT();
   const stored = useSyncExternalStore(subscribeProgress, () => getLessonProgress(progressKey), () => null);
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const [note, setNote] = useState<string | null>(null);
@@ -39,7 +41,7 @@ export function MarkPart({ lines, words, label, progressKey }: { lines: string[]
 
   return (
     <Sheet testId="mark-part">
-      <SheetHeader label={`${targets.filter((t) => found.has(t)).length} von ${targets.length} ${label} gefunden`} ratio={targets.length ? targets.filter((t) => found.has(t)).length / targets.length : 0} done={allFound} testId="mark-count" />
+      <SheetHeader label={tr("{n} von {total} {what} gefunden", { n: targets.filter((x) => found.has(x)).length, total: targets.length, what: tr(label) })} ratio={targets.length ? targets.filter((t) => found.has(t)).length / targets.length : 0} done={allFound} testId="mark-count" />
       <div className="flex flex-col gap-4 px-6 py-6 sm:px-9">
         {lines.map((line, l) => (
           <p key={l} lang="ar" dir="rtl" className="font-arabic text-2xl font-bold leading-[2.2] sm:text-3xl" data-testid={`mark-line-${l}`}>

@@ -5,6 +5,7 @@ import { AccountMenu } from "@/components/auth/account-menu";
 import { LanguageSwitch } from "@/components/locale/language-switch";
 import { TrackSwitch } from "@/components/track/track-switch";
 import { cn } from "@/lib/utils";
+import { T } from "@/i18n/use-locale";
 
 // The homepage header, over the hero: logo and tagline, the page's sections,
 // the programme, the language and "Anmelden". The menus are <details>
@@ -25,7 +26,7 @@ export function HomeLogo({ className }: { className?: string }) {
       </span>
       <span className="leading-tight">
         <span className="block text-xl font-bold tracking-tight text-brand-navy sm:text-[1.55rem]">Alif</span>
-        <span className="block text-xs text-brand-navy/70 sm:text-[0.82rem]">Arabisch lernen. Für jedes Alter.</span>
+        <span className="block text-xs text-brand-navy/70 sm:text-[0.82rem]"><T>Arabisch lernen. Für jedes Alter.</T></span>
       </span>
     </Link>
   );
@@ -48,7 +49,7 @@ export function HomeHeader() {
                 "active" in item && "text-brand-emerald after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand-emerald"
               )}
             >
-              {item.label}
+              <T>{item.label}</T>
             </Link>
           ))}
         </nav>
@@ -69,13 +70,13 @@ export function HomeHeader() {
             <nav aria-label="Hauptnavigation (mobil)" className="flex flex-col">
               {HOME_NAV.map((item) => (
                 <Link key={item.href} href={item.href} className={cn("rounded-2xl px-4 py-3 font-medium text-brand-navy hover:bg-brand-emerald/10 focus-ring", "active" in item && "text-brand-emerald")}>
-                  {item.label}
+                  <T>{item.label}</T>
                 </Link>
               ))}
             </nav>
             <div className="mt-2 border-t border-brand-gold/20 px-4 pt-3 text-sm text-brand-navy/70">
               <p className="mb-3 flex items-center justify-between gap-2 font-medium text-brand-navy">
-                Programm <TrackSwitch />
+                <T>Programm</T> <TrackSwitch />
               </p>
               <p className="flex items-center justify-between gap-2 font-medium text-brand-navy">
                 <Globe className="h-4 w-4" aria-hidden /> <LanguageSwitch />

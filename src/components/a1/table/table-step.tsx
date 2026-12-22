@@ -10,6 +10,7 @@ import { MixedText } from "@/components/ui/mixed-text";
 import type { RuleAnimation, TableBlock, TableCell, TableQuiz } from "@/data/types";
 import { getLessonProgress, markLessonCompleted, subscribeProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
+import { T } from "@/i18n/use-locale";
 
 // Step type "table" – the book's grammar tables ("لاحظ القواعد", "تذكر"): the
 // columns as in the book (right to left), each Arabic cell with its German
@@ -196,14 +197,14 @@ export function TableStep({ tables, quiz, progressKey, animation }: { tables: Ta
 
       {quiz.length === 0 ? (
         <section className="mt-8 flex flex-wrap items-center justify-between gap-3" data-testid="table-read">
-          <p className="text-sm text-muted-foreground">Lies die Tabellen und hör die Beispiele an. Wenn du sie verstanden hast, tippe auf „Verstanden“.</p>
+          <p className="text-sm text-muted-foreground"><T>Lies die Tabellen und hör die Beispiele an. Wenn du sie verstanden hast, tippe auf „Verstanden“.</T></p>
           {hydrated && (read || completedBefore) ? (
             <p className="inline-flex items-center gap-1 rounded-full bg-success px-2.5 py-1 text-xs font-semibold text-success-foreground shadow" data-testid="step-completed">
-              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Geschafft
+              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> <T>Geschafft</T>
             </p>
           ) : (
             <button type="button" onClick={understood} data-testid="table-understood" className="min-h-12 rounded-2xl border bg-card px-5 font-semibold transition focus-ring hover:bg-muted">
-              Verstanden
+              <T>Verstanden</T>
             </button>
           )}
         </section>
@@ -211,10 +212,10 @@ export function TableStep({ tables, quiz, progressKey, animation }: { tables: Ta
       <section className="mt-10 rounded-3xl border bg-card p-4 shadow-card sm:p-6" aria-labelledby="table-quiz" data-testid="table-quiz">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="table-quiz" className="text-lg font-bold">
-            Kurzer Check
+            <T>Kurzer Check</T>
           </h2>
           <p className="text-sm text-muted-foreground" aria-live="polite" data-testid="table-quiz-count">
-            {right} von {quiz.length} richtig
+            <T params={{ n: right, total: quiz.length }}>{"{n} von {total} richtig"}</T>
           </p>
         </div>
         <ol className="mt-3 flex flex-col gap-5">
@@ -245,7 +246,7 @@ export function TableStep({ tables, quiz, progressKey, animation }: { tables: Ta
                 {chosen !== undefined && (
                   <p dir="ltr" role="status" className={cn("mt-1 inline-flex items-center gap-1 text-sm font-semibold", chosen === q.answer ? "text-success" : "text-destructive")}>
                     {chosen === q.answer ? <CheckCircle2 className="h-4 w-4" aria-hidden /> : <XCircle className="h-4 w-4" aria-hidden />}
-                    {chosen === q.answer ? "Richtig!" : "Nicht ganz – schau noch einmal in die Tabelle und wähle neu."}
+                    <T>{chosen === q.answer ? "Richtig!" : "Nicht ganz – schau noch einmal in die Tabelle und wähle neu."}</T>
                   </p>
                 )}
               </li>
@@ -254,7 +255,7 @@ export function TableStep({ tables, quiz, progressKey, animation }: { tables: Ta
         </ol>
         {hydrated && (done || completedBefore) && (
           <p className="mt-4 inline-flex items-center gap-1 rounded-full bg-success px-2.5 py-1 text-xs font-semibold text-success-foreground shadow" data-testid="step-completed">
-            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Geschafft
+            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> <T>Geschafft</T>
           </p>
         )}
       </section>

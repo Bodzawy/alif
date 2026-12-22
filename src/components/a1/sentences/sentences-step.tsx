@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import type { SentenceItem } from "@/data/types";
 import { getLessonProgress, markLessonCompleted, subscribeProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
+import { T, useT } from "@/i18n/use-locale";
 
 // Step type "sentences" – the book's "رتب الكلمات لتكون جملا": all the exercises on one sheet. Every
 // exercise is a row: tap the words below in the right order, they line up in the sentence (right to
@@ -18,6 +19,7 @@ import { cn } from "@/lib/utils";
 const noop = () => () => undefined;
 
 export function SentencesStep({ items, progressKey, image }: { items: SentenceItem[]; progressKey: string; /** The book's picture of the situation, above the exercises. */ image?: { src: string; alt: string } }) {
+  const t = useT();
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const completedBefore = useSyncExternalStore(subscribeProgress, () => Boolean(getLessonProgress(progressKey).completedAt), () => false);
   /** Per exercise: the indexes of its words, in the order the learner put them. */
@@ -39,7 +41,7 @@ export function SentencesStep({ items, progressKey, image }: { items: SentenceIt
 
   const sheet = (
     <Sheet testId="sentences-step">
-      <SheetHeader label={`${rightCount} von ${items.length} richtig`} ratio={rightCount / items.length} done={hydrated && (completedBefore || rightCount === items.length)} testId="sentences-count" />
+      <SheetHeader label={t("{n} von {total} richtig", { n: rightCount, total: items.length })} ratio={rightCount / items.length} done={hydrated && (completedBefore || rightCount === items.length)} testId="sentences-count" />
       <div role="list">
         {items.map((item, i) => {
           const mine = placedOf(placed, item);
@@ -73,7 +75,7 @@ export function SentencesStep({ items, progressKey, image }: { items: SentenceIt
                 >
                   {mine.length === 0 && (
                     <span dir="ltr" className="px-1 text-sm text-muted-foreground">
-                      Tippe die Wörter in der richtigen Reihenfolge an …
+                      <T>Tippe die Wörter in der richtigen Reihenfolge an …</T>
                     </span>
                   )}
                   {mine.map((w) => (
@@ -84,12 +86,12 @@ export function SentencesStep({ items, progressKey, image }: { items: SentenceIt
                 </div>
                 {item.given && (
                   <p dir="ltr" className="mt-2 text-sm text-muted-foreground" data-testid={`sentence-given-${item.id}`}>
-                    Dieser Satz steht im Buch schon vollständig da – lies ihn und geh weiter.
+                    <T>Dieser Satz steht im Buch schon vollständig da – lies ihn und geh weiter.</T>
                   </p>
                 )}
                 {full && !right && (
                   <p dir="ltr" className="mt-2 text-sm font-semibold text-destructive" role="status" data-testid={`sentence-wrong-${item.id}`}>
-                    Nicht ganz – tippe ein Wort im Satz an, um es wieder herauszunehmen.
+                    <T>Nicht ganz – tippe ein Wort im Satz an, um es wieder herauszunehmen.</T>
                   </p>
                 )}
                 <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -102,7 +104,7 @@ export function SentencesStep({ items, progressKey, image }: { items: SentenceIt
                   </div>
                   {mine.length > 0 && !right && (
                     <Button type="button" variant="secondary" size="sm" onClick={() => set(item, [])} data-testid={`sentence-reset-${item.id}`}>
-                      <RotateCcw className="h-4 w-4" aria-hidden /> Neu
+                      <RotateCcw className="h-4 w-4" aria-hidden /> <T>Neu</T>
                     </Button>
                   )}
                 </div>

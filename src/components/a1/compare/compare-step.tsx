@@ -11,6 +11,7 @@ import type { CompareItem, CompareSection } from "@/data/types";
 import { getLessonProgress, markExercisePassed, markLessonCompleted, subscribeProgress } from "@/lib/progress";
 import { speakArabic } from "@/lib/tts/player";
 import { cn } from "@/lib/utils";
+import { T, useT } from "@/i18n/use-locale";
 
 // Step type "compare" – "اسمع ولاحظ الفرق في الصوت" (Lektion 2, حروف المد):
 // the book's examples in book order, each with "Anhören"; a row of two is a
@@ -29,6 +30,7 @@ const TAG = {
 const noop = () => () => undefined;
 
 export function CompareStep({ sections, progressKey }: { sections: CompareSection[]; progressKey: string }) {
+  const t = useT();
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const stored = useSyncExternalStore(subscribeProgress, () => getLessonProgress(progressKey), () => null);
   const [heard, setHeard] = useState<ReadonlySet<string>>(() => new Set());
@@ -61,11 +63,11 @@ export function CompareStep({ sections, progressKey }: { sections: CompareSectio
     <div data-testid="compare-step">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm font-semibold text-muted-foreground" aria-live="polite" data-testid="compare-count">
-          {hydrated ? `${count} von ${items.length} angehört` : `${items.length} Beispiele`}
+          {hydrated ? t("{n} von {total} angehört", { n: count, total: items.length }) : t("{n} Beispiele", { n: items.length })}
         </p>
         {done && (
           <p className="inline-flex items-center gap-1 rounded-full bg-success px-2.5 py-1 text-xs font-semibold text-success-foreground shadow" data-testid="step-completed">
-            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Geschafft
+            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> <T>Geschafft</T>
           </p>
         )}
       </div>
@@ -137,11 +139,11 @@ export function CompareStep({ sections, progressKey }: { sections: CompareSectio
                     {row.length === 2 && (
                       <div className="mt-2 flex flex-col items-center">
                         <Button variant="ghost" onClick={() => void playRow(row, key)} className="min-h-11" data-testid={`compare-pair-${key}`}>
-                          <Repeat className="h-4 w-4" aria-hidden /> Beide nacheinander
+                          <Repeat className="h-4 w-4" aria-hidden /> <T>Beide nacheinander</T>
                         </Button>
                         {pairError === key && (
                           <span role="status" className="text-xs text-destructive">
-                            Ton nicht verfügbar – versuch es später noch einmal.
+                            <T>Ton nicht verfügbar – versuch es später noch einmal.</T>
                           </span>
                         )}
                       </div>
