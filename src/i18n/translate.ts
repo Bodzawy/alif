@@ -3,6 +3,7 @@ import type { Locale } from "@/lib/locale";
 import { ACCOUNT } from "./account";
 import { BILLING } from "./billing";
 import { INTERFACE } from "./interface";
+import { WORDS } from "./words";
 import { LESSON_1 } from "./lesson-1";
 import { LESSON_2 } from "./lesson-2";
 import { LESSON_3 } from "./lesson-3";
@@ -35,7 +36,7 @@ import { UI } from "./ui";
 
 export type { Translations } from "./table";
 
-export const DICTIONARIES: Translations[] = [UI, LESSON_1, LESSON_2, LESSON_3, LESSON_4, LESSON_5, LESSON_6, LESSON_7, LESSON_8, LESSON_9, LESSON_10, LESSON_11, LESSON_12, LESSON_13, LESSON_14, LESSON_15, LESSON_16, LESSON_17, LESSON_18, LESSON_19, LESSON_20, ACCOUNT, BILLING, INTERFACE];
+export const DICTIONARIES: Translations[] = [UI, LESSON_1, LESSON_2, LESSON_3, LESSON_4, LESSON_5, LESSON_6, LESSON_7, LESSON_8, LESSON_9, LESSON_10, LESSON_11, LESSON_12, LESSON_13, LESSON_14, LESSON_15, LESSON_16, LESSON_17, LESSON_18, LESSON_19, LESSON_20, WORDS, ACCOUNT, BILLING, INTERFACE];
 
 
 /** Keys with placeholders ("Das {name} steht am Anfang."): the German text they match, compiled once. */

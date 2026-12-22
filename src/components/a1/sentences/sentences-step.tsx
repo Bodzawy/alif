@@ -104,7 +104,7 @@ export function SentencesStep({ items, progressKey, image }: { items: SentenceIt
                   </div>
                   {mine.length > 0 && !right && (
                     <Button type="button" variant="secondary" size="sm" onClick={() => set(item, [])} data-testid={`sentence-reset-${item.id}`}>
-                      <RotateCcw className="h-4 w-4" aria-hidden /> <T>Neu</T>
+                      <RotateCcw className="h-4 w-4" aria-hidden /> <T>Neu anfangen</T>
                     </Button>
                   )}
                 </div>

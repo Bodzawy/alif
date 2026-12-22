@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { ALIF_NARRATION_TEXT } from "@/components/a1/forms/content";
 import { GAPS_TEXT } from "@/components/a1/gaps/content";
 import { getA1Unit } from "@/data/a1";
+import { WORDS_LEVEL } from "@/data/curriculum";
 import { allTranslations, DICTIONARIES, lookup, translate } from "@/i18n/translate";
 
 
@@ -106,6 +107,22 @@ describe("translations", () => {
     const texts = lessonTexts(`lesson-${n}`);
     expect(texts.length).toBeGreaterThan(80);
     const missing = LOCALES.flatMap((locale) => texts.filter((text) => lookup(text, locale) === undefined).map((text) => `${locale}: ${text}`));
+    expect(missing.slice(0, 20)).toEqual([]);
+  });
+
+  it("A0 words: every meaning, picture text, title and hint – in every language", () => {
+    const out = new Set<string>();
+    const skip = new Set(["id", "slug", "src", "audio", "audioBase", "kind", "mode", "voice", "speaker", "target", "transliteration", "modelText", "arabic", "glyph", "label", "titleArabic", "pattern", "path", "bookLabel", "nameArabic", "referenceText"]);
+    const walk = (value: unknown, key: string) => {
+      if (typeof value === "string") {
+        const latin = value.replace(/[؀-ۿً-ْـ·\s]/g, "");
+        if (/[A-Za-zÄÖÜäöüß]{2,}/.test(latin) && !/^[a-z0-9_\-/.]+$/.test(value) && !skip.has(key)) out.add(value);
+        return;
+      }
+      if (value && typeof value === "object") for (const [k, v] of Object.entries(value)) walk(v, k);
+    };
+    walk(WORDS_LEVEL, "");
+    const missing = LOCALES.flatMap((locale) => [...out].filter((text) => lookup(text, locale) === undefined).map((text) => `${locale}: ${text}`));
     expect(missing.slice(0, 20)).toEqual([]);
   });
 
