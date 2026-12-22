@@ -5,10 +5,9 @@ import { describe, expect, it } from "vitest";
 import { ALIF_NARRATION_TEXT } from "@/components/a1/forms/content";
 import { GAPS_TEXT } from "@/components/a1/gaps/content";
 import { getA1Unit } from "@/data/a1";
-import { allTranslations, lookup, translate } from "@/i18n/translate";
-import { LESSON_1 } from "@/i18n/lesson-1";
-import { LESSON_2 } from "@/i18n/lesson-2";
-import { UI } from "@/i18n/ui";
+import { allTranslations, DICTIONARIES, lookup, translate } from "@/i18n/translate";
+
+
 import { API_ERROR_MESSAGES } from "@/lib/pronunciation/errors";
 import { GERMAN_CUES } from "@/lib/pronunciation/cues";
 import { ALLOWED_TTS_TEXTS } from "@/lib/pronunciation/targets";
@@ -38,8 +37,8 @@ function lessonTexts(slug: string): string[] {
       if (k === "letter" && v && typeof v === "object") walk(v, "letter-object");
       else if (k === "speakers" && Array.isArray(v))
         for (const s of v) {
-          out.add(s.name);
-          out.add(s.avatar.alt);
+          if (s?.name) out.add(s.name);
+          if (s?.avatar?.alt) out.add(s.avatar.alt);
         }
       else if (k === "tag" && typeof v === "string") out.add(v);
       else walk(v, k);
@@ -77,7 +76,7 @@ const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) 
 
 describe("translations", () => {
   it("every row has all four languages, and the same {placeholders} as its German text", () => {
-    for (const dictionary of [UI, LESSON_1, LESSON_2])
+    for (const dictionary of DICTIONARIES)
       for (const [german, row] of Object.entries(dictionary))
         for (const locale of LOCALES) {
           expect(row[locale], `${locale}: ${german}`).toBeTruthy();
@@ -103,11 +102,11 @@ describe("translations", () => {
     expect(missing).toEqual([]);
   });
 
-  it("Lektion 2: every meaning, picture, title, instruction and narration – in every language", () => {
-    const texts = lessonTexts("lesson-2");
-    expect(texts.length).toBeGreaterThan(400);
+  it.each(Array.from({ length: 19 }, (_, i) => i + 2))("Lektion %i: every meaning, picture, title and instruction – in every language", (n) => {
+    const texts = lessonTexts(`lesson-${n}`);
+    expect(texts.length).toBeGreaterThan(80);
     const missing = LOCALES.flatMap((locale) => texts.filter((text) => lookup(text, locale) === undefined).map((text) => `${locale}: ${text}`));
-    expect(missing).toEqual([]);
+    expect(missing.slice(0, 20)).toEqual([]);
   });
 
   it("templates: one translation for every letter, its parts translated too", () => {

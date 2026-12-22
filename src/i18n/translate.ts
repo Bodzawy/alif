@@ -5,6 +5,24 @@ import { BILLING } from "./billing";
 import { INTERFACE } from "./interface";
 import { LESSON_1 } from "./lesson-1";
 import { LESSON_2 } from "./lesson-2";
+import { LESSON_3 } from "./lesson-3";
+import { LESSON_4 } from "./lesson-4";
+import { LESSON_5 } from "./lesson-5";
+import { LESSON_6 } from "./lesson-6";
+import { LESSON_7 } from "./lesson-7";
+import { LESSON_8 } from "./lesson-8";
+import { LESSON_9 } from "./lesson-9";
+import { LESSON_10 } from "./lesson-10";
+import { LESSON_11 } from "./lesson-11";
+import { LESSON_12 } from "./lesson-12";
+import { LESSON_13 } from "./lesson-13";
+import { LESSON_14 } from "./lesson-14";
+import { LESSON_15 } from "./lesson-15";
+import { LESSON_16 } from "./lesson-16";
+import { LESSON_17 } from "./lesson-17";
+import { LESSON_18 } from "./lesson-18";
+import { LESSON_19 } from "./lesson-19";
+import { LESSON_20 } from "./lesson-20";
 import type { Translations } from "./table";
 import { UI } from "./ui";
 
@@ -17,7 +35,7 @@ import { UI } from "./ui";
 
 export type { Translations } from "./table";
 
-const DICTIONARIES: Translations[] = [UI, LESSON_1, LESSON_2, ACCOUNT, BILLING, INTERFACE];
+export const DICTIONARIES: Translations[] = [UI, LESSON_1, LESSON_2, LESSON_3, LESSON_4, LESSON_5, LESSON_6, LESSON_7, LESSON_8, LESSON_9, LESSON_10, LESSON_11, LESSON_12, LESSON_13, LESSON_14, LESSON_15, LESSON_16, LESSON_17, LESSON_18, LESSON_19, LESSON_20, ACCOUNT, BILLING, INTERFACE];
 
 
 /** Keys with placeholders ("Das {name} steht am Anfang."): the German text they match, compiled once. */
