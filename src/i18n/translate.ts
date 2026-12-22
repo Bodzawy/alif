@@ -4,6 +4,7 @@ import { ACCOUNT } from "./account";
 import { BILLING } from "./billing";
 import { INTERFACE } from "./interface";
 import { LESSON_1 } from "./lesson-1";
+import { LESSON_2 } from "./lesson-2";
 import type { Translations } from "./table";
 import { UI } from "./ui";
 
@@ -16,7 +17,7 @@ import { UI } from "./ui";
 
 export type { Translations } from "./table";
 
-const DICTIONARIES: Translations[] = [UI, LESSON_1, ACCOUNT, BILLING, INTERFACE];
+const DICTIONARIES: Translations[] = [UI, LESSON_1, LESSON_2, ACCOUNT, BILLING, INTERFACE];
 
 
 /** Keys with placeholders ("Das {name} steht am Anfang."): the German text they match, compiled once. */
