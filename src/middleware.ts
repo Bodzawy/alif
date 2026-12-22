@@ -9,7 +9,7 @@ import { readSessionCookie, SESSION_COOKIE } from "@/lib/session-token";
 // show personal data check the session itself.
 // ALIF_REQUIRE_LOGIN=0 switches the check off (automated tests).
 
-const PROTECTED = /^\/(a0|a1|a2|profile|admin)(\/|$)|^\/api\/(pronunciation|tts|check-writing|progress)(\/|$)/;
+const PROTECTED = /^\/(a0|a1|a2|profile|admin|preise)(\/|$)|^\/api\/(pronunciation|tts|check-writing|progress)(\/|$)/;
 
 export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -25,4 +25,4 @@ export async function middleware(request: NextRequest) {
   return NextResponse.redirect(url);
 }
 
-export const config = { matcher: ["/a0/:path*", "/a1/:path*", "/a2/:path*", "/profile/:path*", "/admin/:path*", "/api/:path*"] };
+export const config = { matcher: ["/a0/:path*", "/a1/:path*", "/a2/:path*", "/profile/:path*", "/preise/:path*", "/admin/:path*", "/api/:path*"] };

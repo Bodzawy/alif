@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/locale";
 
 import { ACCOUNT } from "./account";
+import { BILLING } from "./billing";
 import { LESSON_1 } from "./lesson-1";
 import type { Translations } from "./table";
 import { UI } from "./ui";
@@ -14,7 +15,7 @@ import { UI } from "./ui";
 
 export type { Translations } from "./table";
 
-const DICTIONARIES: Translations[] = [UI, LESSON_1, ACCOUNT];
+const DICTIONARIES: Translations[] = [UI, LESSON_1, ACCOUNT, BILLING];
 
 
 /** Keys with placeholders ("Das {name} steht am Anfang."): the German text they match, compiled once. */

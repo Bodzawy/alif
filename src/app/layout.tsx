@@ -6,6 +6,7 @@ import "@fontsource/noto-naskh-arabic/400.css";
 import "@fontsource/noto-naskh-arabic/700.css";
 import "./globals.css";
 
+import { LimitWatcher } from "@/components/billing/limit-watcher";
 import { ProgressSync } from "@/components/auth/progress-sync";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { HideOnHome } from "@/components/ui/hide-on-home";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="flex-1">{children}</main>
         <SiteFooter />
         <ProgressSync />
+        <LimitWatcher />
         <LanguageDialog />
         <TrackDialog />
       </body>

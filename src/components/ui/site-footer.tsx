@@ -12,6 +12,10 @@ export function SiteFooter() {
           <Link href="/privacy" className="underline-offset-2 hover:underline">
             <T>Datenschutz</T>
           </Link>
+          {" · "}
+          <Link href="/agb" className="underline-offset-2 hover:underline">
+            <T>Bedingungen</T>
+          </Link>
         </p>
         <p lang="ar" dir="rtl" className="text-base">
           تَعَلَّمِ العَرَبِيَّة

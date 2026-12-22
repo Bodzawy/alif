@@ -22,7 +22,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
   return (
     <div className="container max-w-7xl space-y-8 py-8 sm:py-12" data-testid="admin">
-      <h1 className="text-3xl font-bold"><T>Verwaltung</T></h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold"><T>Verwaltung</T></h1>
+        <Link href="/admin/purchases" className="rounded-2xl border px-4 py-2 text-sm font-semibold text-primary hover:bg-primary-soft focus-ring" data-testid="purchases-link"><T>Käufe</T></Link>
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
         {[
