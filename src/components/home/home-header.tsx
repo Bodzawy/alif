@@ -21,7 +21,7 @@ export const HOME_NAV = [
 export function HomeLogo({ className }: { className?: string }) {
   return (
     <Link href="/" className={cn("flex items-center gap-3 rounded-2xl focus-ring", className)} aria-label="Alif – Startseite" data-testid="home-logo">
-      <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-emerald pb-1 font-arabic text-3xl font-bold leading-none text-white shadow-[0_6px_16px_-6px_rgb(14_90_71/0.6)] sm:h-12 sm:w-12 sm:text-4xl">
+      <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-emerald pb-1 font-arabic text-3xl font-bold leading-none text-white shadow-[0_6px_16px_-6px_hsl(var(--brand-emerald-dark)/0.6)] sm:h-12 sm:w-12 sm:text-4xl">
         أ
       </span>
       <span className="leading-tight">
