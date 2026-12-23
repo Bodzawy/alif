@@ -33,6 +33,11 @@ const db = new Database(file);
 db.pragma("journal_mode = WAL");
 db.pragma("foreign_keys = ON");
 
+if (!db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'users'").get()) {
+  console.error(`The accounts database ${file} has no tables yet: open the website once (for example the log-in page) and run this again.`);
+  process.exit(1);
+}
+
 const salt = randomBytes(16);
 const hash = `scrypt$${salt.toString("hex")}$${scryptSync(password, salt, 64).toString("hex")}`;
 const now = new Date().toISOString();
