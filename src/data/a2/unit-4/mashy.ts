@@ -442,6 +442,7 @@ const PREPOSITIONS: ClozeItem[] = [
 const PLACES_DIALOGUES: ClozeItem[] = [
   {
     id: "pd1",
+    image: { src: `${IMG}/club-cafe.svg`, alt: "Im Klub: Ein Ehepaar sitzt im Café und sucht seine Töchter; hinter dem Tennisplatz spielen zwei Mädchen auf der Schaukel.", wide: true },
     hint: "حِوَارٌ ١: فِي النَّادِي – die ersten vier Zeilen sind das Beispiel des Buches.",
     lines: [
       { label: "الزَّوْجُ", parts: ["يَا سُعَاد، أَيْنَ ابْنَتُنَا؟"] },
@@ -468,6 +469,7 @@ const PLACES_DIALOGUES: ClozeItem[] = [
   },
   {
     id: "pd4",
+    image: { src: `${IMG}/director-office.svg`, alt: "Im Büro: Der Direktor sitzt am Schreibtisch und fragt nach einem Ordner; die Sekretärin steht neben dem Aktenschrank und zeigt auf einen Aktenstapel.", wide: true },
     hint: "حِوَارٌ ٢: فِي الْمَكْتَبِ – der Direktor fragt seine Sekretärin Ihsan.",
     lines: [
       { label: "الْمُدِيرُ", parts: ["أَيْنَ مَلَفُّ شَرِكَةِ الْجُمْهُورِيَّةِ يَا إِحْسَان؟"] },
@@ -522,6 +524,7 @@ const PREP_OR_ADVERB: FreeGapItem[] = [
 // ------------------------------------------------------------------ p. 94–95 · نص الاستماع لتدريب (٤) (CD 17)
 const station: Dialogue = {
   id: "a2-4-station",
+  scene: { src: `${IMG}/tahrir-scene.svg`, alt: "Am Tahrir-Platz zeigt ein junger Mann einer Touristin mit Sonnenhut etwas auf einem Stadtplan; hinter ihnen das Verwaltungsgebäude Al-Mugamma und eine ägyptische Flagge." },
   intro: "Am Tahrir-Platz in der Innenstadt von Kairo fragt eine Touristin einen jungen Mann nach dem Bahnhof und nach Buchhandlungen.",
   speakers: [sp("saiha", "Die Touristin", "female-1", "Eine Touristin mit Sonnenhut"), sp("rajul", "Der Mann", "male-1", "Ein junger Mann")],
   lines: [
@@ -944,7 +947,7 @@ export const a2Mashy: A1Lesson = {
       title: "Lesen: Gehen als Sport",
       navLabel: "Text",
       instruction: rules("اِقْرَأِ النَّصَّ وَأَجِبْ عَلَى الْأَسْئِلَةِ. ثُمَّ اقْرَأِ النَّصَّ مَرَّةً ثَانِيَةً وَأَكْمِلْ.", "Lies den Text, in dem Farid von seinen Wegen erzählt, und beantworte die fünf Fragen. Dann lies ihn noch einmal und ergänze die Sätze."),
-      groups: [{ id: "farid-text", title: "Gehen als Sport", titleArabic: "النَّصُّ", flow: true, items: FARID_TEXT }],
+      groups: [{ id: "farid-text", title: "Gehen als Sport", titleArabic: "النَّصُّ", image: { src: `${IMG}/park-gate.svg`, alt: "Früh am Morgen geht Farid im Trainingsanzug die Straße entlang; am Ende der Straße steht das Tor des Parks." }, flow: true, items: FARID_TEXT }],
       reading: [
         { heading: { arabic: "اِقْرَأِ النَّصَّ وَأَجِبْ عَلَى الْأَسْئِلَةِ:", german: "Lies den Text und beantworte die Fragen." }, kind: "quiz", items: FARID_QUESTIONS },
         { heading: { arabic: "اِقْرَأِ النَّصَّ مَرَّةً ثَانِيَةً وَأَكْمِلْ:", german: "Lies den Text noch einmal und ergänze – so, wie es im Text steht." }, kind: "cloze", items: FARID_GAPS },
@@ -1075,9 +1078,9 @@ export const a2Mashy: A1Lesson = {
       instruction: rules(
         "قِرَاءَةٌ ١: هَذِهِ خَرِيطَةٌ لِوَسَطِ الْقَاهِرَةِ وَبَعْضِ الْمَعَالِمِ الرَّئِيسِيَّةِ فِي وَسَطِ الْعَاصِمَةِ، اِقْرَأِ النَّصَّ وَتَابِعْ عَلَى الْخَرِيطَةِ.",
         "Lies den Text über den Tahrir-Platz und beantworte die Fragen: erste, zweite und dritte Lektüre.",
-        "Die Karte des Buches (von Google) ist nicht in der App – wenn du sie brauchst, nimm dein Buch (S. 96) oder eine Karte der Kairoer Innenstadt."
+        "Die Karte des Buches (von Google) ist nicht in der App – die Skizze zeigt die wichtigsten Orte; für alle Straßen nimm dein Buch (S. 96) oder eine Karte der Kairoer Innenstadt."
       ),
-      groups: [{ id: "tahrir", title: "Der Tahrir-Platz", titleArabic: "مَيْدَانُ التَّحْرِيرِ", flow: true, items: TAHRIR }],
+      groups: [{ id: "tahrir", title: "Der Tahrir-Platz", titleArabic: "مَيْدَانُ التَّحْرِيرِ", image: { src: `${IMG}/tahrir-map.svg`, alt: "Eine Skizze der Kairoer Innenstadt mit Tahrir-Platz, Nil, Kasr-el-Nil-Brücke, Ägyptischem Museum, Al-Mugamma und Metrostation; rechts vier kleine Bilder dieser Orte." }, flow: true, items: TAHRIR }],
       reading: [
         { heading: { arabic: "أَهَمِّيَّةُ مَيْدَانِ التَّحْرِيرِ – مِنْهَا: (اِسْتَخْدِمِ الْخَرِيطَةَ)", german: "Die Straßen und Plätze, die vom Tahrir-Platz abgehen. (Das Buch druckt „شارع محمد محمود بسيوني“ – auf seiner Karte sind es zwei Straßen.)" }, kind: "text", blocks: [{ lines: STREETS }] },
         { heading: { arabic: "الْقِرَاءَةُ الْأُولَى: اِقْرَأِ النَّصَّ ثُمَّ أَجِبْ:", german: "Erste Lektüre" }, kind: "quiz", items: TAHRIR_FIRST },

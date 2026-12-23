@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Eine Farbpalette und ein Pinsel">
+  <defs><radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#fff0f3"/><stop offset="1" stop-color="#f5b9c6"/></radialGradient></defs>
+  <rect width="400" height="300" fill="url(#bg)"/><circle cx="64" cy="64" r="38" fill="#fbdbe2"/><circle cx="340" cy="236" r="50" fill="#fbdbe2"/>
+
+  <path d="M200 60 C290 60 350 110 340 170 C332 214 290 200 270 214 C252 228 270 262 230 266 C140 274 64 230 64 166 C64 104 122 60 200 60 Z" fill="#f5deb3" stroke="#b9770e" stroke-width="5"/>
+  <ellipse cx="250" cy="226" rx="20" ry="16" fill="#fff8e8" stroke="#b9770e" stroke-width="3"/>
+  <circle cx="130" cy="150" r="20" fill="#e74c3c"/><circle cx="170" cy="104" r="20" fill="#f1c40f"/><circle cx="232" cy="100" r="20" fill="#3498db"/>
+  <circle cx="286" cy="136" r="20" fill="#27ae60"/><circle cx="150" cy="212" r="18" fill="#8e44ad"/>
+  <path d="M330 40 L214 196" stroke="#7e5109" stroke-width="12" stroke-linecap="round"/>
+  <path d="M222 184 L204 210 C196 222 184 222 186 208 L206 178 Z" fill="#2c3e50"/>
+</svg>

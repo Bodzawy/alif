@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Ein Geodreieck und ein Zirkel">
+  <defs><radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#fff8e8"/><stop offset="1" stop-color="#f3d9a4"/></radialGradient></defs>
+  <rect width="400" height="300" fill="url(#bg)"/><circle cx="64" cy="64" r="38" fill="#fbecc9"/><circle cx="340" cy="236" r="50" fill="#fbecc9"/>
+
+  <path d="M70 250 L300 250 L70 70 Z" fill="#aed6f1" fill-opacity=".85" stroke="#1f618d" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M110 230 L190 230 L110 166 Z" fill="#fff8e8" stroke="#1f618d" stroke-width="3"/>
+  <path d="M86 250 V238 M106 250 V242 M126 250 V238 M146 250 V242 M166 250 V238 M186 250 V242 M206 250 V238 M226 250 V242 M246 250 V238" stroke="#1f618d" stroke-width="2"/>
+  <circle cx="290" cy="58" r="12" fill="#7f8c8d"/><rect x="284" y="30" width="12" height="20" rx="4" fill="#566573"/>
+  <path d="M286 66 L240 236 M294 66 L336 236" stroke="#566573" stroke-width="9" stroke-linecap="round"/>
+  <path d="M240 236 L236 254 M336 236 L340 254" stroke="#2c3e50" stroke-width="4" stroke-linecap="round"/>
+  <path d="M262 156 L316 156" stroke="#566573" stroke-width="4"/>
+</svg>

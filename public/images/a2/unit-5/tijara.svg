@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Ein Diagramm, das steigt">
+  <defs><radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#eaf6ff"/><stop offset="1" stop-color="#a9d6f5"/></radialGradient></defs>
+  <rect width="400" height="300" fill="url(#bg)"/><circle cx="64" cy="64" r="38" fill="#d4ecfc"/><circle cx="340" cy="236" r="50" fill="#d4ecfc"/>
+
+  <rect x="88" y="40" width="224" height="176" rx="6" fill="#fff" stroke="#7f8c8d" stroke-width="4"/>
+  <path d="M110 70 H290 M110 105 H290 M110 140 H290 M110 175 H290" stroke="#d5dbdb" stroke-width="2"/>
+  <rect x="120" y="160" width="28" height="40" fill="#5dade2"/><rect x="164" y="135" width="28" height="65" fill="#5dade2"/>
+  <rect x="208" y="110" width="28" height="90" fill="#5dade2"/><rect x="252" y="80" width="28" height="120" fill="#2e86c1"/>
+  <path d="M112 175 L160 150 L200 160 L240 110 L285 70" stroke="#c0392b" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M270 66 L292 62 L287 84 Z" fill="#c0392b"/>
+  <path d="M150 216 L130 270 M250 216 L270 270 M200 216 V262" stroke="#7f8c8d" stroke-width="6" stroke-linecap="round"/>
+</svg>

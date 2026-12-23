@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="rania">
+  <defs><clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#c)"><circle cx="100" cy="100" r="100" fill="#fdeef4"/>
+<path d="M37.0 182.0 C40.0 137.0 70.0 126.5 100 126.5 C130.0 126.5 160.0 137.0 163.0 182.0 Z" fill="#d35400"/>
+  <path d="M62 146 C50 76 78 56 100 56 C122 56 150 76 138 146 Z" fill="#3b2314"/>
+  <ellipse cx="100" cy="94" rx="30" ry="32.4" fill="#f0c8a0"/>
+  <circle cx="89.2" cy="94" r="3.3" fill="#2f2a26"/><circle cx="110.8" cy="94" r="3.3" fill="#2f2a26"/>
+  <circle cx="82.0" cy="103.0" r="3.6" fill="#ff9d9d" opacity=".55"/><circle cx="118.0" cy="103.0" r="3.6" fill="#ff9d9d" opacity=".55"/>
+  <path d="M91.0 105.4 Q100 112.6 109.0 105.4" stroke="#8a3b2b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M67 94 C64 62 136 62 133 94 C126 76 112 70 96 72 C84 74 72 82 67 94 Z" fill="#3b2314"/>
+  <circle cx="70" cy="110" r="3" fill="#f1c40f"/><circle cx="130" cy="110" r="3" fill="#f1c40f"/>
+  </g>
+</svg>
