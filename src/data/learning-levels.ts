@@ -11,7 +11,7 @@ export const LEARNING_LEVELS: LearningLevel[] = [
     description: "Lerne alle 28 arabischen Buchstaben sicher auszusprechen.",
     footer: `${WORDS_LEVEL.lessons.length} Lektionen`,
     href: `/${A0_LEVEL.slug}`,
-    tone: { card: "bg-[#e8f3ec]", badge: "bg-brand-emerald", footer: "text-brand-navy" },
+    tone: { card: "bg-brand-emerald/10", badge: "bg-brand-emerald", footer: "text-brand-navy" },
   },
   {
     code: "A1",
@@ -19,7 +19,7 @@ export const LEARNING_LEVELS: LearningLevel[] = [
     description: "Lerne wichtige Wörter und einfache Ausdrücke aus dem Alltag.",
     footer: "100 Stunden",
     href: `/${A1_LEVEL.slug}`,
-    tone: { card: "bg-[#e7f0fb]", badge: "bg-[#2f7ed8]", footer: "text-[#2f6fb8]" },
+    tone: { card: "bg-[hsl(var(--lv-a1-card))]", badge: "bg-[hsl(var(--lv-a1))]", footer: "text-[hsl(var(--lv-a1-text))]" },
   },
   { code: "A2", title: "Einfache Sätze", description: "Bilde erste Sätze und führe einfache Gespräche.", footer: "100 Stunden", href: A2_VISIBLE ? `/${A2_LEVEL.slug}` : undefined, tone: { card: "bg-[#fdf4dd]", badge: "bg-[#f2b02c] text-brand-navy", footer: "text-brand-navy/70" } },
   { code: "B1", title: "Alltag & Gespräche", description: "Verstehe und nutze Arabisch in alltäglichen Situationen.", footer: "100 Stunden", tone: { card: "bg-[#fde9df]", badge: "bg-[#e8622a]", footer: "text-brand-navy/70" } },

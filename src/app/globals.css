@@ -28,6 +28,42 @@
     --muted-foreground: 200 10% 38%;
     --border: 36 18% 87%;
     --ring: 201 78% 40%;
+    --brand-emerald: 199 78% 34%;
+    --brand-emerald-dark: 199 81% 26%;
+    --brand-gold: 41 50% 51%;
+    --brand-gold-soft: 41 53% 80%;
+    --brand-navy: 220 51% 16%;
+    --brand-cream: 40 67% 95%;
+    --brand-ivory: 43 100% 99%;
+    --lv-a1: 213 70% 53%;
+    --lv-a1-card: 213 70% 95%;
+    --lv-a1-text: 213 55% 46%;
+  }
+
+  /* Girls: the whole site in shades of rose pink (set from the account's gender, see theme-sync.tsx). */
+  [data-theme="female"] {
+    --background: 340 60% 98%;
+    --foreground: 335 30% 14%;
+    --card-foreground: 335 30% 14%;
+    --primary: 336 72% 46%;            /* raspberry rose */
+    --primary-soft: 340 90% 95%;
+    --accent: 20 95% 62%;              /* soft coral */
+    --accent-foreground: 340 60% 14%;
+    --accent-soft: 24 100% 94%;
+    --muted: 340 38% 95%;
+    --muted-foreground: 335 12% 38%;
+    --border: 338 32% 89%;
+    --ring: 336 72% 52%;
+    --brand-emerald: 336 72% 46%;
+    --brand-emerald-dark: 336 75% 36%;
+    --brand-gold: 18 80% 62%;
+    --brand-gold-soft: 20 85% 88%;
+    --brand-navy: 335 40% 18%;
+    --brand-cream: 340 70% 96%;
+    --brand-ivory: 340 100% 99%;
+    --lv-a1: 322 65% 58%;
+    --lv-a1-card: 322 70% 95%;
+    --lv-a1-text: 322 50% 42%;
   }
 
   * {

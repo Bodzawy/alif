@@ -6,6 +6,7 @@ import "@fontsource/noto-naskh-arabic/400.css";
 import "@fontsource/noto-naskh-arabic/700.css";
 import "./globals.css";
 
+import { ThemeSync } from "@/components/auth/theme-sync";
 import { LimitWatcher } from "@/components/billing/limit-watcher";
 import { ProgressSync } from "@/components/auth/progress-sync";
 import { SiteFooter } from "@/components/ui/site-footer";
@@ -37,6 +38,9 @@ export const viewport: Viewport = {
  */
 const LOCALE_SCRIPT = `try{var l=localStorage.getItem("alif:lang");var m={de:"de",en:"en",tr:"tr",sq:"sq",fr:"fr",it:"it",es:"es",ar:"ar"};if(m[l]){document.documentElement.lang=m[l];document.documentElement.dir=l==="ar"?"rtl":"ltr"}}catch(e){}`;
 
+/** Before the first paint: the pink theme of a learner (girl) who was logged in (kept in localStorage by theme-sync.tsx). */
+const THEME_SCRIPT = `try{if(localStorage.getItem("alif:theme")==="female")document.documentElement.dataset.theme="female"}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // translate="no" + notranslate: Alif translates itself (src/i18n/). A browser's machine translation would
   // also "translate" the Arabic being taught – letters, their names and harakat (ث → "الـ", الجيم → "السام").
@@ -45,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta name="google" content="notranslate" />
         <script dangerouslySetInnerHTML={{ __html: LOCALE_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="flex min-h-dvh flex-col">
         <div className="arabic-letter-pattern" aria-hidden="true" />
@@ -55,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <ProgressSync />
         <LimitWatcher />
+        <ThemeSync />
         <LanguageDialog />
         <TrackDialog />
       </body>

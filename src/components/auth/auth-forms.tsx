@@ -9,6 +9,7 @@ import { T, useLocale, useRichT, useT } from "@/i18n/use-locale";
 import { COUNTRY_CODES, countryName } from "@/lib/countries";
 import { cn } from "@/lib/utils";
 
+import { applyTheme } from "./theme-sync";
 import { refreshMe } from "./use-me";
 
 const input = "h-12 w-full rounded-2xl border bg-card px-4 text-base focus-ring placeholder:text-muted-foreground/70";
@@ -171,7 +172,7 @@ export function RegisterForm({ next }: { next: string | null }) {
           <input name="age" type="number" inputMode="numeric" min={1} max={120} required className={input} dir="ltr" />
         </Field>
         <Field label="Geschlecht" error={fieldError("gender")}>
-          <select name="gender" required defaultValue="" className={input}>
+          <select name="gender" required defaultValue="" className={input} onChange={(e) => applyTheme(e.target.value === "female" ? "female" : null)}>
             <option value="" disabled>
               {t("Bitte wählen")}
             </option>

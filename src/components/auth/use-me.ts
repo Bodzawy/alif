@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 
 // Who is logged in: asked once from /api/auth/me and shared by the header, the progress sync and the pages.
 
-export type Me = { id: number; name: string; email: string; role: "user" | "admin"; emailVerified: boolean };
+export type Me = { id: number; name: string; email: string; role: "user" | "admin"; emailVerified: boolean; gender: "male" | "female" | null };
 type State = { status: "loading" } | { status: "in"; me: Me } | { status: "out" };
 
 const LOADING: State = { status: "loading" };

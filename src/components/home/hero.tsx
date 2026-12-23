@@ -41,7 +41,7 @@ export function Hero({ startHref, video }: { startHref: string; video: { src: st
             <Link
               href={startHref}
               data-testid="cta-start"
-              className="inline-flex h-12 items-center justify-center gap-3 rounded-2xl bg-brand-emerald px-7 text-base font-semibold text-white shadow-[0_12px_24px_-10px_rgb(14_90_71/0.8)] transition hover:bg-brand-emerald-dark focus-ring"
+              className="inline-flex h-12 items-center justify-center gap-3 rounded-2xl bg-brand-emerald px-7 text-base font-semibold text-white shadow-[0_12px_24px_-10px_hsl(var(--brand-emerald-dark)/0.8)] transition hover:bg-brand-emerald-dark focus-ring"
             >
               <T>Jetzt starten</T> <ArrowRight className="h-5 w-5" aria-hidden />
             </Link>
