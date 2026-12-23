@@ -53,7 +53,7 @@ export const TTS_OUTPUT_FORMAT = "audio-24khz-96kbitrate-mono-mp3";
 
 // Change this whenever the lesson pronunciation/SSML changes so an already
 // open page does not keep reusing an older generated clip for the same text.
-export const TTS_CACHE_REVISION = "tanwin-cut-v1";
+export const TTS_CACHE_REVISION = "tanwin-cut-v2-letter-names";
 
 function escapeXml(value: string) {
   return value
@@ -101,10 +101,67 @@ function speechText(text: string) {
     .join('<phoneme alphabet="ipa" ph="tun">ةٌ</phoneme>');
 }
 
+// The German (Latin) name of a letter in a German sentence ("Das Ba hat …") → its Arabic name. The German
+// voice would read "Ba" with a German sound, so the Arabic voice speaks the name (see textWithLetterNames).
+// Spoken as IPA with a long, slow vowel (the doctor's choice, 2026-12-23: "با", not "باء"): written as «بَاء» the
+// voice said "bada". Open syllables (Ba, Ta …) get the longest vowel.
+const L: Readonly<Record<string, readonly [glyph: string, ipa: string]>> = {
+  Alif: ["أ", "ʔaːlif"], Ba: ["ب", "baːːː"], Ta: ["ت", "taːːː"], Tha: ["ث", "θaːːː"], Dschim: ["ج", "dʒiːːm"],
+  Ha: ["ح", "ħaːːː"], Cha: ["خ", "xaːːː"], Dal: ["د", "daːːl"], Dhal: ["ذ", "ðaːːl"], Ra: ["ر", "raːːː"],
+  Zay: ["ز", "zaːːj"], Sin: ["س", "siːːn"], Schin: ["ش", "ʃiːːn"], Sad: ["ص", "sˤaːːd"], Dad: ["ض", "dˤaːːd"],
+  Ṭa: ["ط", "tˤaːːː"], Ẓa: ["ظ", "ðˤaːːː"], ʿAin: ["ع", "ʕajn"], Ghain: ["غ", "ɣajn"], Fa: ["ف", "faːːː"],
+  Qaf: ["ق", "qaːːf"], Kaf: ["ك", "kaːːf"], Lam: ["ل", "laːːm"], Mim: ["م", "miːːm"], Nun: ["ن", "nuːːn"],
+  Hā: ["ه", "haːːː"], Waw: ["و", "waːːw"], Ya: ["ي", "jaːːː"],
+};
+const LETTER_NAMES_AR: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries(L).map(([name, [glyph, ipa]]) => [name, `<phoneme alphabet="ipa" ph="${ipa}">${glyph}</phoneme><break time="250ms"/>`]),
+);
+const NAMES_PATTERN = Object.keys(LETTER_NAMES_AR).join("|");
+// German: only after an article / "Buchstabe", so a German word like "Nun" is never taken for a letter.
+const LETTER_NAME_DE = new RegExp(
+  `(?<=(?:^|[^\\p{L}])(?:das|dem|vom|der|den|des|dieses|beim|zum|im|am|Buchstabe|Buchstaben)\\s)(${NAMES_PATTERN})(?![\\p{L}])`,
+  "giu",
+);
+// The other languages write the name without an article ("{name} harfinin"): the capitalised name as a word.
+const LETTER_NAME_ANY = new RegExp(`(?<![\\p{L}])(${NAMES_PATTERN})(?![\\p{L}])`, "gu");
+// Names that are also ordinary words in a language of Alif (en Sad/Dad/Sin, es Sin/Ya, fr Ta, it Ha/Fa, tr Ya/Dal …):
+// at the start of a sentence they stay with the learner's voice rather than risk a real word.
+const AMBIGUOUS_NAMES: ReadonlySet<string> = new Set(["Ta", "Ha", "Dal", "Ra", "Fa", "Sin", "Nun", "Ya", "Sad", "Dad"]);
+
+/** A text (in the learner's language) → SSML: that voice, and the Arabic voice for the letter names inside it. */
+function textWithLetterNames(text: string, localVoice: string, german: boolean): string {
+  const prosody = (voiceName: string, inner: string) => `<voice name="${voiceName}"><prosody rate="${voiceName === TTS_VOICE ? "-45%" : "-8%"}">${inner}</prosody></voice>`;
+  const whole = LETTER_NAMES_AR[text.trim()];
+  if (whole) return prosody(TTS_VOICE, whole);
+  const parts: string[] = [];
+  let last = 0;
+  for (const match of text.matchAll(german ? LETTER_NAME_DE : LETTER_NAME_ANY)) {
+    const name = match[1]!.charAt(0).toUpperCase() + match[1]!.slice(1);
+    const arabic = LETTER_NAMES_AR[match[1]!] ?? LETTER_NAMES_AR[name];
+    if (!arabic) continue;
+    if (!german && AMBIGUOUS_NAMES.has(match[1]!) && /(^|[.!?¿¡"«„]\s*)$/.test(text.slice(0, match.index))) continue;
+    if (match.index > last) parts.push(prosody(localVoice, escapeXml(text.slice(last, match.index))));
+    parts.push(prosody(TTS_VOICE, arabic));
+    last = match.index + match[0].length;
+  }
+  if (!parts.length) return prosody(localVoice, escapeXml(text));
+  if (last < text.length) parts.push(prosody(localVoice, escapeXml(text.slice(last))));
+  return parts.join("");
+}
+
 /** `lang`: the learner's language for a text without Arabic script (default German). */
 export function buildSsml(text: string, voice?: TtsVoiceKey, lang: TtsLocale = "de"): string {
   // A text without Arabic script in Arabic is one without translation: German speaks it.
   const local = isGermanText(text) ? TTS_LOCALE_VOICES[lang === "ar" ? "de" : lang] : null;
+  if (local && Object.keys(LETTER_NAMES_AR).some((name) => text.includes(name))) {
+    return `
+      <speak version="1.0"
+             xmlns="http://www.w3.org/2001/10/synthesis"
+             xml:lang="${local.lang}">
+        ${textWithLetterNames(text, local.voice, local.lang === "de-DE")}
+      </speak>
+    `.trim();
+  }
   return `
       <speak version="1.0"
              xmlns="http://www.w3.org/2001/10/synthesis"
