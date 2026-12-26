@@ -121,12 +121,15 @@ describe("Schritt 2 guided mode", () => {
     ].map((t) => (t.length > 2 ? withTanwin(t) : t)));
   });
 
-  it("before the start only the first block is sharp; buttons are hidden", async () => {
+  it("before the start only the empty places are shown (the first one is next); buttons are hidden", async () => {
     render(<GuidedSoundWords groups={groups} progressKey={KEY} />);
     await at(0);
     expect(screen.getByTestId("block-alif-fatha")).toHaveAttribute("data-state", "next");
     for (const id of ORDER.slice(1)) expect(screen.getByTestId(`block-${id}`)).toHaveAttribute("data-state", "waiting");
-    expect(screen.getByTestId("block-ab").className).toContain("blur-[6px]");
+    for (const id of ORDER) {
+      expect(screen.getByTestId(`slot-${id}`)).toBeInTheDocument();
+      expect(screen.getByTestId(`block-card-${id}`).className).toContain("opacity-0");
+    }
     expect(screen.queryByText("Aufnehmen")).toBeNull();
     expect(screen.queryByText("Anhören")).toBeNull();
   });
@@ -134,6 +137,10 @@ describe("Schritt 2 guided mode", () => {
   it("right: plays, listens, checks, tints the block green, saves it and moves on", async () => {
     await startGuided();
     expect(active()).toBe("alif-fatha");
+    // Its turn: the word falls into its place; the others are still empty places.
+    expect(screen.queryByTestId("slot-alif-fatha")).toBeNull();
+    expect(screen.getByTestId("block-card-alif-fatha").className).toContain("motion-safe:animate-drop-in");
+    expect(screen.getByTestId("slot-ab")).toBeInTheDocument();
     await until(() => stage() === "listen");
     expect(played).toEqual(["أَ"]);
     expect(screen.getByTestId("listening-sign")).toBeInTheDocument();
@@ -144,6 +151,10 @@ describe("Schritt 2 guided mode", () => {
     expect((init.body as FormData).get("target")).toBe("أَ");
     expect(screen.getByTestId("block-alif-fatha")).toHaveAttribute("data-state", "done");
     expect(screen.getByTestId("tint-alif-fatha").className).toContain("bg-success/10");
+    // The answered word stays in its place (it does not fall in again); the next one falls in.
+    expect(screen.getByTestId("block-card-alif-fatha").className).not.toContain("animate-drop-in");
+    expect(screen.queryByTestId("slot-ab")).toBeNull();
+    expect(screen.getByTestId("slot-ana")).toBeInTheDocument();
     expect(getLessonProgress(KEY).passed).toEqual(["alif-fatha"]);
   });
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { CheckCircle2, ChevronLeft, ChevronRight, Loader2, Mic, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 
 import { SoundWordsStep, type GuidedView, type WordRow } from "@/components/a1/sound-words-step";
@@ -113,6 +113,8 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
   const narrator = useRef<Narrator | null>(null);
   const mic = useRef<GuidedMic | null>(null);
   const frames = useRef(new Map<string, HTMLDivElement>());
+  /** The moving part of every block (falls in, jumps, shakes) – inside the frame, which keeps the active block's zoom. */
+  const cards = useRef(new Map<string, HTMLDivElement>());
 
   if (!narrator.current && hydrated) narrator.current = createNarrator({ baseUrl: "", available: [] });
 
@@ -259,6 +261,17 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
     if (feedback && (feedback.id !== active || stage === "right")) setFeedback(null);
   }, [active, stage, feedback]);
 
+  // A wrong answer: the block shakes its head (every time, also the second time in a row). Not when
+  // the answer could not be evaluated – that is not the child's fault. Uses `translate`, so it adds
+  // to the block's fall-in / zoom instead of replacing them.
+  useEffect(() => {
+    if (!feedback || feedback.feedback.analysisUnavailable) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    cards.current
+      .get(feedback.id)
+      ?.animate?.([{ translate: "0 0" }, { translate: "-9px 0" }, { translate: "9px 0" }, { translate: "-6px 0" }, { translate: "6px 0" }, { translate: "0 0" }], { duration: 450, easing: "ease-in-out" });
+  }, [feedback]);
+
   // Bring the active block into view – smoothly, and only when it is not fully visible.
   useEffect(() => {
     if (!active || stage !== "focus") return;
@@ -276,11 +289,15 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
   const frame = (id: string, card: ReactNode, inline = false) => {
     const mark = marks[id];
     const isActive = id === active;
-    // Before the start (and on the start card) only the first open block is sharp.
-    const focus = active ?? (mode === "start" ? firstOpen : null);
-    const partner = focus !== null && partners?.[focus] === id;
-    const sharp = isActive || mark !== undefined || finished || (mode === "start" && id === firstOpen) || partner;
-    const state = isActive ? "active" : mark === "done" ? "done" : mark === "practice" ? "practice" : sharp ? "next" : "waiting";
+    // The other word of the active pair (opposites) comes down together with it.
+    const partner = active !== null && partners?.[active] === id;
+    // A block appears when its turn comes (it falls into its place) and stays once answered;
+    // until then only its empty place is shown. Before the start the first open block is "next".
+    const shown = inline || isActive || partner || mark !== undefined || finished;
+    const state = isActive ? "active" : mark === "done" ? "done" : mark === "practice" ? "practice" : partner || (mode === "start" && id === firstOpen) ? "next" : "waiting";
+    // Falls in only the first time (a word answered before, e.g. after "Vorheriges Wort", is already there).
+    const dropping = !inline && (isActive || partner) && mark === undefined;
+    const cheering = !inline && isActive && stage === "right";
     return (
       <div
         ref={(el) => {
@@ -290,18 +307,38 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
         }}
         data-testid={`block-${id}`}
         data-state={state}
+        data-shown={shown}
         aria-current={isActive ? "step" : undefined}
         className={cn(
-          "crossfade relative grid rounded-3xl transition-[filter,opacity,transform,box-shadow] duration-[400ms] ease-out",
-          !inline && !sharp && "pointer-events-none opacity-60 blur-[6px]",
-          sharp && !isActive && "pointer-events-none",
+          "crossfade relative grid rounded-3xl transition-[opacity,transform,box-shadow] duration-[400ms] ease-out",
+          !isActive && "pointer-events-none",
           isActive && !inline && "z-10 shadow-lift motion-safe:scale-[1.05]"
         )}
       >
-        {card}
-        {!inline && (mark === "done" || mark === "practice") && (
-          <span aria-hidden data-testid={`tint-${id}`} className={cn("pointer-events-none absolute inset-0 rounded-3xl", mark === "done" ? "bg-success/10" : "bg-accent/10")} />
+        {!shown && (
+          // The empty place of a word whose turn has not come yet.
+          <span aria-hidden data-testid={`slot-${id}`} className="pointer-events-none absolute inset-0 rounded-3xl border-2 border-dashed border-primary/25 bg-primary-soft/40" />
         )}
+        <div
+          ref={(el) => {
+            if (inline) return;
+            if (el) cards.current.set(id, el);
+            else cards.current.delete(id);
+          }}
+          data-testid={`block-card-${id}`}
+          className={cn(
+            "relative grid rounded-3xl transition-opacity duration-300",
+            !shown && "opacity-0",
+            dropping && "motion-safe:animate-drop-in",
+            cheering && "ring-4 ring-success/60 motion-safe:animate-cheer"
+          )}
+        >
+          {card}
+          {!inline && (mark === "done" || mark === "practice") && (
+            <span aria-hidden data-testid={`tint-${id}`} className={cn("pointer-events-none absolute inset-0 rounded-3xl", mark === "done" ? "bg-success/10" : "bg-accent/10")} />
+          )}
+          {cheering && <Stars />}
+        </div>
         {isActive && stage === "listen" && (
           // Listening sign on the block (a microphone in a pulsing ring – shape, not colour only; static
           // when motion is reduced). The words "Jetzt du!" are in the caption below the block.
@@ -435,5 +472,34 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
         </div>
       )}
     </div>
+  );
+}
+
+/** Where the stars of a right answer fly (from the middle of the block): px, a ring of eight. */
+const STAR_PATHS = [
+  [0, -125],
+  [90, -90],
+  [130, 0],
+  [90, 85],
+  [0, 115],
+  [-90, 85],
+  [-130, 0],
+  [-90, -90],
+] as const;
+
+/** Stars flying out of a block that was said right (only an ornament; none when motion is reduced). */
+function Stars() {
+  return (
+    <span aria-hidden data-testid="guided-stars" className="pointer-events-none absolute inset-0 z-10 hidden motion-safe:block">
+      {STAR_PATHS.map(([dx, dy], i) => (
+        <span
+          key={i}
+          className={cn("absolute left-1/2 top-[45%] animate-burst leading-none text-accent drop-shadow", i % 2 ? "text-3xl" : "text-5xl")}
+          style={{ "--dx": `${dx}px`, "--dy": `${dy}px`, animationDelay: `${(i % 3) * 60}ms` } as CSSProperties}
+        >
+          ★
+        </span>
+      ))}
+    </span>
   );
 }
