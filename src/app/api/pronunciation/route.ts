@@ -8,6 +8,7 @@ import { assessIqra, assessTanwin } from "@/lib/pronunciation/services/models";
 import { checksTanwin } from "@/lib/pronunciation/tanwin-model";
 import { isAllowedTarget } from "@/lib/pronunciation/targets";
 import { clientKey, createRateLimiter } from "@/lib/rate-limit";
+import { meterUserId, recordAzureUse } from "@/lib/server/azure-usage";
 import { guardUsage } from "@/lib/server/usage-guard";
 import { DEFAULT_TRACK, isTrack } from "@/lib/track";
 
@@ -116,10 +117,14 @@ export async function POST(request: Request) {
       : iqraUrl()
           ? timed(assessIqra(audioBuffer, iqraCancel.signal), (ms) => (timings.iqraMs = ms))
           : assessIqra(audioBuffer, iqraCancel.signal);
+    // The Azure meter (/admin/azure): Azure bills the length of the audio it was sent.
+    const userId = meterUserId();
     let primary;
     try {
       primary = await timed(assessWithAzure(audioBuffer, target, azure), (ms) => (timings.azureMs = ms));
+      recordAzureUse({ service: "stt", userId: await userId, ok: true, audioMs: wav.durationMs });
     } catch (error) {
+      recordAzureUse({ service: "stt", userId: await userId, ok: false });
       if (error instanceof AzureSpeechError) {
         console.error("AZURE SPEECH ERROR:", { kind: error.kind, message: error.message, details: error.details, audio: audioLog, timings });
         return apiError("service_unavailable", error.kind === "timeout" ? 504 : 502);

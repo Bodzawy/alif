@@ -21,3 +21,10 @@ Login is required for the lessons (`/a0`, `/a1`, `/a2`), `/profile`, `/admin` an
 - **Administration:** `/admin/purchases` (all purchases, total, "Zugang freischalten" for cash payments or gifts) and the same form on a learner's page.
 - **Terms:** `/agb` is a DRAFT; Impressum / operator data and a lawyer's review are still needed before selling.
 - `Set-Alif-Secrets.bat` asks for the Stripe key (it can take it from `E:\xampp\htdocs\soot\.env` without showing it), the webhook secret and the paywall switch.
+
+## Azure usage (since 2026-12-25)
+
+- **What:** `/admin/azure` (link and a card "Azure diesen Monat" on `/admin`) shows what the Alif site sent to Azure Speech: per month the pronunciation checks, audio minutes, characters of speech output, failed requests, the estimated cost in USD and the average per learner; a table of the last 30 days; the learners who used the most.
+- **Meter:** `src/lib/server/azure-usage.ts`, table `azure_usage` (one row per day, service and learner; user 0 = not logged in). `/api/pronunciation` adds the length of the WAV it sends to Azure (`stt`), `/api/tts` the spoken characters of the SSML without its tags (`tts`). A failed request is counted as a failure only. Administrators are counted too. Nothing before 2026-12-25 is in it.
+- **Prices** (Azure Speech S0, Germany West Central, USD): `AZURE_PRICE_STT_PER_HOUR` (default 1) and `AZURE_PRICE_TTS_PER_MILLION` (default 15) in the server environment.
+- **Not counted:** the old Masaar platform (same server, same Azure key), scripts and tests on a local computer, the intro-video script. The exact bill is in the Azure portal (resource `masaar-speech` → Cost analysis / Metrics).

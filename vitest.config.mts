@@ -29,6 +29,8 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./vitest.setup.ts"],
+    // The API routes write to the accounts database (e.g. the Azure meter): never to the real ./data/alif.db in tests.
+    env: { ALIF_DB_PATH: ":memory:" },
     include: ["tests/unit/**/*.test.{ts,tsx}", "tests/integration/**/*.test.{ts,tsx}", "tests/parity/**/*.test.ts"],
     exclude: ["node_modules", ".next", "e2e"],
   },

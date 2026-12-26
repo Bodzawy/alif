@@ -257,6 +257,17 @@ describe("POST /api/pronunciation", () => {
     expect(await timeout.json()).toMatchObject({ code: "service_unavailable" });
   });
 
+  it("counts every Azure request for /admin/azure: the audio length when it answered, only a failure when not", async () => {
+    const { getDb } = await import("@/lib/server/db");
+    getDb().exec("DELETE FROM azure_usage;");
+    expect((await post({ audio: await wavFile(1200), target: "باء" })).status).toBe(200);
+    azureMock.assess.mockRejectedValue(new AzureSpeechError("Quota exceeded", "canceled"));
+    expect((await post({ audio: await wavFile(), target: "باء" })).status).toBe(502);
+    expect(getDb().prepare("SELECT service, user_id, calls, failed, audio_ms FROM azure_usage").all()).toEqual([
+      { service: "stt", user_id: 0, calls: 1, failed: 1, audio_ms: 1200 },
+    ]);
+  });
+
   it("answers 503 when Azure is not configured, before calling any service", async () => {
     delete process.env.AZURE_SPEECH_KEY;
     const response = await post({ audio: await wavFile(), target: "ألف" });

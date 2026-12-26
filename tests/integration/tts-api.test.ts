@@ -65,6 +65,22 @@ describe("POST /api/tts", () => {
     expect(await response.json()).toMatchObject({ code: "tts_failed" });
   });
 
+  it("counts the spoken characters for /admin/azure; a refused request only as a failure", async () => {
+    const { getDb } = await import("@/lib/server/db");
+    getDb().exec("DELETE FROM azure_usage;");
+    const { ALLOWED_TTS_TEXTS } = await import("@/lib/pronunciation/targets");
+    const { endsInTanwin } = await import("@/lib/tts/tanwin-cut");
+    const { billableChars } = await import("@/lib/server/azure-usage");
+    // An Arabic lesson text without a final Tanwin (that one goes through the Speech SDK, not fetch).
+    const text = [...ALLOWED_TTS_TEXTS].find((item) => /^[\u0600-\u06ff\s]+$/.test(item) && item.includes(" ") && !endsInTanwin(item))!;
+    expect((await post({ text })).status).toBe(200);
+    fetchMock.mockResolvedValue(new Response("quota", { status: 429 }));
+    expect((await post({ text })).status).toBe(502);
+    const chars = billableChars(buildSsml(text));
+    expect(chars).toBeGreaterThanOrEqual([...text].length);
+    expect(getDb().prepare("SELECT service, calls, failed, chars FROM azure_usage").all()).toEqual([{ service: "tts", calls: 1, failed: 1, chars }]);
+  });
+
   it("escapes XML in SSML", () => {
     expect(buildSsml(`<a & "b">`)).toContain("&lt;a &amp; &quot;b&quot;&gt;");
   });

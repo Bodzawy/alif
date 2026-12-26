@@ -2,6 +2,7 @@ import { azureConfig } from "@/lib/pronunciation/config";
 import { apiError } from "@/lib/pronunciation/errors";
 import { isAllowedTtsText } from "@/lib/pronunciation/targets";
 import { clientKey, createRateLimiter } from "@/lib/rate-limit";
+import { billableChars, meterUserId, recordAzureUse } from "@/lib/server/azure-usage";
 import { guardUsage } from "@/lib/server/usage-guard";
 import { TTS_OUTPUT_FORMAT, buildSsml, isTtsLocale, isTtsVoiceKey } from "@/lib/tts/ssml";
 import { synthesizeTanwinWord } from "@/lib/tts/azure-tanwin";
@@ -59,35 +60,48 @@ export async function POST(request: Request) {
     if (usageRefused) return usageRefused;
 
     const ssml = buildSsml(text, voice, isTtsLocale(rawLang) ? rawLang : undefined);
+    // The Azure meter (/admin/azure): Azure bills the characters of every request it answers.
+    const userId = await meterUserId();
     // A single word with Tanwin: cut at the bookmark so its -un is heard (src/lib/tts/tanwin-cut.ts).
     if (ssml.includes(`mark="${TANWIN_CUT_MARK}"`)) {
       try {
         const wav = await synthesizeTanwinWord(ssml, azure);
+        recordAzureUse({ service: "tts", userId, ok: true, chars: billableChars(ssml) });
         return new Response(new Uint8Array(wav), { status: 200, headers: { "Content-Type": "audio/wav", "Cache-Control": "private, max-age=86400" } });
       } catch (error) {
+        recordAzureUse({ service: "tts", userId, ok: false });
         console.error("TTS TANWIN ERROR:", error);
       }
     }
 
-    const response = await fetch(`https://${azure.region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
-      method: "POST",
-      headers: {
-        "Ocp-Apim-Subscription-Key": azure.key,
-        "Content-Type": "application/ssml+xml",
-        "X-Microsoft-OutputFormat": TTS_OUTPUT_FORMAT,
-        "User-Agent": "Alif",
-      },
-      body: withoutCutTail(ssml),
-      signal: AbortSignal.timeout(TTS_TIMEOUT_MS),
-      cache: "no-store",
-    });
+    const plainSsml = withoutCutTail(ssml);
+    let response: Response;
+    try {
+      response = await fetch(`https://${azure.region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+        method: "POST",
+        headers: {
+          "Ocp-Apim-Subscription-Key": azure.key,
+          "Content-Type": "application/ssml+xml",
+          "X-Microsoft-OutputFormat": TTS_OUTPUT_FORMAT,
+          "User-Agent": "Alif",
+        },
+        body: plainSsml,
+        signal: AbortSignal.timeout(TTS_TIMEOUT_MS),
+        cache: "no-store",
+      });
+    } catch (error) {
+      recordAzureUse({ service: "tts", userId, ok: false });
+      throw error;
+    }
 
     if (!response.ok) {
+      recordAzureUse({ service: "tts", userId, ok: false });
       console.error("AZURE TTS ERROR:", response.status, await response.text().catch(() => ""));
       return apiError("tts_failed", 502);
     }
 
     const audio = await response.arrayBuffer();
+    recordAzureUse({ service: "tts", userId, ok: true, chars: billableChars(plainSsml) });
     return new Response(audio, {
       status: 200,
       headers: {
