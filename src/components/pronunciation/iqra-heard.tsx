@@ -2,12 +2,14 @@
 
 import type { StudentFeedback } from "@/lib/pronunciation/client";
 import { iqraToArabic } from "@/lib/pronunciation/iqra-letters";
+import { modelTokens } from "@/lib/pronunciation/sound-phones";
 import { cn } from "@/lib/utils";
 
 /**
  * Under every result, for everyone while Alif is being built: what IQRA heard (Arabic letters with
  * harakat, and its raw tokens) and Azure's score – so the team sees where a rejection comes from.
- * For an Advanced word with a Tanwin also whether the second (Tanwin) model heard its n.
+ * For an Advanced word with a Tanwin also whether the second (Tanwin) model heard its n; for a single
+ * sound (أَ, بُ …) what the second model heard – with IQRA it decides, Azure's score does not count.
  * Nothing when the answer has no service data (e.g. Azure heard no speech).
  */
 export function IqraHeard({
@@ -55,10 +57,32 @@ export function IqraHeard({
           )}
         </p>
       )}
-      {feedback.accuracy !== null && <p className="text-muted-foreground">درجة Azure: {feedback.accuracy}</p>}
+      {feedback.soundModel !== undefined && (
+        <p data-testid={`${testId}-sound-model`}>
+          <span className="text-muted-foreground">النموذج الثاني سمع: </span>
+          {feedback.soundModel === null ? (
+            <span className="text-muted-foreground">لم يردّ هذه المرة، فحكم إقرأ وحده.</span>
+          ) : feedback.soundModel.phones.length > 0 ? (
+            <span className="font-arabic text-lg font-semibold">{iqraToArabic(modelTokens(feedback.soundModel.phones))}</span>
+          ) : (
+            <span className="text-muted-foreground">لا شيء.</span>
+          )}
+        </p>
+      )}
+      {feedback.accuracy !== null && (
+        <p className="text-muted-foreground">
+          درجة Azure: {feedback.accuracy}
+          {feedback.soundModel !== undefined && " (لا تُحسب في الأصوات المفردة)"}
+        </p>
+      )}
       {tokens && tokens.length > 0 && (
         <p dir="ltr" className="text-left font-mono text-xs text-muted-foreground" data-testid={`${testId}-tokens`}>
           {tokens.join(" ")}
+        </p>
+      )}
+      {feedback.soundModel && feedback.soundModel.phones.length > 0 && (
+        <p dir="ltr" className="text-left font-mono text-xs text-muted-foreground" data-testid={`${testId}-sound-model-phones`}>
+          model: {feedback.soundModel.phones.join(" ")}
         </p>
       )}
       {feedback.tanwinModel && feedback.tanwinModel.phones.length > 0 && (

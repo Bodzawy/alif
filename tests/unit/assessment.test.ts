@@ -1,4 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// Single sounds as before 26 December 2026 (Azure first, then IQRA): the switch SOUNDS_BY_MODELS off.
+// With it on, single sounds are judged by IQRA and the Tanwin model (tests/unit/sound-models.test.ts).
+vi.mock("@/lib/pronunciation/sound-check", () => ({ SOUNDS_BY_MODELS: false }));
 
 import { buildAssessment, discriminationScore, hasUsableAzureScores, NO_MATCHING_RULE } from "@/lib/pronunciation/assessment";
 import { NEAREST_LETTERS } from "@/lib/pronunciation/nearest-check";

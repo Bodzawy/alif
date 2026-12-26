@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { ALIF_NARRATION_TEXT } from "@/components/a1/forms/content";
 import { GAPS_TEXT } from "@/components/a1/gaps/content";
 import { getA1Unit } from "@/data/a1";
+import { getA2Unit } from "@/data/a2";
 import { WORDS_LEVEL } from "@/data/curriculum";
 import { allTranslations, DICTIONARIES, lookup, translate } from "@/i18n/translate";
 
@@ -106,6 +107,32 @@ describe("translations", () => {
   it.each(Array.from({ length: 19 }, (_, i) => i + 2))("Lektion %i: every meaning, picture, title and instruction – in every language", (n) => {
     const texts = lessonTexts(`lesson-${n}`);
     expect(texts.length).toBeGreaterThan(80);
+    const missing = LOCALES.flatMap((locale) => texts.filter((text) => lookup(text, locale) === undefined).map((text) => `${locale}: ${text}`));
+    expect(missing.slice(0, 20)).toEqual([]);
+  });
+
+  it.each([1, 2, 3, 4, 5])("A2 Lektion %i: every title, instruction, rule, exercise and text – in every language", (n) => {
+    const unit = getA2Unit(`lesson-${n}`);
+    expect(unit).toBeDefined();
+    const out = new Set<string>();
+    const walk = (value: unknown, key: string) => {
+      if (typeof value === "string") {
+        const latin = value.replace(/[؀-ۿً-ْـ·\s]/g, "");
+        if (/[A-Za-zÄÖÜäöüß]{2,}/.test(latin) && !/^[a-z0-9_\-/.]+$/.test(value) && !NOT_TEXT.has(key)) out.add(value);
+        return;
+      }
+      if (!value || typeof value !== "object") return;
+      for (const [k, v] of Object.entries(value)) {
+        if (k === "speakers" && Array.isArray(v)) for (const s of v) { if (s?.name) out.add(s.name); if (s?.avatar?.alt) out.add(s.avatar.alt); }
+        else if (k === "tag" && typeof v === "string") out.add(v);
+        else walk(v, k);
+      }
+    };
+    walk(unit, "");
+    out.add(unit!.titleGerman);
+    out.add(unit!.group.german);
+    const texts = [...out].filter((text) => !NAMES.has(text));
+    expect(texts.length).toBeGreaterThan(200);
     const missing = LOCALES.flatMap((locale) => texts.filter((text) => lookup(text, locale) === undefined).map((text) => `${locale}: ${text}`));
     expect(missing.slice(0, 20)).toEqual([]);
   });

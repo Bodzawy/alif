@@ -7,6 +7,7 @@ import { ALPHABET, alphabetLetterHref } from "@/data/alphabet";
 import type { LetterResult } from "@/lib/alphabet-score";
 import type { StudentFeedback } from "@/lib/pronunciation/client";
 import { FEEDBACK_CUES } from "@/lib/pronunciation/cues";
+import { DIAGNOSIS, SHOW_DIAGNOSIS, silenceDiagnosis } from "@/lib/pronunciation/diagnosis";
 import { speakArabic, stopSpeaking } from "@/lib/tts/player";
 
 // The hands-free A0 round: letter → its name is spoken → the student speaks →
@@ -41,6 +42,8 @@ type DrillState = {
   noSpeechStreak: number;
   error: string | null;
   pausedBy: "hidden" | "no_speech" | null;
+  /** TEMPORARY (diagnosis.ts): why the last attempt was not accepted, in Arabic; kept until the next answer. */
+  diagnosis: string | null;
 };
 
 /** Attempts in a row without usable speech before the round waits for a tap. */
@@ -61,7 +64,7 @@ function say(text: string) {
 }
 
 function initialState(index: number): DrillState {
-  return { index, phase: "listening", run: 0, attempts: 0, results: [], unclear: false, noSpeechStreak: 0, error: null, pausedBy: null };
+  return { index, phase: "listening", run: 0, attempts: 0, results: [], unclear: false, noSpeechStreak: 0, error: null, pausedBy: null, diagnosis: null };
 }
 
 function listenAgain(s: DrillState): DrillState {
@@ -72,7 +75,7 @@ function listenAgain(s: DrillState): DrillState {
 function advance(s: DrillState, attempts: number | null): DrillState {
   const results = [...s.results, { id: ALPHABET[s.index]!.id, attempts }];
   if (s.index + 1 >= ALPHABET.length) return { ...s, results, phase: "completed" };
-  return { ...listenAgain(s), results, index: s.index + 1, attempts: 0, unclear: false, noSpeechStreak: 0 };
+  return { ...listenAgain(s), results, index: s.index + 1, attempts: 0, unclear: false, noSpeechStreak: 0, diagnosis: null };
 }
 
 export function useLetterDrill({
@@ -94,26 +97,35 @@ export function useLetterDrill({
 
   const onResult = useCallback(
     (feedback: StudentFeedback) => {
+      const diagnosis = feedback.passed ? null : (feedback.diagnosis ?? null);
       if (feedback.analysisUnavailable) {
-        setState((s) => ({ ...s, phase: "error", error: ANALYSIS_UNAVAILABLE }));
+        setState((s) => ({ ...s, phase: "error", error: ANALYSIS_UNAVAILABLE, diagnosis }));
         return;
       }
       if (feedback.passed) onMastered(letter.id);
-      setState((s) => ({ ...s, phase: feedback.passed ? "correct" : "incorrect", attempts: s.attempts + 1, unclear: false, noSpeechStreak: 0 }));
+      setState((s) => ({ ...s, phase: feedback.passed ? "correct" : "incorrect", attempts: s.attempts + 1, unclear: false, noSpeechStreak: 0, diagnosis }));
     },
     [letter.id, onMastered]
   );
 
-  const onError = useCallback((code: ExerciseErrorCode, message: string) => {
+  const onError = useCallback((code: ExerciseErrorCode, message: string, why?: string) => {
     setState((s) => {
-      if (code !== "no_speech") return { ...s, phase: "error", error: message };
+      const diagnosis = why ?? null;
+      if (code !== "no_speech") return { ...s, phase: "error", error: message, diagnosis };
       const noSpeechStreak = s.noSpeechStreak + 1;
-      if (noSpeechStreak >= MAX_NO_SPEECH_STREAK) return { ...s, phase: "paused", pausedBy: "no_speech", unclear: false, noSpeechStreak };
-      return { ...listenAgain(s), unclear: true, noSpeechStreak };
+      if (noSpeechStreak >= MAX_NO_SPEECH_STREAK) return { ...s, phase: "paused", pausedBy: "no_speech", unclear: false, noSpeechStreak, diagnosis };
+      return { ...listenAgain(s), unclear: true, noSpeechStreak, diagnosis };
     });
   }, []);
 
-  const exercise = usePronunciationExercise({ target: letter.exercise.target, onResult, onError, handsFree: true });
+  // TEMPORARY (diagnosis.ts): 3 s of listening without speech – nothing, a quiet voice, or noise?
+  const onSilence = useCallback((silence: { maxLevel?: number; noise?: number }) => {
+    if (!SHOW_DIAGNOSIS) return;
+    const diagnosis = silenceDiagnosis(silence, DIAGNOSIS.drillNothingHeard);
+    setState((s) => (s.phase === "listening" ? { ...s, diagnosis } : s));
+  }, []);
+
+  const exercise = usePronunciationExercise({ target: letter.exercise.target, onResult, onError, onSilence, handsFree: true, letterName: true });
   const { start, cancel } = exercise;
 
   // listening: say the letter's name first, then open the microphone (only
@@ -199,6 +211,7 @@ export function useLetterDrill({
     unclear: state.unclear,
     error: state.error,
     pausedBy: state.pausedBy,
+    diagnosis: SHOW_DIAGNOSIS ? state.diagnosis : null,
     /** Microphone state while `phase === "listening"`. */
     mic: exercise.phase,
     prompting,

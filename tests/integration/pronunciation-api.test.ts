@@ -4,6 +4,7 @@ import type { AddressInfo } from "node:net";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { encodeWav } from "@/lib/audio/wav";
+import { SOUNDS_BY_MODELS } from "@/lib/pronunciation/sound-check";
 import type { AzureAssessment } from "@/lib/pronunciation/types";
 
 // Azure Speech is the only part replaced: it needs real credentials and
@@ -241,6 +242,37 @@ describe("POST /api/pronunciation", () => {
     expect(iqra.requests[0]!.apiKey).toBeUndefined();
   });
 
+  it.runIf(SOUNDS_BY_MODELS)("a single sound (أُ): IQRA and the Tanwin model decide – Azure's «no speech» or error never refuses it", async () => {
+    // The learner's «أُ» of 26 December: Azure heard no speech, every time.
+    azureMock.assess.mockResolvedValue(azureResult({ referenceText: "أُ", accuracy: null, pronunciation: null, recognized: "" }));
+    iqraReply = { status: 200, body: { phonemes: ["<"] } };
+    tanwinReply = { status: 200, body: { ok: true, phones: ["uː"] } };
+    for (const track of ["speaking", "pronunciation"]) {
+      const response = await post({ audio: await wavFile(), target: "أُ", track });
+      expect(response.status, track).toBe(200);
+      expect(await response.json(), track).toMatchObject({ passed: true, failureReason: null, feedback: { rule: "excellent" }, details: { soundModel: { phones: ["uː"] } } });
+    }
+    expect(iqra.requests).toHaveLength(2);
+    expect(tanwinModel.requests).toHaveLength(2);
+    expect(console.log).toHaveBeenCalledWith(
+      "ARABIC PRONUNCIATION ASSESSMENT:",
+      expect.objectContaining({ target: "أُ", soundModelPhones: "uː", services: expect.objectContaining({ soundModel: true, azureDecides: false }) })
+    );
+
+    // Azure down (e.g. its quota): still judged.
+    azureMock.assess.mockRejectedValue(new AzureSpeechError("Quota exceeded", "canceled"));
+    const down = await post({ audio: await wavFile(), target: "أُ" });
+    expect(down.status).toBe(200);
+    expect(await down.json()).toMatchObject({ passed: true });
+
+    // A wrong vowel is refused; no Tanwin line for a sound.
+    tanwinReply = { status: 200, body: { ok: true, phones: ["a"] } };
+    iqraReply = { status: 200, body: { phonemes: ["<", "a"] } };
+    const wrong = await (await post({ audio: await wavFile(), target: "أُ" })).json();
+    expect(wrong).toMatchObject({ passed: false, feedback: { rule: "said_wrong_vowel" } });
+    expect(wrong.details).not.toHaveProperty("tanwin");
+  });
+
   it("answers 422 unclear_audio when Azure recognises no speech", async () => {
     azureMock.assess.mockResolvedValue(azureResult({ accuracy: null, pronunciation: null, recognized: "" }));
     const response = await post({ audio: await wavFile(), target: "ألف" });
@@ -255,6 +287,17 @@ describe("POST /api/pronunciation", () => {
     const timeout = await post({ audio: await wavFile(), target: "ألف" });
     expect(timeout.status).toBe(504);
     expect(await timeout.json()).toMatchObject({ code: "service_unavailable" });
+  });
+
+  it("counts every Azure request for /admin/azure: the audio length when it answered, only a failure when not", async () => {
+    const { getDb } = await import("@/lib/server/db");
+    getDb().exec("DELETE FROM azure_usage;");
+    expect((await post({ audio: await wavFile(1200), target: "باء" })).status).toBe(200);
+    azureMock.assess.mockRejectedValue(new AzureSpeechError("Quota exceeded", "canceled"));
+    expect((await post({ audio: await wavFile(), target: "باء" })).status).toBe(502);
+    expect(getDb().prepare("SELECT service, user_id, calls, failed, audio_ms FROM azure_usage").all()).toEqual([
+      { service: "stt", user_id: 0, calls: 1, failed: 1, audio_ms: 1200 },
+    ]);
   });
 
   it("answers 503 when Azure is not configured, before calling any service", async () => {

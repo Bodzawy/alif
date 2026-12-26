@@ -68,6 +68,8 @@ export type PronunciationResponse = {
     iqra: IqraResult | null;
     /** Only for an Advanced word with a Tanwin: the Tanwin model's answer, null when it did not answer. */
     tanwin?: TanwinResult | null;
+    /** Only for a single sound (أَ, بُ …): the Tanwin model's answer, which decides the vowel; null when it did not answer. */
+    soundModel?: TanwinResult | null;
   };
   conditionEvaluation: ConditionEvaluationResult;
   discrimination: {

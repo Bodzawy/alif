@@ -70,6 +70,16 @@ CREATE TABLE IF NOT EXISTS step_results (
   PRIMARY KEY (user_id, track, key)
 );
 CREATE INDEX IF NOT EXISTS step_results_level ON step_results(user_id, level);
+CREATE TABLE IF NOT EXISTS azure_usage (
+  day TEXT NOT NULL,
+  service TEXT NOT NULL,
+  user_id INTEGER NOT NULL DEFAULT 0,
+  calls INTEGER NOT NULL DEFAULT 0,
+  failed INTEGER NOT NULL DEFAULT 0,
+  audio_ms INTEGER NOT NULL DEFAULT 0,
+  chars INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, service, user_id)
+);
 `;
 
 export function getDb(): Database.Database {

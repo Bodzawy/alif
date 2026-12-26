@@ -40,7 +40,8 @@ const dl = (id: string, speaker: string, arabic: string, german: string): Dialog
   german,
   exercise: { id, target: strip(arabic), modelText: arabic },
 });
-const word = (id: string, arabic: string, german: string): A1Word => ({ id, arabic, german, transliteration: transliterate(arabic), exercise: { id, target: strip(arabic), modelText: arabic } });
+const pic = (file: string, alt: string) => ({ src: `${IMG}/${file}.svg`, alt });
+const word = (id: string, arabic: string, german: string, image?: { src: string; alt: string }): A1Word => ({ id, arabic, german, transliteration: transliterate(arabic), exercise: { id, target: strip(arabic), modelText: arabic }, ...(image ? { image } : {}) });
 const cell = (arabic: string, german?: string, listen = true): TableCell => ({ arabic, ...(german ? { german } : {}), ...(listen ? {} : { listen: false }) });
 const label = (arabic: string, german?: string) => cell(arabic, german, false);
 const sorted = (items: string[]) => [...items].sort((x, y) => x.localeCompare(y, "ar"));
@@ -59,6 +60,7 @@ const rules = (arabic: string, german: string) => ({ arabic, german });
 // ------------------------------------------------------------------ p. 56 · كَوِّنْ تَرْكِيبَاتٍ مِنْ ١، ٢ كَالْمِثَالِ
 // (no key in the book: one pair per word is the one the dialogue and the unit use; where another fits, it counts too)
 const COMPOUNDS: MatchContent = {
+  image: pic("kiosk-bus-stop", "Eine Haltestelle: Neben dem Zeitungskiosk steht das Haltestellenschild, zwei Leute warten auf den Bus."),
   promptTitle: "(١)",
   optionTitle: "(٢)",
   rtl: true,
@@ -89,6 +91,7 @@ const COMPOUNDS: MatchContent = {
 // ------------------------------------------------------------------ p. 57 · الحوار (CD 1)
 const taxiStand: Dialogue = {
   id: "a2-3-taxi",
+  scene: pic("rain-scene", "Regen in der Stadt: Ein Mann mit Fahrrad hält sich die Zeitung über den Kopf, eine Frau geht unter einem Regenschirm, dahinter eine Haltestelle, ein Metro-Schild, eine Ampel und ein Taxi."),
   intro: "Es regnet. Eine Dame mit einer schweren Tasche fragt einen Mann mit Fahrrad nach dem Taxistand, dem Bahnhof und der U-Bahn.",
   speakers: [sp("sayyida", "Die Dame", "female-1", "Eine Dame mit Regenschirm"), sp("rajul", "Der Mann", "male-1", "Ein Mann mit Fahrrad")],
   lines: [
@@ -360,18 +363,18 @@ const VERBS: WordGroup = {
   title: "Was hat Wafaa gestern gemacht?",
   titleArabic: "اُدْرُسْ هَذِهِ الْأَفْعَالَ",
   words: [
-    word("a2-3-v1", "اسْتَيْقَظَتْ", "sie ist aufgewacht"),
-    word("a2-3-v2", "أَخَذَتْ دُشًّا", "sie hat geduscht"),
-    word("a2-3-v3", "حَضَّرَتِ الْإِفْطَارَ", "sie hat das Frühstück gemacht"),
-    word("a2-3-v4", "اشْتَرَتْ", "sie hat eingekauft"),
-    word("a2-3-v5", "طَبَخَتْ", "sie hat gekocht"),
-    word("a2-3-v6", "نَظَّفَتْ", "sie hat geputzt"),
-    word("a2-3-v7", "أَكَلَتِ الْغَدَاءَ", "sie hat zu Mittag gegessen"),
-    word("a2-3-v8", "شَاهَدُوا فِيلْمًا", "sie haben einen Film gesehen"),
-    word("a2-3-v9", "غَسَلَتِ الْأَطْبَاقَ", "sie hat das Geschirr gespült"),
-    word("a2-3-v10", "ذَاكَرَتْ", "sie hat gelernt"),
-    word("a2-3-v11", "رَقَصَ", "er hat getanzt"),
-    word("a2-3-v12", "نَامَتْ", "sie hat geschlafen"),
+    word("a2-3-v1", "اسْتَيْقَظَتْ", "sie ist aufgewacht", pic("v1-wake", "Wafaa wacht auf und streckt sich")),
+    word("a2-3-v2", "أَخَذَتْ دُشًّا", "sie hat geduscht", pic("v2-shower", "Wafaa duscht")),
+    word("a2-3-v3", "حَضَّرَتِ الْإِفْطَارَ", "sie hat das Frühstück gemacht", pic("v3-breakfast", "Wafaa macht das Frühstück")),
+    word("a2-3-v4", "اشْتَرَتْ", "sie hat eingekauft", pic("v4-shop", "Wafaa kauft ein")),
+    word("a2-3-v5", "طَبَخَتْ", "sie hat gekocht", pic("v5-cook", "Wafaa kocht")),
+    word("a2-3-v6", "نَظَّفَتْ", "sie hat geputzt", pic("v6-clean", "Wafaa putzt mit dem Staubsauger")),
+    word("a2-3-v7", "أَكَلَتِ الْغَدَاءَ", "sie hat zu Mittag gegessen", pic("v7-lunch", "Wafaa isst zu Mittag")),
+    word("a2-3-v8", "شَاهَدُوا فِيلْمًا", "sie haben einen Film gesehen", pic("v8-film", "Die Familie sieht einen Film")),
+    word("a2-3-v9", "غَسَلَتِ الْأَطْبَاقَ", "sie hat das Geschirr gespült", pic("v9-dishes", "Wafaa spült das Geschirr")),
+    word("a2-3-v10", "ذَاكَرَتْ", "sie hat gelernt", pic("v10-study", "Wafaa lernt")),
+    word("a2-3-v11", "رَقَصَ", "er hat getanzt", pic("v11-dance", "Ein junger Mann tanzt")),
+    word("a2-3-v12", "نَامَتْ", "sie hat geschlafen", pic("v12-sleep", "Wafaa schläft")),
   ],
 };
 // p. 65 · كَلِمَاتٌ تَدُلُّ عَلَى الزَّمَنِ الْمَاضِي
@@ -683,6 +686,7 @@ const ORDER_7: SentenceItem[] = [
 // ------------------------------------------------------------------ p. 73–75 · تدريب ٨: عائلة عم حسن (CD 9; the text is on p. 75)
 const amHassan: Dialogue = {
   id: "a2-3-am-hassan",
+  scene: pic("am-hassan-scene", "Vor dem Haus sitzen Am Hassan und seine Frau auf einer Bank; der Sohn isst ein Stück Brot, die Tochter im geblümten Kleid steht daneben."),
   intro: "Basil aus Syrien besucht seinen ägyptischen Freund Fuad. Sie sehen die Familie von Am Hassan, dem Hausmeister.",
   speakers: [sp("basil", "Basil", "male-1", "Basil, ein junger Mann aus Syrien"), sp("fuad", "Fuad", "male-2", "Fuad, ein junger Mann aus Ägypten")],
   lines: [
@@ -836,11 +840,11 @@ const TRANSPORT_MORE: WordGroup = {
   title: "Die Bilder des Buches",
   titleArabic: "كَلِمَاتٌ مُفِيدَةٌ",
   words: [
-    word("a2-3-m10", "تْرَامٌ", "die Straßenbahn"),
-    word("a2-3-m11", "تُوك تُوك", "das Tuk-Tuk"),
-    word("a2-3-m12", "جُنْدُولٌ", "die Gondel"),
-    word("a2-3-m13", "قِطَارٌ مِغْنَاطِيسِيٌّ", "die Magnetschwebebahn"),
-    word("a2-3-m14", "فِيرِي", "die Fähre"),
+    word("a2-3-m10", "تْرَامٌ", "die Straßenbahn", pic("tram", "Eine Straßenbahn")),
+    word("a2-3-m11", "تُوك تُوك", "das Tuk-Tuk", pic("tuk-tuk", "Ein Tuk-Tuk")),
+    word("a2-3-m12", "جُنْدُولٌ", "die Gondel", pic("gondola", "Eine Gondel")),
+    word("a2-3-m13", "قِطَارٌ مِغْنَاطِيسِيٌّ", "die Magnetschwebebahn", pic("maglev", "Eine Magnetschwebebahn")),
+    word("a2-3-m14", "فِيرِي", "die Fähre", pic("ferry", "Eine Fähre")),
   ],
 };
 // p. 84 · تعبيرات مفيدة and the partner questions
@@ -856,6 +860,7 @@ const TRANSPORT_TALK = [
 // ------------------------------------------------------------------ p. 85 · تدريب ١٣: استعلامات المطار (CD 13)
 const airport: Dialogue = {
   id: "a2-3-airport",
+  scene: pic("airport-info", "Am Informationsschalter des Flughafens antwortet eine Angestellte in Uniform einem Reisenden mit Koffer."),
   intro: "Frau Ihsan ist am Flughafen Heathrow in London und fragt am Informationsschalter nach der Bank, dem Bus und der Toilette.",
   speakers: [sp("ihsan", "Ihsan", "female-2", "Frau Ihsan"), sp("muwazzaf", "Der Angestellte", "male-2", "Ein Angestellter am Informationsschalter")],
   lines: [
@@ -965,6 +970,16 @@ export const a2Amakin: A1Lesson = {
       navLabel: "Übung ٦ ٧",
       instruction: rules("تَدْرِيبٌ (٦): كَلِمَاتٌ مُفِيدَةٌ: مَشْهُورٌ – سَاخِنٌ. اِخْتَرْ صُورَةً وَاكْتُبْ جُمْلَةً كَالْمِثَالِ: سِعْرُ الْجَوْرَبِ سِتَّةَ عَشَرَ جُنَيْهًا.", `Übung 6: Schreib zu jedem Bild einen Satz mit einer Idafa, wie im Beispiel „Die Socken kosten sechzehn Pfund“. ${PICTURES}`),
       parts: [
+        { heading: { arabic: "الصُّوَرُ", german: PICTURES }, kind: "text", blocks: [
+          { lines: ["١"], image: pic("p63-dog", "Ein Hund") },
+          { lines: ["٢"], image: pic("p63-villa", "Eine Villa") },
+          { lines: ["٣"], image: pic("p63-dress", "Ein Kleid") },
+          { lines: ["٤"], image: pic("p63-suit", "Ein Anzug") },
+          { lines: ["٥"], image: pic("p63-socks", "Socken") },
+          { lines: ["٦"], image: pic("p63-teapot", "Eine Teekanne") },
+          { lines: ["٧"], image: pic("p63-man", "Ein bekannter Mann im Talar") },
+          { lines: ["٨"], image: pic("p63-door", "Eine Tür") },
+        ] },
         { kind: "free-gaps", items: PICTURE_GAPS },
         { heading: { arabic: "٣، ٥، ٧، ٨ – اُكْتُبْ جُمْلَةً عَنْ صُورَةٍ:", german: "Schreib zu vier weiteren Bildern je einen Satz mit einer Idafa." }, kind: "write", count: 4, rows: 1, words: PICTURE_WORDS, noun: "Sätze", minWords: 3, example: "سِعْرُ الْجَوْرَبِ سِتَّةَ عَشَرَ جُنَيْهًا.", model: "لَوْنُ الْكَلْبِ أَسْوَدُ." },
         { heading: { arabic: "تَدْرِيبٌ (٧): كَوِّنْ أَسْئِلَةً عَنِ الصُّوَرِ السَّابِقَةِ مُسْتَخْدِمًا الْإِضَافَةَ وَاسْأَلْ زَمِيلَكَ كَالْمِثَالِ:", german: "Übung 7: Stell deinem Partner Fragen zu den Bildern – mit einer Idafa. Hier schreibst du Frage und Antwort." }, kind: "text", blocks: [{ lines: ["طَالِبٌ أ: مَا لَوْنُ هَذَا الْكَلْبِ؟", "طَالِبٌ ب: لَوْنُ الْكَلْبِ أَسْوَدُ."] }] },
@@ -1131,7 +1146,7 @@ export const a2Amakin: A1Lesson = {
       title: "Lesen: Halim Barakat",
       navLabel: "Barakat",
       instruction: rules("هَذَا كَاتِبٌ رِوَائِيٌّ مِنْ سُورِيَا. اِقْرَأِ النَّصَّ ثُمَّ أَجِبْ.", "Das ist ein Romanautor aus Syrien. Lies den Text und beantworte die Fragen: erst die erste Lektüre, dann die zweite."),
-      groups: [{ id: "barakat", title: "Halim Barakat", titleArabic: "حَلِيم بَرَكَات", flow: true, items: BARAKAT }],
+      groups: [{ id: "barakat", title: "Halim Barakat", titleArabic: "حَلِيم بَرَكَات", image: pic("halim-barakat", "Ein älterer Mann mit weißem Haar und Brille: der Schriftsteller Halim Barakat (gezeichnet)."), flow: true, items: BARAKAT }],
       reading: [
         { heading: { arabic: "الْقِرَاءَةُ الْأُولَى:", german: "Erste Lektüre" }, kind: "quiz", items: BARAKAT_FIRST },
         { heading: { arabic: "الْقِرَاءَةُ الثَّانِيَةُ: أَكْمِلْ:", german: "Zweite Lektüre: Ergänze." }, kind: "cloze", items: BARAKAT_SECOND },
@@ -1155,6 +1170,10 @@ export const a2Amakin: A1Lesson = {
       instruction: rules("٢ – صِلِ الْعِبَارَةَ أ مَعَ ب لِتُكَوِّنَ جُمْلَةً. ٣ – اُكْتُبْ عَنْ كُلِّ صُورَةٍ ٣ سُطُورٍ مُسْتَخْدِمًا الْإِضَافَةَ فِي الْوَصْفِ. ٤ – اِسْأَلْ زَمِيلَكَ.", "Verbinde die Satzteile, beschreibe die zwei Frauen der Bilder mit Idafa-Wortgruppen und frag deinen Partner, was er gemacht hat."),
       parts: [
         { kind: "match", match: PLACES },
+        { kind: "text", blocks: [
+          { lines: ["صُورَةٌ ١"], image: pic("rich-woman", "Eine reiche, elegante Frau im Pelzmantel mit Sonnenbrille, neben ihr ein Auto und ein kleiner weißer Hund.") },
+          { lines: ["صُورَةٌ ٢"], image: pic("poor-girl", "Ein armes Mädchen in einem zerrissenen Rock mit einer alten, geflickten Tasche.") },
+        ] },
         {
           heading: { arabic: "٣ – اُكْتُبْ عَنْ كُلِّ صُورَةٍ ٣ سُطُورٍ مُسْتَخْدِمًا الْإِضَافَةَ:", german: "Die zwei Bilder des Buches: eine reiche, elegante Dame mit Pelz, Perlenkette, einem Cabrio und einem kleinen Hund – und ein armes Mädchen mit langem Haar, zerrissenem Rock und einer alten Tasche. Schreib über jede drei Zeilen." },
           kind: "write",

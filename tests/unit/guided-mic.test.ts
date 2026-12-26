@@ -89,7 +89,7 @@ async function recordOnce(during?: () => void) {
 
 describe("guided microphone", () => {
   it("quiet room, working microphone: silence (as before)", async () => {
-    expect(await recordOnce()).toEqual({ kind: "silence" });
+    expect(await recordOnce()).toMatchObject({ kind: "silence" });
   });
 
   it("the track ended before (a call, another app, the lock screen): unavailable at once", async () => {
@@ -112,7 +112,7 @@ describe("guided microphone", () => {
 
   it("a stopped audio context is started again; when it stays stopped nothing could be heard: unavailable", async () => {
     browser.contextState = "suspended";
-    expect(await recordOnce()).toEqual({ kind: "silence" }); // resume() worked
+    expect(await recordOnce()).toMatchObject({ kind: "silence" }); // resume() worked
     browser.contextState = "interrupted";
     browser.resumeWorks = false;
     expect(await recordOnce()).toEqual({ kind: "unavailable" });

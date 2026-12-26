@@ -136,6 +136,8 @@ describe("A0 hands-free letter drill", () => {
     await speak();
     await waitFor(() => expect(screen.getByTestId("drill-status")).toHaveTextContent("nicht verstanden"));
     expect(screen.queryByTestId("drill-attempt")).toBeNull();
+    // TEMPORARY (diagnosis.ts): why, in Arabic.
+    expect(screen.getByTestId("drill-diagnosis")).toHaveTextContent("لم نفهم الكلمة");
     await speak();
     await speak();
     await waitFor(() => expect(screen.getByTestId("drill")).toHaveAttribute("data-state", "paused"));
@@ -153,6 +155,7 @@ describe("A0 hands-free letter drill", () => {
     await speak();
     expect(await screen.findByTestId("drill-error")).toHaveTextContent("vorübergehend nicht erreichbar");
     expect(screen.getByTestId("drill")).toHaveAttribute("data-state", "error");
+    expect(screen.getByTestId("drill-diagnosis")).toHaveTextContent("لم تصل المحاولة إلى التقييم");
     expect(screen.queryByTestId("drill-attempt")).toBeNull();
 
     fireEvent.click(screen.getByTestId("drill-retry"));
@@ -166,7 +169,43 @@ describe("A0 hands-free letter drill", () => {
     await speak();
     expect(await screen.findByTestId("drill-error")).toHaveTextContent("Lautanalyse ist gerade nicht verfügbar");
     expect(screen.getByTestId("letter-skip")).toBeInTheDocument();
+    expect(screen.getByTestId("drill-diagnosis")).toHaveTextContent("خدمة الحروف لم تردّ");
   });
+
+  it("TEMPORARY (diagnosis.ts): a wrong letter says in Arabic which letter was heard; gone after ممتاز", async () => {
+    setProgress(["alif"]);
+    window.history.replaceState(null, "", "/a0/letters/baa");
+    const target = ALPHABET.find((l) => l.id === "baa")!.exercise.target;
+    const wrong = json({
+      passed: false,
+      target,
+      scores: { accuracy: 80 },
+      feedback: { rule: "said_taa_instead_of_baa", message: "" },
+      conditionEvaluation: { target, azureAccuracy: 80, iqraPhonemes: ["t", "aa", "<"], matchedRule: "said_taa_instead_of_baa", message: "" },
+    });
+    fetchMock.mockResolvedValueOnce(wrong).mockResolvedValueOnce(answer(true));
+    render(<LetterPractice letterId="baa" nextLevelHref="/a1" />);
+
+    await speak();
+    await waitFor(() => expect(screen.getByTestId("drill-diagnosis")).toHaveTextContent("بدل «باء»: حرف ب سُمع «ت». لو نطقته صحيحًا فأعد المحاولة."));
+    // It stays while the next attempt listens.
+    await waitFor(() => expect(screen.getByTestId("drill")).toHaveAttribute("data-state", "listening"));
+    expect(screen.getByTestId("drill-diagnosis")).toBeInTheDocument();
+
+    await speak();
+    await waitFor(() => expect(screen.getByTestId("drill-feedback")).toHaveAttribute("data-result", "correct"));
+    expect(screen.queryByTestId("drill-diagnosis")).toBeNull();
+  });
+
+  it("TEMPORARY (diagnosis.ts): 3 s without speech → «لم نسمع صوتك بعد», and the microphone keeps listening", async () => {
+    render(<LetterPractice letterId="alif" nextLevelHref="/a1" />);
+    await waitFor(() => expect(screen.getByTestId("drill")).toHaveAttribute("data-state", "listening"));
+    expect(screen.queryByTestId("drill-diagnosis")).toBeNull();
+    await act(() => wait(3200));
+    expect(screen.getByTestId("drill-diagnosis")).toHaveTextContent("لم نسمع صوتك بعد");
+    expect(screen.getByTestId("drill")).toHaveAttribute("data-state", "listening");
+    expect(fetchMock).not.toHaveBeenCalled();
+  }, 10_000);
 
   it("microphone denied → explained, no endless loop", async () => {
     getUserMedia.mockRejectedValue(new DOMException("denied", "NotAllowedError"));

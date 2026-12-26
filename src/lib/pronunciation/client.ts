@@ -1,6 +1,7 @@
 import { recordingInfo } from "@/lib/audio/recording-info";
 import { currentTrack } from "@/lib/track";
 
+import { responseDiagnosis, type DiagnosisContext } from "./diagnosis";
 import { API_ERROR_MESSAGES, isApiErrorCode, type ApiErrorCode } from "./errors";
 import { NO_MATCHING_RULE, type PronunciationResponse, type TanwinResult } from "./types";
 
@@ -99,6 +100,13 @@ export type StudentFeedback = {
    * (absent: not asked; null: it did not answer, so the Tanwin was not judged).
    */
   tanwinModel?: TanwinResult | null;
+  /**
+   * A single sound (أَ, بُ …): what the Tanwin model heard – with IQRA it decides, Azure's score does not count
+   * (absent: not a single sound; null: the model did not answer, IQRA alone decided).
+   */
+  soundModel?: TanwinResult | null;
+  /** TEMPORARY: why the attempt was not accepted, in Arabic, for every learner (diagnosis.ts, SHOW_DIAGNOSIS). */
+  diagnosis?: string;
 };
 
 // German explanations for the rule names used in the condition files. The
@@ -123,8 +131,9 @@ function germanTip(rule: string, passed: boolean): string {
   return "Fast! Hör dir das Beispiel noch einmal an und sprich langsam und deutlich nach.";
 }
 
-export function toStudentFeedback(response: PronunciationResponse): StudentFeedback {
+export function toStudentFeedback(response: PronunciationResponse, context?: DiagnosisContext): StudentFeedback {
   const evaluation = response.conditionEvaluation;
+  const diagnosis = responseDiagnosis(response, context);
   const rule = evaluation?.matchedRule ?? response.feedback?.rule ?? NO_MATCHING_RULE;
   const passed = response.passed === true;
   const tone: FeedbackTone = passed ? "success" : rule === NO_MATCHING_RULE ? "neutral" : "retry";
@@ -141,5 +150,7 @@ export function toStudentFeedback(response: PronunciationResponse): StudentFeedb
     analysisUnavailable: rule === NO_MATCHING_RULE && (evaluation?.iqraPhonemes?.length ?? 0) === 0,
     iqraHeard: phonemes.length > 0 || response.details?.iqra ? phonemes : null,
     ...(response.details?.tanwin === undefined ? {} : { tanwinModel: response.details.tanwin }),
+    ...(response.details?.soundModel === undefined ? {} : { soundModel: response.details.soundModel }),
+    ...(diagnosis ? { diagnosis } : {}),
   };
 }

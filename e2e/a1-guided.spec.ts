@@ -82,28 +82,29 @@ async function silentVoice(page: Page) {
 const step = (page: Page) => page.getByTestId("guided-step");
 const block = (page: Page, id: string) => page.getByTestId(`block-${id}`);
 
-test("guided entry layout: start card and blurred inactive blocks", async ({ page }) => {
+test("guided entry layout: start card and the empty places of the blocks", async ({ page }) => {
   await page.goto("/a1/lesson-1/alif/step-1");
   await expect(page.getByTestId("start-button")).toBeVisible();
   await expect(block(page, "alif-fatha")).toHaveAttribute("data-state", "next");
   await expect(block(page, "ab")).toHaveAttribute("data-state", "waiting");
-  await expect.poll(() => block(page, "ab").evaluate((e) => getComputedStyle(e).filter)).toBe("blur(6px)");
+  await expect(page.getByTestId("slot-ab")).toBeVisible();
+  await expect.poll(() => page.getByTestId("block-card-ab").evaluate((e) => getComputedStyle(e).opacity)).toBe("0");
   await expect(page.getByText("Aufnehmen")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
-test("blurred blocks, the active block grows, wrong → again, right → light green and the next block", async ({ page }) => {
+test("empty places, the active block falls in and grows, wrong → again, right → light green and the next block", async ({ page }) => {
   test.setTimeout(120_000);
   const errors = collectPageErrors(page);
   await syntheticVoice(page);
   const calls = await mockServices(page, [false, true, true]);
   await page.goto("/a1/lesson-1/alif/step-1");
 
-  // Before the start: only the first block is sharp, all others are blurred and not clickable.
+  // Before the start: only the empty places are shown, not clickable.
   await expect(block(page, "alif-fatha")).toHaveAttribute("data-state", "next");
   for (const id of ORDER.slice(1)) {
     await expect(block(page, id)).toHaveAttribute("data-state", "waiting");
-    await expect.poll(() => block(page, id).evaluate((e) => getComputedStyle(e).filter)).toBe("blur(6px)");
+    await expect(page.getByTestId(`slot-${id}`)).toBeVisible();
     expect(await block(page, id).evaluate((e) => getComputedStyle(e).pointerEvents)).toBe("none");
   }
   await expect(page.getByText("Aufnehmen")).toHaveCount(0);
@@ -111,7 +112,7 @@ test("blurred blocks, the active block grows, wrong → again, right → light g
   await page.getByTestId("start-button").tap();
   await expect(step(page)).toHaveAttribute("data-active", "alif-fatha");
   await expect.poll(() => block(page, "alif-fatha").evaluate((e) => getComputedStyle(e).transform)).toBe("matrix(1.05, 0, 0, 1.05, 0, 0)");
-  expect(await block(page, "alif-fatha").evaluate((e) => getComputedStyle(e).filter)).toBe("none");
+  await expect(page.getByTestId("slot-alif-fatha")).toHaveCount(0);
   await expect(page.getByTestId("listening-sign")).toBeVisible({ timeout: 10_000 });
   await expect(page.getByTestId("guided-caption")).toHaveText("Jetzt du!");
 
@@ -122,8 +123,8 @@ test("blurred blocks, the active block grows, wrong → again, right → light g
   await expect(block(page, "alif-fatha")).toHaveAttribute("data-state", "done");
   const tint = await page.getByTestId("tint-alif-fatha").evaluate((e) => getComputedStyle(e).backgroundColor);
   expect(tint).toMatch(/rgba\(\d+, \d+, \d+, 0\.1\)/);
-  await expect.poll(() => block(page, "ab").evaluate((e) => getComputedStyle(e).filter)).toBe("none"); // after the 400 ms fade
-  expect(await block(page, "ana").evaluate((e) => getComputedStyle(e).filter)).toBe("blur(6px)");
+  await expect.poll(() => page.getByTestId("block-card-ab").evaluate((e) => getComputedStyle(e).opacity)).toBe("1"); // after the fall-in
+  await expect(page.getByTestId("slot-ana")).toBeVisible();
   await expect(step(page)).toHaveAttribute("data-active", "ana", { timeout: 20_000 });
 
   expect(calls.evaluate).toBe(3);

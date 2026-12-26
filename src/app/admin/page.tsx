@@ -6,6 +6,7 @@ import { T } from "@/i18n/use-locale";
 import { A2_VISIBLE } from "@/lib/features";
 import { COUNTRY_CODES, countryName } from "@/lib/countries";
 import { listLearners, overview, requireAdmin } from "@/lib/server/admin";
+import { formatUsd, monthOrCurrent, monthSummary } from "@/lib/server/azure-usage";
 
 export const metadata: Metadata = { title: "Verwaltung · Alif" };
 export const dynamic = "force-dynamic";
@@ -17,14 +18,20 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   await requireAdmin();
   const filter = await searchParams;
   const stats = overview();
+  const azureMonth = monthSummary(monthOrCurrent(undefined));
   const learners = listLearners(filter);
   const exportQuery = new URLSearchParams(Object.entries(filter).filter(([, value]) => value) as Array<[string, string]>).toString();
 
   return (
     <div className="container max-w-7xl space-y-8 py-8 sm:py-12" data-testid="admin">
-      <h1 className="text-3xl font-bold"><T>Verwaltung</T></h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold"><T>Verwaltung</T></h1>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/admin/azure" className="rounded-2xl border px-4 py-2 text-sm font-semibold text-primary hover:bg-primary-soft focus-ring" data-testid="azure-link"><T>Azure-Verbrauch</T></Link>
+        </div>
+      </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           [stats.total, "Registrierte Lernende"],
           [stats.newThisWeek, "Neu in den letzten 7 Tagen"],
@@ -35,6 +42,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             <p className="text-sm text-muted-foreground"><T>{label as string}</T></p>
           </div>
         ))}
+        <Link href="/admin/azure" className="rounded-3xl border bg-card p-5 shadow-sm hover:bg-primary-soft focus-ring" data-testid="azure-card">
+          <p className="text-4xl font-bold tabular-nums text-primary" dir="ltr">{formatUsd(azureMonth.cost)}</p>
+          <p className="text-sm text-muted-foreground"><T>Azure diesen Monat (geschätzt)</T></p>
+        </Link>
       </div>
 
       {stats.countries.length > 0 && (

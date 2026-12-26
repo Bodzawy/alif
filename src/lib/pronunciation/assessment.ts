@@ -3,6 +3,7 @@ import type { Track } from "@/lib/track";
 import { containsShare, evaluateLetterConditions, normalizedText } from "./condition-engine";
 import { evaluateNearest } from "./nearest-letters";
 import { BEGINNER_RULES } from "./rules";
+import { evaluateSound, judgesSound } from "./sound-models";
 import { phonemesForRules } from "./tanwin-model";
 import { NO_MATCHING_RULE } from "./types";
 import type { AzureAssessment, FailureReason, IqraResult, PronunciationResponse, TanwinResult } from "./types";
@@ -89,6 +90,11 @@ export type AssessmentInput = {
    * Tanwin is not judged). Absent: not asked – IQRA alone decides, as before (tanwin-model.ts).
    */
   tanwin?: TanwinResult | null;
+  /**
+   * A single sound (أَ, بُ …; sound-models.ts): the Tanwin model's answer, which decides the vowel
+   * (null: it did not answer – IQRA alone; absent: not asked). Azure has no say for these.
+   */
+  soundModel?: TanwinResult | null;
 };
 
 /** ALIF Speaking: the rule names the condition files use, with general messages. */
@@ -104,8 +110,10 @@ export function hasUsableAzureScores(
   return primary.accuracy !== null && primary.pronunciation !== null;
 }
 
-export function buildAssessment({ target, primary, iqra, track = "pronunciation", tanwin }: AssessmentInput): PronunciationResponse {
+export function buildAssessment({ target, primary, iqra, track = "pronunciation", tanwin, soundModel }: AssessmentInput): PronunciationResponse {
   const targetScore = discriminationScore(primary);
+  // A single sound (أَ, بُ …): IQRA and the Tanwin model decide, Azure has no say (sound-models.ts, switch SOUNDS_BY_MODELS).
+  const singleSound = judgesSound(target);
 
   const accuracyPassed = primary.accuracy >= MIN_ACCURACY;
   const firstSoundPassed = primary.firstSoundScore === null || primary.firstSoundScore >= MIN_FIRST_SOUND_SCORE;
@@ -115,9 +123,10 @@ export function buildAssessment({ target, primary, iqra, track = "pronunciation"
   let passed = azurePassed;
   let failureReason: FailureReason | null = null;
 
-  if (!azurePassed && !accuracyPassed) {
+  // A single sound: Azure's score is never the reason.
+  if (!singleSound && !azurePassed && !accuracyPassed) {
     failureReason = "low_accuracy";
-  } else if (!azurePassed && !firstSoundPassed) {
+  } else if (!singleSound && !azurePassed && !firstSoundPassed) {
     failureReason = "weak_first_sound";
   }
 
@@ -126,13 +135,14 @@ export function buildAssessment({ target, primary, iqra, track = "pronunciation"
   // ALIF Speaking: once Azure passed it, the gentle beginner rule checks the sounds IQRA heard.
   // Without such a rule or without IQRA's phonemes, Azure's verdict stands.
   const strictBeginner =
-    track === "speaking" && azurePassed && iqraPhonemes.length > 0
+    !singleSound && track === "speaking" && azurePassed && iqraPhonemes.length > 0
       ? evaluateLetterConditions({ target, azureAccuracy: primary.accuracy, azureRecognized: primary.recognized, iqraPhonemes }, BEGINNER_RULES)
       : null;
   const beginner = strictBeginner && strictBeginner.rule !== "excellent" && sentenceSoundsHeard(target, iqraPhonemes) ? beginnerExcellent(target) : strictBeginner;
   const speakingRule = passed ? "excellent" : "needs_improvement";
-  const feedback =
-    track === "speaking"
+  const feedback = singleSound
+    ? evaluateSound({ target, iqraPhonemes, modelPhones: soundModel?.phones ?? null, track })
+    : track === "speaking"
       ? (beginner ?? { rule: speakingRule, message: SPEAKING_FEEDBACK[speakingRule], conditions: [] })
       : // A vocabulary word: its letters by «الحرف الأقرب» (nearest-letters.ts, switch NEAREST_LETTERS);
         // otherwise, or when that does not apply, the word's rules as before.
@@ -148,7 +158,7 @@ export function buildAssessment({ target, primary, iqra, track = "pronunciation"
   if (feedback) {
     // The conditions file, not the legacy score alone, decides whether this
     // attempt passes, but Azure's minimum score checks remain mandatory.
-    passed = feedback.rule === "excellent" && azurePassed;
+    passed = feedback.rule === "excellent" && (singleSound || azurePassed);
     if (!passed && failureReason === null) {
       failureReason = "rule_not_matched";
     }
@@ -184,6 +194,7 @@ export function buildAssessment({ target, primary, iqra, track = "pronunciation"
       azure: { recognized: primary.recognized, accuracy: primary.accuracy },
       iqra,
       ...(tanwin === undefined ? {} : { tanwin }),
+      ...(soundModel === undefined ? {} : { soundModel }),
     },
     conditionEvaluation: {
       target,

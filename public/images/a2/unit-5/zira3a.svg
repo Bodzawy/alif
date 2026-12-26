@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Eine junge Pflanze in der Erde">
+  <defs><radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#effbe9"/><stop offset="1" stop-color="#b7e4a3"/></radialGradient></defs>
+  <rect width="400" height="300" fill="url(#bg)"/><circle cx="64" cy="64" r="38" fill="#dcf3d0"/><circle cx="340" cy="236" r="50" fill="#dcf3d0"/>
+
+  <ellipse cx="200" cy="252" rx="150" ry="26" fill="#a0522d"/><ellipse cx="200" cy="246" rx="120" ry="16" fill="#cd853f"/>
+  <path d="M200 246 C198 200 202 150 200 100" stroke="#1e8449" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M200 170 C160 170 130 150 120 116 C160 112 190 130 200 170 Z" fill="#27ae60"/>
+  <path d="M200 140 C240 140 272 118 282 84 C242 80 210 100 200 140 Z" fill="#2ecc71"/>
+  <path d="M200 104 C186 80 190 56 206 40 C220 62 218 86 200 104 Z" fill="#58d68d"/>
+</svg>

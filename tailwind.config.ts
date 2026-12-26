@@ -35,6 +35,22 @@ const config: Config = {
         "crossfade-in": { from: { opacity: "0" }, to: { opacity: "1" } },
         pop: { "0%": { opacity: "0", transform: "scale(.6)" }, "20%": { opacity: "1", transform: "scale(1.08)" }, "35%": { transform: "scale(1)" }, "80%": { opacity: "1" }, "100%": { opacity: "0" } },
         shake: { "0%, 100%": { transform: "translateX(0)" }, "20%, 60%": { transform: "translateX(-6px)" }, "40%, 80%": { transform: "translateX(6px)" } },
+        // Guided words: the block whose turn it is falls into its place and bounces a little.
+        "drop-in": {
+          "0%": { opacity: "0", transform: "translateY(-150px) rotate(-2deg)" },
+          "45%": { opacity: "1" },
+          "60%": { transform: "translateY(10px) rotate(0)" },
+          "78%": { transform: "translateY(-6px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        // Guided words: said right – the block jumps for joy.
+        cheer: { "0%, 100%": { transform: "translateY(0) scale(1)" }, "35%": { transform: "translateY(-16px) scale(1.04)" }, "60%": { transform: "translateY(0) scale(.98)" }, "80%": { transform: "translateY(-4px) scale(1)" } },
+        // Stars flying out of a block said right (each star sets --dx / --dy).
+        burst: {
+          "0%": { opacity: "0", transform: "translate(-50%, -50%) scale(.3)" },
+          "20%": { opacity: "1" },
+          "100%": { opacity: "0", transform: "translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(40deg)" },
+        },
       },
       animation: {
         "fade-in": "fade-in .3s ease-out both",
@@ -44,6 +60,9 @@ const config: Config = {
         "crossfade-in": "crossfade-in .4s ease-out .35s both",
         // Stars after a traced form (A1 · Schreiben).
         pop: "pop 1.1s ease forwards",
+        "drop-in": "drop-in .75s cubic-bezier(.3,.7,.4,1) both",
+        cheer: "cheer .65s ease-out both",
+        burst: "burst .9s ease-out both",
       },
     },
   },
