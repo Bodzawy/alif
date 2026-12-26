@@ -8,6 +8,7 @@
 import type { RecordingInfo } from "@/lib/audio/recording-info";
 
 import { iqraToArabic } from "./iqra-letters";
+import { VOWEL_NAMES, decidingVowel, modelTokens, soundVowel } from "./sound-phones";
 import { NO_MATCHING_RULE, type PronunciationResponse } from "./types";
 
 export const SHOW_DIAGNOSIS = true;
@@ -132,6 +133,32 @@ function letterNameMessage(target: string, tokens: readonly string[], accuracy: 
   return `سمعنا «${heard}» بدل «${target}»${why}. ${next}`;
 }
 
+/** A single sound (sound-models.ts): what IQRA and the Tanwin model heard, and whether the letter or the vowel was missing. */
+function soundMessage(target: string, tokens: readonly string[], phones: readonly string[] | null, rule: string, context: DiagnosisContext): string {
+  if (rule === NO_MATCHING_RULE) return DIAGNOSIS.servicesDown;
+  const hint = soundProblem(context);
+  if (tokens.length === 0 && (phones?.length ?? 0) === 0) {
+    return hint ?? "لم يسمع إقرأ ولا النموذج الثاني أي صوت. قل الصوت بوضوح بعد سماعه مباشرة.";
+  }
+  const iqra = tokens.length > 0 ? `«${iqraToArabic(tokens)}»` : "لا شيء";
+  const model = phones === null ? "لم يردّ" : phones.length > 0 ? `سمع «${iqraToArabic(modelTokens(phones))}»` : "لم يسمع شيئًا";
+  const heard = `سمع إقرأ ${iqra}، والنموذج الثاني ${model}`;
+  const letter = plain(target);
+  const want = VOWEL_NAMES[soundVowel(target)];
+  const said = decidingVowel(target, tokens, phones ?? []).vowel;
+  const vowelPart = `الحركة المطلوبة ${want}، ${said === null ? "ولم تُسمع حركة" : VOWEL_NAMES[said] === want ? "وسُمعت معها حركة أخرى" : `وسُمعت ${VOWEL_NAMES[said]}`}`;
+  const why =
+    rule === "said_wrong_letter"
+      ? `: حرف ${letter} لم يُسمع`
+      : rule === "said_wrong_vowel"
+        ? `: ${vowelPart}`
+        : rule === "needs_improvement" && phones !== null
+          ? `: حرف ${letter} لم يُسمع، و${vowelPart}`
+          : "";
+  const message = `${heard}${why}. لو نطقته صحيحًا فأعد المحاولة.`;
+  return hint ? `${message} ${hint}` : message;
+}
+
 /** Advanced rules that already say exactly what was missing (the vowel, the hamza, the tanwin, a letter). */
 const PRECISE_RULES = new Set(["said_wrong_vowel", "said_without_hamza", "said_without_tanwin", "said_wrong_letter"]);
 
@@ -155,6 +182,9 @@ function explain(response: PronunciationResponse, context: DiagnosisContext): st
   const evaluation = response.conditionEvaluation;
   const tokens = evaluation?.iqraPhonemes ?? [];
   const rule = evaluation?.matchedRule ?? response.feedback?.rule ?? NO_MATCHING_RULE;
+
+  // A single sound: IQRA and the Tanwin model decided, Azure had no say.
+  if (response.details?.soundModel !== undefined) return soundMessage(target, tokens, response.details.soundModel?.phones ?? null, rule, context);
 
   // Azure's part: it understood nothing, something else, or the word with a weak start or a low score.
   const azureMessage = (): string => {

@@ -100,6 +100,11 @@ export type StudentFeedback = {
    * (absent: not asked; null: it did not answer, so the Tanwin was not judged).
    */
   tanwinModel?: TanwinResult | null;
+  /**
+   * A single sound (أَ, بُ …): what the Tanwin model heard – with IQRA it decides, Azure's score does not count
+   * (absent: not a single sound; null: the model did not answer, IQRA alone decided).
+   */
+  soundModel?: TanwinResult | null;
   /** TEMPORARY: why the attempt was not accepted, in Arabic, for every learner (diagnosis.ts, SHOW_DIAGNOSIS). */
   diagnosis?: string;
 };
@@ -145,6 +150,7 @@ export function toStudentFeedback(response: PronunciationResponse, context?: Dia
     analysisUnavailable: rule === NO_MATCHING_RULE && (evaluation?.iqraPhonemes?.length ?? 0) === 0,
     iqraHeard: phonemes.length > 0 || response.details?.iqra ? phonemes : null,
     ...(response.details?.tanwin === undefined ? {} : { tanwinModel: response.details.tanwin }),
+    ...(response.details?.soundModel === undefined ? {} : { soundModel: response.details.soundModel }),
     ...(diagnosis ? { diagnosis } : {}),
   };
 }

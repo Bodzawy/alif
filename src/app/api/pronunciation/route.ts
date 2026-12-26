@@ -5,12 +5,14 @@ import { azureConfig, iqraUrl } from "@/lib/pronunciation/config";
 import { apiError } from "@/lib/pronunciation/errors";
 import { AzureSpeechError, assessWithAzure } from "@/lib/pronunciation/services/azure";
 import { assessIqra, assessTanwin } from "@/lib/pronunciation/services/models";
+import { judgesSound } from "@/lib/pronunciation/sound-models";
 import { checksTanwin } from "@/lib/pronunciation/tanwin-model";
 import { isAllowedTarget } from "@/lib/pronunciation/targets";
 import { clientKey, createRateLimiter } from "@/lib/rate-limit";
 import { meterUserId, recordAzureUse } from "@/lib/server/azure-usage";
 import { guardUsage } from "@/lib/server/usage-guard";
 import { DEFAULT_TRACK, isTrack } from "@/lib/track";
+import type { AzureAssessment } from "@/lib/pronunciation/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -42,6 +44,8 @@ function recordedMs(value: FormDataEntryValue | null): number | null {
 // IQRA is not waited for when Azure alone already decides the rule.
 // ALIF Speaking (form field track=speaking): Azure decides; IQRA only for the
 // gentle beginner rule of a target that has one, and only when Azure passed.
+// A single sound (أَ, بُ …; sound-models.ts), both tracks: IQRA and the Tanwin model decide; Azure still
+// runs, for the log only – it never refuses (also not with "no speech" or an error).
 export async function POST(request: Request) {
   const startedAt = Date.now();
   /** Cancels the IQRA request once its answer is no longer needed. */
@@ -108,10 +112,11 @@ export async function POST(request: Request) {
     // Both evaluations start in parallel. IQRA is best effort (null on
     // failure); Azure is required. Each one is timed for the log.
     const timings: Timings = { azureMs: null, iqraMs: null };
-    const askIqra = track !== "speaking" || speakingNeedsIqra(target);
-    const askTanwin = track !== "speaking" && checksTanwin(target);
-    if (askTanwin) timings.tanwinMs = null;
-    const tanwinPending = askTanwin ? timed(assessTanwin(audioBuffer, target, iqraCancel.signal), (ms) => (timings.tanwinMs = ms)) : Promise.resolve(undefined);
+    const singleSound = judgesSound(target);
+    const askIqra = singleSound || track !== "speaking" || speakingNeedsIqra(target);
+    const askTanwin = !singleSound && track !== "speaking" && checksTanwin(target);
+    if (askTanwin || singleSound) timings.tanwinMs = null;
+    const tanwinPending = askTanwin || singleSound ? timed(assessTanwin(audioBuffer, target, iqraCancel.signal), (ms) => (timings.tanwinMs = ms)) : Promise.resolve(undefined);
     const iqraPending = !askIqra
       ? Promise.resolve(null)
       : iqraUrl()
@@ -119,36 +124,44 @@ export async function POST(request: Request) {
           : assessIqra(audioBuffer, iqraCancel.signal);
     // The Azure meter (/admin/azure): Azure bills the length of the audio it was sent.
     const userId = meterUserId();
-    let primary;
+    let azureResult: AzureAssessment | null = null;
     try {
-      primary = await timed(assessWithAzure(audioBuffer, target, azure), (ms) => (timings.azureMs = ms));
+      azureResult = await timed(assessWithAzure(audioBuffer, target, azure), (ms) => (timings.azureMs = ms));
       recordAzureUse({ service: "stt", userId: await userId, ok: true, audioMs: wav.durationMs });
     } catch (error) {
       recordAzureUse({ service: "stt", userId: await userId, ok: false });
-      if (error instanceof AzureSpeechError) {
-        console.error("AZURE SPEECH ERROR:", { kind: error.kind, message: error.message, details: error.details, audio: audioLog, timings });
-        return apiError("service_unavailable", error.kind === "timeout" ? 504 : 502);
-      }
-      throw error;
+      if (!(error instanceof AzureSpeechError)) throw error;
+      console.error("AZURE SPEECH ERROR:", { kind: error.kind, message: error.message, details: error.details, audio: audioLog, timings });
+      if (!singleSound) return apiError("service_unavailable", error.kind === "timeout" ? 504 : 502);
     }
 
-    if (!hasUsableAzureScores(primary)) {
-      console.info("PRONUNCIATION: Azure recognised no speech.", { target, ...audioLog, timings, tookMs: Date.now() - startedAt });
-      return apiError("unclear_audio", 422);
+    if (!azureResult || !hasUsableAzureScores(azureResult)) {
+      if (!singleSound) {
+        console.info("PRONUNCIATION: Azure recognised no speech.", { target, ...audioLog, timings, tookMs: Date.now() - startedAt });
+        return apiError("unclear_audio", 422);
+      }
     }
+    // A single sound goes on without Azure's scores (0: Azure heard nothing or did not answer; not used).
+    const primary =
+      azureResult && hasUsableAzureScores(azureResult)
+        ? azureResult
+        : { ...noAzure(target), ...azureResult, accuracy: azureResult?.accuracy ?? 0, pronunciation: azureResult?.pronunciation ?? 0 };
 
     // When Azure alone already decides the rule (e.g. accuracy below the 70 that
     // every passing rule needs), IQRA cannot change the answer: answer now
     // instead of waiting for it. The result is the same; only details.iqra is
     // null and conditionEvaluation.iqraPhonemes empty.
-    const decidedWithoutIqra =
-      track === "speaking"
+    const decidedWithoutIqra = singleSound
+      ? false
+      : track === "speaking"
         ? !askIqra || !speakingAzurePassed(primary, target)
         : ruleDecidedWithoutIqra({ target, azureAccuracy: primary.accuracy, azureRecognized: primary.recognized }) !== null;
     const iqra = decidedWithoutIqra ? null : await iqraPending;
     // Not asked (undefined) when Azure alone decides: the Tanwin cannot change that answer either.
-    const tanwin = decidedWithoutIqra ? undefined : await tanwinPending;
-    const assessment = buildAssessment({ target, primary, iqra, track, tanwin });
+    const modelAnswer = decidedWithoutIqra ? undefined : await tanwinPending;
+    const tanwin = singleSound ? undefined : modelAnswer;
+    const soundModel = singleSound ? modelAnswer : undefined;
+    const assessment = buildAssessment({ target, primary, iqra, track, tanwin, soundModel });
 
     console.log("ARABIC PRONUNCIATION ASSESSMENT:", {
       target,
@@ -158,6 +171,7 @@ export async function POST(request: Request) {
         azure: true,
         iqra: !askIqra ? "not used" : !iqraUrl() ? "not configured" : decidedWithoutIqra ? "not needed" : iqra !== null,
         ...(askTanwin ? { tanwin: decidedWithoutIqra ? "not needed" : tanwin !== null } : {}),
+        ...(singleSound ? { soundModel: soundModel !== null, azureDecides: false } : {}),
       },
       azureAccuracy: primary.accuracy,
       azureRecognized: primary.recognized,
@@ -165,6 +179,7 @@ export async function POST(request: Request) {
       targetScore: assessment.discrimination.targetScore,
       iqraPhonemes: assessment.conditionEvaluation.iqraPhonemes,
       ...(tanwin ? { tanwinPhones: tanwin.phones.join(" "), tanwinHeard: tanwin.heard } : {}),
+      ...(soundModel ? { soundModelPhones: soundModel.phones.join(" ") } : {}),
       matchedRule: assessment.conditionEvaluation.matchedRule,
       passed: assessment.passed,
       failureReason: assessment.failureReason,
@@ -179,4 +194,9 @@ export async function POST(request: Request) {
   } finally {
     iqraCancel.abort();
   }
+}
+
+/** A single sound whose Azure part failed or heard nothing: empty scores, never used to decide. */
+function noAzure(target: string): AzureAssessment {
+  return { referenceText: target, recognized: "", accuracy: 0, pronunciation: 0, fluency: 0, completeness: 0, firstSoundScore: null, words: [] };
 }

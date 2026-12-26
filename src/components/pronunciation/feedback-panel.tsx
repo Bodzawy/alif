@@ -76,7 +76,8 @@ export function FeedbackPanel({
         </p>
       )}
 
-      {!simple && feedback.accuracy !== null && (
+      {/* A single sound is not judged by Azure's score (sound-models.ts): no score bar. */}
+      {!simple && feedback.accuracy !== null && feedback.soundModel === undefined && (
         <div className="mt-3">
           <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
             <span>{t("Genauigkeit")}</span>
