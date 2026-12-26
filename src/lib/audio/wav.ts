@@ -54,7 +54,11 @@ export async function blobTo16KhzMonoWav(blob: Blob): Promise<Blob> {
       ? trimSilence(channel, sampleRate)
       : { samples: channel, startMs: 0, endMs: (channel.length / sampleRate) * 1000, originalMs: (channel.length / sampleRate) * 1000 };
     const wav = encodeWav(trimmed.samples, sampleRate);
-    setRecordingInfo(wav, { recordedMs: trimmed.originalMs, sentMs: trimmed.endMs - trimmed.startMs });
+    setRecordingInfo(wav, {
+      recordedMs: trimmed.originalMs,
+      sentMs: trimmed.endMs - trimmed.startMs,
+      ...("trimmed" in trimmed ? { trimmed: trimmed.trimmed, floor: trimmed.floor, peak: trimmed.peak } : {}),
+    });
     return wav;
   } finally {
     // Masaar closed the context only on success; closing it on failure too

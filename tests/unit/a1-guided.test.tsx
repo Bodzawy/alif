@@ -205,6 +205,8 @@ describe("Schritt 2 guided mode", () => {
     await until(() => mic.records === 2);
     expect(fetchMock).not.toHaveBeenCalled();
     expect(active()).toBe("alif-fatha");
+    // TEMPORARY (diagnosis.ts, SHOW_DIAGNOSIS): the learner is told why, in Arabic, instead of a silent replay.
+    expect(screen.getByTestId("guided-diagnosis").textContent).toContain("لم نسمع أي صوت خلال 5 ثوانٍ");
   });
 
   it("unlimited retries: any number of failures (any mix) – the same block is asked again until it is right; never amber", async () => {

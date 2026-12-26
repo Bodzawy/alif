@@ -46,6 +46,9 @@ export type TrimResult = {
   endMs: number;
   originalMs: number;
   trimmed: boolean;
+  /** The recording's noise floor and its loudest 10 ms frame (RMS) – only for the learner's hint (diagnosis.ts). */
+  floor?: number;
+  peak?: number;
 };
 
 export function trimSilence(samples: Float32Array, sampleRate: number, options: Partial<typeof TRIM_SILENCE> = {}): TrimResult {
@@ -66,6 +69,9 @@ export function trimSilence(samples: Float32Array, sampleRate: number, options: 
 
   const sorted = Float32Array.from(levels).sort();
   const floor = sorted[Math.floor((sorted.length - 1) * o.floorPercentile)]!;
+  const peak = sorted[sorted.length - 1]!;
+  unchanged.floor = floor;
+  unchanged.peak = peak;
   const threshold = Math.max(o.minLevel, floor * o.noiseFactor);
   const run = Math.max(1, Math.ceil(o.minSpeechMs / o.frameMs));
 
@@ -117,5 +123,7 @@ export function trimSilence(samples: Float32Array, sampleRate: number, options: 
     endMs: (end / sampleRate) * 1000,
     originalMs,
     trimmed: true,
+    floor,
+    peak,
   };
 }

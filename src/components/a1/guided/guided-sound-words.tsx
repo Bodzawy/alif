@@ -15,7 +15,9 @@ import { T, useT } from "@/i18n/use-locale";
 import { localSpeechUrl, speechUrl } from "@/lib/tts/player";
 import { cn } from "@/lib/utils";
 
-import { evaluateUtterance } from "./evaluate";
+import { SHOW_DIAGNOSIS } from "@/lib/pronunciation/diagnosis";
+
+import { evaluateUtterance, silenceFeedback } from "./evaluate";
 import { useGuidedFlow, type BlockMark, type GuidedBlock, type GuidedDeps } from "./guided-flow";
 
 // Guided mode (A1 · Schritt 2 "Wörter mit أَ · إِ · أُ", the expressions of
@@ -112,6 +114,8 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
   const [feedback, setFeedback] = useState<{ id: string; feedback: StudentFeedback } | null>(null);
   const narrator = useRef<Narrator | null>(null);
   const mic = useRef<GuidedMic | null>(null);
+  /** The block being listened to – for the explanation of a silence (TEMPORARY, diagnosis.ts). */
+  const activeRef = useRef<string | null>(null);
   const frames = useRef(new Map<string, HTMLDivElement>());
   /** The moving part of every block (falls in, jumps, shakes) – inside the frame, which keeps the active block's zoom. */
   const cards = useRef(new Map<string, HTMLDivElement>());
@@ -160,7 +164,13 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
       async praise(signal) {
         await speak(GERMAN_CUES.super, signal, true);
       },
-      record: (signal) => mic.current?.record(signal) ?? Promise.resolve(null),
+      record: async (signal) => {
+        const result = await (mic.current?.record(signal) ?? Promise.resolve(null));
+        // TEMPORARY (diagnosis.ts): no speech in 5 s – say why, instead of replaying the word without a word.
+        const id = activeRef.current;
+        if (SHOW_DIAGNOSIS && result?.kind === "silence" && id) setFeedback({ id, feedback: silenceFeedback(result) });
+        return result;
+      },
       evaluate: (utterance, block, signal) => {
         // While the server evaluates: load what plays after the verdict ("Super!", the next block), so it starts at once.
         const next = blocks[blocks.findIndex((b) => b.id === block.id) + 1];
@@ -253,6 +263,7 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
   }, [mode, flow.state.marks, savedMarks]);
   const firstOpen = blocks.find((b) => marks[b.id] !== "done")?.id ?? null;
   const active = mode === "guided" ? flow.active : null;
+  activeRef.current = active;
   const stage = flow.state.stage;
   const finished = mode === "guided" && stage === "finished";
 
@@ -431,6 +442,11 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
             <div dir="ltr" role="status" data-testid="guided-feedback" className="max-w-sm animate-fade-in rounded-2xl border border-warning/30 bg-warning-soft px-3 py-2 text-center text-sm shadow-sm">
               <p className="font-semibold">{feedback.feedback.analysisUnavailable ? t("Nicht eindeutig") : t(feedback.feedback.headline)}</p>
               <p>{feedback.feedback.analysisUnavailable ? t("Deine Aussprache konnte gerade nicht bewertet werden. Versuch es gleich noch einmal.") : t(feedback.feedback.tip)}</p>
+              {feedback.feedback.diagnosis && (
+                <p lang="ar" dir="rtl" data-testid="guided-diagnosis" className="mt-1.5 border-t border-warning/30 pt-1.5 text-right text-base leading-relaxed">
+                  {feedback.feedback.diagnosis}
+                </p>
+              )}
             </div>
           )}
           {flow.canSkip && !confirmRestart && (

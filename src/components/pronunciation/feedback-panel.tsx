@@ -63,6 +63,13 @@ export function FeedbackPanel({
         </div>
       </div>
 
+      {/* TEMPORARY (diagnosis.ts): why it was not accepted, in Arabic, also in the learner view. */}
+      {!feedback.passed && feedback.diagnosis && (
+        <p lang="ar" dir="rtl" className="mt-3 rounded-xl bg-card/70 px-3 py-2 text-right text-base leading-relaxed" data-testid={testId ? `${testId}-diagnosis` : undefined}>
+          {feedback.diagnosis}
+        </p>
+      )}
+
       {!simple && feedback.ruleMessage && (
         <p lang="ar" dir="rtl" className="mt-3 rounded-xl bg-card/70 px-3 py-2 text-right text-lg leading-relaxed" data-testid={testId ? `${testId}-message` : undefined}>
           {feedback.ruleMessage}

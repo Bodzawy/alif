@@ -18,6 +18,8 @@ import {
   toStudentFeedback,
   type StudentFeedback,
 } from "@/lib/pronunciation/client";
+import { DIAGNOSIS, SHOW_DIAGNOSIS, errorDiagnosis, type DiagnosisContext } from "@/lib/pronunciation/diagnosis";
+import { recordingInfo } from "@/lib/audio/recording-info";
 import { stopSpeaking } from "@/lib/tts/player";
 
 // Record → convert to 16 kHz mono WAV → POST /api/pronunciation → feedback.
@@ -46,6 +48,8 @@ export type ExerciseState = {
   feedback: StudentFeedback | null;
   error: string | null;
   errorCode: ExerciseErrorCode | null;
+  /** TEMPORARY (diagnosis.ts): why the attempt was not evaluated, in Arabic. */
+  diagnosis?: string | null;
   /** Hands-free only: the student is speaking right now. */
   speaking: boolean;
 };
@@ -62,11 +66,18 @@ export function usePronunciationExercise({
   onResult,
   onError,
   handsFree = false,
+  onSilence,
+  letterName = false,
 }: {
   target: string;
   onResult?: (feedback: StudentFeedback) => void;
-  onError?: (code: ExerciseErrorCode, message: string) => void;
+  /** `diagnosis` – TEMPORARY (diagnosis.ts): why, in Arabic. */
+  onError?: (code: ExerciseErrorCode, message: string, diagnosis?: string) => void;
   handsFree?: boolean;
+  /** Hands-free, TEMPORARY (diagnosis.ts): a listening window ended without speech; the loudest level and the noise floor. */
+  onSilence?: (silence: { maxLevel?: number; noise?: number }) => void;
+  /** A0 letter drill, TEMPORARY (diagnosis.ts): explain only what the letter rules check. */
+  letterName?: boolean;
 }) {
   const [state, setState] = useState<ExerciseState>(IDLE);
 
@@ -85,6 +96,10 @@ export function usePronunciationExercise({
   onResultRef.current = onResult;
   const onErrorRef = useRef(onError);
   onErrorRef.current = onError;
+  const onSilenceRef = useRef(onSilence);
+  onSilenceRef.current = onSilence;
+  /** Hands-free: the speech never ended – the recording was cut at MAX_RECORDING_MS (continuous sound). */
+  const cappedRef = useRef(false);
 
   const clearTimer = useCallback(() => {
     if (timerRef.current) {
@@ -116,12 +131,12 @@ export function usePronunciationExercise({
   }, [releaseStream]);
 
   const fail = useCallback(
-    (message: string, code: ExerciseErrorCode) => {
+    (message: string, code: ExerciseErrorCode, diagnosis?: string) => {
       releaseStream();
       busyRef.current = false;
       if (!mountedRef.current) return;
-      setState({ ...IDLE, phase: "error", error: message, errorCode: code });
-      onErrorRef.current?.(code, message);
+      setState({ ...IDLE, phase: "error", error: message, errorCode: code, ...(diagnosis ? { diagnosis } : {}) });
+      onErrorRef.current?.(code, message, diagnosis);
     },
     [releaseStream]
   );
@@ -136,13 +151,15 @@ export function usePronunciationExercise({
       const duration = Date.now() - startedAtRef.current;
       if (chunks.length === 0 || duration < MIN_RECORDING_MS) {
         processingRef.current = false;
-        fail("Die Aufnahme war zu kurz. Tippe auf das Mikrofon, sprich deutlich und tippe dann auf Stopp.", "no_speech");
+        fail("Die Aufnahme war zu kurz. Tippe auf das Mikrofon, sprich deutlich und tippe dann auf Stopp.", "no_speech", SHOW_DIAGNOSIS ? DIAGNOSIS.tooShort : undefined);
         return;
       }
 
       const controller = new AbortController();
       abortRef.current = controller;
       const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+      // TEMPORARY (diagnosis.ts): the recording's levels, to explain a rejection.
+      const context: DiagnosisContext = { ...(handsFree && cappedRef.current ? { capped: true } : {}), ...(letterName ? { letterName } : {}) };
 
       try {
         let wav: Blob;
@@ -153,9 +170,10 @@ export function usePronunciationExercise({
           fail("Die Aufnahme konnte nicht verarbeitet werden. Bitte nimm noch einmal auf.", "technical");
           return;
         }
+        context.level = recordingInfo(wav);
 
         const response = await submitRecording(wav, target, { signal: controller.signal });
-        const feedback = toStudentFeedback(response);
+        const feedback = toStudentFeedback(response, context);
 
         busyRef.current = false;
         if (!mountedRef.current) return;
@@ -163,7 +181,7 @@ export function usePronunciationExercise({
         onResultRef.current?.(feedback);
       } catch (error) {
         if (error instanceof PronunciationRequestError) {
-          fail(error.message, requestErrorCode(error));
+          fail(error.message, requestErrorCode(error), errorDiagnosis({ status: error.status, code: error.code }, context));
         } else {
           console.error("Pronunciation evaluation failed:", error);
           fail("Deine Aussprache konnte nicht bewertet werden. Bitte versuche es noch einmal.", "technical");
@@ -174,7 +192,7 @@ export function usePronunciationExercise({
         if (abortRef.current === controller) abortRef.current = null;
       }
     },
-    [fail, releaseStream, target]
+    [fail, handsFree, letterName, releaseStream, target]
   );
 
   const stop = useCallback(() => {
@@ -199,12 +217,15 @@ export function usePronunciationExercise({
       };
       recorderRef.current = recorder;
       startedAtRef.current = Date.now();
+      cappedRef.current = false;
+      voiceRef.current?.levels?.();
       recorder.start();
 
       clearTimer();
       if (voiceRef.current) {
         // No speech in this window: drop it and listen again.
         timerRef.current = setTimeout(() => {
+          onSilenceRef.current?.(voiceRef.current?.levels?.() ?? {});
           onStopRef.current = "relisten";
           stop();
         }, VOICE_ACTIVITY.idleWindowMs);
@@ -220,7 +241,10 @@ export function usePronunciationExercise({
       if (recorderRef.current?.state !== "recording") return;
       if (event === "speech-start") {
         clearTimer();
-        timerRef.current = setTimeout(stop, MAX_RECORDING_MS);
+        timerRef.current = setTimeout(() => {
+          cappedRef.current = true;
+          stop();
+        }, MAX_RECORDING_MS);
         setState((s) => (s.phase === "recording" ? { ...s, speaking: true } : s));
       } else {
         stop();

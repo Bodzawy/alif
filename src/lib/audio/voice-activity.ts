@@ -32,6 +32,10 @@ export function createSpeechGate(options: SpeechGateOptions = VOICE_ACTIVITY) {
     get speaking() {
       return speaking;
     },
+    /** The running noise floor (RMS); speech must be noiseFactor times louder. */
+    get noise() {
+      return noise;
+    },
     update(level: number, now: number): SpeechEvent {
       const loud = level >= Math.max(options.minLevel, noise * options.noiseFactor);
 
@@ -60,7 +64,11 @@ export function createSpeechGate(options: SpeechGateOptions = VOICE_ACTIVITY) {
   };
 }
 
-export type VoiceActivityWatcher = { stop: () => void };
+export type VoiceActivityWatcher = {
+  stop: () => void;
+  /** TEMPORARY (diagnosis.ts): the loudest level since the last call, and the noise floor; resets the loudest. */
+  levels?: () => { maxLevel: number; noise: number };
+};
 
 /**
  * Watches the microphone level of `stream`. Resolves to null when the browser
@@ -100,16 +108,24 @@ export async function watchVoiceActivity(
   source.connect(analyser);
   const samples = new Float32Array(analyser.fftSize);
   const gate = createSpeechGate();
+  let maxLevel = 0;
 
   const interval = setInterval(() => {
     analyser.getFloatTimeDomainData(samples);
     let sum = 0;
     for (const sample of samples) sum += sample * sample;
-    const event = gate.update(Math.sqrt(sum / samples.length), Date.now());
+    const level = Math.sqrt(sum / samples.length);
+    if (level > maxLevel) maxLevel = level;
+    const event = gate.update(level, Date.now());
     if (event) onEvent(event);
   }, POLL_MS);
 
   return {
+    levels() {
+      const loudest = maxLevel;
+      maxLevel = 0;
+      return { maxLevel: loudest, noise: gate.noise };
+    },
     stop() {
       clearInterval(interval);
       source.disconnect();

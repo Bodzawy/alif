@@ -37,7 +37,7 @@ export function PronunciationExercise({
   /** Learner view without accuracy and rule details (see FeedbackPanel). */
   simpleFeedback?: boolean;
 }) {
-  const { phase, feedback, error, start, stop } = usePronunciationExercise({
+  const { phase, feedback, error, diagnosis, start, stop } = usePronunciationExercise({
     target: exercise.target,
     onResult: (result) => {
       onResult?.(result);
@@ -70,6 +70,12 @@ export function PronunciationExercise({
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           <span>{t(error)}</span>
         </div>
+      )}
+      {/* TEMPORARY (diagnosis.ts): why it was not evaluated, in Arabic. */}
+      {phase === "error" && diagnosis && (
+        <p lang="ar" dir="rtl" data-testid={`${testId}-diagnosis`} className="animate-fade-in rounded-2xl border border-warning/30 bg-warning-soft px-3 py-2 text-right text-base leading-relaxed">
+          {diagnosis}
+        </p>
       )}
 
       {phase === "result" && feedback && (

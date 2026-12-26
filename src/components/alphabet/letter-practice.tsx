@@ -179,6 +179,12 @@ function DrillPanel({ drill }: { drill: Drill }) {
                 ? t("Hör zu …")
                 : ""}
       </p>
+      {/* TEMPORARY (diagnosis.ts): why the last attempt was not accepted, in Arabic. */}
+      {drill.diagnosis && phase !== "correct" && (
+        <p lang="ar" dir="rtl" data-testid="drill-diagnosis" className="w-full animate-fade-in rounded-xl bg-warning-soft px-3 py-2 text-right text-base leading-relaxed text-foreground">
+          {drill.diagnosis}
+        </p>
+      )}
       {drill.attempts > 0 && phase !== "correct" && (
         <p className="text-xs text-muted-foreground" data-testid="drill-attempt">
           <T params={{ n: drill.attempts + 1 }}>{"Versuch {n}"}</T>

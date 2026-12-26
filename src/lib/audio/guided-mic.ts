@@ -42,7 +42,12 @@ export const GUIDED_VAD = {
  * call, another app took it, the lock screen), the recorder failed, or the audio context stayed
  * stopped so nothing could be heard. The flow must not wait for it (it waited for ever before).
  */
-export type Utterance = { kind: "speech"; blob: Blob; mimeType: string } | { kind: "silence" } | { kind: "unavailable" };
+export type Utterance =
+  /** capped: the speech never ended within maxSpeechMs – the microphone never heard a quiet moment (noise). */
+  | { kind: "speech"; blob: Blob; mimeType: string; capped?: boolean }
+  /** maxLevel / noise (RMS): the loudest sound of the waiting time and the noise floor – why no speech was found. */
+  | { kind: "silence"; maxLevel?: number; noise?: number }
+  | { kind: "unavailable" };
 
 export type GuidedMic = {
   /** Records one utterance; resolves null when cancelled through `signal`. Never rejects. */
@@ -106,12 +111,20 @@ export async function openGuidedMic(): Promise<GuidedMic> {
         const gate = createSpeechGate({ endSilenceMs: GUIDED_VAD.endSilenceMs, minSpeechMs: GUIDED_VAD.minSpeechMs, minLevel: GUIDED_VAD.minLevel, noiseFactor: GUIDED_VAD.noiseFactor });
         let outcome: "speech" | "silence" | "aborted" | "unavailable" | null = null;
         let maxTimer: ReturnType<typeof setTimeout> | null = null;
+        // For the learner's hint (diagnosis.ts): the loudest sound heard, and whether the speech never ended.
+        let maxLevel = 0;
+        let capped = false;
         const noSpeechTimer = setTimeout(() => finish("silence"), GUIDED_VAD.noSpeechMs);
         const poll = setInterval(() => {
-          const event = gate.update(level(), Date.now());
+          const current = level();
+          if (current > maxLevel) maxLevel = current;
+          const event = gate.update(current, Date.now());
           if (event === "speech-start") {
             clearTimeout(noSpeechTimer);
-            maxTimer = setTimeout(() => finish("speech"), GUIDED_VAD.maxSpeechMs);
+            maxTimer = setTimeout(() => {
+              capped = true;
+              finish("speech");
+            }, GUIDED_VAD.maxSpeechMs);
           } else if (event === "speech-end") finish("speech");
         }, GUIDED_VAD.pollMs);
         const onAbort = () => finish("aborted");
@@ -139,10 +152,11 @@ export async function openGuidedMic(): Promise<GuidedMic> {
           settle();
         }
         function settle() {
-          if (outcome === "speech" && chunks.length > 0) resolve({ kind: "speech", blob: new Blob(chunks, { type: recorder.mimeType || "audio/webm" }), mimeType: recorder.mimeType });
+          if (outcome === "speech" && chunks.length > 0)
+            resolve({ kind: "speech", blob: new Blob(chunks, { type: recorder.mimeType || "audio/webm" }), mimeType: recorder.mimeType, capped });
           else if (outcome === "aborted") resolve(null);
           else if (outcome === "unavailable") resolve({ kind: "unavailable" });
-          else resolve({ kind: "silence" });
+          else resolve({ kind: "silence", maxLevel, noise: gate.noise });
         }
         recorder.ondataavailable = (event) => {
           if (event.data.size > 0) chunks.push(event.data);
