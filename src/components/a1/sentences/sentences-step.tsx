@@ -86,7 +86,7 @@ export function SentencesStep({ items, progressKey, image }: { items: SentenceIt
                 </div>
                 {item.given && (
                   <p dir="ltr" className="mt-2 text-sm text-muted-foreground" data-testid={`sentence-given-${item.id}`}>
-                    <T>Dieser Satz steht im Buch schon vollständig da – lies ihn und geh weiter.</T>
+                    <T>Dieser Satz ist schon vollständig – lies ihn und geh weiter.</T>
                   </p>
                 )}
                 {full && !right && (

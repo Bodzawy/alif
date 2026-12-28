@@ -70,7 +70,7 @@ export const a1Ra = unit2Letter({
   ],
   pronounce: ["رُ", "رَ", "رِ"],
   dictationLetters: "أ … ي",
-  notes: { dictation: "Die Lösungswörter stehen im Buch unter „حَلُّ تَدْرِيبِ (٩)“. Die Buchstaben, die das Buch schon zeigt, stehen schon da. Ein Buchstabe am Wortende ohne Vokal wird mit Sukun geschrieben." },
+  notes: { dictation: "Einige Buchstaben stehen schon da. Ein Buchstabe am Wortende ohne Vokal wird mit Sukun geschrieben." },
   dictation: [
     [blank("رَصَاص", [1, 2, 3]), "رَصَاص", "rasas", "Blei"],
     [blank("سَرِيرْ", [0]), "سَرِيرْ", "sarir", "Bett"],
@@ -148,7 +148,7 @@ export const a1Zay = unit2Letter({
     [blank("وَجْدِي"), "وَجْدِي", "wajdi", "Wagdi (Name)"],
     [blank("زُهُورْ", [1]), "زُهُورْ", "zuhur", "Blumen"],
   ],
-  notes: { spell: "Beispiel aus dem Buch: تِبْر: ت – ب – ر." },
+  notes: { spell: "Beispiel: تِبْر: ت – ب – ر." },
 });
 
 export const a1Sin = unit2Letter({
@@ -211,7 +211,7 @@ export const a1Sin = unit2Letter({
     [blank("بِيتْسَا"), "بِيتْسَا", "pizza", "Pizza"],
     [blank("دَرْسْ"), "دَرْسْ", "dars", "Unterrichtsstunde"],
   ],
-  notes: { spell: "Beispiel aus dem Buch: جَرَس: ج – ر – س." },
+  notes: { spell: "Beispiel: جَرَس: ج – ر – س." },
 });
 
 export const a1Shin = unit2Letter({
@@ -282,7 +282,7 @@ export const a1Sad = unit2Letter({
     fatha: [
       ["sarukh", "صَارُوخ", "Rakete", "Ṣārūkh", "Eine Rakete"],
       ["sadiq", "صَدِيق", "Freund", "Ṣadīq", "Zwei Freunde umarmen sich"],
-      ["safha", "صَفْحَة", "Seite (im Buch)", "Ṣafḥa", "Eine aufgeschlagene Seite"],
+      ["safha", "صَفْحَة", "Seite (eines Buches)", "Ṣafḥa", "Eine aufgeschlagene Seite"],
     ],
     kasra: [
       ["as-sin", "الصِّين", "China", "Aṣ-Ṣīn", "China auf der Karte mit einer Laterne"],

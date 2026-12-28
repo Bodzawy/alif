@@ -122,7 +122,7 @@ export const a1Tahiyya: A1Lesson = {
       instruction: {
         arabic: "كَرِّرِ الْمُحَادَثَةَ مَعَ زَمِيلِكَ أَوْ زَمِيلَتِكَ، وَاسْأَلْ عَنِ اسْمِهِ / اسْمِهَا.",
         german: ROLEPLAY_GERMAN,
-        note: "Dein Lernpartner ist hier die App: Sie spricht die andere Rolle. Als Majid fragst du eine Frau (حَالُكِ، وَأَنْتِ؟), als Fatima einen Mann (حَالُكَ، مَا اسْمُكَ؟).",
+        note: "Hinweis: Dein Lernpartner ist hier die App. Sie übernimmt die Rolle der anderen Person im Dialog:\n- Wenn du Majid spielst: Sprich Fatima in der weiblichen Form an, zum Beispiel: (حَالُكِ؟، وَأَنْتِ؟).\n- Wenn du Fatima spielst: Sprich Majid in der männlichen Form an, zum Beispiel: (حَالُكَ؟، مَا اسْمُكَ؟).",
       },
       dialogue: majidFatimaDialogue,
     },
@@ -132,9 +132,8 @@ export const a1Tahiyya: A1Lesson = {
       title: "Übung 2: Finde ا",
       navLabel: "Finde ا",
       instruction: {
-        arabic: "اِقْرَأِ الْحِوَارَ، وَضَعْ خَطًّا تَحْتَ حَرْفِ الْأَلِفِ.",
-        german: "Lies den Dialog und unterstreiche jedes Alif (ا). Tippe dazu auf den Buchstaben.",
-        note: "Jedes Alif zählt – auch mit Hamza (أ) und das Alif von ال.",
+        german: "Lies den Dialog und tippe auf jedes Alif (ا), um es zu markieren.",
+        note: "Hinweis: Markiere jedes Alif – auch mit Hamza (أ) oder im Wort „ال“.",
       },
       find: { letter: "ا", name: "Alif", accepts: ["ا", "أ", "إ", "آ"], dialogue: menDialogue },
     },
@@ -144,8 +143,7 @@ export const a1Tahiyya: A1Lesson = {
       title: "Übung 3: Finde ب",
       navLabel: "Finde ب",
       instruction: {
-        arabic: "اِقْرَأِ الْحِوَارَ، وَضَعْ خَطًّا تَحْتَ حَرْفِ الْبَاءِ.",
-        german: "Lies den Dialog und unterstreiche jedes Ba (ب). Tippe dazu auf den Buchstaben.",
+        german: "Lies den Dialog und tippe auf jedes Ba (ب), um es zu markieren.",
         note: "Vorsicht: ت، ث، ن und ي sehen ähnlich aus – das Ba hat genau einen Punkt unten.",
       },
       find: { letter: "ب", name: "Ba", accepts: ["ب"], dialogue: womenDialogue },

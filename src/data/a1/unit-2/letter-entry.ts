@@ -156,7 +156,7 @@ export function unit2Letter(spec: Unit2LetterSpec): A1Lesson {
     instruction: {
       arabic: `تَدْرِيبٌ (٣): اِسْمَعْ مِنَ الْمُدَرِّسِ وَاكْتُبِ الْحَرْفَ النَّاقِصَ (${choices.join(" / ")}) بِالتَّشْكِيلِ.`,
       german: "Übung 3: Hör zu und ergänze den fehlenden Buchstaben mit Vokalzeichen.",
-      note: note.listen ?? "Im Buch: „صَحِّحْ مَعَ زَمِيلِكَ“ – vergleiche mit deinem Lernpartner. Hier prüft Alif deine Antwort sofort.",
+      note: note.listen,
     },
     gaps: gaps2("listen", choices, spec.listen.map(letterGap("listen", false))),
   });
@@ -168,7 +168,6 @@ export function unit2Letter(spec: Unit2LetterSpec): A1Lesson {
     instruction: {
       arabic: "تَدْرِيبٌ (٤): اِسْمَعْ وَكَرِّرْ بَعْدَ الْمُدَرِّسِ وَاكْتُبِ الْحَرْفَ بِالتَّشْكِيلِ.",
       german: `Übung 4: Hör zu, sprich nach und schreib das ${letter.name} mit seinem Vokalzeichen.`,
-      note: "Die Übungen 5–7 im Buch („اُدْخُلْ إِلَى الْمَوْقِعِ“) verweisen auf die Website des Buchverlags; im Buch selbst stehen dazu keine Aufgaben.",
     },
     gaps: { ...gaps2("listen", choices, spec.repeatWrite.map(letterGap("repeat", false))), repeat: true },
   });
@@ -221,7 +220,7 @@ export function unit2Letter(spec: Unit2LetterSpec): A1Lesson {
     instruction: {
       arabic: `تَدْرِيبٌ (٩): اِسْمَعْ وَاكْتُبْ مَعَ التَّشْكِيلِ (الْحُرُوفُ مِنْ ${spec.dictationLetters} + حُرُوفُ الْمَدِّ).`,
       german: "Übung 9: Diktat – hör zu und schreib die fehlenden Buchstaben mit ihren Zeichen.",
-      note: note.dictation ?? "Die Lösungswörter stehen im Buch unter „حَلُّ تَدْرِيبِ (٩)“. Ein Buchstabe am Wortende ohne Vokal wird mit Sukun geschrieben.",
+      note: note.dictation ?? "Ein Buchstabe am Wortende ohne Vokal wird mit Sukun geschrieben.",
     },
     gaps: gaps2(
       "listen",

@@ -698,7 +698,7 @@ export const a2Samir: A1Lesson = {
       kind: "quiz",
       title: "Übung ١: Satz oder nicht?",
       navLabel: "Übung ١",
-      instruction: rules("تَدْرِيبٌ (١): ضَعْ عَلَامَةَ (✓) أَمَامَ الْجُمْلَةِ الصَّحِيحَةِ مِنْ مُبْتَدَأٍ وَخَبَرٍ.", "Übung 1: Welche Zeilen sind ein ganzer Satz aus Subjekt und Prädikat? Das Buch gibt keine Lösung – ein Nomen mit seinem Adjektiv allein ist nur eine Wortgruppe."),
+      instruction: rules("تَدْرِيبٌ (١): ضَعْ عَلَامَةَ (✓) أَمَامَ الْجُمْلَةِ الصَّحِيحَةِ مِنْ مُبْتَدَأٍ وَخَبَرٍ.", "Übung 1: Welche Zeilen sind ein ganzer Satz aus Subjekt und Prädikat? Ein Nomen mit seinem Adjektiv allein ist nur eine Wortgruppe."),
       items: TICKS,
     },
     {
@@ -706,7 +706,7 @@ export const a2Samir: A1Lesson = {
       kind: "match",
       title: "Übung ٢: Subjekt und Prädikat verbinden",
       navLabel: "Übung ٢",
-      instruction: rules("تَدْرِيبٌ (٢): صِلْ لِتُكَوِّنَ جُمْلَةً اسْمِيَّةً مِنْ مُبْتَدَأٍ وَخَبَرٍ.", "Übung 2: Verbinde Subjekt und Prädikat zu einem Satz – das Prädikat richtet sich nach dem Subjekt. Das Buch gibt keine Lösung; wo zwei Prädikate passen, zählen beide."),
+      instruction: rules("تَدْرِيبٌ (٢): صِلْ لِتُكَوِّنَ جُمْلَةً اسْمِيَّةً مِنْ مُبْتَدَأٍ وَخَبَرٍ.", "Übung 2: Verbinde Subjekt und Prädikat zu einem Satz – das Prädikat richtet sich nach dem Subjekt. Wo zwei Prädikate passen, zählen beide."),
       match: CONNECT,
     },
     {
@@ -730,7 +730,7 @@ export const a2Samir: A1Lesson = {
       kind: "worksheet",
       title: "Übung ٥ ٦: Prädikat und Subjekt",
       navLabel: "Übung ٥ ٦",
-      instruction: rules("تَدْرِيبَاتٌ (٥) وَ (٦)", "Übung 5 und 6: Schreib ein passendes Prädikat, dann ein passendes Subjekt. Das Buch gibt keine Lösung – jede passende Antwort zählt."),
+      instruction: rules("تَدْرِيبَاتٌ (٥) وَ (٦)", "Übung 5 und 6: Schreib ein passendes Prädikat, dann ein passendes Subjekt. Jede passende Antwort zählt."),
       parts: [
         { heading: { arabic: "تَدْرِيبٌ (٥): اُكْتُبْ خَبَرًا مُنَاسِبًا لِلْمُبْتَدَأِ:", german: "Übung 5: Schreib ein passendes Prädikat zum Subjekt." }, kind: "free-gaps", items: PREDICATES },
         { heading: { arabic: "تَدْرِيبٌ (٦): اُكْتُبْ مُبْتَدَأً مُنَاسِبًا لِلْخَبَرِ:", german: "Übung 6: Schreib ein passendes Subjekt zum Prädikat." }, kind: "free-gaps", items: SUBJECTS },
@@ -777,7 +777,7 @@ export const a2Samir: A1Lesson = {
       kind: "sentences",
       title: "Übung ٩: Zainabs Antworten ordnen",
       navLabel: "Ordnen",
-      instruction: rules("تَدْرِيبَاتُ الِاسْتِمَاعِ – تَدْرِيبٌ (٩): رَتِّبْ حِوَارَ زَيْنَب.", "Übung 9: Hier steht der ganze Dialog. Madhats Fragen sind fertig – bring Zainabs Antworten in die richtige Reihenfolge. Das Buch druckt sie durcheinander und gibt keine Lösung; die Reihenfolge ist die des Dialogs."),
+      instruction: rules("تَدْرِيبَاتُ الِاسْتِمَاعِ – تَدْرِيبٌ (٩): رَتِّبْ حِوَارَ زَيْنَب.", "Übung 9: Hier steht der ganze Dialog. Madhats Fragen sind fertig – bring Zainabs Antworten in die richtige Reihenfolge."),
       image: madhatZainab.scene,
       // The whole dialogue: Madhat's line (as the book prints it), then Zainab's answer to put in order.
       items: ZAINAB_ORDER.map(({ n, words, solutions, given }, k) => {
@@ -802,7 +802,7 @@ export const a2Samir: A1Lesson = {
       groups: [{ id: "sami-text", title: "Mein Onkel, der Ingenieur Sami", titleArabic: "النَّصُّ", flow: true, items: SAMI_TEXT }],
       reading: [
         { heading: { arabic: "اِقْرَأِ النَّصَّ ثُمَّ أَجِبْ عَنِ الْأَسْئِلَةِ:", german: "Lies den Text und antworte." }, kind: "quiz", items: SAMI_QUESTIONS },
-        { heading: { arabic: "٣ – اِقْرَأْ مَرَّةً ثَانِيَةً ثُمَّ اكْتُبْ صَاحِبَ كُلِّ حُجْرَةٍ تَحْتَ الصُّورَةِ.", german: "Die sechs Bilder des Buches: Wem gehört jedes Zimmer?" }, kind: "quiz", items: ROOM_ITEMS },
+        { heading: { arabic: "٣ – اِقْرَأْ مَرَّةً ثَانِيَةً ثُمَّ اكْتُبْ صَاحِبَ كُلِّ حُجْرَةٍ تَحْتَ الصُّورَةِ.", german: "Die sechs Bilder: Wem gehört jedes Zimmer?" }, kind: "quiz", items: ROOM_ITEMS },
         { heading: { arabic: "٤ – ٧: أَكْمِلْ.", german: "Ergänze, was in jedem Zimmer ist – der Text entscheidet." }, kind: "cloze", items: ROOM_GAPS },
         { heading: { arabic: "٨ – اِمْلَأِ الْجَدْوَلَ بِالْمَطْلُوبِ كَالْمِثَالِ.", german: "Suche im Text zu jeder Art von Subjekt ein Beispiel, das Prädikat und seine Art. Die erste Zeile ist das Beispiel." }, kind: "fill-table", first: "نَوْعُ الْمُبْتَدَأِ", columns: ["الْمُبْتَدَأُ", "الْخَبَرُ", "نَوْعُ الْخَبَرِ"], rows: SUBJECT_KINDS.length, rowLabels: SUBJECT_KINDS, example: SUBJECT_EXAMPLE },
       ],
@@ -812,7 +812,7 @@ export const a2Samir: A1Lesson = {
       kind: "worksheet",
       title: "Übung ١٢: Meine Lieblingsstadt",
       navLabel: "Übung ١٢",
-      instruction: rules("تَدْرِيبَاتُ الْكِتَابَةِ – تَدْرِيبٌ (١٢): اُكْتُبْ فِيمَا لَا يَقِلُّ عَنْ ٥ أَسْطُرٍ فِقْرَةً عَنْ مَدِينَتِكَ الْمُفَضَّلَةِ.", "Übung 12: Schreib einen Absatz von mindestens 5 Zeilen über deine Lieblingsstadt. (Die Wörter der Übung 11 stehen im Buch nur auf der Webseite – nimm deine eigenen.)"),
+      instruction: rules("تَدْرِيبَاتُ الْكِتَابَةِ – تَدْرِيبٌ (١٢): اُكْتُبْ فِيمَا لَا يَقِلُّ عَنْ ٥ أَسْطُرٍ فِقْرَةً عَنْ مَدِينَتِكَ الْمُفَضَّلَةِ.", "Übung 12: Schreib einen Absatz von mindestens 5 Zeilen über deine Lieblingsstadt."),
       parts: [{ kind: "write", count: 1, rows: 5, words: [], noun: "Texten", minWords: 20, model: "مَدِينَتِي الْمُفَضَّلَةُ كَبِيرَةٌ وَجَمِيلَةٌ. فِيهَا شَوَارِعُ عَرِيضَةٌ وَحَدَائِقُ كَثِيرَةٌ. الْمَدِينَةُ لَيْسَتْ صَغِيرَةً وَلَا هَادِئَةً." }],
     },
     {
@@ -820,7 +820,7 @@ export const a2Samir: A1Lesson = {
       kind: "worksheet",
       title: "Übung ١٣: eine Freundin beschreiben",
       navLabel: "Übung ١٣",
-      instruction: rules("تَدْرِيبٌ (١٣): اِخْتَرْ كَلِمَةً مِنْ (أ) مَعَ (ب) لِتَكُونَ عِبَارَاتٍ مُنَاسِبَةً:", "Übung 13: Verbinde ein Wort aus (أ) mit einem aus (ب) zu passenden Sätzen – das Buch gibt keine Lösung, es zählt, was passt. Danach schreibst du einen Absatz über eine Freundin."),
+      instruction: rules("تَدْرِيبٌ (١٣): اِخْتَرْ كَلِمَةً مِنْ (أ) مَعَ (ب) لِتَكُونَ عِبَارَاتٍ مُنَاسِبَةً:", "Übung 13: Verbinde ein Wort aus (أ) mit einem aus (ب) zu passenden Sätzen – es zählt, was passt. Danach schreibst du einen Absatz über eine Freundin."),
       parts: [
         { kind: "match", match: PHRASES },
         {

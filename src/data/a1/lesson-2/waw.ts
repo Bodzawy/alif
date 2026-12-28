@@ -53,7 +53,7 @@ export const a1Waw = lesson2Letter({
     ["_ئَام", "وِئَام", "wiam"],
   ],
   listenChoicesLabel: "(وَ / وِ / وُ / وْ)",
-  notes: { fill: "Im Buch: „صَحِّحْ مَعَ زَمِيلِكَ“ – vergleiche mit deinem Lernpartner. Hier prüft Alif deine Antwort sofort. Ein langes ū (وُرُود) schreibt man mit و ohne Zeichen." },
+  notes: { fill: "Ein langes ū (وُرُود) schreibt man mit و ohne Zeichen." },
   listen: [
     ["_سَادَة", "وِسَادَة", "wisada"],
     ["_صُول", "وُصُول", "wusul"],

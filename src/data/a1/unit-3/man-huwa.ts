@@ -69,7 +69,7 @@ const PICTURES: ClozeItem[] = [
   {
     id: "p1",
     image: { src: `${IMG}/ex3-1.svg`, alt: "Zwei Männer am Nebentisch zeigen auf zwei Männer" },
-    hint: "Beispiel im Buch: zwei Männer.",
+    hint: "Beispiel: zwei Männer.",
     lines: [{ label: "أ", parts: ["مَا اسْمَاهُمَا؟"] }, { label: "ب", parts: ["اسْمَاهُمَا أَحْمَد وَسَامِي."] }],
   },
   {
@@ -180,7 +180,7 @@ export const a1ManHuwa: A1Lesson = {
       instruction: {
         arabic: "تَدْرِيبٌ (٢): اِقْرَأْ وَرَتِّبِ الْحِوَارَ وَأَجِبْ.",
         german: "Übung 2: Lies die vier Zeilen und bring sie in die richtige Reihenfolge – erst die Frage, dann die Antwort.",
-        note: "Übung 1 im Buch („اُدْخُلْ إِلَى الْمَوْقِعِ“) ist auf der Website des Verlags. Beide Reihenfolgen der zwei Fragen sind richtig.",
+        note: "Beide Reihenfolgen der zwei Fragen sind richtig.",
       },
       order: {
         items: ["هُوَ اسْمُهُ خَالِد.", "يَا عَلِيُّ! مَنْ هُوَ؟ مَا اسْمُهُ؟", "هِيَ اسْمُهَا زَيْنَب.", "يَا فَاطِمَةُ – مَنْ هِيَ؟ مَا اسْمُهَا؟"].map((arabic, n) => ({ id: `line-${n + 1}`, arabic, german: ARRANGE_GERMAN[n]! })),
@@ -197,8 +197,7 @@ export const a1ManHuwa: A1Lesson = {
       navLabel: "Übung 2 (antworten)",
       instruction: {
         arabic: "أ – مَا اسْمُهُ؟ مَا اسْمَاهُمَا؟ · ب – كَرِّرِ الْحِوَارَ مَعَ زَمِيلٍ / زَمِيلَةٍ عَنْ طَلَبَةٍ آخَرِينَ فِي الْفَصْلِ.",
-        german: "Übung 2 (a): Im Bild sprechen Ali und Fatima. Wie heißt er? Wie heißen die beiden?",
-        note: "Teil (b) im Buch – die Unterhaltung über andere Leute in deiner Klasse – braucht eine Klasse.",
+        german: "Übung 2 (a): Im Bild sprechen Ali und Fatima. Wie heißt er? Wie heißen die beiden?",
       },
       items: [
         { id: "ismuhu", image: { src: `${IMG}/ex2.svg`, alt: "Ein Mann und eine Frau mit Büchern unterhalten sich vor der Universität" }, hint: "Der Mann im Bild.", lines: [{ label: "أ", parts: ["مَا اسْمُهُ؟"] }, { label: "ب", parts: [gap(["اسْمُهُ"], POSS), " ", gap(["عَلِيّ."], ["عَلِيّ.", "خَالِد.", "فَاطِمَة."])] }] },
@@ -213,7 +212,7 @@ export const a1ManHuwa: A1Lesson = {
       instruction: {
         arabic: "تَدْرِيبٌ (٣): ١) اُكْتُبْ تَحْتَ كُلِّ صُورَةٍ السُّؤَالَ وَالْإِجَابَةَ، اِسْتَخْدِمْ أَسْمَاءً مِنَ الَّتِي دَرَسْتَهَا. ٢) كَرِّرْ مَا كَتَبْتَهُ مِنْ حِوَارٍ مَعَ زَمِيلِكَ.",
         german: "Übung 3: Zwei Männer zeigen auf Leute im Café. Schreib zu jedem Bild die Frage und die Antwort – mit Namen, die du schon kennst.",
-        note: "Wo das Buch die Namen offen lässt, ist jeder passende Name richtig. Teil 2 (mit dem Partner wiederholen): Hör dir jede richtige Zeile an und sprich sie nach.",
+        note: "Jeder passende Name ist richtig. Hör dir jede richtige Zeile an und sprich sie nach.",
       },
       items: PICTURES,
     },
@@ -222,7 +221,7 @@ export const a1ManHuwa: A1Lesson = {
       slug: "step-11",
       title: "Übung 4: die passende Frage",
       navLabel: "Übung 4",
-      instruction: { arabic: "تَدْرِيبٌ (٤): اُكْتُبِ السُّؤَالَ الْمُنَاسِبَ.", german: "Übung 4: Hier stehen die Antworten (ب). Welche Frage (أ) passt?", note: "Übung 5 im Buch – „schreib die Namen von vier berühmten Personen und frag deinen Partner: مَا اسْمُهُ؟ / مَا اسْمُهَا؟“ – braucht einen Partner und eigene Namen; dafür gibt es hier keine Bewertung." },
+      instruction: { arabic: "تَدْرِيبٌ (٤): اُكْتُبِ السُّؤَالَ الْمُنَاسِبَ.", german: "Übung 4: Hier stehen die Antworten (ب). Welche Frage (أ) passt?" },
       items: QUESTIONS,
     },
   ],

@@ -56,7 +56,7 @@ export function OrderStep({ order, progressKey }: { order: OrderContent; progres
       <div className="grid gap-6 md:grid-cols-2">
         <section aria-labelledby="order-book">
           <h3 id="order-book" className="mb-2 text-sm font-bold text-muted-foreground">
-            <T>Im Buch</T>
+            <T>Die Zeilen</T>
           </h3>
           <ul className="grid gap-2">
             {order.items.map((item, n) => {

@@ -242,9 +242,9 @@ export const a1MaRaqm: A1Lesson = {
         { id: "fifth", prompt: "„der fünfte“", options: ["الْخَامِس", "خَمْسَة", "الْخَمِيس"], answer: 0 },
       ],
     },
-    { kind: "quiz", slug: "step-8", title: "Übung 1: Hör zu und schreib die Nummern", navLabel: "Übung 1", instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): اِسْتَمِعْ لِلْمَعْلُومَاتِ ثُمَّ اكْتُبِ الْأَرْقَامَ.", german: "Übung 1: Hör dir die Angaben zu jeder Visitenkarte an und wähle die richtigen Nummern.", note: "Die Hörtexte stehen im Buch auf S. 193–194. Bei Karte (هـ) nennt die Aufnahme nur die Telefonnummer." }, items: CARD_QUIZ },
-    { kind: "quiz", slug: "step-9", title: "Übung 2 (أ): Frag nach Telefon und Haus", navLabel: "Übung 2 (أ)", instruction: { arabic: "تَدْرِيبٌ (٢): أ – اِسْأَلْ عَنْ رَقْمِ التِّلِيفُونِ وَالْمَنْزِلِ. مِثَال: طَالِب (أ): مَا رَقْمُ تِلِيفُونِ زَيْدَان عَبَّاس؟ … طَالِب (ب): رَقْمُ تِلِيفُونِهِ ٠١٢٧٤١٣٩١٨ … ب – اُكْتُبِ الْمَعْلُومَاتِ النَّاقِصَةَ.", german: "Übung 2: Du bist Student (أ). Auf deiner Karte fehlen Angaben – frag deinen Partner und hör seine Antwort.", note: "Die Antworten stehen auf der Karte von Student (ب) im Buch (S. 184)." }, items: GAP_A.map(gapQuiz("a")) },
-    { kind: "quiz", slug: "step-10", title: "Übung 2 (ب): jetzt fragt der Partner", navLabel: "Übung 2 (ب)", instruction: { arabic: "طَالِب (ب)", german: "Jetzt bist du Student (ب): Frag nach den Angaben, die auf deiner Karte fehlen.", note: "Die Antworten stehen auf der Karte von Student (أ) im Buch (S. 183). Bei Nr. 10 (هُيَام تَمَّام) druckt das Buch „١)“." }, items: GAP_B.map(gapQuiz("b")) },
+    { kind: "quiz", slug: "step-8", title: "Übung 1: Hör zu und schreib die Nummern", navLabel: "Übung 1", instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): اِسْتَمِعْ لِلْمَعْلُومَاتِ ثُمَّ اكْتُبِ الْأَرْقَامَ.", german: "Übung 1: Hör dir die Angaben zu jeder Visitenkarte an und wähle die richtigen Nummern.", note: "Bei Karte (هـ) nennt die Aufnahme nur die Telefonnummer." }, items: CARD_QUIZ },
+    { kind: "quiz", slug: "step-9", title: "Übung 2 (أ): Frag nach Telefon und Haus", navLabel: "Übung 2 (أ)", instruction: { arabic: "تَدْرِيبٌ (٢): أ – اِسْأَلْ عَنْ رَقْمِ التِّلِيفُونِ وَالْمَنْزِلِ. مِثَال: طَالِب (أ): مَا رَقْمُ تِلِيفُونِ زَيْدَان عَبَّاس؟ … طَالِب (ب): رَقْمُ تِلِيفُونِهِ ٠١٢٧٤١٣٩١٨ … ب – اُكْتُبِ الْمَعْلُومَاتِ النَّاقِصَةَ.", german: "Übung 2: Du bist Student (أ). Auf deiner Karte fehlen Angaben – frag deinen Partner und hör seine Antwort." }, items: GAP_A.map(gapQuiz("a")) },
+    { kind: "quiz", slug: "step-10", title: "Übung 2 (ب): jetzt fragt der Partner", navLabel: "Übung 2 (ب)", instruction: { arabic: "طَالِب (ب)", german: "Jetzt bist du Student (ب): Frag nach den Angaben, die auf deiner Karte fehlen." }, items: GAP_B.map(gapQuiz("b")) },
     { kind: "cloze", slug: "step-11", title: "Übung 3: Rechnen", navLabel: "Übung 3", instruction: { arabic: "تَدْرِيبٌ (٣): اُكْتُبِ الرَّقْمَ وَانْطِقْ كَالْمِثَالِ: ٤ + ٤ = أَرْبَعَة زَائِد أَرْبَعَة يُسَاوِي ثَمَانِيَة", german: "Übung 3: Rechne und schreib das Ergebnis als Wort. Dann hör dir den ganzen Satz an.", note: "Nützliche Wörter: + زَائِد, – نَاقِص, ÷ عَلَى, × فِي, = يُسَاوِي." }, items: SUM_ITEMS },
     {
       kind: "phrases",
@@ -265,7 +265,7 @@ export const a1MaRaqm: A1Lesson = {
         { id: "pic-left", arabic: "صُورَة: مُمَرِّضَة وَسَيِّدَة عَلَى التِّلِيفُون", german: "Bild links: eine Krankenschwester am Schreibtisch, am Telefon eine Frau", show: true, image: { src: `${IMG}/call-woman.svg`, alt: "Eine Krankenschwester am Schreibtisch telefoniert mit einer Frau" }, questions: [{ prompt: "Dialog:", options: ["حِوَار (١)", "حِوَار (٢)"], answer: 0 }] },
       ],
     },
-    { kind: "dialogue", mode: "listen", slug: "step-14", title: "Übung 4 (2): Dialog 1 – Anhören", navLabel: "Dialog 1", instruction: { arabic: "٢) اِسْمَعْ مَرَّةً أُخْرَى ثُمَّ أَجِبْ: [أ] حِوَار (١): ١) مَا رَقْمُ تِلِيفُونِ الطَّبِيبِ الْمَحْمُولِ؟ ٢) مَا عُنْوَانُهُ؟", german: "Hör Dialog 1: Wie ist die Handynummer des Arztes? Wie ist seine Adresse?", note: "Der Text steht im Buch auf S. 194–195." }, dialogue: callNurse },
+    { kind: "dialogue", mode: "listen", slug: "step-14", title: "Übung 4 (2): Dialog 1 – Anhören", navLabel: "Dialog 1", instruction: { arabic: "٢) اِسْمَعْ مَرَّةً أُخْرَى ثُمَّ أَجِبْ: [أ] حِوَار (١): ١) مَا رَقْمُ تِلِيفُونِ الطَّبِيبِ الْمَحْمُولِ؟ ٢) مَا عُنْوَانُهُ؟", german: "Hör Dialog 1: Wie ist die Handynummer des Arztes? Wie ist seine Adresse?" }, dialogue: callNurse },
     { kind: "dialogue", mode: "listen", slug: "step-15", title: "Übung 4 (2): Dialog 2 – Anhören", navLabel: "Dialog 2", instruction: { arabic: "[ب] حِوَار (٢): ١ – مَا رَقْمُ تِلِيفُونِ الْمُسْتَشْفَى؟ ٢ – مَا رَقْمُ الْفَاكْسِ؟", german: "Hör Dialog 2: Wie ist die Nummer des Krankenhauses? Und die Faxnummer?" }, dialogue: callHospital },
     {
       kind: "cloze",
@@ -276,7 +276,7 @@ export const a1MaRaqm: A1Lesson = {
       items: [
         { id: "addr", lines: [{ label: "[أ] ٢", parts: ["عُنْوَانُهُ ", gap(["١٥ شَارِعُ الْبَرَازِيلِ، الدَّوْرُ الرَّابِعُ، شَقَّةُ ١٩."], ["١٥ شَارِعُ الْبَرَازِيلِ، الدَّوْرُ الرَّابِعُ، شَقَّةُ ١٩.", "١٩ شَارِعُ الْبَرَازِيلِ، الدَّوْرُ الرَّابِعُ، شَقَّةُ ١٥.", "١٥ شَارِعُ الْبَرَازِيلِ، الدَّوْرُ الْخَامِسُ، شَقَّةُ ١٩."])] }] },
         { id: "fax", lines: [{ label: "[ب] ٢", parts: ["رَقْمُ الْفَاكْسِ ", gap(["٣٢٥٦٤٤٠١"], ["٣٢٥٦٤٤٠١", "٢٣٤٨٧٦٥٢", "٣٢٥٦٤٠٤١"])] }] },
-        { id: "g1", hint: "Beispiel im Buch", lines: [{ label: "التَّحِيَّة", parts: ["مَرْحَبًا."] }, { label: "الرَّدّ", parts: [gap(["مَرْحَبًا. أَهْلًا وَسَهْلًا يَا أَفَنْدِم."], ["مَرْحَبًا. أَهْلًا وَسَهْلًا يَا أَفَنْدِم.", "وَعَلَيْكُمُ السَّلَامُ.", "عَفْوًا."])] }] },
+        { id: "g1", hint: "Beispiel", lines: [{ label: "التَّحِيَّة", parts: ["مَرْحَبًا."] }, { label: "الرَّدّ", parts: [gap(["مَرْحَبًا. أَهْلًا وَسَهْلًا يَا أَفَنْدِم."], ["مَرْحَبًا. أَهْلًا وَسَهْلًا يَا أَفَنْدِم.", "وَعَلَيْكُمُ السَّلَامُ.", "عَفْوًا."])] }] },
         { id: "g2", lines: [{ label: "التَّحِيَّة", parts: ["السَّلَامُ عَلَيْكُمْ."] }, { label: "الرَّدّ", parts: [gap(["وَعَلَيْكُمُ السَّلَامُ."], ["وَعَلَيْكُمُ السَّلَامُ.", "مَرْحَبًا.", "شُكْرًا."])] }] },
         { id: "g3", lines: [{ label: "التَّحِيَّة", parts: ["شُكْرًا جَزِيلًا."] }, { label: "الرَّدّ", parts: [gap(["عَفْوًا، مَعَ السَّلَامَةِ.", "عَفْوًا، أَيَّ خِدْمَةٍ!"], ["عَفْوًا، مَعَ السَّلَامَةِ.", "عَفْوًا، أَيَّ خِدْمَةٍ!", "وَعَلَيْكُمُ السَّلَامُ."])] }] },
       ],
@@ -286,7 +286,7 @@ export const a1MaRaqm: A1Lesson = {
       slug: "step-17",
       title: "Übung 4 (4): beim Telefonamt",
       navLabel: "Übung 4 (4)",
-      instruction: { arabic: "٤) أَكْمِلْ هَذَا الْحِوَارَ مِثْلَ الْحِوَارَاتِ السَّابِقَةِ مَعَ شَرِكَةِ التِّلِيفُونِ.", german: "Ergänze den Anruf bei der Telefonauskunft – wie in den Dialogen vorher.", note: "Die Nummern lässt das Buch offen; Alif nimmt die Nummern aus Dialog 2 (Krankenhaus al-Hayat → hier al-Schifa)." },
+      instruction: { arabic: "٤) أَكْمِلْ هَذَا الْحِوَارَ مِثْلَ الْحِوَارَاتِ السَّابِقَةِ مَعَ شَرِكَةِ التِّلِيفُونِ.", german: "Ergänze den Anruf bei der Telefonauskunft – wie in den Dialogen vorher.", note: "Die Nummern sind die aus Dialog 2 (Krankenhaus al-Hayat → hier al-Schifa)." },
       items: [{
         id: "company",
         image: { ...pic("company-scene", "Bei der Telefonauskunft: Eine Angestellte mit Headset beantwortet den Anruf eines Mannes."), wide: true },
@@ -302,7 +302,7 @@ export const a1MaRaqm: A1Lesson = {
         ],
       }],
     },
-    { kind: "dialogue", mode: "roleplay", slug: "step-18", title: "Übung 4 (5): Rollenspiel", navLabel: "Rollenspiel", instruction: { arabic: "٥) كَرِّرِ الْحِوَارَ مَعَ زَمِيلِكَ.", german: "Spiel das Telefongespräch: du rufst an oder du bist die Angestellte.", note: "Übung 5 im Buch („اُدْخُلْ إِلَى الْمَوْقِعِ“) ist auf der Website des Verlags." }, dialogue: callHospital },
+    { kind: "dialogue", mode: "roleplay", slug: "step-18", title: "Übung 4 (5): Rollenspiel", navLabel: "Rollenspiel", instruction: { arabic: "٥) كَرِّرِ الْحِوَارَ مَعَ زَمِيلِكَ.", german: "Spiel das Telefongespräch: du rufst an oder du bist die Angestellte." }, dialogue: callHospital },
     {
       kind: "phrases",
       slug: "step-19",
@@ -352,7 +352,7 @@ export const a1MaRaqm: A1Lesson = {
         ["الْفَاكْس", "مَا رَقْمُ الْفَاكْسِ؟"],
         ["الْعُنْوَان", "مَا عُنْوَانُ الْمَعْهَدِ؟"],
         ["الْمَحْمُول", "مَا رَقْمُ تِلِيفُونِكَ الْمَحْمُولِ؟"],
-      ].map(([about, q], n) => ({ id: `q${n + 1}`, hint: n === 0 ? "Beispiel im Buch" : undefined, lines: [{ label: `اِسْأَلْ عَنْ ${about}:`, parts: n === 0 ? [q!] : [gap([q!], sorted(["مَا رَقْمُ تِلِيفُونِ الْمَعْهَدِ؟", "مَا رَقْمُ الْفَاكْسِ؟", "مَا عُنْوَانُ الْمَعْهَدِ؟", "مَا رَقْمُ تِلِيفُونِكَ الْمَحْمُولِ؟"]))] }] })),
+      ].map(([about, q], n) => ({ id: `q${n + 1}`, hint: n === 0 ? "Beispiel" : undefined, lines: [{ label: `اِسْأَلْ عَنْ ${about}:`, parts: n === 0 ? [q!] : [gap([q!], sorted(["مَا رَقْمُ تِلِيفُونِ الْمَعْهَدِ؟", "مَا رَقْمُ الْفَاكْسِ؟", "مَا عُنْوَانُ الْمَعْهَدِ؟", "مَا رَقْمُ تِلِيفُونِكَ الْمَحْمُولِ؟"]))] }] })),
     },
     {
       kind: "quiz",

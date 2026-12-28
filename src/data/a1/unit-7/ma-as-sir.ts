@@ -227,7 +227,7 @@ export const a1MaAsSir: A1Lesson = {
       slug: "step-8",
       title: "Übung 2: Welchen Preis hörst du?",
       navLabel: "Übung 2",
-      instruction: { arabic: "تَدْرِيبٌ (٢): ١) اِسْتَمِعْ إِلَى أَسْعَارِ مَحَلٍّ (لِكُلِّ بَيْتٍ) وَضَعْ (✓) عَلَى السِّعْرِ الَّذِي تَسْمَعُهُ.", german: "Übung 2: Hör den Preis und wähle ihn.", note: "Das Buch nennt als Lösung nur den Anzug (٤٣٠ جُنَيْهًا, im Beispiel von Teil 2). Für die anderen Dinge spricht Alif den ersten Preis." },
+      instruction: { arabic: "تَدْرِيبٌ (٢): ١) اِسْتَمِعْ إِلَى أَسْعَارِ مَحَلٍّ (لِكُلِّ بَيْتٍ) وَضَعْ (✓) عَلَى السِّعْرِ الَّذِي تَسْمَعُهُ.", german: "Übung 2: Hör den Preis und wähle ihn." },
       items: LISTEN.map(([arabic, german, a, b, src], n) => {
         const options = [toArabicDigits(a), toArabicDigits(b)];
         return { id: `l${n + 1}`, arabic, german, image: { src, alt: german }, spoken: `سِعْرُ ${withArticle(arabic)} ${bigNumberWord(a)} جُنَيْهًا`, questions: [{ prompt: "Der Preis:", options, answer: 0 }] };
@@ -282,7 +282,7 @@ export const a1MaAsSir: A1Lesson = {
       slug: "step-14",
       title: "Übung 6: Einkaufen per Post",
       navLabel: "Übung 6",
-      instruction: { arabic: "تَدْرِيبٌ (٦): التَّبَضُّعُ بِالْبَرِيدِ · ١) اِقْرَأِ الْإِعْلَانَ مِنَ الْإِنْتَرْنِت عَنْ مَرْكَزِ السَّلَامِ التِّجَارِيِّ. ٢) تَبَادَلِ السُّؤَالَ مَعَ زَمِيلِكَ عَنِ الْأَسْعَارِ وَرَقْمِ الْكُودِ: مَا سِعْرُ الْبَنْطَلُونِ؟ مَا رَقْمُ الْكُودِ؟", german: "Übung 6: Lies die Anzeige des Kaufhauses „as-Salam“ (Kleidung, Elektrogeräte, Haushalt): Was kostet es? Wie ist die Bestellnummer?", note: "Nützliche Wörter: ثَلَّاجَة – غَسَّالَة – بَنْطَلُون – تِلِيفُون – كُمْبِيُوتَر – مِدْفَأَة (Heizgerät) – مِرْوَحَة (Ventilator) – بُلُوزَة (Bluse). Bei der Bluse druckt das Buch „١٤٥,٥٠٠“ (145,50 Pfund)." },
+      instruction: { arabic: "تَدْرِيبٌ (٦): التَّبَضُّعُ بِالْبَرِيدِ · ١) اِقْرَأِ الْإِعْلَانَ مِنَ الْإِنْتَرْنِت عَنْ مَرْكَزِ السَّلَامِ التِّجَارِيِّ. ٢) تَبَادَلِ السُّؤَالَ مَعَ زَمِيلِكَ عَنِ الْأَسْعَارِ وَرَقْمِ الْكُودِ: مَا سِعْرُ الْبَنْطَلُونِ؟ مَا رَقْمُ الْكُودِ؟", german: "Übung 6: Lies die Anzeige des Kaufhauses „as-Salam“ (Kleidung, Elektrogeräte, Haushalt): Was kostet es? Wie ist die Bestellnummer?", note: "Nützliche Wörter: ثَلَّاجَة – غَسَّالَة – بَنْطَلُون – تِلِيفُون – كُمْبِيُوتَر – مِدْفَأَة (Heizgerät) – مِرْوَحَة (Ventilator) – بُلُوزَة (Bluse)." },
       items: AD.map(([arabic, german, price, spoken, code, src], n) => {
         const prices = sorted([price, AD_PRICES[(n + 4) % AD.length]!]);
         const codes = sorted([code, AD_CODES[(n + 7) % AD.length]!]);
@@ -318,9 +318,9 @@ export const a1MaAsSir: A1Lesson = {
       slug: "step-16",
       title: "Übung 8: ein Scheck",
       navLabel: "Übung 8",
-      instruction: { arabic: "تَدْرِيبٌ (٨): اُكْتُبْ شِيكًا بِثَمَنِ أَيِّ مُشْتَرَيَاتٍ اخْتَرْتَهَا مِنْ تَدْرِيبِ (٧). مِثَال: «ثَلَاثُمِائَةٍ وَسِتَّةٌ وَأَرْبَعُونَ جُنَيْهًا فَقَطْ لَا غَيْرَ»", german: "Übung 8: Auf einem Scheck steht der Betrag in Worten. Schreib den Betrag für die vier Hosen aus Übung 7 (394,40 Pfund).", note: "Im Beispiel des Buchs: ٣٤٦ = ثَلَاثُمِائَةٍ وَسِتَّةٌ وَأَرْبَعُونَ جُنَيْهًا." },
+      instruction: { arabic: "تَدْرِيبٌ (٨): اُكْتُبْ شِيكًا بِثَمَنِ أَيِّ مُشْتَرَيَاتٍ اخْتَرْتَهَا مِنْ تَدْرِيبِ (٧). مِثَال: «ثَلَاثُمِائَةٍ وَسِتَّةٌ وَأَرْبَعُونَ جُنَيْهًا فَقَطْ لَا غَيْرَ»", german: "Übung 8: Auf einem Scheck steht der Betrag in Worten. Schreib den Betrag für die vier Hosen aus Übung 7 (394,40 Pfund).", note: "Beispiel: ٣٤٦ = ثَلَاثُمِائَةٍ وَسِتَّةٌ وَأَرْبَعُونَ جُنَيْهًا." },
       items: [
-        { id: "example", hint: "Beispiel im Buch: ٣٤٦", image: { ...pic("cheque-example", "Ein Scheck über 346 Pfund, in Worten ausgeschrieben."), wide: true }, lines: [{ label: "", parts: ["ثَلَاثُمِائَةٍ وَسِتَّةٌ وَأَرْبَعُونَ جُنَيْهًا فَقَطْ لَا غَيْرَ"] }] },
+        { id: "example", hint: "Beispiel: ٣٤٦", image: { ...pic("cheque-example", "Ein Scheck über 346 Pfund, in Worten ausgeschrieben."), wide: true }, lines: [{ label: "", parts: ["ثَلَاثُمِائَةٍ وَسِتَّةٌ وَأَرْبَعُونَ جُنَيْهًا فَقَطْ لَا غَيْرَ"] }] },
         { id: "cheque", hint: "٣٩٤,٤٠", image: { ...pic("cheque-blank", "Ein Scheck über 394,40 Pfund; die Zeile für den Betrag in Worten ist leer."), wide: true }, lines: [{ label: "", parts: [gap(["ثَلَاثُمِائَةٍ وَأَرْبَعَةٌ وَتِسْعُونَ جُنَيْهًا وَأَرْبَعُونَ قِرْشًا"], ["ثَلَاثُمِائَةٍ وَأَرْبَعَةٌ وَتِسْعُونَ جُنَيْهًا وَأَرْبَعُونَ قِرْشًا", "ثَلَاثُمِائَةٍ وَتِسْعَةٌ وَأَرْبَعُونَ جُنَيْهًا وَأَرْبَعُونَ قِرْشًا", "أَرْبَعُمِائَةٍ وَأَرْبَعَةٌ وَتِسْعُونَ جُنَيْهًا"]), " فَقَطْ لَا غَيْرَ"] }] },
       ],
     },

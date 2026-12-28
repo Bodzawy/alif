@@ -96,7 +96,7 @@ describe.each(Object.keys(WORDS))("the letter %s", (slug) => {
     expect(labels.slice(0, 5)).toEqual(["Wörter", "Formen", "Schreiben", "Ergänzen", "Hören"]);
     expect(labels).toContain("Diktat");
     expect(labels.at(-1)).toBe(slug === "ghain" ? "Alle Buchstaben" : "Unterschied");
-    expect(lesson.steps.find((s) => s.navLabel?.startsWith("Nachsprechen"))!.instruction?.note).toContain("Übungen 5–7");
+    expect(lesson.steps.find((s) => s.navLabel?.startsWith("Nachsprechen"))!.instruction?.note ?? "").not.toMatch(/Buch/);
   });
 
   it("تدريب ٨: the dictation words of „حل تدريب ٨“, every letter a gap", () => {

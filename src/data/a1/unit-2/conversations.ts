@@ -134,7 +134,7 @@ export const a1Wajdi: A1Lesson = {
       instruction: {
         arabic: "تَدْرِيبٌ (١): اِقْرَأْ كُلَّ حِوَارٍ مَعَ زَمِيلِكَ وَكَرِّرْهُ.",
         german: "Übung 1: Lies jede Unterhaltung mit deinem Lernpartner und wiederhole sie. Hier spricht Alif die anderen Rollen.",
-        note: "Übung 2 im Buch („mit echten Namen“) und Übung 6 brauchen eine Klasse: deinen eigenen Namen kann die Bewertung nicht kennen. Übe dafür die Rollenspiele mit verschiedenen Rollen.",
+        note: "Übe die Rollenspiele mit verschiedenen Rollen.",
       },
       dialogue: wajdiDialogue,
     },
@@ -160,7 +160,7 @@ export const a1Wajdi: A1Lesson = {
       slug: "step-9",
       title: "Übung 4: Namen bilden",
       navLabel: "Übung 4",
-      instruction: { arabic: "تَدْرِيبٌ (٤): كَوِّنْ أَسْمَاءً مِنَ الْحُرُوفِ التَّالِيَةِ. صَحِّحِ الْأَسْمَاءَ مِنَ التَّدْرِيبِ السَّابِقِ.", german: "Übung 4: Bilde Namen aus den Buchstaben – leg sie von rechts nach links in die Felder.", note: "Übung 5 im Buch ist ein Klassenspiel in zwei Teams („bildet weitere arabische Namen“) – dafür braucht es eine Klasse." },
+      instruction: { arabic: "تَدْرِيبٌ (٤): كَوِّنْ أَسْمَاءً مِنَ الْحُرُوفِ التَّالِيَةِ. صَحِّحِ الْأَسْمَاءَ مِنَ التَّدْرِيبِ السَّابِقِ.", german: "Übung 4: Bilde Namen aus den Buchstaben – leg sie von rechts nach links in die Felder." },
       gaps: gaps2("picture", ["ب", "ح", "ي"], ARRANGE.map(arrangeItem), { clip: "shared/arrange_intro", text: "Ordne die Buchstaben: Leg sie von rechts nach links in die Felder, so dass ein Name entsteht." }),
     },
   ],
@@ -211,7 +211,7 @@ export const a1Review2: A1Lesson = {
       slug: "step-2",
       title: "Übung 2: Hören – س oder ص",
       navLabel: "Übung 2",
-      instruction: { arabic: "تَدْرِيبٌ (٢): اِسْمَعْ مِنَ الْمُدَرِّسِ وَاكْتُبْ (سَ أَوْ صَ).", german: "Übung 2: Hör zu und schreib س oder ص – mit dem Vokalzeichen, das du hörst.", note: "Die Lösungswörter stehen im Buch unter „حَلُّ تَدْرِيبِ (٢)“." },
+      instruction: { arabic: "تَدْرِيبٌ (٢): اِسْمَعْ مِنَ الْمُدَرِّسِ وَاكْتُبْ (سَ أَوْ صَ).", german: "Übung 2: Hör zu und schreib س oder ص – mit dem Vokalzeichen, das du hörst." },
       gaps: gaps2(
         "listen",
         ["سَ", "صَ"],
@@ -236,7 +236,7 @@ export const a1Review2: A1Lesson = {
       slug: "step-3",
       title: "Übung 3: Hören – د oder ض",
       navLabel: "Übung 3",
-      instruction: { arabic: "تَدْرِيبٌ (٣): اِسْمَعْ مِنَ الْمُدَرِّسِ وَاكْتُبْ (دَ أَوْ ضَ).", german: "Übung 3: Hör zu und schreib د oder ض – mit dem Vokalzeichen, das du hörst.", note: "Die Lösungswörter stehen im Buch unter „حَلُّ تَدْرِيبِ (٣)“." },
+      instruction: { arabic: "تَدْرِيبٌ (٣): اِسْمَعْ مِنَ الْمُدَرِّسِ وَاكْتُبْ (دَ أَوْ ضَ).", german: "Übung 3: Hör zu und schreib د oder ض – mit dem Vokalzeichen, das du hörst." },
       gaps: gaps2(
         "listen",
         ["دَ", "ضَ"],
@@ -461,8 +461,8 @@ export const a1ManAnta: A1Lesson = {
     { kind: "match", slug: "step-7", title: "Übung 2: Pronomen und Frage", navLabel: "Übung 2", instruction: { arabic: "تَدْرِيبٌ (٢): صِلِ الضَّمِيرَ بِالسُّؤَالِ الْمُنَاسِبِ.", german: "Übung 2: Welche Frage passt zu welchem Pronomen?" }, match: PRONOUN_MATCH },
     { kind: "match", slug: "step-8", title: "Übung 3: Pronomen und Antwort", navLabel: "Übung 3", instruction: { arabic: "تَدْرِيبٌ (٣): صِلِ الضَّمِيرَ بِالْإِجَابَةِ الْمُنَاسِبَةِ.", german: "Übung 3: Welche Antwort passt zu welchem Pronomen?" }, match: ANSWER_MATCH },
     { kind: "cloze", slug: "step-9", title: "Übung 4: die fehlende Frage", navLabel: "Übung 4", instruction: { arabic: "تَدْرِيبٌ (٤): اُكْتُبِ السُّؤَالَ النَّاقِصَ بِضَمِيرِ الْمُخَاطَبِ.", german: "Übung 4: Ergänze die fehlende Frage – mit der passenden Form für die Person(en)." }, items: MISSING_QUESTIONS },
-    { kind: "cloze", slug: "step-10", title: "Übung 5: Frage und Antwort zum Bild", navLabel: "Übung 5", instruction: { arabic: "تَدْرِيبٌ (٥): اُكْتُبْ سُؤَالًا وَإِجَابَةً تَحْتَ كُلِّ صُورَةٍ. اِسْتَخْدِمْ بَعْضَ الْأَسْمَاءِ الَّتِي دَرَسْتَهَا.", german: "Übung 5: Schreib zu jedem Bild eine Frage und eine Antwort. Nimm Namen, die du schon kennst.", note: "Teil 2 im Buch („lest Frage und Antwort abwechselnd mit eurem Partner“) braucht einen Partner; hier kannst du jede richtige Zeile anhören." }, items: PICTURES },
-    { kind: "cloze", slug: "step-11", title: "Übung 6: die fehlenden Teile", navLabel: "Übung 6", instruction: { arabic: "تَدْرِيبٌ (٦): اُكْتُبِ الْحِوَارَ النَّاقِصَ.", german: "Übung 6: Ergänze die fehlenden Teile der Unterhaltungen.", note: "Wo das Buch einen Namen offen lässt, ist jeder passende Name richtig." }, items: MISSING_DIALOGUE },
+    { kind: "cloze", slug: "step-10", title: "Übung 5: Frage und Antwort zum Bild", navLabel: "Übung 5", instruction: { arabic: "تَدْرِيبٌ (٥): اُكْتُبْ سُؤَالًا وَإِجَابَةً تَحْتَ كُلِّ صُورَةٍ. اِسْتَخْدِمْ بَعْضَ الْأَسْمَاءِ الَّتِي دَرَسْتَهَا.", german: "Übung 5: Schreib zu jedem Bild eine Frage und eine Antwort. Nimm Namen, die du schon kennst.", note: "Du kannst jede richtige Zeile anhören." }, items: PICTURES },
+    { kind: "cloze", slug: "step-11", title: "Übung 6: die fehlenden Teile", navLabel: "Übung 6", instruction: { arabic: "تَدْرِيبٌ (٦): اُكْتُبِ الْحِوَارَ النَّاقِصَ.", german: "Übung 6: Ergänze die fehlenden Teile der Unterhaltungen.", note: "Jeder passende Name ist richtig." }, items: MISSING_DIALOGUE },
     {
       kind: "dialogue",
       mode: "roleplay",
@@ -472,7 +472,7 @@ export const a1ManAnta: A1Lesson = {
       instruction: {
         arabic: "تَدْرِيبٌ (٧): كَرِّرِ الْحِوَارَ فِي تَقْدِيمِ (ب) مَعَ زُمَلَائِكَ.",
         german: "Übung 7: Wiederhole die Unterhaltung aus (ب). Wähle eine Rolle – Alif spricht die anderen.",
-        note: "Im Buch sollt ihr dabei eure echten Namen bzw. andere Namen nehmen. Eigene Namen kann die Bewertung nicht prüfen; hier sprichst du die Namen aus dem Buch.",
+        note: "Eigene Namen kann die Bewertung nicht prüfen – sprich die Namen aus dem Dialog.",
       },
       dialogue: manAntaB,
     },

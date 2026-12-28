@@ -9,9 +9,9 @@ import { cn } from "@/lib/utils";
 type Box = { top: number; right: number; bottom: number; left: number };
 type Range2 = [from: number, to: number];
 /** What to colour inside one run of text (character offsets into that run). */
-type Mark = { kind: "alif"; at: Range2 } | { kind: "muted"; at: Range2 } | { kind: "hand"; alif: Range2; neighbor: Range2 } | { kind: "own"; alif: Range2 };
+type Mark = { kind: "alif" | "red"; at: Range2 } | { kind: "muted"; at: Range2 } | { kind: "hand"; alif: Range2; neighbor: Range2 } | { kind: "own"; alif: Range2 };
 
-const MARK_CLASS = { alif: "text-primary", hand: "text-accent", own: "text-accent", muted: "text-muted-foreground" } as const;
+const MARK_CLASS = { alif: "text-primary", red: "text-destructive", hand: "text-accent", own: "text-accent", muted: "text-muted-foreground" } as const;
 
 // An Arabic word written as ONE string, so the browser shapes every join itself.
 // Highlights never split the text into spans (that can break the shaping in
@@ -33,10 +33,13 @@ export function ShapedWord({
   className,
   testId,
   target,
+  tone,
 }: {
   tiles: readonly string[];
   /** Tile index of the letter to highlight (default: the Hamza-Alif). */
   target?: number;
+  /** "red": only the letter itself, in red – no Hand of it or of its neighbour. */
+  tone?: "red";
   /** Colour the Hamza-Alif and, when it is held, the neighbour's Hand. */
   highlight?: boolean;
   /** Show a gap and a muted neighbour when the Alif is not held. */
@@ -55,6 +58,8 @@ export function ShapedWord({
   let runs: Array<{ text: string; marks: Mark[] }>;
   if (!highlight || index < 0) {
     runs = [{ text: tiles.join(""), marks: [] }];
+  } else if (tone) {
+    runs = [{ text: tiles.join(""), marks: [{ kind: tone, at: [before.length, before.length + tiles[index]!.length] }] }];
   } else if (split) {
     const neighbor = tiles[index - 1]!;
     const alone: Range2 = [0, tiles[index]!.length];
@@ -169,7 +174,7 @@ function Run({ text, marks, onMeasured, handTestId, ownTestId }: { text: string;
 
   const clip = (box: Box) => `inset(${box.top}px ${box.right}px ${box.bottom}px ${box.left}px)`;
   // Muted first, then the Alif, then the Hands on top.
-  const order = { muted: 0, alif: 1, hand: 2, own: 2 } as const;
+  const order = { muted: 0, alif: 1, red: 1, hand: 2, own: 2 } as const;
 
   return (
     <span ref={wrapper} className="relative inline-block">

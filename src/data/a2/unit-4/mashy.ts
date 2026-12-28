@@ -206,7 +206,7 @@ const RULE_JARR: TableBlock[] = [
       [cell("فِي", "in"), cell("أَمْشِي فِي النَّادِي.", "Ich gehe im Klub spazieren.")],
       [cell("عَنْ", "von … (weg)"), cell("الشَّارِعُ بَعِيدٌ عَنِ الْحَدِيقَةِ.", "Die Straße ist weit vom Park entfernt.")],
     ],
-    note: "الْبَاءُ لِإِجَابَةِ السُّؤَالِ كَيْفَ؟ – بِـ beantwortet die Frage „wie?“. Das Buch druckt als Beispiel für عَنْ «الشَّارِعُ مُزْدَحِمٌ عَنِ الْحَدِيقَةِ»; mit مُزْدَحِمٌ (voll) passt عَنْ nicht – gemeint ist بَعِيدٌ عَنْ (weit weg von), wie im Text: بَعِيدٌ عَنَّا.",
+    note: "الْبَاءُ لِإِجَابَةِ السُّؤَالِ كَيْفَ؟ – بِـ beantwortet die Frage „wie?“. Zu عَنْ: بَعِيدٌ عَنْ (weit weg von), wie im Text: بَعِيدٌ عَنَّا.",
   },
   {
     id: "jarr-4",
@@ -269,7 +269,7 @@ const RULE_SHIBH: TableBlock[] = [
       [cell("رِيَاضَةُ الْمَشْيِ", "das Gehen als Sport"), label("رِيَاضَةُ (نَكِرَةٌ)", "ohne الـ"), label("الْمَشْيِ (مَعْرِفَةٌ)", "mit الـ")],
       [cell("إِشَارَاتُ مُرُورٍ", "Verkehrsampeln"), label("إِشَارَاتُ (نَكِرَةٌ)", "ohne الـ"), label("مُرُورٍ (نَكِرَةٌ)", "ohne الـ")],
     ],
-    note: "Die Beispiele stammen aus dem Text von Farid – das Buch nennt hier nur die Regel.",
+    note: "Die Beispiele stammen aus dem Text von Farid.",
   },
   {
     id: "shibh-4",
@@ -330,7 +330,7 @@ const RULE_ZARF: TableBlock[] = [
       [cell("يَسَار", "links"), cell("يَسَارَكَ", "links von dir")],
       [cell("يَمِين", "rechts"), cell("يَمِينَكَ", "rechts von dir")],
     ],
-    note: "Das Buch schreibt جَانِبِ – so heißt es nach بِـ (بِجَانِبِ, wie in der Tabelle unten); allein: جَانِبَ.",
+    note: "Nach بِـ heißt es جَانِبِ (بِجَانِبِ, wie in der Tabelle unten); allein: جَانِبَ.",
   },
   {
     id: "zarf-2",
@@ -401,7 +401,7 @@ const RULE_ZARF_PRONOUNS: TableBlock[] = [
       zp("أَنْتُمْ", "ihr (m)", "كُمْ", "عَلَيْكُمْ", "بِجَانِبِكُمْ"),
       zp("أَنْتُنَّ", "ihr (f)", "كُنَّ", "عَلَيْكُنَّ", "بِجَانِبِكُنَّ"),
     ],
-    note: "Das Buch hat أَنْتُمَا zweimal (Männer und Frauen) – die Formen sind gleich.",
+    note: "أَنْتُمَا gilt für Männer und Frauen – die Formen sind gleich.",
   },
   {
     id: "zp-2",
@@ -415,7 +415,7 @@ const RULE_ZARF_PRONOUNS: TableBlock[] = [
       zp("هُمْ", "sie (m)", "هُمْ", "عَلَيْهِمْ", "بِجَانِبِهِمْ"),
       zp("هُنَّ", "sie (f)", "هُنَّ", "عَلَيْهِنَّ", "بِجَانِبِهِنَّ"),
     ],
-    note: "Nach عَلَيْـ und بِجَانِبِـ wird ـهُ zu ـهِ (عَلَيْهِ، بِجَانِبِهِ), ـهُمْ zu ـهِمْ. Das Buch hat هُمَا zweimal – die Formen sind gleich.",
+    note: "Nach عَلَيْـ und بِجَانِبِـ wird ـهُ zu ـهِ (عَلَيْهِ، بِجَانِبِهِ), ـهُمْ zu ـهِمْ. هُمَا gilt für Männer und Frauen – die Formen sind gleich.",
   },
 ];
 const Q_ZARF_PRONOUNS: TableQuiz[] = [
@@ -443,7 +443,7 @@ const PLACES_DIALOGUES: ClozeItem[] = [
   {
     id: "pd1",
     image: { src: `${IMG}/club-cafe.svg`, alt: "Im Klub: Ein Ehepaar sitzt im Café und sucht seine Töchter; hinter dem Tennisplatz spielen zwei Mädchen auf der Schaukel.", wide: true },
-    hint: "حِوَارٌ ١: فِي النَّادِي – die ersten vier Zeilen sind das Beispiel des Buches.",
+    hint: "حِوَارٌ ١: فِي النَّادِي – die ersten vier Zeilen sind das Beispiel.",
     lines: [
       { label: "الزَّوْجُ", parts: ["يَا سُعَاد، أَيْنَ ابْنَتُنَا؟"] },
       { label: "سُعَاد", parts: ["خَلْفَ الشَّجَرَةِ."] },
@@ -461,7 +461,7 @@ const PLACES_DIALOGUES: ClozeItem[] = [
   },
   {
     id: "pd3",
-    hint: "Das Buch gibt keine Lösung: das Ortsadverb mit Pronomen (فَوْقَهَا) und das mit dem Nomen (فَوْقَ الْأُرْجُوحَةِ) zählen beide.",
+    hint: "Das Ortsadverb mit Pronomen (فَوْقَهَا) und das mit dem Nomen (فَوْقَ الْأُرْجُوحَةِ) zählen beide.",
     lines: [
       { label: "سُعَاد", parts: ["إِمْ .. رُبَّمَا فَوْقَ الْأُرْجُوحَةِ وَرَاءَ أُخْتِهَا."] },
       { label: "الزَّوْجُ", parts: ["آهٍ .. الْحَمْدُ لِلَّهِ، هِيَ هُنَاكَ ", g(["فَوْقَهَا", "فَوْقَ الْأُرْجُوحَةِ"], ["تَحْتَهَا"]), " وَ", g(["وَرَاءَهَا", "وَرَاءَ أُخْتِهَا"], ["أَمَامَهَا"]), "."] },
@@ -667,7 +667,7 @@ const TAHRIR_TF: QuizItem[] = [
   tf("tt3", "الْمَيْدَانُ بِهِ كَثِيرٌ مِنَ الْأَمَاكِنِ الشَّهِيرَةِ.", "An dem Platz liegen viele bekannte Orte.", true, "Im Text: بِهِ كَثِيرٌ مِنَ الْأَمَاكِنِ الشَّهِيرَةِ."),
   tf("tt4", "عَلَى يَمِينِكَ الْمَتْحَفُ الْمِصْرِيُّ.", "Rechts von dir ist das Ägyptische Museum.", false, "Im Text: عَلَى شِمَالِكَ الْمَتْحَفُ الْمِصْرِيُّ – links, nicht rechts."),
   tf("tt5", "مَقَرُّ جَامِعَةِ الدُّوَلِ الْعَرَبِيَّةِ خَلْفَ مُجَمَّعِ التَّحْرِيرِ.", "Der Sitz der Arabischen Liga ist hinter dem Mugamma at-Tahrir.", true, "Im Text: عَلَى يَمِينِكَ مُجَمَّعُ التَّحْرِيرِ، وَمَقَرُّ جَامِعَةِ الدُّوَلِ الْعَرَبِيَّةِ خَلْفَهُ."),
-  tf("tt6", "فُنْدُقُ النِّيلِ هِيلْتُون أَمَامَهُ الْجَامِعَةُ الْأَمْرِيكِيَّةُ بِالْقَاهِرَةِ عَبْرَ الْمَيْدَانِ.", "Dem Nile Hilton gegenüber, auf der anderen Seite des Platzes, ist die Amerikanische Universität.", true, "Im Text: وَخَلْفَكَ فُنْدُقٌ وَأَمَامَهُ الْجَامِعَةُ الْأَمْرِيكِيَّةُ … عَبْرَ الْمَيْدَانِ – das Hotel ist auf der Karte des Buches das Nile Hilton."),
+  tf("tt6", "فُنْدُقُ النِّيلِ هِيلْتُون أَمَامَهُ الْجَامِعَةُ الْأَمْرِيكِيَّةُ بِالْقَاهِرَةِ عَبْرَ الْمَيْدَانِ.", "Dem Nile Hilton gegenüber, auf der anderen Seite des Platzes, ist die Amerikanische Universität.", true, "Im Text: وَخَلْفَكَ فُنْدُقٌ وَأَمَامَهُ الْجَامِعَةُ الْأَمْرِيكِيَّةُ … عَبْرَ الْمَيْدَانِ – das Hotel ist das Nile Hilton."),
   tf("tt7", "مَيْدَانُ التَّحْرِيرِ لَيْسَ مُهِمًّا.", "Der Tahrir-Platz ist nicht wichtig.", false, "Im Text: يُعْتَبَرُ مَيْدَانُ التَّحْرِيرِ مِنَ الْمَيَادِينِ الْمُهِمَّةِ."),
   tf("tt8", "أَحَدُ مَبَانِي وَزَارَةِ الْخَارِجِيَّةِ الْمِصْرِيَّةِ عَلَى النِّيلِ مُبَاشَرَةً.", "Eines der Gebäude des ägyptischen Außenministeriums liegt direkt am Nil.", true, "Im Text: … عَلَى النِّيلِ مُبَاشَرَةً، وَأَيْضًا أَحَدُ مَبَانِي وَزَارَةِ الْخَارِجِيَّةِ الْمِصْرِيَّةِ."),
 ];
@@ -749,23 +749,23 @@ const TREE_TEXT = [
 const TREE_QUESTIONS: QuizItem[] = [
   {
     id: "ft1",
-    section: { arabic: "١ – اِسْأَلْ زَمِيلَكَ عَنْ عَائِلَةِ عَبِير كَالْمِثَالِ:", german: "Frag deinen Partner nach der Familie von Abeer, wie im Beispiel. Die ersten zwei Fragen sind das Beispiel des Buches." },
+    section: { arabic: "١ – اِسْأَلْ زَمِيلَكَ عَنْ عَائِلَةِ عَبِير كَالْمِثَالِ:", german: "Frag deinen Partner nach der Familie von Abeer, wie im Beispiel. Die ersten zwei Fragen sind das Beispiel." },
     arabic: "مَنْ وَالِدُ عَبِير؟",
     german: "Wer ist Abeers Vater?",
-    note: "Das Beispiel des Buches: مُرْقُس وَالِدُ عَبِير.",
+    note: "Beispiel: مُرْقُس وَالِدُ عَبِير.",
     questions: [mc("Antwort", "مُرْقُس وَالِدُ عَبِير", ["وَهِيب وَالِدُ عَبِير", "نَادِي وَالِدُ عَبِير"])],
   },
   {
     id: "ft2",
     arabic: "هَلْ سَامِي أَخُوهَا؟",
     german: "Ist Sami ihr Bruder?",
-    note: "Das Beispiel des Buches: لَا. سَامِي لَيْسَ أَخَاهَا، هُوَ ابْنُ عَمِّهَا. Nach لَيْسَ steht أَخ im Akkusativ: أَخَاهَا.",
+    note: "Beispiel: لَا. سَامِي لَيْسَ أَخَاهَا، هُوَ ابْنُ عَمِّهَا. Nach لَيْسَ steht أَخ im Akkusativ: أَخَاهَا.",
     questions: [mc("Antwort", "لَا. سَامِي لَيْسَ أَخَاهَا، هُوَ ابْنُ عَمِّهَا.", ["نَعَمْ. سَامِي أَخُوهَا.", "لَا. سَامِي لَيْسَ أَخُوهَا، هُوَ ابْنُ خَالِهَا."])],
   },
   { id: "ft3", arabic: "مَنْ جَدُّ عَبِير؟", german: "Wer ist Abeers Großvater?", note: "مُرْقُس ist der Sohn von إِبْرَاهِيم und نَبِيلَة.", questions: [mc("Antwort", "إِبْرَاهِيم جَدُّ عَبِير", ["وَهِيب جَدُّ عَبِير", "سَامِي جَدُّ عَبِير"])] },
   { id: "ft4", arabic: "مَنْ جَدَّةُ عَبِير؟", german: "Wer ist Abeers Großmutter?", note: "مُرْقُس ist der Sohn von إِبْرَاهِيم und نَبِيلَة.", questions: [mc("Antwort", "نَبِيلَة جَدَّةُ عَبِير", ["مَادْلِين جَدَّةُ عَبِير", "تَهَانِي جَدَّةُ عَبِير"])] },
   { id: "ft5", arabic: "مَنْ وَالِدُ سَامِي؟", german: "Wer ist Samis Vater?", note: "Im Stammbaum steht سَامِي unter وَهِيب.", questions: [mc("Antwort", "وَهِيب وَالِدُ سَامِي", ["مُرْقُس وَالِدُ سَامِي", "إِبْرَاهِيم وَالِدُ سَامِي"])] },
-  { id: "ft6", arabic: "وَهِيب عَمُّ عَبِير أَمْ خَالُهَا؟", german: "Ist Wahib Abeers Onkel väterlicherseits (عَمّ) oder mütterlicherseits (خَال)?", note: "سَامِي ist ابْنُ عَمِّهَا (Beispiel des Buches) – sein Vater وَهِيب ist also ihr عَمّ, der Bruder ihres Vaters.", questions: [mc("Antwort", "وَهِيب عَمُّ عَبِير", ["وَهِيب خَالُ عَبِير", "وَهِيب جَدُّ عَبِير"])] },
+  { id: "ft6", arabic: "وَهِيب عَمُّ عَبِير أَمْ خَالُهَا؟", german: "Ist Wahib Abeers Onkel väterlicherseits (عَمّ) oder mütterlicherseits (خَال)?", note: "سَامِي ist ابْنُ عَمِّهَا (Beispiel) – sein Vater وَهِيب ist also ihr عَمّ, der Bruder ihres Vaters.", questions: [mc("Antwort", "وَهِيب عَمُّ عَبِير", ["وَهِيب خَالُ عَبِير", "وَهِيب جَدُّ عَبِير"])] },
 ];
 const FAMILY_QUESTIONS = ["مَا اسْمُ وَالِدِكَ؟", "مَا اسْمُ أَخِيكَ / أُخْتِكَ / عَمِّكَ … إِلَخْ؟", "صَحِّحْ لِزَمِيلِكَ الْمَعْلُومَاتِ عَنْ شَجَرَةِ عَائِلَتِكَ!"];
 
@@ -988,7 +988,7 @@ export const a2Mashy: A1Lesson = {
       kind: "table",
       title: "Regel: Ortsadverb + Pronomen",
       navLabel: "Pronomen",
-      instruction: rules("مِثَالٌ: ظَرْفُ الْمَكَانِ + الضَّمِيرُ", "Die Ortsadverbien أَمَامَ، خَلْفَ، فَوْقَ, بِجَانِبِ und die Präposition عَلَى mit jedem Pronomen. Im Buch stehen die Ortsadverbien in den Zeilen; hier steht jedes Pronomen in einer Zeile."),
+      instruction: rules("مِثَالٌ: ظَرْفُ الْمَكَانِ + الضَّمِيرُ", "Die Ortsadverbien أَمَامَ، خَلْفَ، فَوْقَ, بِجَانِبِ und die Präposition عَلَى mit jedem Pronomen."),
       tables: RULE_ZARF_PRONOUNS,
       quiz: Q_ZARF_PRONOUNS,
       animation: ANIM_ZARF_PRONOUNS,
@@ -1001,7 +1001,7 @@ export const a2Mashy: A1Lesson = {
       instruction: rules(
         "تَدْرِيبَاتٌ عَلَى الْقَوَاعِدِ وَالْمُفْرَدَاتِ – تَدْرِيبٌ (١): كَلِمَاتٌ مُفِيدَةٌ: أَحْيَانًا – الْمَسَافَةُ. أَكْمِلِ الْجُمَلَ الْآتِيَةَ بِحُرُوفِ الْجَرِّ: (لِـ – فِي – حَتَّى – بِـ – عَنْ – عَلَى – مِنْ – إِلَى – مَعَ)",
         "Übung 1: Ergänze die Sätze mit der passenden Präposition. Wo zwei passen (إِلَى / حَتَّى, عَلَى / فِي), zählen beide.",
-        "Satz 1: Das Buch druckt „حَوَالَيْ عِشْرُونَ“ – nach حَوَالَيْ steht die Zahl im Genitiv: عِشْرِينَ."
+        "Satz 1: Nach حَوَالَيْ steht die Zahl im Genitiv: عِشْرِينَ."
       ),
       items: PREPOSITIONS,
     },
@@ -1021,7 +1021,7 @@ export const a2Mashy: A1Lesson = {
       kind: "worksheet",
       title: "Übung ٣: Präposition oder Ortsadverb",
       navLabel: "Übung ٣",
-      instruction: rules("تَدْرِيبٌ (٣): أَكْمِلْ بِحَرْفِ جَرٍّ أَوْ ظَرْفِ مَكَانٍ مُنَاسِبٍ:", "Übung 3: Schreib in jede Lücke eine passende Präposition oder ein Ortsadverb (oft mit Pronomen: أَمَامَهُ، فِيهَا …). Das Buch gibt keine Lösung – jede passende Antwort zählt; nach dem Prüfen siehst du ein Beispiel."),
+      instruction: rules("تَدْرِيبٌ (٣): أَكْمِلْ بِحَرْفِ جَرٍّ أَوْ ظَرْفِ مَكَانٍ مُنَاسِبٍ:", "Übung 3: Schreib in jede Lücke eine passende Präposition oder ein Ortsadverb (oft mit Pronomen: أَمَامَهُ، فِيهَا …). Jede passende Antwort zählt; nach dem Prüfen siehst du ein Beispiel."),
       parts: [{ kind: "free-gaps", items: PREP_OR_ADVERB }],
     },
     {
@@ -1065,7 +1065,7 @@ export const a2Mashy: A1Lesson = {
       instruction: rules(
         "تَدْرِيبَاتُ الْقِرَاءَةِ: قِرَاءَةٌ ١ – تَدْرِيبٌ (٥): كَلِمَاتٌ مُفِيدَةٌ: يُعْتَبَرُ – عَبْرَ – مَوَاقِعُ الْأَمَاكِنِ – مَقَرٌّ – جَامِعَةُ الدُّوَلِ الْعَرَبِيَّةِ – مُبَاشَرَةً – يَتَفَرَّعُ مِنْهُ – لِأَنَّ – أَحَدُ مَبَانِي – وَزَارَةُ الْخَارِجِيَّةِ. اِمْلَأِ الْفَرَاغَ بِكَلِمَةٍ مِنَ الْكَلِمَاتِ الْجَدِيدَةِ فِي النَّصِّ:",
         "Übung 5: Jedes neue Wort des Lesetextes passt in genau einen Satz. Wähle es aus dem Kasten.",
-        "Satz 1: Das Buch druckt „وَاحِد“ – nach يُعْتَبَرُ steht es im Akkusativ: وَاحِدًا."
+        "Satz 1: Nach يُعْتَبَرُ steht وَاحِد im Akkusativ: وَاحِدًا."
       ),
       items: NEW_WORDS,
       bank: bankOf(NEW_WORDS),
@@ -1078,14 +1078,14 @@ export const a2Mashy: A1Lesson = {
       instruction: rules(
         "قِرَاءَةٌ ١: هَذِهِ خَرِيطَةٌ لِوَسَطِ الْقَاهِرَةِ وَبَعْضِ الْمَعَالِمِ الرَّئِيسِيَّةِ فِي وَسَطِ الْعَاصِمَةِ، اِقْرَأِ النَّصَّ وَتَابِعْ عَلَى الْخَرِيطَةِ.",
         "Lies den Text über den Tahrir-Platz und beantworte die Fragen: erste, zweite und dritte Lektüre.",
-        "Die Karte des Buches (von Google) ist nicht in der App – die Skizze zeigt die wichtigsten Orte; für alle Straßen nimm dein Buch (S. 96) oder eine Karte der Kairoer Innenstadt."
+        "Die Skizze zeigt die wichtigsten Orte; für alle Straßen nimm eine Karte der Kairoer Innenstadt."
       ),
       groups: [{ id: "tahrir", title: "Der Tahrir-Platz", titleArabic: "مَيْدَانُ التَّحْرِيرِ", image: { src: `${IMG}/tahrir-map.svg`, alt: "Eine Skizze der Kairoer Innenstadt mit Tahrir-Platz, Nil, Kasr-el-Nil-Brücke, Ägyptischem Museum, Al-Mugamma und Metrostation; rechts vier kleine Bilder dieser Orte." }, flow: true, items: TAHRIR }],
       reading: [
-        { heading: { arabic: "أَهَمِّيَّةُ مَيْدَانِ التَّحْرِيرِ – مِنْهَا: (اِسْتَخْدِمِ الْخَرِيطَةَ)", german: "Die Straßen und Plätze, die vom Tahrir-Platz abgehen. (Das Buch druckt „شارع محمد محمود بسيوني“ – auf seiner Karte sind es zwei Straßen.)" }, kind: "text", blocks: [{ lines: STREETS }] },
+        { heading: { arabic: "أَهَمِّيَّةُ مَيْدَانِ التَّحْرِيرِ – مِنْهَا: (اِسْتَخْدِمِ الْخَرِيطَةَ)", german: "Die Straßen und Plätze, die vom Tahrir-Platz abgehen." }, kind: "text", blocks: [{ lines: STREETS }] },
         { heading: { arabic: "الْقِرَاءَةُ الْأُولَى: اِقْرَأِ النَّصَّ ثُمَّ أَجِبْ:", german: "Erste Lektüre" }, kind: "quiz", items: TAHRIR_FIRST },
         {
-          heading: { arabic: "الْقِرَاءَةُ الثَّانِيَةُ: اِقْرَأِ النَّصَّ وَأَجِبْ عَلَى الْمَعْلُومَاتِ: صَحٌّ (✓) أَمْ خَطَأٌ (✗)؟", german: "Zweite Lektüre: Richtig oder falsch? (Satz 5 druckt das Buch „مقر جامعة الدول العربية خلفه مجمع التحرير“ – wörtlich sagt das das Gegenteil des Textes; gefragt ist, was gemeint ist.)" },
+          heading: { arabic: "الْقِرَاءَةُ الثَّانِيَةُ: اِقْرَأِ النَّصَّ وَأَجِبْ عَلَى الْمَعْلُومَاتِ: صَحٌّ (✓) أَمْ خَطَأٌ (✗)؟", german: "Zweite Lektüre: Richtig oder falsch? (Satz 5 sagt wörtlich das Gegenteil des Textes; gefragt ist, was gemeint ist.)" },
           kind: "quiz",
           items: TAHRIR_TF,
         },
@@ -1100,7 +1100,7 @@ export const a2Mashy: A1Lesson = {
           minWords: 8,
           model: "إِذَا وَقَفْتَ فِي وَسَطِ الْمَيْدَانِ يَكُونُ شَارِعُ طَلْعَت حَرْب أَمَامَكَ، اِمْشِ فِيهِ حَتَّى مَيْدَانِ طَلْعَت حَرْب.",
         },
-        { heading: { arabic: "تَكَلَّمْ مَعَ زَمِيلِكَ:", german: "Sprich mit deinem Partner – mit der Karte des Buches." }, kind: "text", blocks: [{ lines: TAHRIR_TALK }] },
+        { heading: { arabic: "تَكَلَّمْ مَعَ زَمِيلِكَ:", german: "Sprich mit deinem Partner." }, kind: "text", blocks: [{ lines: TAHRIR_TALK }] },
       ],
     },
     {
@@ -1113,7 +1113,7 @@ export const a2Mashy: A1Lesson = {
         { heading: { arabic: "١ – أَكْمِلِ الْجُمَلَ بِهَذِهِ التَّعْبِيرَاتِ:", german: "Ergänze mit einem Ausdruck aus dem Kasten. Wo mehrere passen, zählen sie alle." }, kind: "cloze", items: SERVICE, bank: bankOf(SERVICE) },
         { heading: { arabic: "٢ – صِلْ (أ) مَعَ (ب) لِتُكَوِّنَ جُمْلَةً مُفِيدَةً:", german: "Verbinde die Satzanfänge (أ) mit den passenden Fortsetzungen (ب)." }, kind: "match", match: TRANSPORT_HALVES },
         {
-          heading: { arabic: "٣ – اِسْتَخْدِمِ الْجُمَلَ فِي تَدْرِيبِ (١، ٢) وَاكْتُبْ ثَلَاثَةَ أَسْطُرٍ عَنْ مَوْضُوعٍ مِنَ الْمَوْضُوعَاتِ الْآتِيَةِ: أ – الْمُوَاصَلَاتُ الْعَامَّةُ فِي بَلَدِكَ. ب – وَصْفُ الطَّرِيقِ لِمَكَانٍ مُهِمٍّ فِي بَلَدِكَ.", german: "Schreib drei Zeilen über die öffentlichen Verkehrsmittel in deinem Land oder den Weg zu einem wichtigen Ort – das Beispiel des Buches hilft." },
+          heading: { arabic: "٣ – اِسْتَخْدِمِ الْجُمَلَ فِي تَدْرِيبِ (١، ٢) وَاكْتُبْ ثَلَاثَةَ أَسْطُرٍ عَنْ مَوْضُوعٍ مِنَ الْمَوْضُوعَاتِ الْآتِيَةِ: أ – الْمُوَاصَلَاتُ الْعَامَّةُ فِي بَلَدِكَ. ب – وَصْفُ الطَّرِيقِ لِمَكَانٍ مُهِمٍّ فِي بَلَدِكَ.", german: "Schreib drei Zeilen über die öffentlichen Verkehrsmittel in deinem Land oder den Weg zu einem wichtigen Ort – das Beispiel hilft." },
           kind: "write",
           count: 1,
           rows: 4,
@@ -1160,7 +1160,7 @@ export const a2Mashy: A1Lesson = {
       navLabel: "Gespräch ٢",
       instruction: rules("مُحَادَثَةٌ ٢ – تَدْرِيبٌ (٩): شَجَرَةُ الْعَائِلَةِ", "Übung 9: Sieh dir den Stammbaum an und beantworte die Fragen zur Familie von Abeer. Dann zeichne deinen eigenen Stammbaum und frag deinen Partner nach seiner Familie."),
       parts: [
-        { kind: "text", blocks: [{ lines: TREE_TEXT, image: { src: `${IMG}/family-tree.svg`, alt: "Der Stammbaum des Buches: oben Ibrahim und Nabila; darunter Madeleine, Wahib, Murqus, Umm Nadia, Nadi und Marcel; unten Sami, Abeer, Susi, Ra'if und Tahani." } }] },
+        { kind: "text", blocks: [{ lines: TREE_TEXT, image: { src: `${IMG}/family-tree.svg`, alt: "Der Stammbaum: oben Ibrahim und Nabila; darunter Madeleine, Wahib, Murqus, Umm Nadia, Nadi und Marcel; unten Sami, Abeer, Susi, Ra'if und Tahani." } }] },
         { kind: "quiz", items: TREE_QUESTIONS },
         {
           heading: { arabic: "٢ – اُرْسُمْ شَجَرَةَ الْعَائِلَةِ السَّابِقَةَ بِدُونِ أَسْمَاءٍ. اِسْأَلْ زَمِيلَكَ عَنْ عَائِلَتِهِ وَامْلَأِ الْفَرَاغَ بِالْأَسْئِلَةِ:", german: "Zeichne den Stammbaum ohne Namen, frag deinen Partner nach seiner Familie und schreib seine Antworten auf." },
@@ -1186,8 +1186,7 @@ export const a2Mashy: A1Lesson = {
       navLabel: "Vergangenheit",
       instruction: rules(
         "ثَانِيًا: الْفِعْلُ الْمَاضِي الصَّحِيحُ – كَلِمَاتٌ تُعَبِّرُ عَنِ الزَّمَنِ الْمَاضِي – ١ – تَصْرِيفُ الْفِعْلِ الْمَاضِي الصَّحِيحِ – ٢ – نَفْيُ الْفِعْلِ الْمَاضِي الصَّحِيحِ",
-        "Wiederholung: die Wörter für die Vergangenheit, die Formen von لَبِسَ und die Verneinung mit لَمْ und مَا – dieselben Tabellen wie in Lektion 3.",
-        "Das Buch druckt hier für هُمَا (Frauen) „لبسا“ – richtig ist لَبِسَتَا, wie in der Tabelle."
+        "Wiederholung: die Wörter für die Vergangenheit, die Formen von لَبِسَ und die Verneinung mit لَمْ und مَا – dieselben Tabellen wie in Lektion 3."
       ),
       tables: [...RULE_PAST, ...RULE_PAST_NEG],
       quiz: [...Q_PAST, ...Q_PAST_NEG],

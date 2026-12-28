@@ -162,8 +162,8 @@ describe.each(["dal", "dhal", "waw", "ya"])("the letter %s", (slug) => {
     });
     expect(lesson.steps[0]!.instruction?.arabic).toContain("(١) النُّطْقُ");
     expect(lesson.steps[1]!.instruction?.arabic).toContain("(٢) كِتَابَةُ");
-    // تدريب ٥–٧ ("go to the website") have no content in the book – said, not invented.
-    expect(lesson.steps[5]!.instruction?.note).toContain("Übungen 5–7");
+    // تدريب ٥–٧ ("go to the website") have no content in the book; the site does not mention the book (2026-12-24).
+    expect(lesson.steps[5]!.instruction?.note ?? "").not.toMatch(/Buch/);
   });
 
   it("(١) النطق: the sound with Fatha, Kasra, Damma, then exactly the book's words – Arabic, German, transliteration, the right picture", () => {
@@ -335,7 +335,7 @@ describe("حروف المد – long and short vowels", () => {
       ["step-10", "match", "Übung 8"],
       ["step-11", "gaps", "Übung 9"],
     ]);
-    expect(stepOf(madd, "step-6", "gaps").instruction?.note).toContain("Übung 4");
+    expect(stepOf(madd, "step-6", "gaps").instruction?.note).toBe("Die Endung ة steht hier schon da.");
   });
 
   it("listen and compare: the book's pairs and rows, long and short marked", () => {
@@ -641,7 +641,7 @@ describe("the new step types", () => {
   it("LetterFindStep over both conversations; an extra letter is practice only", () => {
     const find = stepOf(entry("masa-al-khayr"), "step-9", "letter-find").find;
     render(<LetterFindStep find={find} progressKey={KEY} />);
-    expect(screen.getByTestId("find-goal")).toHaveTextContent("Finde alle 15 × و / ي (Waw und Ya) in den Dialogen.");
+    expect(screen.getByTestId("find-goal")).toHaveTextContent("Finde alle 15 × و / ي (Waw und Ya) in den Dialogen");
     expect(screen.getByTestId("find-dialogue-adnan-khalid")).toBeInTheDocument();
     expect(screen.getByTestId("find-dialogue-nazik-dina")).toBeInTheDocument();
     fireEvent.click(screen.getByTestId("find-target-2")); // ب

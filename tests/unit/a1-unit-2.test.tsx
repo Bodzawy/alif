@@ -122,7 +122,7 @@ describe.each(letters.map((l) => [l.slug, l] as const))("the letter %s", (slug, 
       expect(s.instruction?.german, s.slug).toBeTruthy();
       if (BOOK_EX[i]) expect(s.instruction?.arabic, s.slug).toContain(`تَدْرِيبٌ ${BOOK_EX[i]}`);
     });
-    expect(lesson.steps[5]!.instruction?.note).toContain("Übungen 5–7");
+    expect(lesson.steps[5]!.instruction?.note ?? "").not.toMatch(/Buch/);
   });
 
   it("(١) النطق: the sound with Fatha, Kasra, Damma and exactly the book's nine words – each with its own existing picture, German, transliteration, a rule", () => {

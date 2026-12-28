@@ -71,7 +71,7 @@ const T1_ITEMS: ClozeItem[] = T1.map(([q, asked, askedM, shown, shownM, src, alt
   return {
     id: `t1-${n + 1}`,
     image: { src, alt },
-    hint: n === 0 ? "Beispiel im Buch" : undefined,
+    hint: n === 0 ? "Beispiel" : undefined,
     lines: [
       { label: "س", parts: [q] },
       { label: "ج", parts: n === 0 ? [`لَا، ${neg} ${right}`] : ["لَا، ", gap([neg], sorted([neg, wrongNeg, noTanwin])), " ", gap([right], sorted([right, `${shownM ? "هَذِهِ" : "هَذَا"} ${shown}.`]))] },
@@ -80,14 +80,14 @@ const T1_ITEMS: ClozeItem[] = T1.map(([q, asked, askedM, shown, shownM, src, alt
 });
 
 const T3: QuizItem[] = [
-  { id: "bab", arabic: "هَلْ هَذَا بَابٌ؟", german: "Beispiel im Buch (Bild: ein Stift)", questions: [{ prompt: "Die richtige Antwort:", options: ["نَعَمْ، هَذَا كُرْسِيٌّ.", "لَا، هَذَا بَابٌ.", "لَا، هَذَا لَيْسَ بَابًا. هَذَا قَلَمٌ."], answer: 2 }] },
+  { id: "bab", arabic: "هَلْ هَذَا بَابٌ؟", german: "Beispiel (Bild: ein Stift)", questions: [{ prompt: "Die richtige Antwort:", options: ["نَعَمْ، هَذَا كُرْسِيٌّ.", "لَا، هَذَا بَابٌ.", "لَا، هَذَا لَيْسَ بَابًا. هَذَا قَلَمٌ."], answer: 2 }] },
   { id: "mihfaza", arabic: "هَلْ هَذِهِ مِحْفَظَتُكَ؟", questions: [{ prompt: "Die richtige Antwort:", options: ["لَا، هَذِهِ لَيْسَتْ مِحْفَظَتَنَا.", "لَا، هَذِهِ لَيْسَتْ مِحْفَظَتِي.", "لَا، هَذِهِ لَيْسَتْ مِحْفَظَتَكَ."], answer: 1 }] },
   { id: "sayyara", arabic: "هَلْ هَذِهِ سَيَّارَتُكُمْ؟", questions: [{ prompt: "Die richtige Antwort:", options: ["لَا، هَذِهِ لَيْسَتْ سَيَّارَتَنَا. هَذِهِ سَيَّارَتُهُمْ.", "لَا، هَذِهِ لَيْسَتْ سَيَّارَتَكُمَا. هَذِهِ سَيَّارَتُنَا.", "لَا، هَذِهِ لَيْسَتْ سَيَّارَتِي. هَذِهِ سَيَّارَتُهُ."], answer: 0 }] },
   { id: "mudarris", arabic: "هَلْ هَذَا مُدَرِّسُكُنَّ؟", questions: [{ prompt: "Die richtige Antwort:", options: ["لَا، هَذَا لَيْسَ مُدَرِّسَكُمَا. هَذَا مُدَرِّسِي.", "لَا، هَذَا لَيْسَ مُدَرِّسَكَ. هَذَا مُدَرِّسُهُمَا.", "لَا، هَذَا لَيْسَ مُدَرِّسَنَا. هَذَا مُدَرِّسُهُنَّ."], answer: 2 }] },
 ];
 
 const T4: ClozeItem[] = [
-  { id: "kitab", hint: "Beispiel im Buch: zwei Jungen, ein Mädchen zeigt auf das Buch", lines: [{ label: "س", parts: ["هَلْ هَذَا كِتَابُكَ؟"] }, { label: "ج", parts: ["لَا، هَذَا لَيْسَ كِتَابِي. هَذَا كِتَابُهُمَا."] }] },
+  { id: "kitab", hint: "Beispiel: zwei Jungen, ein Mädchen zeigt auf das Buch", lines: [{ label: "س", parts: ["هَلْ هَذَا كِتَابُكَ؟"] }, { label: "ج", parts: ["لَا، هَذَا لَيْسَ كِتَابِي. هَذَا كِتَابُهُمَا."] }] },
   { id: "awraq", hint: "Zwei Mädchen und ein Mann mit Papieren", lines: [{ label: "س", parts: ["هَلْ هَذِهِ أَوْرَاقٌ؟"] }, { label: "ج", parts: ["لَا، ", gap(["هَذِهِ لَيْسَتْ أَوْرَاقًا."], ["هَذِهِ لَيْسَتْ أَوْرَاقًا.", "هَذَا لَيْسَ أَوْرَاقًا.", "هَذِهِ لَيْسَتْ أَوْرَاقِي."])] }] },
   { id: "nuqud", hint: "(أَنْتَ) – ein Junge gibt einem anderen Geld", lines: [{ label: "س", parts: ["هَلْ هَذِهِ نُقُودُكَ؟"] }, { label: "ج", parts: ["لَا، ", gap(["هَذِهِ لَيْسَتْ نُقُودِي."], ["هَذِهِ لَيْسَتْ نُقُودِي.", "هَذِهِ لَيْسَتْ نُقُودَكَ.", "هَذَا لَيْسَ نُقُودِي."]), " هَذِهِ ", gap(["نُقُودُكَ."], ["نُقُودُكَ.", "نُقُودِي.", "نُقُودُهُ."]), " (أَنْتَ)"] }] },
 ];
@@ -104,7 +104,7 @@ const T5: Array<[q: string, a: string]> = [
 const wrongOwner = (a: string) => [a.replace(/(نَا|ي)\.$/, "كَ."), a.replace(/(هُمْ|نَا|ي)\.$/, "هُ."), a.replace("لَيْسَتْ", "لَيْسَ").replace("هَذِهِ لَيْسَ", "هَذَا لَيْسَ")];
 const T5_ITEMS: ClozeItem[] = T5.map(([q, a], n) => ({
   id: `t5-${n + 1}`,
-  hint: n === 0 ? "Beispiel im Buch" : undefined,
+  hint: n === 0 ? "Beispiel" : undefined,
   lines: [{ label: String(n + 1), parts: [q] }, { label: "", parts: n === 0 ? [a] : [gap([a], sorted([a, ...wrongOwner(a)]).slice(0, 4).concat(sorted([a, ...wrongOwner(a)]).slice(0, 4).includes(a) ? [] : [a]))] }],
 }));
 
@@ -141,7 +141,7 @@ const QUESTIONS: ClozeItem[] = [
   ["جِنْسِيَّة الْأُمِّ", "هَلْ أُمُّكَ مِصْرِيَّةٌ؟", ["هَلْ أُمُّكَ مِصْرِيَّةٌ؟", "هَلْ أَنْتَ مِصْرِيٌّ؟", "مَا اسْمُ أُمِّكَ؟"]],
   ["الصَّدِيق", "مَا اسْمُ صَدِيقِكَ؟", ["مَا اسْمُ صَدِيقِكَ؟", "مَا اسْمُكَ؟", "مَنْ هِيَ؟"]],
   ["جِنْسِيَّته", "هَلْ هُوَ مِصْرِيٌّ؟", ["هَلْ هُوَ مِصْرِيٌّ؟", "هَلْ هِيَ مِصْرِيَّةٌ؟", "مِنْ أَيْنَ أَنْتِ؟"]],
-].map(([about, right, options], n) => ({ id: `q${n + 1}`, hint: n === 0 ? "Beispiel im Buch" : undefined, lines: [{ label: `سُؤَالٌ عَنْ ${about}:`, parts: n === 0 ? [right as string] : [gap([right as string], sorted(options as string[]))] }] }));
+].map(([about, right, options], n) => ({ id: `q${n + 1}`, hint: n === 0 ? "Beispiel" : undefined, lines: [{ label: `سُؤَالٌ عَنْ ${about}:`, parts: n === 0 ? [right as string] : [gap([right as string], sorted(options as string[]))] }] }));
 
 export const nadimAliya: Dialogue = {
   id: "nadim-aliya",
@@ -232,9 +232,9 @@ export const a1HalHadhihi: A1Lesson = {
         { id: "no-tanwin", prompt: "„Das ist nicht unser Buch.“", options: ["هَذَا لَيْسَ كِتَابًا.", "هَذَا لَيْسَ كِتَابَنَا.", "هَذَا لَيْسَ كِتَابِي."], answer: 1 },
       ],
     },
-    { kind: "cloze", slug: "step-7", title: "Übung 1: Nein, das ist …", navLabel: "Übung 1", instruction: { arabic: "تَدْرِيبٌ (١): أ – اُكْتُبِ الْإِجَابَةَ تَحْتَ كُلِّ صُورَةٍ كَالْمِثَالِ. ب – اِسْتَخْدِمِ السُّؤَالَ وَالْإِجَابَةَ مَعَ زَمِيلِكَ لِلتَّصْحِيحِ وَالْمُحَادَثَةِ.", german: "Übung 1: Antworte unter jedem Bild: Nein, das ist kein …, das ist …", note: "Übung 2 im Buch („اُدْخُلْ إِلَى الْمَوْقِعِ“) ist auf der Website des Verlags." }, items: T1_ITEMS },
+    { kind: "cloze", slug: "step-7", title: "Übung 1: Nein, das ist …", navLabel: "Übung 1", instruction: { arabic: "تَدْرِيبٌ (١): أ – اُكْتُبِ الْإِجَابَةَ تَحْتَ كُلِّ صُورَةٍ كَالْمِثَالِ. ب – اِسْتَخْدِمِ السُّؤَالَ وَالْإِجَابَةَ مَعَ زَمِيلِكَ لِلتَّصْحِيحِ وَالْمُحَادَثَةِ.", german: "Übung 1: Antworte unter jedem Bild: Nein, das ist kein …, das ist …" }, items: T1_ITEMS },
     { kind: "quiz", slug: "step-8", title: "Übung 3: die richtige Antwort", navLabel: "Übung 3", instruction: { arabic: "تَدْرِيبٌ (٣): اِخْتَرِ الْإِجَابَةَ الصَّحِيحَةَ.", german: "Übung 3: Wähle die richtige Antwort." }, items: T3 },
-    { kind: "cloze", slug: "step-9", title: "Übung 4: Frage und Antwort zum Bild", navLabel: "Übung 4", instruction: { arabic: "تَدْرِيبٌ (٤): اُكْتُبْ سُؤَالًا وَإِجَابَةً تَحْتَ كُلِّ صُورَةٍ كَالْمِثَالِ.", german: "Übung 4: Frage und Antwort zu den Bildern.", note: "Drei der sechs Bilder haben im Buch keine vorgegebenen Wörter; dafür denkst du dir mit deinem Partner eine Frage aus." }, items: T4 },
+    { kind: "cloze", slug: "step-9", title: "Übung 4: Frage und Antwort zum Bild", navLabel: "Übung 4", instruction: { arabic: "تَدْرِيبٌ (٤): اُكْتُبْ سُؤَالًا وَإِجَابَةً تَحْتَ كُلِّ صُورَةٍ كَالْمِثَالِ.", german: "Übung 4: Frage und Antwort zu den Bildern." }, items: T4 },
     { kind: "cloze", slug: "step-10", title: "Übung 5: Antworte mit Nein", navLabel: "Übung 5", instruction: { arabic: "تَدْرِيبٌ (٥): اُكْتُبْ جَوَابًا بِالنَّفْيِ لِهَذِهِ الْأَسْئِلَةِ: لَا، هَذَا لَيْسَ بَيْتَنَا.", german: "Übung 5: Antworte jedes Mal mit Nein – achte auf die Person." }, items: T5_ITEMS },
     {
       kind: "phrases",
@@ -244,8 +244,8 @@ export const a1HalHadhihi: A1Lesson = {
       instruction: { arabic: "تَدْرِيبٌ (٦): عَلَى الشَّاطِئِ · اِقْرَأِ النَّصَّ ثُمَّ أَجِبْ عَنْ هَذِهِ الْأَسْئِلَةِ.", german: "Übung 6: Lies den Text Satz für Satz, hör ihn an und lies laut.", note: "Nützliche Wörter: أُسْرَة (Familie) – عَلَى الشَّاطِئِ (am Strand)." },
       groups: [{ id: "nadim", title: "عَلَى الشَّاطِئِ", image: BEACH, items: NADIM.map(([a, g], n) => phrase(`nadim-${n + 1}`, a, g)) }],
     },
-    { kind: "cloze", slug: "step-12", title: "Übung 6: Fragen zum Text", navLabel: "Übung 6 (Fragen)", instruction: { arabic: "١ – هَذِهِ صُورَةُ مَنْ؟ … ٧ – أَيْنَ هُمْ فِي الصُّورَةِ؟", german: "Übung 6: Antworte auf die sieben Fragen zum Text.", note: "Übung 7 im Buch („اُدْخُلْ إِلَى الْمَوْقِعِ“) ist auf der Website des Verlags." }, items: NADIM_Q },
-    { kind: "cloze", slug: "step-13", title: "Übung 8: Majid am Strand", navLabel: "Übung 8", instruction: { arabic: "تَدْرِيبٌ (٨): مَاجِد عَلَى الشَّاطِئِ · ١ – اِمْلَأِ الْفَرَاغَ بِكَلِمَةٍ مُنَاسِبَةٍ.", german: "Übung 8: Fülle die Lücken – so wie Nadim über sich schreibt.", note: "Wo das Buch Namen oder Länder offen lässt, ist jede passende Wahl richtig." }, items: MAJID },
+    { kind: "cloze", slug: "step-12", title: "Übung 6: Fragen zum Text", navLabel: "Übung 6 (Fragen)", instruction: { arabic: "١ – هَذِهِ صُورَةُ مَنْ؟ … ٧ – أَيْنَ هُمْ فِي الصُّورَةِ؟", german: "Übung 6: Antworte auf die sieben Fragen zum Text." }, items: NADIM_Q },
+    { kind: "cloze", slug: "step-13", title: "Übung 8: Majid am Strand", navLabel: "Übung 8", instruction: { arabic: "تَدْرِيبٌ (٨): مَاجِد عَلَى الشَّاطِئِ · ١ – اِمْلَأِ الْفَرَاغَ بِكَلِمَةٍ مُنَاسِبَةٍ.", german: "Übung 8: Fülle die Lücken – so wie Nadim über sich schreibt.", note: "Bei Namen und Ländern ist jede passende Wahl richtig." }, items: MAJID },
     { kind: "cloze", slug: "step-14", title: "Gespräch: Übung 1 – Fragen stellen", navLabel: "Gespräch 1", instruction: { arabic: "الْمُحَادَثَةُ · تَدْرِيبٌ (١): ٢ – اُكْتُبْ أَسْئِلَةً عَنِ الْمَعْلُومَاتِ الَّتِي كَتَبْتَهَا فِي تَدْرِيبِ (٨) وَاسْأَلْ زَمِيلَكَ عَنْ هَذِهِ الْأَسْئِلَةِ.", german: "Schreib Fragen zu den Informationen aus Übung 8: nach dem Namen, dem Foto, dem Ort, der Nationalität der Mutter, dem Freund und seiner Nationalität." }, items: QUESTIONS },
     { kind: "dialogue", mode: "listen", slug: "step-15", title: "Gespräch: Übung 2 – Nadim und Aliya", navLabel: "Gespräch 2", instruction: { arabic: "تَدْرِيبٌ (٢): اُنْظُرْ مَرَّةً أُخْرَى إِلَى الصُّورَةِ فِي تَدْرِيبِ (٦) وَاسْمَعِ الْحِوَارَ بَيْنَ نَدِيم وَعَالِيَة. ١ – اِسْمَعْ ثُمَّ أَجِبْ: أ – هَذِهِ شَمْسِيَّةُ مَنْ؟ ب – هَلْ هَذِهِ لُعْبَةُ عَالِيَة؟", german: "Hör die Unterhaltung zwischen Nadim und Aliya.", note: "Nützliche Wörter: شَمْسِيَّة (Sonnenschirm) – طَعَام (Essen) – لُعْبَة (Spielzeug) – مِضْرَب (Schläger) – دَلْو (Eimer)." }, dialogue: nadimAliya },
     { kind: "dialogue", mode: "roleplay", slug: "step-16", title: "Gespräch: Rollenspiel", navLabel: "Rollenspiel 2", instruction: { arabic: "٢ – اِسْتَخْدِمِ الْأَسْمَاءَ وَالْأَشْيَاءَ الَّتِي فِي الصُّورَةِ لِتُكَوِّنَ حِوَارًا مُمَاثِلًا.", german: "Spiel die Unterhaltung als Nadim oder Aliya.", note: "Mit anderen Namen und Dingen aus dem Bild – das macht ihr in der Klasse." }, dialogue: nadimAliya },
@@ -304,8 +304,7 @@ export const a1HalHadhihi: A1Lesson = {
             ["هُمَا", "كِتَابُهُمَا", "حَقِيبَتُهُمَا", "لَا، هَذَا لَيْسَ كِتَابَهُمَا / هَذِهِ لَيْسَتْ حَقِيبَتَهُمَا"],
             ["هُمْ", "كِتَابُهُمْ", "حَقِيبَتُهُمْ", "لَا، هَذَا لَيْسَ كِتَابَهُمْ / هَذِهِ لَيْسَتْ حَقِيبَتَهُمْ"],
             ["هُنَّ", "كِتَابُهُنَّ", "حَقِيبَتُهُنَّ", "لَا، هَذَا لَيْسَ كِتَابَهُنَّ / هَذِهِ لَيْسَتْ حَقِيبَتَهُنَّ"],
-          ]),
-          note: "Im Buch steht bei هِيَ „كِتَابُكِ؟ / حَقِيبَتُكِ؟“; gemeint ist كِتَابُهَا / حَقِيبَتُهَا (wie in der Antwort).",
+          ]),
         },
       ],
       quiz: [
@@ -406,7 +405,7 @@ const WEBS: Array<[circle: string, right: string, wrong: string[], example: stri
 ];
 const R6: QuizItem[] = WEBS.map(([circle, right, wrong, example], n) => {
   const options = sorted([right, ...wrong]);
-  return { id: `r6-${n + 1}`, arabic: circle, german: `Im Buch steht schon: ${example}`, questions: [{ prompt: "Welches Wort gehört dazu?", options, answer: options.indexOf(right) }] };
+  return { id: `r6-${n + 1}`, arabic: circle, german: `Beispiel: ${example}`, questions: [{ prompt: "Welches Wort gehört dazu?", options, answer: options.indexOf(right) }] };
 });
 
 const R7: ClozeItem[] = [
@@ -434,7 +433,7 @@ const swap = (s: string, i: number) => s.slice(0, i) + s[i + 1] + s[i] + s.slice
 const R10_PHONES: QuizItem[] = PHONES.map((p, n) => {
   const right = phoneNumber(p);
   const options = sorted([right, prefixWrong(p), swap(right, 5)]).filter((o, i, a) => a.indexOf(o) === i);
-  return { id: `phone-${n + 1}`, arabic: `${p[0]} – ${[...p[1]].reverse().join(" – ")}`, german: n === 0 ? "Beispiel im Buch: ٠١٢٥٧٨٩١٣٠" : undefined, questions: [{ prompt: "Die Nummer:", options, answer: options.indexOf(right) }] };
+  return { id: `phone-${n + 1}`, arabic: `${p[0]} – ${[...p[1]].reverse().join(" – ")}`, german: n === 0 ? "Beispiel: ٠١٢٥٧٨٩١٣٠" : undefined, questions: [{ prompt: "Die Nummer:", options, answer: options.indexOf(right) }] };
 });
 function prefixWrong([prefix, words]: (typeof PHONES)[number]) {
   return prefix + words.map((w) => DIGIT[w]).join("");
@@ -523,7 +522,7 @@ export const a1Review5: A1Lesson = {
     { kind: "quiz", slug: "step-3", title: "Übung 3: das richtige Pronomen", navLabel: "Übung 3", instruction: { arabic: "تَدْرِيبٌ (٣): اِخْتَرِ الضَّمِيرَ الصَّحِيحَ: هُمْ – أَنَا – هِيَ – هُنَّ – هُمَا", german: "Übung 3: Welches Pronomen passt?" }, items: R3 },
     { kind: "cloze", slug: "step-4", title: "Übung 4: die passende Frage", navLabel: "Übung 4", instruction: { arabic: "تَدْرِيبٌ (٤): اُكْتُبِ السُّؤَالَ الْمُنَاسِبَ.", german: "Übung 4: Welche Frage passt zur Antwort?" }, items: R4 },
     { kind: "cloze", slug: "step-5", title: "Übung 5: Nawal und Mukhtar", navLabel: "Übung 5", instruction: { arabic: "تَدْرِيبٌ (٥): اِخْتَرِ الْكَلِمَةَ الْمُنَاسِبَةَ لِتُكْمِلَ الْمُحَادَثَةَ: مِحْفَظَتِي – لَسْتُ – آسِفَة – لُبْنَانِيَّة – أَنْتِ – مِحْفَظَتُكَ – أَنَا – اسْمِي – لَسْتُ – أَنْتَ", german: "Übung 5: Ergänze die Unterhaltung mit den Wörtern aus dem Kasten." }, items: R5 },
-    { kind: "quiz", slug: "step-6", title: "Übung 6: Wortnetze", navLabel: "Übung 6", instruction: { arabic: "تَدْرِيبٌ (٦): اُكْتُبِ الْكَلِمَاتِ النَّاقِصَةَ.", german: "Übung 6: Im Buch sind sechs Kreise mit Strahlen – schreib passende Wörter dazu. Hier: Welches Wort gehört in den Kreis?", note: "Das Buch lässt die Wörter offen; Alif fragt je zwei Wörter pro Kreis ab." }, items: R6 },
+    { kind: "quiz", slug: "step-6", title: "Übung 6: Wortnetze", navLabel: "Übung 6", instruction: { arabic: "تَدْرِيبٌ (٦): اُكْتُبِ الْكَلِمَاتِ النَّاقِصَةَ.", german: "Übung 6: Welches Wort gehört in den Kreis?", note: "Alif fragt je zwei Wörter pro Kreis ab." }, items: R6 },
     { kind: "cloze", slug: "step-7", title: "Übung 7: kurze Antworten", navLabel: "Übung 7", instruction: { arabic: "تَدْرِيبٌ (٧): اِقْرَأِ السُّؤَالَ ثُمَّ اكْتُبِ الْإِجَابَةَ.", german: "Übung 7: Lies die Frage und antworte passend zum Bild." }, items: R7 },
     {
       kind: "order",
@@ -540,13 +539,13 @@ export const a1Review5: A1Lesson = {
       slug: "step-11",
       title: "Übung 8 (4): die Frage ordnen",
       navLabel: "Übung 8 (4)",
-      instruction: { arabic: "٤) س: أَنْتُمْ / اسْمُكُمْ / هَلْ / سَمِير وَخَالِد وَعَادِل؟", german: "Übung 8, Frage 4: Bring die Wörter in die richtige Reihenfolge.", note: "Das Buch druckt أَنْتُمْ und اسْمُكُمْ; beide Reihenfolgen nach هَلْ sind richtig." },
+      instruction: { arabic: "٤) س: أَنْتُمْ / اسْمُكُمْ / هَلْ / سَمِير وَخَالِد وَعَادِل؟", german: "Übung 8, Frage 4: Bring die Wörter in die richtige Reihenfolge.", note: "Beide Reihenfolgen nach هَلْ sind richtig." },
       order: { items: R8[3]!.words.map((w, i) => ({ id: `w${i + 1}`, arabic: w, german: "" })), solutions: [["w3", "w1", "w2", "w4"], ["w3", "w2", "w1", "w4"]] },
     },
-    { kind: "quiz", slug: "step-12", title: "Übung 9: Wem gehört es?", navLabel: "Übung 9", instruction: { arabic: "تَدْرِيبٌ (٩): اُكْتُبْ سُؤَالًا كَالْمِثَالِ: هَلْ هَذَا كِتَابُ أَحْمَد؟ لَا، هَذَا لَيْسَ كِتَابَهُ. – هَلْ هَذَا كِتَابُ سُعَاد؟ نَعَمْ، هَذَا كِتَابُهَا.", german: "Übung 9: Mahmud und Suad an ihren Tischen. Wem gehört das Ding – ihm oder ihr? Wähle die richtige Antwort.", note: "Im Buch schreibst du die Frage selbst; Alif gibt die Frage und prüft die Antwort." }, items: R9 },
+    { kind: "quiz", slug: "step-12", title: "Übung 9: Wem gehört es?", navLabel: "Übung 9", instruction: { arabic: "تَدْرِيبٌ (٩): اُكْتُبْ سُؤَالًا كَالْمِثَالِ: هَلْ هَذَا كِتَابُ أَحْمَد؟ لَا، هَذَا لَيْسَ كِتَابَهُ. – هَلْ هَذَا كِتَابُ سُعَاد؟ نَعَمْ، هَذَا كِتَابُهَا.", german: "Übung 9: Mahmud und Suad an ihren Tischen. Wem gehört das Ding – ihm oder ihr? Wähle die richtige Antwort." }, items: R9 },
     { kind: "match", slug: "step-13", title: "Übung 10 (1): Zahlen", navLabel: "Übung 10 (1)", instruction: { arabic: "تَدْرِيبٌ (١٠): ١) صِلِ الرَّقْمَ بِالْكَلِمَةِ.", german: "Übung 10, Teil 1: Verbinde die Zahl mit dem Wort." }, match: NUMBERS },
     { kind: "quiz", slug: "step-14", title: "Übung 10 (2): Handynummern", navLabel: "Übung 10 (2)", instruction: { arabic: "٢) اُكْتُبْ رَقْمَ التِّلِيفُونِ الْمَحْمُولِ كَالْمِثَالِ.", german: "Übung 10, Teil 2: Hör die Ziffern und wähle die Nummer. Die Vorwahl (٠١٢) steht zuerst." }, items: R10_PHONES },
-    { kind: "cloze", slug: "step-15", title: "Übung 12: Ergänze die Unterhaltungen", navLabel: "Übung 12", instruction: { arabic: "تَدْرِيبٌ (١٢): أَكْمِلِ الْحِوَارَ.", german: "Übung 12: Ergänze die vier Unterhaltungen zu den Bildern.", note: "Übung 11 im Buch ist ein Spiel für zwei Partner (Tic-Tac-Toe mit Bildern) – dafür braucht es einen Partner. Wo das Buch Wörter offen lässt, ist jede passende Wahl richtig." }, items: R12 },
-    { kind: "quiz", slug: "step-16", title: "Übung 13: die passende Antwort", navLabel: "Übung 13", instruction: { arabic: "تَدْرِيبٌ (١٣): اِقْرَأِ السُّؤَالَ – ثُمَّ اخْتَرْ إِجَابَةً مُنَاسِبَةً مِنْ أَسْفَلَ.", german: "Übung 13: Welche Antwort passt in die Sprechblase?", note: "Übung 14 im Buch („اُدْخُلْ إِلَى الْمَوْقِعِ“) ist auf der Website des Verlags." }, items: R13 },
+    { kind: "cloze", slug: "step-15", title: "Übung 12: Ergänze die Unterhaltungen", navLabel: "Übung 12", instruction: { arabic: "تَدْرِيبٌ (١٢): أَكْمِلِ الْحِوَارَ.", german: "Übung 12: Ergänze die vier Unterhaltungen zu den Bildern.", note: "Jede passende Wahl ist richtig." }, items: R12 },
+    { kind: "quiz", slug: "step-16", title: "Übung 13: die passende Antwort", navLabel: "Übung 13", instruction: { arabic: "تَدْرِيبٌ (١٣): اِقْرَأِ السُّؤَالَ – ثُمَّ اخْتَرْ إِجَابَةً مُنَاسِبَةً مِنْ أَسْفَلَ.", german: "Übung 13: Welche Antwort passt in die Sprechblase?" }, items: R13 },
   ],
 };

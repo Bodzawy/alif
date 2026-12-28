@@ -43,8 +43,8 @@ export const a1Terms: A1Lesson = {
       slug: "step-1",
       title: "Nützliche Grammatikbegriffe",
       navLabel: "Begriffe",
-      instruction: { arabic: "مُصْطَلَحَاتٌ مُفِيدَةٌ", german: "Die Grammatikbegriffe des Buchs – arabisch und deutsch (im Buch englisch).", note: "Das Wörterverzeichnis des Buchs (S. 304–322, Arabisch – Englisch) ist hier nicht abgebildet; alle Wörter kommen in den Lektionen vor." },
-      tables: [{ id: "terms", titleArabic: "مُصْطَلَحَاتٌ مُفِيدَةٌ – Useful Grammar Terms", title: "Grammatikbegriffe", columns: [{ arabic: "الْمُصْطَلَحُ", german: "arabisch" }, { arabic: "English", german: "englisch (im Buch)" }], rows: TERMS.map(([a, e, g]) => [{ arabic: a, german: g }, { arabic: e, listen: false }]) }],
+      instruction: { arabic: "مُصْطَلَحَاتٌ مُفِيدَةٌ", german: "Die Grammatikbegriffe auf Arabisch und Englisch." },
+      tables: [{ id: "terms", titleArabic: "مُصْطَلَحَاتٌ مُفِيدَةٌ – Useful Grammar Terms", title: "Grammatikbegriffe", columns: [{ arabic: "الْمُصْطَلَحُ", german: "arabisch" }, { arabic: "English", german: "englisch" }], rows: TERMS.map(([a, e, g]) => [{ arabic: a, german: g }, { arabic: e, listen: false }]) }],
       quiz: [
         { id: "dual", prompt: "„Zweizahl“", options: ["مُفْرَد", "مُثَنًّى", "جَمْع"], answer: 1 },
         { id: "neg", prompt: "„Verneinung“", options: ["نَفْي", "سُؤَال", "نَكِرَة"], answer: 0 },

@@ -74,10 +74,12 @@ describe("placement: the entry right after صَبَاحُ الْخَيْر", () 
     expect(screen.getByTestId("step-instruction-note")).toHaveTextContent("Dein Lernpartner ist hier die App");
     expect(screen.getByTestId("step-position")).toHaveTextContent("Schritt 4 von 6");
     cleanup();
-    for (const [slug, text] of [["step-5", "حَرْفِ الْأَلِفِ"], ["step-6", "حَرْفِ الْبَاءِ"]] as const) {
+    for (const [slug, text] of [["step-5", ""], ["step-6", ""]] as const) {
       render(await A1StepPage({ params: Promise.resolve({ unit: "lesson-1", lesson: "tahiyya-wa-taqdim", step: slug }) }));
-      expect(screen.getByTestId("step-instruction-arabic")).toHaveTextContent(text);
-      expect(screen.getByTestId("step-instruction-german")).toHaveTextContent("Lies den Dialog und unterstreiche");
+      // Steps 5 and 6 have no vocalized line (removed: the learner taps, nothing is underlined).
+      if (text) expect(screen.getByTestId("step-instruction-arabic")).toHaveTextContent(text);
+      else expect(screen.queryByTestId("step-instruction-arabic")).toBeNull();
+      expect(screen.getByTestId("step-instruction-german")).toHaveTextContent("Lies den Dialog und tippe auf");
       cleanup();
     }
   });
