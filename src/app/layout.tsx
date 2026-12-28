@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#13719c",
+  themeColor: "#136d76",
   width: "device-width",
   initialScale: 1,
   // The site has no dark theme: "only light" keeps phones' automatic dark mode from recolouring pages and pictures.

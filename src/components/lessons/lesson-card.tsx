@@ -5,8 +5,10 @@ import { ArrowRight, Clock, Lock } from "lucide-react";
 
 import type { Lesson } from "@/data/types";
 import { cn } from "@/lib/utils";
+import { tone } from "@/lib/tones";
 
 import { LessonStatus } from "./lesson-status";
+import { useLessonProgress } from "./use-lesson-progress";
 import { useLessonUnlocked } from "./use-lesson-unlocked";
 import { T } from "@/i18n/use-locale";
 
@@ -25,6 +27,7 @@ export function LessonCard({
   previousLessonSlug?: string;
 }) {
   const { unlocked } = useLessonUnlocked(levelSlug, previousLessonSlug);
+  const completed = Boolean(useLessonProgress(levelSlug, lesson.slug).progress.completedAt);
 
   const content = (
     <>
@@ -32,8 +35,9 @@ export function LessonCard({
         lang="ar"
         aria-hidden
         className={cn(
-          "flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl font-arabic text-5xl font-bold sm:h-24 sm:w-24 sm:text-6xl",
-          unlocked ? "bg-primary-soft text-primary" : "bg-muted text-muted-foreground/60"
+          // The lesson's letter in an arch (a door, a window), each lesson in its own colour.
+          "flex h-24 w-20 shrink-0 items-center justify-center rounded-b-2xl rounded-t-[2.5rem] pt-5 font-arabic text-[2.6rem] font-bold leading-none sm:h-28 sm:w-24 sm:rounded-t-[3rem] sm:pt-6 sm:text-5xl",
+          unlocked ? cn("text-white shadow-[0_10px_22px_-12px_rgb(0_0_0/0.45)]", tone(lesson.number - 1).solid) : "bg-muted text-muted-foreground/60"
         )}
       >
         {lesson.letter.glyph}
@@ -79,7 +83,7 @@ export function LessonCard({
   }
 
   return (
-    <Link href={href} data-testid={`lesson-link-${lesson.slug}`} className={cn(className, "hover:-translate-y-0.5 hover:shadow-lift focus-ring")}>
+    <Link href={href} data-testid={`lesson-link-${lesson.slug}`} data-progress={completed ? "done" : undefined} className={cn(className, "hover:-translate-y-0.5 hover:shadow-lift focus-ring", completed && "border-success/40 bg-success-soft/50")}>
       {content}
     </Link>
   );

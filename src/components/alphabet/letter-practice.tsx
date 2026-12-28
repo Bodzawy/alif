@@ -61,7 +61,7 @@ export function LetterPractice({ letterId, nextLevelHref }: { letterId: string; 
         aria-labelledby="letter-name"
         data-testid="letter-practice"
         data-status={hydrated ? status : "loading"}
-        className="rounded-3xl border bg-card p-6 text-center shadow-card sm:p-10"
+        className="rounded-b-3xl rounded-t-[8rem] border bg-card px-6 pb-6 pt-10 text-center shadow-card outline outline-2 outline-offset-[-10px] outline-brand-gold/30 sm:rounded-t-[11rem] sm:px-10 sm:pb-10 sm:pt-14"
       >
         <div className="mb-6 flex min-h-6 justify-center" data-testid="letter-status">{hydrated && status !== "available" && <StatusBadge status={status} />}</div>
 

@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, ArrowRight, AudioLines, BookOpenCheck, MessageCircle } from "lucide-react";
+import { ArrowLeft, AudioLines, BookOpenCheck, Check, MessageCircle } from "lucide-react";
 
-import { A2_LEVEL, a2Entries, a2LessonHref, getA2Unit } from "@/data/a2";
+import { A2_LEVEL, a2Entries, a2LessonHref, a2StepKey, getA2Unit } from "@/data/a2";
 import { arabicLessonLabel } from "@/data/a1/ordinals";
 import { T } from "@/i18n/use-locale";
+import { StarMark } from "@/components/home/ornament";
+import { cn } from "@/lib/utils";
+import { tone } from "@/lib/tones";
+import { PartStatusPill, ProgressLink } from "@/components/progress/progress-ui";
 
 type Params = { unit: string };
 
@@ -30,11 +34,11 @@ export default async function A2UnitPage({ params }: { params: Promise<Params> }
 
   return (
     <div className="container max-w-4xl py-8 sm:py-12">
-      <Link href={`/${A2_LEVEL.slug}`} className="mb-6 inline-flex items-center gap-1 rounded-md text-sm text-muted-foreground hover:text-foreground focus-ring" data-testid="back-to-a2">
+      <Link href={`/${A2_LEVEL.slug}`} className="mb-6 inline-flex items-center gap-1.5 rounded-full border bg-card/80 px-3.5 py-1.5 text-sm font-medium text-muted-foreground shadow-sm transition hover:border-primary/40 hover:text-primary focus-ring" data-testid="back-to-a2">
         <ArrowLeft className="h-4 w-4" aria-hidden /> {A2_LEVEL.code}
       </Link>
 
-      <header className="text-center">
+      <header className="level-header text-center">
         <p className="text-sm font-semibold text-muted-foreground">
           {A2_LEVEL.code} · <T params={{ n: unit.number }}>{"Lektion {n}"}</T> · <T>{unit.titleGerman}</T>
         </p>
@@ -47,32 +51,46 @@ export default async function A2UnitPage({ params }: { params: Promise<Params> }
       <ol dir="rtl" className="mt-8 flex flex-col gap-3" aria-label="Inhalt der Lektion" data-testid="unit-contents">
         {unit.lessons.map((lesson, i) => (
           <li key={lesson.slug} className="w-full">
-            <Link
+            <ProgressLink
               href={a2LessonHref(unit, lesson)}
+              parts={[lesson.steps.map((step) => a2StepKey(unit, lesson, step.slug))]}
               data-testid={`unit-entry-${lesson.slug}`}
               data-kind={lesson.kind}
-              className="group flex w-full flex-row items-center justify-between gap-4 rounded-2xl border bg-card p-4 text-right shadow-card transition hover:shadow-lift focus-ring"
+              className="group flex w-full flex-row items-center gap-4 rounded-3xl border bg-card p-3 text-right shadow-card transition hover:-translate-y-0.5 hover:shadow-lift focus-ring data-[progress=done]:border-success/40 data-[progress=done]:bg-success-soft/50 motion-reduce:hover:translate-y-0 sm:gap-5 sm:p-4"
             >
-              <span dir="ltr" className="self-start text-xs font-semibold text-muted-foreground">
-                {i + 1}
+              {/* The entry's letter (or its kind) in a coloured arch; its number on a gold dot. */}
+              <span className={cn("relative flex h-20 w-16 shrink-0 items-center justify-center rounded-b-xl rounded-t-[2rem] text-white shadow-sm sm:h-24 sm:w-20 sm:rounded-t-[2.5rem]", tone(i).solid)}>
+                {lesson.kind === "letter" ? (
+                  <span lang="ar" className="pt-4 font-arabic text-[2.6rem] font-bold leading-none sm:pt-5 sm:text-5xl" data-testid={`unit-entry-${lesson.slug}-label`}>
+                    {lesson.label}
+                  </span>
+                ) : lesson.kind === "review" ? (
+                  <BookOpenCheck className="h-8 w-8" aria-hidden />
+                ) : lesson.kind === "phrase" ? (
+                  <MessageCircle className="h-8 w-8" aria-hidden />
+                ) : lesson.kind === "topic" ? (
+                  <AudioLines className="h-8 w-8" aria-hidden />
+                ) : (
+                  <StarMark className="h-7 w-7" />
+                )}
+                {/* The number on a gold dot; a green tick once the part is done. */}
+                <span dir="ltr" className="absolute -bottom-2 -end-2 flex h-7 w-7 items-center justify-center rounded-full border-2 border-card bg-brand-gold text-xs font-bold text-white group-data-[progress=done]:bg-success">
+                  <span className="group-data-[progress=done]:hidden">{i + 1}</span>
+                  <Check className="hidden h-4 w-4 group-data-[progress=done]:block" strokeWidth={3} aria-hidden />
+                </span>
               </span>
-              {lesson.kind === "review" ? (
-                <BookOpenCheck className="h-8 w-8 text-primary" aria-hidden />
-              ) : lesson.kind === "phrase" ? (
-                <MessageCircle className="h-8 w-8 text-primary" aria-hidden />
-              ) : lesson.kind === "topic" ? (
-                <AudioLines className="h-8 w-8 text-primary" aria-hidden />
-              ) : null}
-              <span lang="ar" className={lesson.kind === "letter" ? "font-arabic text-6xl font-bold leading-[2.2] text-primary" : "font-arabic text-3xl font-bold leading-[2.2] text-primary"} data-testid={`unit-entry-${lesson.slug}-label`}>
-                {lesson.label}
+              <span className="min-w-0 flex-1">
+                {lesson.kind !== "letter" && (
+                  <span lang="ar" className="block font-arabic text-3xl font-bold leading-[2.2] text-primary" data-testid={`unit-entry-${lesson.slug}-label`}>
+                    {lesson.label}
+                  </span>
+                )}
+                <span dir="ltr" className="block font-semibold">
+                  <T>{lesson.labelGerman}</T>
+                </span>
               </span>
-              <span dir="ltr" className="font-semibold">
-                <T>{lesson.labelGerman}</T>
-              </span>
-              <span dir="ltr" className="inline-flex items-center gap-1 text-sm text-muted-foreground group-hover:text-primary">
-                <T params={{ n: lesson.steps.length }}>{"{n} Schritte"}</T> <ArrowRight className="h-4 w-4" aria-hidden />
-              </span>
-            </Link>
+              <PartStatusPill keys={lesson.steps.map((step) => a2StepKey(unit, lesson, step.slug))} testId={`unit-entry-${lesson.slug}-status`} />
+            </ProgressLink>
           </li>
         ))}
       </ol>

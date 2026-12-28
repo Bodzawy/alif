@@ -28,6 +28,7 @@ import { TableStep } from "@/components/a1/table/table-step";
 import { WordPickStep } from "@/components/a1/word-pick/word-pick-step";
 import { InstructionArabic } from "@/components/a1/instruction-arabic";
 import { StepSidebar } from "@/components/a1/step-sidebar";
+import { LessonCelebration } from "@/components/progress/lesson-celebration";
 import { buttonClasses } from "@/components/ui/button";
 import { T, TMixed } from "@/i18n/use-locale";
 import { A1_LEVEL, a1Entries, a1LessonHref, a1StepHref, a1StepKey, a1UnitHref, getA1Unit, nextA1Entry } from "@/data/a1";
@@ -78,6 +79,9 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
   const progressKey = a1StepKey(unit, lesson, step.slug);
   const previous = lesson.steps[index - 1];
   const next = lesson.steps[index + 1];
+  /** For the celebration when the whole lesson is done: every exercise of every part, and the next lesson. */
+  const lessonParts = unit.lessons.map((part) => part.steps.map((item) => a1StepKey(unit, part, item.slug)));
+  const nextUnit = A1_LEVEL.units[A1_LEVEL.units.findIndex((u) => u.slug === unit.slug) + 1];
   /** Words and adjectives of the lesson: what the worksheet pages check the learner's writing against. */
   const writing = step.kind === "worksheet" || (step.kind === "phrases" && step.reading) ? writingContext(lesson) : { lexicon: [], adjectives: [] };
 
@@ -90,7 +94,7 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
       />
       <div className="min-w-0 flex-1">
       <nav aria-label="Brotkrumen" className="mb-4 flex items-center justify-between gap-2 text-sm text-muted-foreground">
-        <Link href={a1UnitHref(unit)} className="inline-flex items-center gap-1 rounded-md hover:text-foreground focus-ring" data-testid="back-to-unit">
+        <Link href={a1UnitHref(unit)} className="inline-flex items-center gap-1.5 rounded-full border bg-card/80 px-3.5 py-1.5 font-medium shadow-sm transition hover:border-primary/40 hover:text-primary focus-ring" data-testid="back-to-unit">
           <ArrowLeft className="h-4 w-4" aria-hidden /> <T params={{ n: unit.number }}>{"Lektion {n}"}</T>
         </Link>
         <span data-testid="step-position">
@@ -98,7 +102,7 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
         </span>
       </nav>
 
-      <header className="mb-6 rounded-[2rem] border bg-gradient-to-b from-primary-soft/70 to-card px-4 py-6 text-center shadow-sm sm:px-8">
+      <header className="lesson-banner mb-6 rounded-[2rem] border bg-gradient-to-b from-primary-soft/70 to-card px-4 py-6 text-center shadow-sm sm:px-8">
         <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold sm:text-sm">
           <span className="rounded-full bg-primary px-3 py-1 text-primary-foreground">{A1_LEVEL.code}</span>
           <span className="rounded-full border bg-card px-3 py-1 text-muted-foreground">
@@ -239,6 +243,15 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
       )}
       </div>
       </div>
+      <LessonCelebration
+        parts={lessonParts}
+        currentKey={progressKey}
+        title={unit.title}
+        number={unit.number}
+        titleGerman={unit.titleGerman}
+        nextHref={nextUnit ? a1UnitHref(nextUnit) : undefined}
+        listHref={`/${A1_LEVEL.slug}`}
+      />
     </div>
   );
 }
