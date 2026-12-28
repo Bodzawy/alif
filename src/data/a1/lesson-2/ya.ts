@@ -80,7 +80,7 @@ export const a1Ya = lesson2Letter({
   dictationLetters: ["أ", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ذ", "و", "ي"],
   notes: {
     dictation:
-      "Die Lösungswörter stehen im Buch unter „حَلُّ تَدْرِيبِ (٩)“. Ein Buchstabe am Wortende ohne Vokal wird mit Sukun geschrieben. Hinweis aus dem Buch: Das ي in مَجْدِي ist ein Buchstabe – das ى in يَحْيَى ist ein langes ā (Alif maqsura); mehr dazu in der nächsten Lektion.",
+      "Ein Buchstabe am Wortende ohne Vokal wird mit Sukun geschrieben. Hinweis: Das ي in مَجْدِي ist ein Buchstabe – das ى in يَحْيَى ist ein langes ā (Alif maqsura); mehr dazu in der nächsten Lektion.",
   },
   dictation: [
     ["___", "بَيْتْ", "bayt", "Haus"],

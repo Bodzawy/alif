@@ -89,7 +89,7 @@ export const a1Dhal = lesson2Letter({
   dictationLetters: ["أ", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ذ"],
   notes: {
     dictation:
-      "Im Buch fehlen hier ganze Wörter (nur ein paar Buchstaben stehen schon da). Die Lösungswörter stehen unter „حَلُّ تَدْرِيبِ (٩)“. Ein Buchstabe am Wortende ohne Vokal wird mit Sukun geschrieben.",
+      "Ein Buchstabe am Wortende ohne Vokal wird mit Sukun geschrieben.",
   },
   dictation: [
     ["___ر", "بِذَار", "bidhar", "Saatgut"],

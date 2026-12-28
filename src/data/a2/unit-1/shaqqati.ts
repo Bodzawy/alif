@@ -388,7 +388,7 @@ const oppositeWords = (section: (typeof OPPOSITES)[number]): WordGroup => ({
 // "اختر كلمة مناسبة من الصفات التالية وأكمل الجملة مع التشكيل" – the book gives no key: every adjective that fits
 // the sentence (and agrees with its noun) is accepted.
 const ADJECTIVE_ITEMS: ClozeItem[] = [
-  { id: "ad1", hint: "Das Beispiel aus dem Buch.", lines: [{ label: "١", parts: ["حُجْرَةُ الْمَعِيشَةِ فِي بَيْتِي ", { accept: ["مُضِيئَةٌ", "وَاسِعَةٌ", "نَظِيفَةٌ"], options: ["مُضِيئَةٌ", "وَاسِعَةٌ", "نَظِيفَةٌ", "مُضِيءٌ", "وَاسِعَانِ"].sort((x, y) => x.localeCompare(y, "ar")) }, " وَأَيْضًا ", { accept: ["مُضِيئَةٌ", "وَاسِعَةٌ", "نَظِيفَةٌ"], options: ["مُضِيئَةٌ", "وَاسِعَةٌ", "نَظِيفَةٌ", "مُضِيءٌ", "وَاسِعَانِ"].sort((x, y) => x.localeCompare(y, "ar")) }, "."] }] },
+  { id: "ad1", hint: "Das Beispiel.", lines: [{ label: "١", parts: ["حُجْرَةُ الْمَعِيشَةِ فِي بَيْتِي ", { accept: ["مُضِيئَةٌ", "وَاسِعَةٌ", "نَظِيفَةٌ"], options: ["مُضِيئَةٌ", "وَاسِعَةٌ", "نَظِيفَةٌ", "مُضِيءٌ", "وَاسِعَانِ"].sort((x, y) => x.localeCompare(y, "ar")) }, " وَأَيْضًا ", { accept: ["مُضِيئَةٌ", "وَاسِعَةٌ", "نَظِيفَةٌ"], options: ["مُضِيئَةٌ", "وَاسِعَةٌ", "نَظِيفَةٌ", "مُضِيءٌ", "وَاسِعَانِ"].sort((x, y) => x.localeCompare(y, "ar")) }, "."] }] },
   { id: "ad2", lines: [{ label: "٢", parts: ["ابْنِي طِفْلٌ ", g(["نَشِيطٌ", "لَطِيفٌ", "كَسْلَانُ"], ["نَشِيطَةٌ", "لَطِيفَانِ"]), " وَ", g(["نَشِيطٌ", "لَطِيفٌ", "كَسْلَانُ"], ["نَشِيطَةٌ", "لَطِيفَانِ"]), "."] }] },
   { id: "ad3", lines: [{ label: "٣", parts: ["الْمَتْحَفُ بِهِ بَابَانِ ", g(["عَالِيَانِ", "عَرِيضَانِ", "طَوِيلَانِ"], ["عَالٍ", "عَرِيضٌ"]), " وَ", g(["عَالِيَانِ", "عَرِيضَانِ", "طَوِيلَانِ"], ["عَالٍ", "عَرِيضٌ"]), "."] }] },
   { id: "ad4", lines: [{ label: "٤", parts: ["صَدِيقِي ", g(["لَطِيفٌ", "نَشِيطٌ", "كَسْلَانُ"], ["لَطِيفَةٌ", "لَطِيفُونَ"]), " جِدًّا."] }] },
@@ -699,7 +699,7 @@ export const a2Shaqqati: A1Lesson = {
       kind: "match",
       title: "Übung ١: Wörter verbinden",
       navLabel: "Übung ١",
-      instruction: rules("تَدْرِيبٌ (١): صِلِ الْكَلِمَاتِ لِتُكَوِّنَ جُمْلَةً صَحِيحَةً. مِثَالٌ: الْحَقِيبَةُ فِيهَا قَلَمٌ صَغِيرٌ.", "Übung 1: Bilde Sätze wie im Buch – jede Zeile hat das Wort, ein Pronomen (فِيهِ / فِيهَا / بِهِ / بِهَا) und den Rest des Satzes. Das Pronomen richtet sich nach dem Wort. Das Buch gibt keine Lösung – es zählt, was sinnvoll ist."),
+      instruction: rules("تَدْرِيبٌ (١): صِلِ الْكَلِمَاتِ لِتُكَوِّنَ جُمْلَةً صَحِيحَةً. مِثَالٌ: الْحَقِيبَةُ فِيهَا قَلَمٌ صَغِيرٌ.", "Übung 1: Bilde Sätze – jede Zeile hat das Wort, ein Pronomen (فِيهِ / فِيهَا / بِهِ / بِهَا) und den Rest des Satzes. Das Pronomen richtet sich nach dem Wort. Es zählt, was sinnvoll ist."),
       match: CONNECT,
     },
     {
@@ -759,7 +759,7 @@ export const a2Shaqqati: A1Lesson = {
       kind: "cloze",
       title: "Übung ٢: das passende Adjektiv",
       navLabel: "Übung ٢ · 3",
-      instruction: rules("اخْتَرْ كَلِمَةً مُنَاسِبَةً مِنَ الصِّفَاتِ التَّالِيَةِ وَأَكْمِلِ الْجُمْلَةَ مَعَ التَّشْكِيلِ. مِثَالٌ: حُجْرَةُ الْمَعِيشَةِ فِي بَيْتِي مُضِيئَةٌ وَأَيْضًا وَاسِعَةٌ.", "Wähle ein passendes Adjektiv in der richtigen Form. Das Buch gibt keine Lösung – jedes passende Adjektiv zählt. Die Nummer ٩ fehlt im Buch."),
+      instruction: rules("اخْتَرْ كَلِمَةً مُنَاسِبَةً مِنَ الصِّفَاتِ التَّالِيَةِ وَأَكْمِلِ الْجُمْلَةَ مَعَ التَّشْكِيلِ. مِثَالٌ: حُجْرَةُ الْمَعِيشَةِ فِي بَيْتِي مُضِيئَةٌ وَأَيْضًا وَاسِعَةٌ.", "Wähle ein passendes Adjektiv in der richtigen Form. Jedes passende Adjektiv zählt."),
       items: ADJECTIVE_ITEMS,
       bank: bankOf(ADJECTIVE_ITEMS),
     },

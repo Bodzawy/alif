@@ -184,7 +184,7 @@ export const a1Hamza: A1Lesson = {
       slug: "step-3",
       title: "Übung 1: Namen aus Buchstaben",
       navLabel: "Übung 1",
-      instruction: { arabic: "تَدْرِيبٌ (١): اِسْمَعْ وَرَتِّبِ الْحُرُوفَ لِتُكَوِّنَ أَسْمَاءً ثُمَّ اقْرَأِ الْأَسْمَاءَ.", german: "Übung 1: Hör zu und ordne die Buchstaben zu einem Namen – von rechts nach links.", note: "Im Buch verbindest du das Wort danach mit dem richtigen Namen der rechten Spalte; hier siehst und hörst du den Namen, sobald er stimmt." },
+      instruction: { arabic: "تَدْرِيبٌ (١): اِسْمَعْ وَرَتِّبِ الْحُرُوفَ لِتُكَوِّنَ أَسْمَاءً ثُمَّ اقْرَأِ الْأَسْمَاءَ.", german: "Übung 1: Hör zu und ordne die Buchstaben zu einem Namen – von rechts nach links.", note: "Du siehst und hörst den Namen, sobald er stimmt." },
       gaps: gaps2("picture", ["أ"], ARRANGE.map(arrangeItem), { clip: "shared/arrange_intro", text: "Ordne die Buchstaben: Leg sie von rechts nach links in die Felder, so dass ein Name entsteht." }),
     },
     {
@@ -192,7 +192,7 @@ export const a1Hamza: A1Lesson = {
       slug: "step-4",
       title: "Übung 2: die Hamza in Namen",
       navLabel: "Übung 2",
-      instruction: { arabic: "تَدْرِيبٌ (٢): اِسْمَعْ وَاكْتُبِ الْهَمْزَةَ ثُمَّ اقْرَأْ أَسْمَاءَ الْأَشْخَاصِ.", german: "Übung 2: Hör zu und schreib die Hamza – auf welchem Träger steht sie?", note: "Die Lösungen stehen im Buch unter „حَلُّ تَدْرِيبِ (٢)“." },
+      instruction: { arabic: "تَدْرِيبٌ (٢): اِسْمَعْ وَاكْتُبِ الْهَمْزَةَ ثُمَّ اقْرَأْ أَسْمَاءَ الْأَشْخَاصِ.", german: "Übung 2: Hör zu und schreib die Hamza – auf welchem Träger steht sie?" },
       gaps: gaps2(
         "listen",
         SEATS,
@@ -207,7 +207,7 @@ export const a1Hamza: A1Lesson = {
       slug: "step-5",
       title: "Übung 3: die Hamza in Wörtern",
       navLabel: "Übung 3",
-      instruction: { arabic: "تَدْرِيبٌ (٣): اِسْمَعِ الْكَلِمَةَ وَاكْتُبِ الْهَمْزَةَ.", german: "Übung 3: Hör das Wort und schreib die Hamza.", note: "Die Lösungen stehen im Buch unter „حَلُّ تَدْرِيبِ (٣)“." },
+      instruction: { arabic: "تَدْرِيبٌ (٣): اِسْمَعِ الْكَلِمَةَ وَاكْتُبِ الْهَمْزَةَ.", german: "Übung 3: Hör das Wort und schreib die Hamza." },
       gaps: gaps2(
         "listen",
         SEATS,
@@ -238,7 +238,7 @@ export const a1Hamza: A1Lesson = {
       slug: "step-8",
       title: "Übung 5 (2): Was gehört zusammen?",
       navLabel: "Übung 5 (verbinden)",
-      instruction: { arabic: "٢ – صِلْ (أ) مَعَ (ب) لِتُكَوِّنَ حِوَارًا. اِسْمَعْ وَصَحِّحْ.", german: "Übung 5, Teil 2: Verbinde jede Zeile aus (أ) mit der passenden Antwort aus (ب).", note: "Im Buch heißen die Leute in der Antwort manchmal anders als in der Frage (رَائِف / رَؤُوف, أُمَيْمَة / مُؤْمِنَة) – so ist es gedruckt." },
+      instruction: { arabic: "٢ – صِلْ (أ) مَعَ (ب) لِتُكَوِّنَ حِوَارًا. اِسْمَعْ وَصَحِّحْ.", german: "Übung 5, Teil 2: Verbinde jede Zeile aus (أ) mit der passenden Antwort aus (ب)." },
       match: DIALOGUE_MATCH,
     },
   ],
@@ -289,7 +289,7 @@ export const a1Drills4: A1Lesson = {
       slug: "step-1",
       title: "Übung 1: ذ, ز oder ظ",
       navLabel: "Übung 1",
-      instruction: { arabic: "تَدْرِيبَاتٌ عَامَّةٌ عَلَى قِرَاءَةِ الْحُرُوفِ وَكِتَابَتِهَا · تَدْرِيبٌ (١): اِسْمَعْ وَاكْتُبِ الْحَرْفَ النَّاقِصَ (ذ، ز، ظ).", german: "Übung 1: Hör zu und schreib den fehlenden Buchstaben – ذ, ز oder ظ.", note: "Die Lösungen stehen im Buch unter „حَلُّ تَدْرِيبِ (١)“." },
+      instruction: { arabic: "تَدْرِيبَاتٌ عَامَّةٌ عَلَى قِرَاءَةِ الْحُرُوفِ وَكِتَابَتِهَا · تَدْرِيبٌ (١): اِسْمَعْ وَاكْتُبِ الْحَرْفَ النَّاقِصَ (ذ، ز، ظ).", german: "Übung 1: Hör zu und schreib den fehlenden Buchstaben – ذ, ز oder ظ." },
       gaps: gaps2("listen", tilesOf(THREE), D1.map(familyItem(THREE))),
     },
     {
@@ -297,7 +297,7 @@ export const a1Drills4: A1Lesson = {
       slug: "step-2",
       title: "Übung 2: ق oder ك",
       navLabel: "Übung 2",
-      instruction: { arabic: "تَدْرِيبٌ (٢): اِسْمَعْ وَاكْتُبِ الْحَرْفَ النَّاقِصَ (ق، ك).", german: "Übung 2: Hör zu und schreib ق oder ك.", note: "Die Lösungen stehen im Buch unter „حَلُّ تَدْرِيبِ (٢)“." },
+      instruction: { arabic: "تَدْرِيبٌ (٢): اِسْمَعْ وَاكْتُبِ الْحَرْفَ النَّاقِصَ (ق، ك).", german: "Übung 2: Hör zu und schreib ق oder ك." },
       gaps: gaps2("listen", tilesOf(["ق", "ك"]), D2.map(familyItem(["ق", "ك"]))),
     },
     {
@@ -305,7 +305,7 @@ export const a1Drills4: A1Lesson = {
       slug: "step-3",
       title: "Übung 3: Welches Wort hörst du?",
       navLabel: "Übung 3",
-      instruction: { arabic: "تَدْرِيبٌ (٣): اِسْمَعْ وَضَعْ خَطًّا تَحْتَ الْكَلِمَةِ الصَّحِيحَةِ.", german: "Übung 3: Hör zu und wähle das Wort, das du hörst.", note: "Das Buch druckt hier keine Lösung (die Aufnahme ist auf der CD). Alif spricht in jeder Zeile eines der drei Wörter." },
+      instruction: { arabic: "تَدْرِيبٌ (٣): اِسْمَعْ وَضَعْ خَطًّا تَحْتَ الْكَلِمَةِ الصَّحِيحَةِ.", german: "Übung 3: Hör zu und wähle das Wort, das du hörst." },
       items: UNDERLINE,
     },
     {
@@ -313,7 +313,7 @@ export const a1Drills4: A1Lesson = {
       slug: "step-4",
       title: "Übung 4: Wie heißen die Studenten?",
       navLabel: "Übung 4",
-      instruction: { arabic: "تَدْرِيبٌ (٤): اِسْأَلْ زَمِيلَكَ عَنِ الْأَسْمَاءِ النَّاقِصَةِ فِي الصُّوَرِ. مِثَال: مَا اسْمُ طَالِبِ أ، مَا اسْمُهُ؟", german: "Übung 4: In Bild 1 fehlen andere Namen als in Bild 2. Frag nach den fehlenden Namen – hier gibt dir Alif die Antwort aus dem Bild deines Partners.", note: "Im Buch arbeiten zwei Lernpartner mit je einem Bild (طَالِب ١ und طَالِب ٢)." },
+      instruction: { arabic: "تَدْرِيبٌ (٤): اِسْأَلْ زَمِيلَكَ عَنِ الْأَسْمَاءِ النَّاقِصَةِ فِي الصُّوَرِ. مِثَال: مَا اسْمُ طَالِبِ أ، مَا اسْمُهُ؟", german: "Übung 4: In Bild 1 fehlen andere Namen als in Bild 2. Frag nach den fehlenden Namen – hier gibt dir Alif die Antwort aus dem Bild deines Partners." },
       items: STUDENTS.map(([letter, name, female, asks]) => ({
         id: `student-${asks}-${letter === "هـ" ? "h" : letter.charCodeAt(0)}`,
         arabic: female ? `مَا اسْمُ طَالِبَةِ ${letter}؟ مَا اسْمُهَا؟` : `مَا اسْمُ طَالِبِ ${letter}؟ مَا اسْمُهُ؟`,
@@ -495,7 +495,7 @@ export const a1AnaMisri: A1Lesson = {
             [{ arabic: "مُؤَنَّثٌ", listen: false }, { arabic: "مَعَ السَّلَامَةِ" }, { arabic: "مَعَ السَّلَامَةِ" }, { arabic: "أَهْلًا وَسَهْلًا" }, { arabic: "أَهْلًا بِكِ", gender: "f" }],
             [{ arabic: "جَمْعٌ", listen: false }, { arabic: "مَعَ السَّلَامَةِ" }, { arabic: "مَعَ السَّلَامَةِ" }, { arabic: "أَهْلًا وَسَهْلًا" }, { arabic: "أَهْلًا بِكُمْ" }],
           ],
-          note: "Im Buch steht in allen drei Zeilen „أَهْلًا بِك“; die Endung richtet sich nach der Person (Lektion 6). Zum Kennenlernen: أَنَا اسْمِي أَحْمَد / مَا اسْمُكَ؟ – Antwort: تَشَرَّفْنَا وَأَنَا اسْمِي …",
+          note: "Die Endung von أَهْلًا بِك richtet sich nach der Person (Lektion 6). Zum Kennenlernen: أَنَا اسْمِي أَحْمَد / مَا اسْمُكَ؟ – Antwort: تَشَرَّفْنَا وَأَنَا اسْمِي …",
         },
         {
           id: "sorry",
@@ -522,7 +522,7 @@ export const a1AnaMisri: A1Lesson = {
       slug: "step-4",
       title: "Rollenspiel: Übung 1",
       navLabel: "Rollenspiel 1",
-      instruction: { arabic: "تَدْرِيبٌ (١): كَرِّرْ حِوَارَ الْمُحَادَثَةِ فِي التَّقْدِيمِ السَّابِقِ مَعَ تَغْيِيرِ أَسْمَاءِ الْبِلَادِ وَالشَّخْصِيَّاتِ مَعَ زَمِيلِكَ.", german: "Übung 1: Wiederhole die Unterhaltung – du sprichst eine Rolle, Alif die andere.", note: "Im Buch sollst du dabei Länder und Namen ändern; andere Wörter kann die Bewertung nicht prüfen. Übe dafür Übung 5–7." },
+      instruction: { arabic: "تَدْرِيبٌ (١): كَرِّرْ حِوَارَ الْمُحَادَثَةِ فِي التَّقْدِيمِ السَّابِقِ مَعَ تَغْيِيرِ أَسْمَاءِ الْبِلَادِ وَالشَّخْصِيَّاتِ مَعَ زَمِيلِكَ.", german: "Übung 1: Wiederhole die Unterhaltung – du sprichst eine Rolle, Alif die andere." },
       dialogue: mustafaYamahu,
     },
     { kind: "dialogue", mode: "listen", slug: "step-5", title: "Anhören 2: Im Flugzeug", navLabel: "Anhören 2", instruction: { arabic: "تَدْرِيبٌ (٢): اِقْرَأْ هَذَا الْحِوَارَ.", german: "Übung 2: Lies und hör die Unterhaltung.", note: "Nützliches Wort: فِي إِجَازَةٍ – im Urlaub." }, dialogue: planeDialogue },
@@ -541,7 +541,7 @@ export const a1AnaMisri: A1Lesson = {
       slug: "step-8",
       title: "Übung 3: kurze Dialoge zu den Bildern",
       navLabel: "Übung 3",
-      instruction: { arabic: "تَدْرِيبٌ (٣): ١ – اُكْتُبْ حِوَارًا قَصِيرًا تَحْتَ كُلِّ صُورَةٍ. ٢ – اِقْرَأِ الْحِوَارَ وَكَرِّرْهُ مَعَ زَمِيلِكَ.", german: "Übung 3: Schreib zu jedem Bild einen kurzen Dialog – das Buch gibt den Anfang vor.", note: "Wo mehrere Antworten passen, ist jede richtig. Teil 3 (Partner wechseln) braucht eine Klasse; hör dir hier jede richtige Zeile an. Übung 4 im Buch (Namen auf der CD heraushören) braucht die CD-Aufnahme, die das Buch nicht abdruckt." },
+      instruction: { arabic: "تَدْرِيبٌ (٣): ١ – اُكْتُبْ حِوَارًا قَصِيرًا تَحْتَ كُلِّ صُورَةٍ. ٢ – اِقْرَأِ الْحِوَارَ وَكَرِّرْهُ مَعَ زَمِيلِكَ.", german: "Übung 3: Schreib zu jedem Bild einen kurzen Dialog – der Anfang ist schon da.", note: "Wo mehrere Antworten passen, ist jede richtig. Hör dir jede richtige Zeile an." },
       items: PICTURE_DIALOGUES,
     },
     {
@@ -557,7 +557,7 @@ export const a1AnaMisri: A1Lesson = {
       slug: "step-10",
       title: "Übung 6: Wähle das Land",
       navLabel: "Übung 6",
-      instruction: { arabic: "تَدْرِيبٌ (٦): أ – اِخْتَرْ بَلَدًا مِنْ بَيْنِ الْقَوْسَيْنِ وَأَجِبْ عَنِ الْأَسْئِلَةِ. ب – صَحِّحْ وَكَرِّرْ مَعَ زَمِيلِكَ.", german: "Übung 6: Wähle eins der beiden Länder und antworte mit dem Land und der Nationalität.", note: "Das Buch lässt die Wahl offen und gibt nur Nr. 1 vor (هُوَ مِنَ الْيُونَانِ، هُوَ يُونَانِيٌّ). Alif nimmt jeweils das Land, zu dem der Name passt; die Nationalität muss zur Person passen." },
+      instruction: { arabic: "تَدْرِيبٌ (٦): أ – اِخْتَرْ بَلَدًا مِنْ بَيْنِ الْقَوْسَيْنِ وَأَجِبْ عَنِ الْأَسْئِلَةِ. ب – صَحِّحْ وَكَرِّرْ مَعَ زَمِيلِكَ.", german: "Übung 6: Wähle eins der beiden Länder und antworte mit dem Land und der Nationalität.", note: "Alif nimmt jeweils das Land, zu dem der Name passt; die Nationalität muss zur Person passen." },
       items: CHOOSE_ITEMS,
     },
     {
@@ -565,7 +565,7 @@ export const a1AnaMisri: A1Lesson = {
       slug: "step-11",
       title: "Übung 7: Talal und Aliya",
       navLabel: "Übung 7",
-      instruction: { arabic: "تَدْرِيبٌ (٧): أَكْمِلِ الْحِوَارَ ثُمَّ كَرِّرْهُ مَعَ زَمِيلِكَ.", german: "Übung 7: Ergänze, was Aliya sagt – vor der Universität.", note: "Aliyas Land und ob sie im Urlaub oder zum Studium da ist, lässt das Buch offen: jede passende Antwort ist richtig. Übung 8 und „اسأل بعض الناس في معهدك“ brauchen deine Klasse." },
+      instruction: { arabic: "تَدْرِيبٌ (٧): أَكْمِلِ الْحِوَارَ ثُمَّ كَرِّرْهُ مَعَ زَمِيلِكَ.", german: "Übung 7: Ergänze, was Aliya sagt – vor der Universität.", note: "Bei Aliyas Land und ob sie im Urlaub oder zum Studium da ist, ist jede passende Antwort richtig." },
       items: TALAL,
     },
   ],

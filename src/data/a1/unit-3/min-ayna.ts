@@ -98,7 +98,7 @@ export const a1Shadda: A1Lesson = {
             ],
             [{ arabic: "ب – تُكْتَبُ مُتَّصِلَةً فِي نِهَايَةِ الْأَسْمَاءِ = ـة مَعَ بَاقِي الْحُرُوفِ.", german: "Nach allen anderen Buchstaben ist es verbunden: ـة.", listen: false }, { arabic: "حَقِيبَة", german: "Tasche" }],
           ],
-          note: "Im Buch: „مِثَال: حقيبة = حقيبات“. ٣) Das Wort سُكَّر hat eine Schadda (س ك ك ر) – ist es männlich oder weiblich? Schau dir die anderen Wörter an: männlich oder weiblich?",
+          note: "Beispiel: حقيبة = حقيبات. ٣) Das Wort سُكَّر hat eine Schadda (س ك ك ر) – ist es männlich oder weiblich? Schau dir die anderen Wörter an: männlich oder weiblich?",
         },
       ],
       quiz: [
@@ -126,7 +126,7 @@ export const a1Shadda: A1Lesson = {
       slug: "step-4",
       title: "Übung 2: Buchstaben zum Wort",
       navLabel: "Übung 2",
-      instruction: { arabic: "تَدْرِيبٌ (٢): اُكْتُبْ هَذِهِ الْكَلِمَاتِ بِطَرِيقَةٍ صَحِيحَةٍ ثُمَّ اقْرَأْهَا.", german: "Übung 2: Schreib die Wörter richtig – zwei gleiche Buchstaben hintereinander werden ein Buchstabe mit Schadda. Dann hör sie dir an und lies sie.", note: "Übung 3 im Buch („اُدْخُلْ إِلَى الْمَوْقِعِ“) ist auf der Website des Verlags." },
+      instruction: { arabic: "تَدْرِيبٌ (٢): اُكْتُبْ هَذِهِ الْكَلِمَاتِ بِطَرِيقَةٍ صَحِيحَةٍ ثُمَّ اقْرَأْهَا.", german: "Übung 2: Schreib die Wörter richtig – zwei gleiche Buchstaben hintereinander werden ein Buchstabe mit Schadda. Dann hör sie dir an und lies sie." },
       gaps: gaps2(
         "listen",
         ["ّ"],
@@ -153,8 +153,7 @@ export const a1Review3: A1Lesson = {
       navLabel: "Übung 2",
       instruction: {
         arabic: "مُرَاجَعَةٌ عَامَّةٌ عَلَى الْحُرُوفِ وَأَصْوَاتِهَا · تَدْرِيبٌ (٢): اِسْمَعْ مِنَ الْمُدَرِّسِ وَاكْتُبِ الْحَرْفَ النَّاقِصَ (خ – غ).",
-        german: "Übung 2: Hör zu und schreib خ oder غ – mit dem Vokalzeichen, das du hörst.",
-        note: "Die Übungen 1 und 3 („اُدْخُلْ إِلَى الْمَوْقِعِ“) sind auf der Website des Verlags. Die Lösungswörter stehen im Buch unter „حَلُّ تَدْرِيبِ (٢)“.",
+        german: "Übung 2: Hör zu und schreib خ oder غ – mit dem Vokalzeichen, das du hörst.",
       },
       gaps: gaps2(
         "listen",
@@ -187,7 +186,7 @@ export const ahmadAbdullah: Dialogue = {
   scene: { src: "/images/a1/unit-3/office-greeting.svg", alt: "Im Büro: Ahmad im Anzug begrüßt Abdullah im weißen Gewand mit Ghutra per Handschlag." },
   speakers: [sp("ahmad", "Ahmad", "male-1", "Ahmad, ein Mann im Anzug mit Brille"), sp("abdullah", "Abdullah", "male-2", "Abdullah, ein Mann mit Kopftuch (Ghutra)")],
   lines: lines([
-    ["u3-ah-1", "ahmad", "صَبَاحُ الْخَيْر. أَنَا اسْمِي أَحْمَد. وَأَنْتَ مَا اسْمُكَ؟", "صباح الخير أنا اسمي أحمد وأنت ما اسمك", "Ṣabāḥu l-khayr. Ana -smī Aḥmad. Wa-anta ma-smuka?", "Guten Morgen. Ich heiße Ahmad. Und wie heißt du?", "Im Buch auch höflicher: مَا اسْمُ سِيَادَتِكَ؟ – Wie ist Ihr Name?"],
+    ["u3-ah-1", "ahmad", "صَبَاحُ الْخَيْر. أَنَا اسْمِي أَحْمَد. وَأَنْتَ مَا اسْمُكَ؟", "صباح الخير أنا اسمي أحمد وأنت ما اسمك", "Ṣabāḥu l-khayr. Ana -smī Aḥmad. Wa-anta ma-smuka?", "Guten Morgen. Ich heiße Ahmad. Und wie heißt du?", "Höflicher: مَا اسْمُ سِيَادَتِكَ؟ – Wie ist Ihr Name?"],
     ["u3-ah-2", "abdullah", "صَبَاحُ النُّور. أَنَا اسْمِي عَبْدُ اللهِ.", "صباح النور أنا اسمي عبد الله", "Ṣabāḥu n-nūr. Ana -smī ʿAbdu llāh.", "Guten Morgen. Ich heiße Abdullah."],
     ["u3-ah-3", "ahmad", "مِنْ أَيْنَ أَنْتَ يَا عَبْدَ اللهِ؟", "من أين أنت يا عبد الله", "Min ayna anta yā ʿAbda llāh?", "Woher kommst du, Abdullah?"],
     ["u3-ah-4", "abdullah", "أَنَا مِنَ السُّعُودِيَّةِ.", "أنا من السعودية", "Ana mina s-Saʿūdiyya.", "Ich komme aus Saudi-Arabien."],
@@ -203,7 +202,7 @@ export const faridaHana: Dialogue = {
   scene: { src: "/images/a1/unit-3/door-evening.svg", alt: "Am Abend vor einer Tür: Farida mit Kopftuch begrüßt Hana mit Handtasche." },
   speakers: [sp("farida", "Farida", "female-1", "Farida, eine Frau mit Kopftuch"), sp("hana", "Hana", "female-2", "Hana, eine Frau mit kurzen Haaren und Handtasche")],
   lines: lines([
-    ["u3-fh-1", "farida", "مَسَاءُ الْخَيْر. أَنَا اسْمِي فَرِيدَة. وَأَنْتِ مَا اسْمُكِ؟", "مساء الخير أنا اسمي فريدة وأنت ما اسمك", "Masāʾu l-khayr. Ana -smī Farīda. Wa-anti ma-smuki?", "Guten Abend. Ich heiße Farida. Und wie heißt du?", "Im Buch auch höflicher: مَا اسْمُ سِيَادَتِكِ؟ – Wie ist Ihr Name?"],
+    ["u3-fh-1", "farida", "مَسَاءُ الْخَيْر. أَنَا اسْمِي فَرِيدَة. وَأَنْتِ مَا اسْمُكِ؟", "مساء الخير أنا اسمي فريدة وأنت ما اسمك", "Masāʾu l-khayr. Ana -smī Farīda. Wa-anti ma-smuki?", "Guten Abend. Ich heiße Farida. Und wie heißt du?", "Höflicher: مَا اسْمُ سِيَادَتِكِ؟ – Wie ist Ihr Name?"],
     ["u3-fh-2", "hana", "مَسَاءُ النُّور. أَنَا اسْمِي هَنَا.", "مساء النور أنا اسمي هنا", "Masāʾu n-nūr. Ana -smī Hanā.", "Guten Abend. Ich heiße Hana."],
     ["u3-fh-3", "farida", "مِنْ أَيْنَ أَنْتِ يَا هَنَا؟", "من أين أنت يا هنا", "Min ayna anti yā Hanā?", "Woher kommst du, Hana?"],
     ["u3-fh-4", "hana", "أَنَا مِنَ الْمَغْرِبِ.", "أنا من المغرب", "Ana mina l-Maghrib.", "Ich komme aus Marokko."],
@@ -392,7 +391,7 @@ export const a1MinAyna: A1Lesson = {
       slug: "step-8",
       title: "Übung 1: Sonnen- oder Mond-Lam?",
       navLabel: "Übung 1",
-      instruction: { arabic: "تَدْرِيبٌ (١): اِسْمَعْ أَسْمَاءَ الْبِلَادِ وَالْمَنَاطِقِ وَتَعَرَّفْ عَلَى اللَّامِ الشَّمْسِيَّةِ وَالْقَمَرِيَّةِ بِكِتَابَةِ حَرْفِ (ش) أَوْ (ق) عَلَى كُلِّ كَلِمَةٍ.", german: "Übung 1: Hör die Namen der Länder und Orte. Wird das ل gesprochen? Wähle ش (Sonnen-Lam) oder ق (Mond-Lam).", note: "Übung 2 im Buch („اُدْخُلْ إِلَى الْمَوْقِعِ“) ist auf der Website des Verlags." },
+      instruction: { arabic: "تَدْرِيبٌ (١): اِسْمَعْ أَسْمَاءَ الْبِلَادِ وَالْمَنَاطِقِ وَتَعَرَّفْ عَلَى اللَّامِ الشَّمْسِيَّةِ وَالْقَمَرِيَّةِ بِكِتَابَةِ حَرْفِ (ش) أَوْ (ق) عَلَى كُلِّ كَلِمَةٍ.", german: "Übung 1: Hör die Namen der Länder und Orte. Wird das ل gesprochen? Wähle ش (Sonnen-Lam) oder ق (Mond-Lam)." },
       items: LISTEN_NAMES.map((name, n) => lamQuiz(name, PLACE_DE[name]!, `place-${n + 1}`)),
     },
     {
@@ -408,7 +407,7 @@ export const a1MinAyna: A1Lesson = {
       slug: "step-10",
       title: "Übung 3: die Wörter mit الـ aussprechen",
       navLabel: "Übung 3 (sprechen)",
-      instruction: { arabic: "تَدْرِيبٌ (٣): … ثُمَّ انْطِقِ الْكَلِمَةَ.", german: "Übung 3: Sprich jedes Wort mit الـ aus – beim Sonnen-Lam ohne „l“.", note: "Übung 4 im Buch („اُدْخُلْ إِلَى الْمَوْقِعِ“) ist auf der Website des Verlags." },
+      instruction: { arabic: "تَدْرِيبٌ (٣): … ثُمَّ انْطِقِ الْكَلِمَةَ.", german: "Übung 3: Sprich jedes Wort mit الـ aus – beim Sonnen-Lam ohne „l“." },
       groups: [
         { id: "sun", title: "Sonnen-Lam (اللَّامُ الشَّمْسِيَّةُ)", items: ARTICLE_WORDS.map(lamPhrase).filter((item) => isSunLetterWord(item.arabic)) },
         { id: "moon", title: "Mond-Lam (اللَّامُ الْقَمَرِيَّةُ)", items: ARTICLE_WORDS.map(lamPhrase).filter((item) => !isSunLetterWord(item.arabic)) },
@@ -419,7 +418,7 @@ export const a1MinAyna: A1Lesson = {
       slug: "step-11",
       title: "Übung 5: Ergänze die Unterhaltung",
       navLabel: "Übung 5",
-      instruction: { arabic: "تَدْرِيبٌ (٥): أ) أَكْمِلِ الْحِوَارَ ثُمَّ كَرِّرْهُ مَعَ زَمِيلِكَ. ب) أَكْمِلْ وَكَرِّرِ الْحِوَارَ مَعَ زَمِيلَةٍ.", german: "Übung 5: Ergänze die Unterhaltungen – (a) mit einem Lernpartner, (b) mit einer Lernpartnerin.", note: "Wo das Buch Name oder Land offen lässt, ist jede passende Wahl richtig. Die Zeilen 1–7 sind wie im Buch nummeriert (dort fehlt die 6)." },
+      instruction: { arabic: "تَدْرِيبٌ (٥): أ) أَكْمِلِ الْحِوَارَ ثُمَّ كَرِّرْهُ مَعَ زَمِيلِكَ. ب) أَكْمِلْ وَكَرِّرِ الْحِوَارَ مَعَ زَمِيلَةٍ.", german: "Übung 5: Ergänze die Unterhaltungen – (a) mit einem Lernpartner, (b) mit einer Lernpartnerin.", note: "Jede passende Wahl von Name oder Land ist richtig." },
       items: [COMPLETE_A, COMPLETE_B],
     },
     {
@@ -445,8 +444,7 @@ export const a1MinAyna: A1Lesson = {
           titleArabic: "٤ – لِمُخَاطَبَةِ شَخْصٍ لَا نَعْرِفُهُ:",
           title: "Höflich fragen (jemand, den man nicht kennt)",
           columns: [{ arabic: "", german: "" }],
-          rows: [[{ arabic: "مَا اسْمُ سِيَادَتِكَ؟", german: "Wie ist Ihr Name? (zu einem Mann)", gender: "m" }], [{ arabic: "مَا اسْمُ سِيَادَتِكِ؟", german: "Wie ist Ihr Name? (zu einer Frau)", gender: "f" }]],
-          note: "Im Buch steht in der zweiten Zeile „مَا اسْمُكِ سِيَادَتِكِ؟“; gemeint ist die höfliche Frage an eine Frau.",
+          rows: [[{ arabic: "مَا اسْمُ سِيَادَتِكَ؟", german: "Wie ist Ihr Name? (zu einem Mann)", gender: "m" }], [{ arabic: "مَا اسْمُ سِيَادَتِكِ؟", german: "Wie ist Ihr Name? (zu einer Frau)", gender: "f" }]],
         },
         {
           id: "country",

@@ -82,7 +82,6 @@ export const essamFamily: Dialogue = {
   ]),
   question: { prompt: "هَلْ جَدُّ عِصَام يَعْمَلُ؟", options: ["لَا، هُوَ عَلَى الْمَعَاشِ.", "نَعَمْ، هُوَ مُهَنْدِسٌ."], answer: 0 },
 };
-essamFamily.intro += " (Im Buch: Fragen und Antworten von der CD; die Mutter ist hier Hausfrau – so steht es auf S. 269.)";
 
 const PRON = ["أَنَا", "أَنْتَ", "أَنْتِ", "أَنْتُمَا", "أَنْتُمْ", "أَنْتُنَّ", "نَحْنُ", "هُوَ", "هِيَ", "هُمَا", "هُمْ", "هُنَّ"];
 const SUF = ["ي", "كَ", "كِ", "كُمَا", "كُمْ", "كُنَّ", "نَا", "هُ", "هَا", "هُمَا", "هُمْ", "هُنَّ"];
@@ -202,7 +201,7 @@ export const a1Usra: A1Lesson = {
   label: "أَنَا وَأُسْرَتِي",
   labelGerman: "Ich und meine Familie",
   steps: [
-    { kind: "phrases", slug: "step-1", title: "Essams Familie", navLabel: "Text", instruction: { arabic: "تَقْدِيمٌ (١ أ): أَنَا وَأُسْرَتِي · اِقْرَأِ النَّصَّ وَاكْتُبِ اسْمَ الشَّخْصِ.", german: "Lies den Text über Essams Familie und sprich nach.", note: "Auf dem Foto im Buch: جَدّ – جَدَّة – أَب (زَوْج) – أُمّ (زَوْجَة) – ابْن / أَخ – ابْنَة / أُخْت." }, groups: [{ id: "essam", title: "أُسْرَتِي", image: pic("essam-family"), items: ESSAM.map(([a, g], n) => phrase(`essam-${n + 1}`, a, g)) }] },
+    { kind: "phrases", slug: "step-1", title: "Essams Familie", navLabel: "Text", instruction: { arabic: "تَقْدِيمٌ (١ أ): أَنَا وَأُسْرَتِي · اِقْرَأِ النَّصَّ وَاكْتُبِ اسْمَ الشَّخْصِ.", german: "Lies den Text über Essams Familie und sprich nach.", note: "Die Familie: جَدّ – جَدَّة – أَب (زَوْج) – أُمّ (زَوْجَة) – ابْن / أَخ – ابْنَة / أُخْت." }, groups: [{ id: "essam", title: "أُسْرَتِي", image: pic("essam-family"), items: ESSAM.map(([a, g], n) => phrase(`essam-${n + 1}`, a, g)) }] },
     { kind: "cloze", slug: "step-2", title: "Wer ist wer?", navLabel: "Fragen", instruction: { arabic: "اِقْرَأْ مَرَّةً أُخْرَى وَاكْتُبْ:", german: "Ergänze die Verwandtschaftswörter: Großvater, Vater, Sohn …" }, items: ESSAM_ITEMS },
     { kind: "phrases", slug: "step-3", title: "Familie und Beruf", navLabel: "Berufe", instruction: { arabic: "تَقْدِيمٌ (١ ب): أُسْرَتِي وَالْعَمَلُ · ١) اِسْمَعِ السُّؤَالَ وَكَرِّرِ الْإِجَابَةَ: مَا عَمَلُ جَدِّكَ / مَا عَمَلُكَ؟", german: "Hör zu und sprich nach: die Berufe in Essams Familie." }, groups: [{ id: "jobs", title: "مَا عَمَلُ …؟", image: pic("essam-jobs"), items: JOBS.map(([a, g], n) => phrase(`job-${n + 1}`, a, g)) }] },
     { kind: "dialogue", mode: "listen", slug: "step-4", title: "Anhören: Wer arbeitet?", navLabel: "Anhören", instruction: { arabic: "٢) اِسْمَعِ السُّؤَالَ وَالْإِجَابَةَ عَنْ عَائِلَةِ عِصَام:", german: "Hör die Fragen und Antworten über Essams Familie." }, dialogue: essamFamily },
@@ -214,7 +213,7 @@ export const a1Usra: A1Lesson = {
       navLabel: "Grammatik",
       instruction: { arabic: "لَاحِظِ الْقَوَاعِدَ: ١) تَصْرِيفُ الْأَلْقَابِ مَعَ ضَمِيرِ الْمِلْكِيَّةِ ٢) لِلسُّؤَالِ وَالْإِجَابَةِ ٣) تَصْرِيفُ زَوْج / زَوْجَة ٤) لِلسُّؤَالِ عَنِ الْعَمَلِ ٥) الْوَظِيفَةُ أَوِ الصِّفَةُ ٦) لِلسُّؤَالِ عَنِ الْوَظِيفَةِ ٧) لِلِاسْتِفْسَارِ وَالتَّأْكِيدِ", german: "Achte auf die Regeln: mein Vater, dein Vater … – „Arbeitet er?“ – „Was ist sein Beruf?“ – männliche und weibliche Berufe." },
       tables: [
-        { id: "kin", titleArabic: "١) تَصْرِيفُ الْأَلْقَابِ مَعَ ضَمِيرِ الْمِلْكِيَّةِ:", title: "mein / dein / sein … Großvater, Vater, Mutter, Bruder, Schwester", columns: [{ arabic: "الضَّمِيرُ", german: "" }, { arabic: "جَدّ", german: "Großvater" }, { arabic: "جَدَّة", german: "Großmutter" }, { arabic: "أَب", german: "Vater" }, { arabic: "أُمّ", german: "Mutter" }, { arabic: "أَخ", german: "Bruder" }, { arabic: "أُخْت", german: "Schwester" }], rows: KIN_TABLE, note: "Achtung: أَب und أَخ haben vor der Endung ein langes u: أَبُوكَ، أَخُوهُ (aber: أَبِي، أَخِي). Die Tabelle des Buchs zeigt auch ابْن / ابْنَة." },
+        { id: "kin", titleArabic: "١) تَصْرِيفُ الْأَلْقَابِ مَعَ ضَمِيرِ الْمِلْكِيَّةِ:", title: "mein / dein / sein … Großvater, Vater, Mutter, Bruder, Schwester", columns: [{ arabic: "الضَّمِيرُ", german: "" }, { arabic: "جَدّ", german: "Großvater" }, { arabic: "جَدَّة", german: "Großmutter" }, { arabic: "أَب", german: "Vater" }, { arabic: "أُمّ", german: "Mutter" }, { arabic: "أَخ", german: "Bruder" }, { arabic: "أُخْت", german: "Schwester" }], rows: KIN_TABLE, note: "Achtung: أَب und أَخ haben vor der Endung ein langes u: أَبُوكَ، أَخُوهُ (aber: أَبِي، أَخِي)." },
         { id: "check", titleArabic: "٢) لِلسُّؤَالِ وَالْإِجَابَةِ:", title: "Nachfragen", columns: [{ arabic: "السُّؤَالُ", german: "" }, { arabic: "الْإِجَابَةُ", german: "" }], rows: [[{ arabic: "هَلْ حُسَام وَالِدُكَ؟" }, { arabic: "لَا، حُسَام لَيْسَ وَالِدِي. حُسَام وَالِدُهُ." }], [{ arabic: "هَلْ نَبِيلَة أُخْتُكَ؟" }, { arabic: "لَا، نَبِيلَة لَيْسَتْ أُخْتِي. نَبِيلَة أُخْتُهُمَا." }], [{ arabic: "هَلْ فَاطِمَة وَالِدَتُكَ؟" }, { arabic: "نَعَمْ، فَاطِمَة وَالِدَتِي. هِيَ أُمِّي." }]] },
         { id: "zawj", titleArabic: "٣) تَصْرِيفُ زَوْج / زَوْجَة:", title: "Ehemann / Ehefrau", columns: [{ arabic: "أَنَا (مُذَكَّر)", german: "" }, { arabic: "أَنَا (مُؤَنَّث)", german: "" }, { arabic: "أَنْتَ", german: "" }, { arabic: "أَنْتِ", german: "" }, { arabic: "هُوَ", german: "" }, { arabic: "هِيَ", german: "" }], rows: [[{ arabic: "زَوْجَتِي" }, { arabic: "زَوْجِي" }, { arabic: "زَوْجَتُكَ" }, { arabic: "زَوْجُكِ" }, { arabic: "زَوْجَتُهُ" }, { arabic: "زَوْجُهَا" }]] },
         { id: "work", titleArabic: "٤) لِلسُّؤَالِ عَنِ الْعَمَلِ:", title: "Arbeitest du?", columns: [{ arabic: "السُّؤَالُ", german: "" }, { arabic: "الْإِجَابَةُ بِنَعَمْ أَوْ لَا", german: "" }], rows: [[{ arabic: "هَلْ أَنْتَ تَعْمَلُ؟" }, { arabic: "نَعَمْ، أَنَا أَعْمَلُ. / لَا، أَنَا لَا أَعْمَلُ." }], [{ arabic: "هَلْ أَنْتِ تَعْمَلِينَ؟" }, { arabic: "نَعَمْ، أَنَا أَعْمَلُ. / لَا، أَنَا لَا أَعْمَلُ." }], [{ arabic: "هَلْ هُوَ يَعْمَلُ؟" }, { arabic: "نَعَمْ، هُوَ يَعْمَلُ. / لَا، هُوَ لَا يَعْمَلُ." }], [{ arabic: "هَلْ هِيَ تَعْمَلُ؟" }, { arabic: "نَعَمْ، هِيَ تَعْمَلُ. / لَا، هِيَ لَا تَعْمَلُ." }]] },
@@ -234,10 +233,10 @@ export const a1Usra: A1Lesson = {
       slug: "step-8",
       title: "Übung 2: Was arbeiten sie?",
       navLabel: "Übung 2",
-      instruction: { arabic: "تَدْرِيبٌ (٢): ١) اِسْتَمِعْ وَاكْتُبِ الْمَعْلُومَاتِ النَّاقِصَةَ عَنْ عَائِلَةِ عَادِل.", german: "Übung 2: Hör zu – was arbeiten die Mitglieder von Adils Familie?", note: "Der Hörtext steht im Buch auf S. 276–277." },
+      instruction: { arabic: "تَدْرِيبٌ (٢): ١) اِسْتَمِعْ وَاكْتُبِ الْمَعْلُومَاتِ النَّاقِصَةَ عَنْ عَائِلَةِ عَادِل.", german: "Übung 2: Hör zu – was arbeiten die Mitglieder von Adils Familie?" },
       items: ADIL_JOBS.map(([q, a, wrong], n) => {
         const options = wrong.length ? sorted([a, ...wrong]) : [a];
-        return { id: `aj-${n + 1}`, arabic: q, spoken: `${q} ${a}`, german: n === 0 ? "Beispiel im Buch" : undefined, questions: [{ prompt: "Die Antwort:", options, answer: options.indexOf(a) }] } satisfies QuizItem;
+        return { id: `aj-${n + 1}`, arabic: q, spoken: `${q} ${a}`, german: n === 0 ? "Beispiel" : undefined, questions: [{ prompt: "Die Antwort:", options, answer: options.indexOf(a) }] } satisfies QuizItem;
       }),
     },
     {
@@ -254,9 +253,9 @@ export const a1Usra: A1Lesson = {
       title: "Übung 4: Antworte mit „nein“",
       navLabel: "Übung 4",
       instruction: { arabic: "تَدْرِيبٌ (٤): أَجِبْ عَنِ السُّؤَالِ بِالنَّفْيِ. اُكْتُبْ إِجَابَةً كَامِلَةً كَالْمِثَالِ.", german: "Übung 4: Antworte mit „nein“ – das richtige Wort steht in Klammern." },
-      items: T4.map(([q, hint, a, wrong], n) => ({ id: `t4-${n + 1}`, hint: hint ? `(${hint})` : "Beispiel im Buch", lines: [{ label: String(n + 1), parts: [q] }, { label: "", parts: n === 0 ? [a] : [gap([a], sorted([a, ...wrong]))] }] })),
+      items: T4.map(([q, hint, a, wrong], n) => ({ id: `t4-${n + 1}`, hint: hint ? `(${hint})` : "Beispiel", lines: [{ label: String(n + 1), parts: [q] }, { label: "", parts: n === 0 ? [a] : [gap([a], sorted([a, ...wrong]))] }] })),
     },
-    { kind: "dialogue", mode: "listen", slug: "step-11", title: "Übung 5: Das Foto", navLabel: "Übung 5 (hören)", instruction: { arabic: "تَدْرِيبٌ (٥): ١) اِسْمَعِ الْحِوَارَ ثُمَّ أَجِبْ: أ – مَنْ يَقِفُ خَلْفَ هَنَاء؟ ب – أَيْنَ يَقِفُ؟ ج – مَاذَا يَعْمَلُ زَوْجُ هَنَاء؟", german: "Übung 5: Hör zu und antworte.", note: "Der Hörtext steht im Buch auf S. 277." }, dialogue: hanaShirin },
+    { kind: "dialogue", mode: "listen", slug: "step-11", title: "Übung 5: Das Foto", navLabel: "Übung 5 (hören)", instruction: { arabic: "تَدْرِيبٌ (٥): ١) اِسْمَعِ الْحِوَارَ ثُمَّ أَجِبْ: أ – مَنْ يَقِفُ خَلْفَ هَنَاء؟ ب – أَيْنَ يَقِفُ؟ ج – مَاذَا يَعْمَلُ زَوْجُ هَنَاء؟", german: "Übung 5: Hör zu und antworte." }, dialogue: hanaShirin },
     {
       kind: "cloze",
       slug: "step-12",
@@ -295,7 +294,7 @@ export const a1Usra: A1Lesson = {
         return { id: `nq-${n + 1}`, arabic: q, questions: [{ prompt: "Die Antwort:", options, answer: options.indexOf(a) }] };
       }),
     },
-    { kind: "match", slug: "step-16", title: "Übung 6 (2): Sätze verbinden", navLabel: "Übung 6 (verbinden)", instruction: { arabic: "٢) اِقْرَأْ مَرَّةً ثَانِيَةً ثُمَّ صِلِ الْجُمْلَةَ (أ) مَعَ الْجُمْلَةِ (ب).", german: "Verbinde (أ) mit (ب).", note: "Im Buch steht bei (ب) „مُحَاسِبٌ فِي الْبَنْكِ الْعَرَبِيِّ“ – Ibrahim ist Buchhalter. Teil 3 (dein eigener Brief) und die „المحادثة“ (Klassenumfrage) sind frei bzw. brauchen eine Klasse." }, match: NADI_MATCH },
+    { kind: "match", slug: "step-16", title: "Übung 6 (2): Sätze verbinden", navLabel: "Übung 6 (verbinden)", instruction: { arabic: "٢) اِقْرَأْ مَرَّةً ثَانِيَةً ثُمَّ صِلِ الْجُمْلَةَ (أ) مَعَ الْجُمْلَةِ (ب).", german: "Verbinde (أ) mit (ب)." }, match: NADI_MATCH },
   ],
 };
 
@@ -437,10 +436,10 @@ export const a1Taqs: A1Lesson = {
       slug: "step-8",
       title: "Übung 5: Der Wetterbericht",
       navLabel: "Übung 5",
-      instruction: { arabic: "تَدْرِيبٌ (٥): اِسْتَمِعْ لِلنَّشْرَةِ الْجَوِّيَّةِ لِكُلِّ مَدِينَةٍ وَاكْتُبْ (✓) فِي الْمَكَانِ الْمُنَاسِبِ ثُمَّ اسْتَمِعْ إِلَى دَرَجَةِ الْحَرَارَةِ.", german: "Übung 5: Hör den Wetterbericht für jede Stadt: Wie viel Grad sind es?", note: "Übung 4 (frag deinen Partner nach dem Wetter in seinem Land) braucht einen Partner. Der Hörtext steht im Buch auf S. 286." },
+      instruction: { arabic: "تَدْرِيبٌ (٥): اِسْتَمِعْ لِلنَّشْرَةِ الْجَوِّيَّةِ لِكُلِّ مَدِينَةٍ وَاكْتُبْ (✓) فِي الْمَكَانِ الْمُنَاسِبِ ثُمَّ اسْتَمِعْ إِلَى دَرَجَةِ الْحَرَارَةِ.", german: "Übung 5: Hör den Wetterbericht für jede Stadt: Wie viel Grad sind es?" },
       items: REPORT.map(([city, , temp, text], n) => {
         const options = sorted([temp, TEMPS[(n + 1) % 5]!, TEMPS[(n + 3) % 5]!]);
-        return { id: `rep-${n + 1}`, arabic: city, spoken: text, german: n === 0 ? "Beispiel im Buch: –٣" : undefined, questions: [{ prompt: "دَرَجَةُ الْحَرَارَةِ:", options, answer: options.indexOf(temp) }] } satisfies QuizItem;
+        return { id: `rep-${n + 1}`, arabic: city, spoken: text, german: n === 0 ? "Beispiel: –٣" : undefined, questions: [{ prompt: "دَرَجَةُ الْحَرَارَةِ:", options, answer: options.indexOf(temp) }] } satisfies QuizItem;
       }),
     },
     {

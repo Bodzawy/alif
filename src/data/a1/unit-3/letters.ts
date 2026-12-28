@@ -29,7 +29,7 @@ export const a1Ha = unit3Letter({
     ],
     kasra: [
       w("hilal", "هِلَال", "Mondsichel", [`${V}/hilal.svg`, "Eine Mondsichel"]),
-      w("hindi", "هِنْدِي", "Ureinwohner Amerikas (im Buch mit Federschmuck)", "Ein Mann mit Federschmuck"),
+      w("hindi", "هِنْدِي", "Ureinwohner Amerikas", "Ein Mann mit Federschmuck"),
       w("hilb", "هِلْب", "Anker", "Ein Anker"),
     ],
     damma: [
@@ -55,7 +55,7 @@ export const a1Ha = unit3Letter({
   fill: ["hamza", "hilal", "haram", "hadiyya", "hudhud", "huda", "hindi", "hunud", "hilb"],
   listen: ["hamza", "hilal", "haram", "hadiyya", "hudhud", "huda", "hindi", "hunud", "hilb", ["أَهْلاً", "ahlan", "Willkommen"]],
   notes: {
-    listen: "Im Buch sind die Zeilen 1–9 leer: Der Lehrer diktiert die Wörter noch einmal („يقوم المدرس بإملاء الكلمات مرة أخرى“). Alif diktiert die Wörter aus Übung 2; Zeile 10 ist im Buch „ـلاً“ (أَهْلاً).",
+    listen: "Alif diktiert die Wörter aus Übung 2.",
   },
   repeat: {
     write: true,
@@ -136,7 +136,7 @@ export const a1Tta = unit3Letter({
   fill: ["tuyur", "tamatim", "turbid", "tiin", "tifl", "taira", "tabaq", "tubul", "tisht"],
   listen: ["tuyur", "taira", "turbid", "tiin", "tifl", "tamatim", "tabaq", "tubul", "tisht", ["عُطْلَة", "utla", "Ferien"]],
   notes: {
-    listen: "Im Buch sind die meisten Zeilen leer: Der Lehrer diktiert die Wörter noch einmal. Gedruckt sind nur Zeile 2 (ـ ـ ئـ ـ ة = طَائِرَة) und Zeile 10 (عُـ ـلَة = عُطْلَة). Alif diktiert die Wörter aus Übung 2.",
+    listen: "Alif diktiert die Wörter aus Übung 2.",
   },
   repeat: {
     write: true,
@@ -193,7 +193,7 @@ export const a1Zza = unit3Letter({
   words: {
     fatha: [
       w("zarf", "ظَرْف", "Briefumschlag", "Ein geschlossener Briefumschlag mit Briefmarke"),
-      w("zaby", "ظَبْي", "Gazelle (im Buch: ein Hirsch)", [`${V}/zaby.svg`, "Eine Gazelle"]),
+      w("zaby", "ظَبْي", "Gazelle", [`${V}/zaby.svg`, "Eine Gazelle"]),
       w("zahr", "ظَهْر", "Rücken", "Ein Junge von hinten, ein Pfeil zeigt auf den Rücken"),
     ],
     kasra: [
@@ -219,7 +219,7 @@ export const a1Zza = unit3Letter({
   writing: zzaWriting,
   fill: ["zill", "zarf", "zaby", "zahr", "zuruf", "zufr", "zilf", "zilal", "zuhr"],
   listen: ["zuruf", "zill", "zahr", "zilal", "zuhr", "zilf", "zaby", "zufr", "zarf", ["أَظْهَر", "azhar", "deutlicher; er zeigte"]],
-  notes: { listen: "Im Buch steht „ـهْر“ zweimal (Zeile 3 und 5): einmal ظَهْر (Rücken), einmal ظُهْر (Mittag) – hör genau auf den Vokal." },
+  notes: { listen: "„ـهْر“ kommt zweimal vor (Zeile 3 und 5): einmal ظَهْر (Rücken), einmal ظُهْر (Mittag) – hör genau auf den Vokal." },
   repeat: {
     write: false,
     words: [

@@ -60,7 +60,7 @@ export const a1Fa = unit2Letter({
   ],
   pronounce: ["فُ", "فَ", "فِ"],
   dictationLetters: "أ … ف",
-  notes: { dictation: "Im Buch: „اِسْمَعْ وَاكْتُبِ الْكَلِمَةَ“ – schreib das ganze Wort. Die Lösungswörter stehen unter „حَلُّ تَدْرِيبِ (٩)“; die Endung ـة steht schon da." },
+  notes: { dictation: "Schreib das ganze Wort; die Endung ـة steht schon da." },
   dictation: [
     [blank("فَرَسْ"), "فَرَسْ", "faras", "Pferd"],
     [blank("حَرْفْ"), "حَرْفْ", "harf", "Buchstabe"],
@@ -187,7 +187,7 @@ export const a1Kaf = unit2Letter({
   ],
   pronounce: ["كُ", "كَ", "كِ"],
   dictationLetters: "أ … ك",
-  notes: { dictation: "Die Lösungswörter stehen im Buch unter „حَلُّ تَدْرِيبِ (٩)“; das ل von كَحَّلَ steht schon da." },
+  notes: { dictation: "Das ل von كَحَّلَ steht schon da." },
   dictation: [
     [blank("شَكَرَ"), "شَكَرَ", "shakara", "er dankte"],
     [blank("فَكَّرَ"), "فَكَّرَ", "fakkara", "er dachte nach"],
@@ -257,7 +257,7 @@ export const a1Lam = unit2Letter({
   ],
   pronounce: ["لُ", "لَ", "لِ"],
   dictationLetters: "أ … ل",
-  notes: { dictation: "Im Buch: „اِسْمَعْ وَاكْتُبِ الْكَلِمَةَ“ – schreib das ganze Wort. Die Lösungswörter stehen unter „حَلُّ تَدْرِيبِ (٩)“." },
+  notes: { dictation: "Schreib das ganze Wort." },
   dictation: [
     [blank("خَلَقَ"), "خَلَقَ", "khalaqa", "er erschuf"],
     [blank("جَلَسَ"), "جَلَسَ", "jalasa", "er saß"],
@@ -323,7 +323,7 @@ export const a1Mim = unit2Letter({
   ],
   pronounce: ["مُ", "مَ", "مِ"],
   dictationLetters: "أ … م",
-  notes: { dictation: "Im Buch: „اِسْمَعْ وَاكْتُبِ الْكَلِمَةَ“ – schreib das ganze Wort. Die Lösungswörter stehen unter „حَلُّ تَدْرِيبِ (٩)“." },
+  notes: { dictation: "Schreib das ganze Wort." },
   dictation: [
     [blank("مَشْبَكْ"), "مَشْبَكْ", "mashbak", "Klammer"],
     [blank("مُسْتَشْفَى"), "مُسْتَشْفَى", "mustashfa", "Krankenhaus"],
@@ -393,7 +393,7 @@ export const a1Nun = unit2Letter({
   ],
   pronounce: ["نُ", "نَ", "نِ"],
   dictationLetters: "أ … ن",
-  notes: { dictation: "Im Buch: „اِسْمَعْ وَاكْتُبِ الْكَلِمَةَ“ – schreib das ganze Wort. Die Lösungswörter stehen unter „حَلُّ تَدْرِيبِ (٩)“." },
+  notes: { dictation: "Schreib das ganze Wort." },
   dictation: [
     [blank("نَجْوَى"), "نَجْوَى", "najwa", "Nagwa (Name)"],
     [blank("نَوَالْ"), "نَوَالْ", "nawal", "Nawal (Name)"],

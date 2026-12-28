@@ -3,6 +3,7 @@
 import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { CheckCircle2, Eye, RotateCcw, SearchCheck } from "lucide-react";
 
+import { ShapedWord } from "@/components/a1/forms/shaped-word";
 import { Button } from "@/components/ui/button";
 import type { LetterFind } from "@/data/types";
 import { checkFind, findLines, targetKeys, tileByKey, type FindResult, type FindWord } from "@/lib/arabic/letter-find";
@@ -97,7 +98,7 @@ export function LetterFindStep({ find, progressKey }: { find: LetterFind; progre
     <div data-testid="letter-find" data-letter={target.letter} data-done={done ? "true" : "false"}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="font-semibold" data-testid="find-goal">
-          {richT(dialogues.length > 1 ? "Finde alle {n} × {letter} ({name}) in den Dialogen." : "Finde alle {n} × {letter} ({name}) im Dialog.", {
+          {richT(dialogues.length > 1 ? "Finde alle {n} × {letter} ({name}) in den Dialogen und tippe jeden an, um ihn zu markieren." : "Finde alle {n} × {letter} ({name}) im Dialog und tippe jeden an, um ihn zu markieren.", {
             n: <span className="font-bold text-primary">{total}</span>,
             letter: (
               <span lang="ar" className="font-arabic text-2xl font-bold text-primary">
@@ -113,6 +114,14 @@ export function LetterFindStep({ find, progressKey }: { find: LetterFind; progre
           </p>
         )}
       </div>
+
+      {target.letter === "ا" && (
+        // What the Alif of length looks like, in a word that is not in the dialogue.
+        <p className="mb-4 flex items-center justify-center gap-2 rounded-2xl border bg-card px-4 py-1" data-testid="find-example">
+          <span className="font-semibold">{t("Beispiel:")}</span>
+          <ShapedWord tiles={["سَ", "مَ", "ا", "ء"]} target={2} highlight tone="red" className="text-4xl leading-[2.2]" />
+        </p>
+      )}
 
       {find.extra && find.extra.length > 0 && (
         <div className="mb-4 flex flex-wrap items-center gap-2" data-testid="find-targets">
@@ -133,7 +142,7 @@ export function LetterFindStep({ find, progressKey }: { find: LetterFind; progre
               {i > 0 && <span className="sr-only"> ({t("freiwillig")})</span>}
             </button>
           ))}
-          {targetIndex >= 0 && <span className="text-xs text-muted-foreground" data-testid="find-extra-note">{t("Freiwillige Wiederholung – „Geschafft“ zählt für den Buchstaben aus dem Buch.")}</span>}
+          {targetIndex >= 0 && <span className="text-xs text-muted-foreground" data-testid="find-extra-note">{t("Freiwillige Wiederholung – „Geschafft“ zählt für den Buchstaben dieser Lektion.")}</span>}
         </div>
       )}
 
@@ -142,8 +151,9 @@ export function LetterFindStep({ find, progressKey }: { find: LetterFind; progre
           <ol key={dialogue.id} className="flex flex-col gap-3 rounded-[2rem] border border-primary/10 bg-card/60 p-3 sm:p-5" aria-label={dialogues.length > 1 ? t(dialogue.intro) : t("Dialog")} data-testid={`find-dialogue-${dialogue.id}`}>
             {dialogues.length > 1 && <p className="px-1 text-sm font-semibold text-muted-foreground">{t(dialogue.intro)}</p>}
             {dialogue.lines.map((line) => (
-              <li key={line.id} className="rounded-3xl border bg-card px-4 py-3 shadow-card sm:px-5" data-testid={`find-line-${line.id}`}>
-                <p className="text-xs font-semibold text-muted-foreground">{t(speakerName(line.speaker))}</p>
+              // Each speaker has their own colour, as in the dialogue bubbles.
+              <li key={line.id} data-speaker={line.speaker} className={cn("rounded-3xl border px-4 py-3 shadow-card sm:px-5", line.speaker === dialogue.speakers[0]?.id ? "bg-primary-soft" : "bg-accent-soft")} data-testid={`find-line-${line.id}`}>
+                <p className={cn("text-sm font-bold", line.speaker === dialogue.speakers[0]?.id ? "text-primary" : "text-accent-foreground")}>{t(speakerName(line.speaker))}</p>
                 <p lang="ar" dir="rtl" className="font-arabic text-4xl font-bold leading-[2.2]">
                   {lines[lineIndex.get(line.id)!]!.words.map((word, w) => (
                     <span key={word.key}>

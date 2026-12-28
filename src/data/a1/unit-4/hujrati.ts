@@ -126,7 +126,7 @@ export const spellingDialogue: Dialogue = {
     ["u4-sp-1", "amil", "لَوْ سَمَحْتِ، مَا هَذِهِ؟ مَا الِاسْمُ بِالْعَرَبِيَّةِ؟", "لو سمحت ما هذه ما الاسم بالعربية", "Law samaḥti, mā hādhihi? Ma-smu bi-l-ʿarabiyya?", "Entschuldigung, was ist das? Wie heißt es auf Arabisch?"],
     ["u4-sp-2", "muwazzafa", "هَذِهِ دَبَّاسَةٌ.", "هذه دباسة", "Hādhihi dabbāsa.", "Das ist ein Hefter."],
     ["u4-sp-3", "amil", "مَا الْهِجَاءُ؟", "ما الهجاء", "Ma l-hijāʾ?", "Wie schreibt man das?"],
-    ["u4-sp-4", "muwazzafa", "دَال – بَاء – أَلِف – سِين – تَاء مَرْبُوطَة.", "دال باء ألف سين تاء مربوطة", "Dāl – bāʾ – alif – sīn – tāʾ marbūṭa.", "D – B – A – S – T (marbuta). Im Buch steht nur: د ب ا س ة."],
+    ["u4-sp-4", "muwazzafa", "دَال – بَاء – أَلِف – سِين – تَاء مَرْبُوطَة.", "دال باء ألف سين تاء مربوطة", "Dāl – bāʾ – alif – sīn – tāʾ marbūṭa.", "D – B – A – S – T (marbuta)."],
     ["u4-sp-5", "amil", "شُكْرًا.", "شكرا", "Shukran.", "Danke."],
     ["u4-sp-6", "muwazzafa", "عَفْوًا.", "عفوا", "ʿAfwan.", "Bitte."],
   ]),
@@ -169,7 +169,7 @@ const COUNTRIES: Array<[country: string, f: string, m: string]> = [
 const freeCountry = (thing: string, m: boolean): ClozePart =>
   gap(COUNTRIES.map(([c, f, mm]) => `${from(c)}، ${m ? "هَذَا" : "هَذِهِ"} ${thing} ${m ? mm : f}.`), [COUNTRIES[0]!, COUNTRIES[3]!, COUNTRIES[4]!].map(([c, f, mm]) => `${from(c)}، ${m ? "هَذَا" : "هَذِهِ"} ${thing} ${m ? mm : f}.`).concat([`${from("فَرَنْسَا")}، ${m ? "هَذِهِ" : "هَذَا"} ${thing} ${m ? "فَرَنْسِيَّة" : "فَرَنْسِيّ"}.`]));
 const DESK_DIALOGUES: ClozeItem[] = [
-  { id: "d1", hint: "Beispiel im Buch", lines: [{ label: "أ", parts: ["هَلْ هَذِهِ سَلَّةٌ؟"] }, { label: "ب", parts: ["لَا، هَذِهِ سَاعَةٌ."] }, { label: "أ", parts: ["مِنْ أَيْنَ هَذِهِ السَّاعَةُ؟"] }, { label: "ب", parts: ["مِنْ سُوِيسْرَا، هَذِهِ سَاعَةٌ سُوِيسْرِيَّةٌ."] }] },
+  { id: "d1", hint: "Beispiel", lines: [{ label: "أ", parts: ["هَلْ هَذِهِ سَلَّةٌ؟"] }, { label: "ب", parts: ["لَا، هَذِهِ سَاعَةٌ."] }, { label: "أ", parts: ["مِنْ أَيْنَ هَذِهِ السَّاعَةُ؟"] }, { label: "ب", parts: ["مِنْ سُوِيسْرَا، هَذِهِ سَاعَةٌ سُوِيسْرِيَّةٌ."] }] },
   { id: "d2", lines: [{ label: "أ", parts: ["هَلْ هَذِهِ طَاوِلَةٌ؟"] }, { label: "ب", parts: ["لَا، هَذِهِ سَجَّادَةٌ."] }, { label: "أ", parts: ["مِنْ أَيْنَ ", gap(["هَذِهِ السَّجَّادَةُ؟"], ["هَذِهِ السَّجَّادَةُ؟", "هَذَا السَّجَّادَةُ؟", "هَذِهِ الطَّاوِلَةُ؟"])] }, { label: "ب", parts: [freeCountry("سَجَّادَة", false)] }] },
   { id: "d3", lines: [{ label: "أ", parts: ["هَلْ هَذِهِ كُرَّاسَةٌ؟"] }, { label: "ب", parts: ["لَا، هَذِهِ ", gap(["مِحْفَظَةٌ."], ["مِحْفَظَةٌ.", "كُرَّاسَةٌ.", "مِصْبَاحٌ."])] }, { label: "أ", parts: ["مِنْ أَيْنَ ", gap(["هَذِهِ الْمِحْفَظَةُ؟"], ["هَذِهِ الْمِحْفَظَةُ؟", "هَذَا الْمِحْفَظَةُ؟", "هَذِهِ الْكُرَّاسَةُ؟"])] }, { label: "ب", parts: ["هَذِهِ الْمِحْفَظَةُ ", freeCountry("مِحْفَظَة", false)] }] },
   { id: "d4", lines: [{ label: "أ", parts: ["هَلْ هَذِهِ حَقِيبَةٌ؟"] }, { label: "ب", parts: ["نَعَمْ، ", gap(["هَذِهِ حَقِيبَةٌ."], ["هَذِهِ حَقِيبَةٌ.", "هَذَا حَقِيبَةٌ.", "هَذِهِ سَاعَةٌ."])] }, { label: "أ", parts: ["مِنْ ", gap(["أَيْنَ هَذِهِ الْحَقِيبَةُ؟"], ["أَيْنَ هَذِهِ الْحَقِيبَةُ؟", "أَيْنَ هَذَا الْحَقِيبَةُ؟"])] }, { label: "ب", parts: [freeCountry("حَقِيبَة", false)] }] },
@@ -215,7 +215,7 @@ export const a1Hujrati: A1Lesson = {
       slug: "step-1",
       title: "Die Wörter im Zimmer",
       navLabel: "Wörter",
-      instruction: { arabic: "أ – اِسْمَعِ الْكَلِمَاتِ وَكَرِّرْ.", german: "Hör die Wörter und sprich sie nach. Im Buch stehen sie unter einem Bild des Zimmers.", note: "Nützliche Wörter: حُجْرَة – غُرْفَة (Zimmer)." },
+      instruction: { arabic: "أ – اِسْمَعِ الْكَلِمَاتِ وَكَرِّرْ.", german: "Hör die Wörter und sprich sie nach.", note: "Nützliche Wörter: حُجْرَة – غُرْفَة (Zimmer)." },
       groups: [{ id: "room", title: "Im Zimmer", titleArabic: "هَذِهِ حُجْرَتِي", words: ROOM.map((r) => word(r[0])) }],
     },
     {
@@ -242,7 +242,7 @@ export const a1Hujrati: A1Lesson = {
       slug: "step-4",
       title: "هَذَا … / هَذِهِ … schreiben",
       navLabel: "Schreiben",
-      instruction: { arabic: "٢) … ثُمَّ اكْتُبِ الْكَلِمَةَ. ٣) هَلْ هَذَا سَرِيرٌ؟ لَا، هَذَا مَكْتَبٌ. هَلْ هَذَا مَكْتَبٌ؟ نَعَمْ، هَذَا مَكْتَبٌ.", german: "Schreib das Wort zum Bild: هَذَا سَرِير, هَذِهِ مَكْتَبَة … – die ersten beiden gibt das Buch vor." },
+      instruction: { arabic: "٢) … ثُمَّ اكْتُبِ الْكَلِمَةَ. ٣) هَلْ هَذَا سَرِيرٌ؟ لَا، هَذَا مَكْتَبٌ. هَلْ هَذَا مَكْتَبٌ؟ نَعَمْ، هَذَا مَكْتَبٌ.", german: "Schreib das Wort zum Bild: هَذَا سَرِير, هَذِهِ مَكْتَبَة … – die ersten beiden sind schon da." },
       items: [...MA_HADHA, ...MA_HADHIHI].map((id, n) => ({
         id: `w-${id}`,
         image: pic(id),
@@ -290,7 +290,7 @@ export const a1Hujrati: A1Lesson = {
       slug: "step-6",
       title: "Übung 1: هَذَا / هَذِهِ + Wort",
       navLabel: "Übung 1",
-      instruction: { arabic: "تَدْرِيبٌ (١): اُكْتُبْ تَحْتَ كُلِّ صُورَةٍ هَذَا / هَذِهِ + الِاسْمَ الصَّحِيحَ.", german: "Übung 1: Schreib unter jedes Bild هَذَا oder هَذِهِ und das Wort. Beispiel im Buch: هَذِهِ حَقِيبَة." },
+      instruction: { arabic: "تَدْرِيبٌ (١): اُكْتُبْ تَحْتَ كُلِّ صُورَةٍ هَذَا / هَذِهِ + الِاسْمَ الصَّحِيحَ.", german: "Übung 1: Schreib unter jedes Bild هَذَا oder هَذِهِ und das Wort. Beispiel: هَذِهِ حَقِيبَة." },
       items: ["haqiba", "qalam", "nafidha", "salla", "tawila", "sarir"].map((id, n) => ({
         id: `e1-${id}`,
         image: pic(id),
@@ -302,7 +302,7 @@ export const a1Hujrati: A1Lesson = {
       slug: "step-7",
       title: "Übung 2: Buchstaben ordnen",
       navLabel: "Übung 2",
-      instruction: { arabic: "تَدْرِيبٌ (٢): رَتِّبِ الْحُرُوفَ وَاكْتُبِ الِاسْمَ تَحْتَ كُلِّ صُورَةٍ.", german: "Übung 2: Ordne die Buchstaben und schreib das Wort zum Bild – von rechts nach links. Beispiel im Buch: هَذَا مِصْبَاح." },
+      instruction: { arabic: "تَدْرِيبٌ (٢): رَتِّبِ الْحُرُوفَ وَاكْتُبِ الِاسْمَ تَحْتَ كُلِّ صُورَةٍ.", german: "Übung 2: Ordne die Buchstaben und schreib das Wort zum Bild – von rechts nach links. Beispiel: هَذَا مِصْبَاح." },
       gaps: gaps2("picture", ["ب"], ARRANGE.map(arrangeItem), { clip: "shared/arrange_intro", text: "Ordne die Buchstaben: Leg sie von rechts nach links in die Felder, so dass das Wort zum Bild entsteht." }),
     },
     {
@@ -310,7 +310,7 @@ export const a1Hujrati: A1Lesson = {
       slug: "step-8",
       title: "Übung 3: نَعَمْ oder لَا?",
       navLabel: "Übung 3",
-      instruction: { arabic: "تَدْرِيبٌ (٣): ١ – اِسْأَلْ وَأَجِبْ بِـ «نَعَمْ» أَوْ «لَا» كَالْمِثَالِ. ٢ – اُكْتُبِ الْإِجَابَةَ تَحْتَ كُلِّ صُورَةٍ. صَحِّحْ مَعَ زَمِيلِكَ.", german: "Übung 3: Frag mit هَلْ und antworte mit نَعَمْ oder لَا – passend zum Bild.", note: "Im Buch heißt der Mann mit der Tasche vorher طَالِب; gefragt wird hier „هَلْ هَذَا مُدَرِّس؟“ (Lehrer)." },
+      instruction: { arabic: "تَدْرِيبٌ (٣): ١ – اِسْأَلْ وَأَجِبْ بِـ «نَعَمْ» أَوْ «لَا» كَالْمِثَالِ. ٢ – اُكْتُبِ الْإِجَابَةَ تَحْتَ كُلِّ صُورَةٍ. صَحِّحْ مَعَ زَمِيلِكَ.", german: "Übung 3: Frag mit هَلْ und antworte mit نَعَمْ oder لَا – passend zum Bild." },
       items: YES_NO.map(yesNoItem),
     },
     {
@@ -318,7 +318,7 @@ export const a1Hujrati: A1Lesson = {
       slug: "step-9",
       title: "Gespräch: Woher kommt diese Uhr?",
       navLabel: "Woher?",
-      instruction: { arabic: "الْمُحَادَثَةُ: مِنْ أَيْنَ هَذِهِ السَّاعَةُ؟ · اِقْرَأِ الْجُمَلَ عَنْ حُجْرَةِ حُسَيْن: أ – اُكْتُبِ الِاسْمَ فَوْقَ الصُّورَةِ. ب – أَكْمِلِ الْجُمَلَ النَّاقِصَةَ كَالْمِثَالِ.", german: "Husains Zimmer: An jedem Ding hängt ein Schild mit dem Land. Ergänze die Nationalität – die ersten beiden gibt das Buch vor.", note: "Nützliche Wörter: سَاعَة (Uhr) – حِزَام (Gürtel) – خَاتَم (Ring) – كُمْبِيُوتَر (Computer) – مِحْفَظَة (Brieftasche)." },
+      instruction: { arabic: "الْمُحَادَثَةُ: مِنْ أَيْنَ هَذِهِ السَّاعَةُ؟ · اِقْرَأِ الْجُمَلَ عَنْ حُجْرَةِ حُسَيْن: أ – اُكْتُبِ الِاسْمَ فَوْقَ الصُّورَةِ. ب – أَكْمِلِ الْجُمَلَ النَّاقِصَةَ كَالْمِثَالِ.", german: "Husains Zimmer: An jedem Ding hängt ein Schild mit dem Land. Ergänze die Nationalität – die ersten beiden sind schon da.", note: "Nützliche Wörter: سَاعَة (Uhr) – حِزَام (Gürtel) – خَاتَم (Ring) – كُمْبِيُوتَر (Computer) – مِحْفَظَة (Brieftasche)." },
       items: DESK.map((d, n) => deskItem(d, n, n < 2)),
     },
     {
@@ -350,7 +350,7 @@ export const a1Hujrati: A1Lesson = {
       slug: "step-11",
       title: "Übung 1: Dialoge zum Schreibtisch",
       navLabel: "Übung 1 (Dialoge)",
-      instruction: { arabic: "تَدْرِيبٌ (١): اِسْتَخْدِمِ الصُّورَةَ السَّابِقَةَ مَرَّةً أُخْرَى وَأَكْمِلْ هَذَا الْحِوَارَ عَنْ أَيِّ بَلَدٍ تَخْتَارُهُ. كَرِّرِ الْحِوَارَ مَعَ زَمِيلِكَ بَعْدَ كِتَابَتِهِ.", german: "Übung 1: Ergänze die Dialoge über die Dinge auf dem Schreibtisch. Das Land darfst du frei wählen – die Nationalität muss zum Ding passen.", note: "Dialog 6 und 7 lässt das Buch ganz offen; Alif nimmt dafür Dinge aus dem Bild." },
+      instruction: { arabic: "تَدْرِيبٌ (١): اِسْتَخْدِمِ الصُّورَةَ السَّابِقَةَ مَرَّةً أُخْرَى وَأَكْمِلْ هَذَا الْحِوَارَ عَنْ أَيِّ بَلَدٍ تَخْتَارُهُ. كَرِّرِ الْحِوَارَ مَعَ زَمِيلِكَ بَعْدَ كِتَابَتِهِ.", german: "Übung 1: Ergänze die Dialoge über die Dinge auf dem Schreibtisch. Das Land darfst du frei wählen – die Nationalität muss zum Ding passen." },
       items: DESK_DIALOGUES,
     },
     { kind: "dialogue", mode: "listen", slug: "step-12", title: "Übung 2: Im Laden – Anhören", navLabel: "Laden: Anhören", instruction: { arabic: "تَدْرِيبٌ (٢): كُلُّ شَيْءٍ لِلْبَيْتِ · هَذَا مَحَلُّ كُلِّ شَيْءٍ لِلْبَيْتِ. هَذَا بَائِعٌ. ١) هَذَا زَبُونٌ. عَمَّ يَسْأَلُ الزَّبُونُ؟ اِقْرَأِ الْمِثَالَ.", german: "Übung 2: Ein Laden „Alles für das Haus“. Hör zu: Wonach fragt der Kunde?", note: "Nützliche Wörter: دَرَّاجَة (Fahrrad) – لُعْبَة (Spielzeug) – مَحَلّ (Laden) – زَبُون (Kunde) – مُشْط (Kamm) – قِصَّة (Geschichte) – دُولَاب (Schrank) – بَائِع (Verkäufer) – كِبْرِيت (Streichhölzer) – مِفْتَاح (Schlüssel) – صُورَة (Bild) – تِلِفِزْيُون (Fernseher) – تِلِيفُون (Telefon)." }, dialogue: shopDialogue },
@@ -362,7 +362,7 @@ export const a1Hujrati: A1Lesson = {
       instruction: { arabic: "ب) زَبُونٌ: مِنْ أَيْنَ …؟ بَائِعٌ: … ٢) أَكْمِلِ الْحِوَارَ بِكُلِّ الْأَشْيَاءِ الْمَوْجُودَةِ فِي الصُّورَةِ كِتَابَةً، ثُمَّ كَرِّرِ الْحِوَارَ مَعَ زَمِيلِكَ.", german: "Frag nach den anderen Dingen im Laden und antworte als Verkäufer – das Land wählst du frei." },
       items: SHOP_ITEMS,
     },
-    { kind: "dialogue", mode: "listen", slug: "step-14", title: "Übung 3: Wie schreibt man das? – Anhören", navLabel: "Hören: Hefter", instruction: { arabic: "تَدْرِيبٌ (٣): مَا الْهِجَاءُ؟ ١) اِسْمَعِ الْحِوَارَ ثُمَّ قُلْ: عَمَّ يَسْأَلُ الْمُوَظَّفَ؟", german: "Übung 3: Hör die Unterhaltung: Wonach fragt der Kunde?", note: "Nützliche Wörter: دَبَّاسَة (Hefter) – سَمَّاعَة (Kopfhörer) – فَتَّاحَة (Brieföffner) – ظَرْف (Umschlag) – كَيْفَ تَقُولُ بِالْعَرَبِيَّةِ؟ (Wie sagt man auf Arabisch?) – مَا هُوَ الْهِجَاءُ؟ (Wie schreibt man es?) – مِمْحَاة (Radiergummi). Die Liste, nach welchen neun Dingen er auf der CD fragt, druckt das Buch nicht." }, dialogue: spellingDialogue },
+    { kind: "dialogue", mode: "listen", slug: "step-14", title: "Übung 3: Wie schreibt man das? – Anhören", navLabel: "Hören: Hefter", instruction: { arabic: "تَدْرِيبٌ (٣): مَا الْهِجَاءُ؟ ١) اِسْمَعِ الْحِوَارَ ثُمَّ قُلْ: عَمَّ يَسْأَلُ الْمُوَظَّفَ؟", german: "Übung 3: Hör die Unterhaltung: Wonach fragt der Kunde?", note: "Nützliche Wörter: دَبَّاسَة (Hefter) – سَمَّاعَة (Kopfhörer) – فَتَّاحَة (Brieföffner) – ظَرْف (Umschlag) – كَيْفَ تَقُولُ بِالْعَرَبِيَّةِ؟ (Wie sagt man auf Arabisch?) – مَا هُوَ الْهِجَاءُ؟ (Wie schreibt man es?) – مِمْحَاة (Radiergummi)." }, dialogue: spellingDialogue },
     { kind: "dialogue", mode: "roleplay", slug: "step-15", title: "Übung 3: Rollenspiel", navLabel: "Rollenspiel", instruction: { arabic: "٢) اِقْرَأْ وَكَرِّرِ الْحِوَارَ مَعَ زَمِيلِكَ.", german: "Lies und wiederhole die Unterhaltung – du sprichst eine Rolle, Alif die andere." }, dialogue: spellingDialogue },
     {
       kind: "spell",
@@ -380,7 +380,7 @@ export const a1Hujrati: A1Lesson = {
       slug: "step-17",
       title: "Übung 4: Was ist auf dem Schreibtisch?",
       navLabel: "Übung 4",
-      instruction: { arabic: "تَدْرِيبٌ (٤): ١ – اِسْمَعْ وَاكْتُبِ الِاسْمَ. ٢ – اِخْتَرْ بَلَدًا لِكُلِّ صُورَةٍ، اِسْأَلْ زَمِيلَكَ كَالْمِثَالِ: «مَا هَذَا؟» «هَذَا تِلِيفُونٌ مِنَ الْيَابَانِ. هَذَا تِلِيفُونٌ يَابَانِيٌّ.»", german: "Übung 4: Welches Ding zeigt jeder Buchstabe im Bild? Das erste (أ – صُورَة) gibt das Buch vor.", note: "Übung 5 – die Dinge in deiner Klasse und ihr Herkunftsland – braucht deine Klasse." },
+      instruction: { arabic: "تَدْرِيبٌ (٤): ١ – اِسْمَعْ وَاكْتُبِ الِاسْمَ. ٢ – اِخْتَرْ بَلَدًا لِكُلِّ صُورَةٍ، اِسْأَلْ زَمِيلَكَ كَالْمِثَالِ: «مَا هَذَا؟» «هَذَا تِلِيفُونٌ مِنَ الْيَابَانِ. هَذَا تِلِيفُونٌ يَابَانِيٌّ.»", german: "Übung 4: Welches Ding zeigt jeder Buchstabe im Bild? Das erste (أ – صُورَة) ist das Beispiel.", note: "Übung 5 – die Dinge in deiner Klasse und ihr Herkunftsland – braucht deine Klasse." },
       items: LABELS.map(([letter, arabic, german], n) => ({
         id: `label-${n + 1}`,
         hint: german,

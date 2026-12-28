@@ -196,7 +196,7 @@ export const a1Review10: A1Lesson = {
       slug: "step-1",
       title: "Übung 1: Wie spät ist es?",
       navLabel: "Übung 1",
-      instruction: { arabic: "مُرَاجَعَةٌ عَامَّةٌ مِنَ الْوَحْدَةِ السَّادِسَةِ إِلَى الْوَحْدَةِ الْعَاشِرَةِ · تَدْرِيبٌ (١): ١) كَمِ السَّاعَةُ؟ اُكْتُبِ الْوَقْتَ كَالْمِثَالِ: ١ – السَّاعَةُ الرَّابِعَةُ وَالنِّصْفُ.", german: "Übung 1: Lies jede Uhr und schreib die Uhrzeit.", note: "Die Uhrzeiten 2–6 sind aus den Zeichnungen des Buchs abgelesen." },
+      instruction: { arabic: "مُرَاجَعَةٌ عَامَّةٌ مِنَ الْوَحْدَةِ السَّادِسَةِ إِلَى الْوَحْدَةِ الْعَاشِرَةِ · تَدْرِيبٌ (١): ١) كَمِ السَّاعَةُ؟ اُكْتُبِ الْوَقْتَ كَالْمِثَالِ: ١ – السَّاعَةُ الرَّابِعَةُ وَالنِّصْفُ.", german: "Übung 1: Lies jede Uhr und schreib die Uhrzeit." },
       items: CLOCKS.map(([h, m, w], n) => ({
         id: `c${n + 1}`,
         image: { src: `${IMG}/clock-${String(h).padStart(2, "0")}${String(m).padStart(2, "0")}.svg`, alt: `${h}:${String(m).padStart(2, "0")}` },
@@ -220,7 +220,7 @@ export const a1Review10: A1Lesson = {
       slug: "step-7",
       title: "Übung 6: Das Wetter in drei Städten",
       navLabel: "Übung 6",
-      instruction: { arabic: "تَدْرِيبٌ (٦): طَالِب (أ): اِسْأَلْ زَمِيلَكَ ثُمَّ امْلَأِ الْفَرَاغَ، اسْتَخْدِمْ: حَارّ – دَافِئ – مُعْتَدِل – بَارِد – بَارِد جِدًّا كَالْمِثَالِ: أ – كَيْفَ حَالُ الْجَوِّ فِي سِيَاتِل فِي شَهْرَيْ يَنَايِر وَفِبْرَايِر؟ ب – الْجَوُّ مُمْطِرٌ وَحَارٌّ.", german: "Übung 6: Du bist Student (أ). Frag nach den leeren Feldern deiner Tabelle (Ägypten, Sydney, Seattle) – die Antworten stehen in der Tabelle von Student (ب).", note: "Das Beispiel des Buchs passt nicht zur Tabelle (dort: Seattle im Januar 8° mit Schnee). Alif fragt nach Temperatur und Wetter-Zeichen der Tabelle." },
+      instruction: { arabic: "تَدْرِيبٌ (٦): طَالِب (أ): اِسْأَلْ زَمِيلَكَ ثُمَّ امْلَأِ الْفَرَاغَ، اسْتَخْدِمْ: حَارّ – دَافِئ – مُعْتَدِل – بَارِد – بَارِد جِدًّا كَالْمِثَالِ: أ – كَيْفَ حَالُ الْجَوِّ فِي سِيَاتِل فِي شَهْرَيْ يَنَايِر وَفِبْرَايِر؟ ب – الْجَوُّ مُمْطِرٌ وَحَارٌّ.", german: "Übung 6: Du bist Student (أ). Frag nach den leeren Feldern deiner Tabelle (Ägypten, Sydney, Seattle) – die Antworten stehen in der Tabelle von Student (ب).", note: "Alif fragt nach Temperatur und Wetter-Zeichen der Tabelle." },
       items: WEATHER6.map(([q, temp, w, wrongT], n) => {
         const options = sorted([temp, wrongT]);
         const ws = sorted([w, w === "مُشْمِس" ? "مُمْطِر" : "مُشْمِس"]);
@@ -232,7 +232,7 @@ export const a1Review10: A1Lesson = {
       slug: "step-8",
       title: "Übung 7 (1): Wer trägt was?",
       navLabel: "Übung 7 (1)",
-      instruction: { arabic: "تَدْرِيبٌ (٧): ١) مَنْ يَلْبَسُ هَذِهِ الْمَلَابِسَ؟ نَظَّارَة – شُورْت – لِبَاسُ الْبَحْرِ (مَايُوه) – حِذَاءُ رِيَاضَةٍ – بَنْطَلُون جِينْز – تِي شِيرْت – جُونِلَّة (تَنُّورَة) – قُبَّعَة · أ – يَلْبَسُ لِبَاسَ الْبَحْرِ وَائِل وَسِهَام وَسَيْف.", german: "Übung 7: Am Strand – wer trägt was? (Das erste beantwortet das Buch.)" },
+      instruction: { arabic: "تَدْرِيبٌ (٧): ١) مَنْ يَلْبَسُ هَذِهِ الْمَلَابِسَ؟ نَظَّارَة – شُورْت – لِبَاسُ الْبَحْرِ (مَايُوه) – حِذَاءُ رِيَاضَةٍ – بَنْطَلُون جِينْز – تِي شِيرْت – جُونِلَّة (تَنُّورَة) – قُبَّعَة · أ – يَلْبَسُ لِبَاسَ الْبَحْرِ وَائِل وَسِهَام وَسَيْف.", german: "Übung 7: Am Strand – wer trägt was? (Das erste ist das Beispiel.)" },
       items: ([
         ["مَنْ يَلْبَسُ بَنْطَلُونًا طَوِيلًا؟", "مَاجِد", ["سَيْف", "تَهَانِي"]],
         ["مَنْ يَلْبَسُ نَظَّارَةً؟", "مَاجِد", ["سِهَام", "وَائِل"]],
@@ -245,7 +245,7 @@ export const a1Review10: A1Lesson = {
     },
     { kind: "match", slug: "step-9", title: "Übung 7 (2): Was macht jeder?", navLabel: "Übung 7 (2)", instruction: { arabic: "٢) مَاذَا يَفْعَلُ كُلٌّ مِنْهُمْ؟ يَجْرِي – يَقْرَأُ – يَكْتُبُ – يَلْعَبُ – يَسْبَحُ", german: "Was macht jeder am Strand? Schau auf das Bild." }, match: { ...BEACH, image: rpic("beach") } },
     { kind: "match", slug: "step-10", title: "Übung 8 (1): Sätze zum Bild", navLabel: "Übung 8 (1)", instruction: { arabic: "تَدْرِيبٌ (٨): ١) صِلِ الْجُمْلَةَ (أ) مَعَ (ب) لِتُكَوِّنَ جُمَلًا عَنِ الصُّورَةِ.", german: "Übung 8: Verbinde die Namen mit den Sätzen zum Bild (Wohnzimmer)." }, match: { ...LIVING, image: rpic("living") } },
-    { kind: "cloze", slug: "step-11", title: "Übung 8 (2): Fragen zum Bild", navLabel: "Übung 8 (2)", instruction: { arabic: "٢) اُكْتُبْ سُؤَالًا عَنِ الْأَشْخَاصِ فِي الصُّورَةِ ثُمَّ أَجِبْ عَنِ السُّؤَالِ. اسْتَخْدِمْ: هَلْ / مَاذَا / مَنْ / أَيْنَ؟ مِثَال: هَلْ سَنَاء تَلْعَبُ؟ – لَا، سَنَاء لَا تَلْعَبُ. – مَاذَا تَفْعَلُ سَنَاء؟ – هِيَ تَتَكَلَّمُ فِي التِّلِيفُونِ.", german: "Frage und Antwort zu den Personen im Bild.", note: "Nr. 6 im Buch nennt „سلمى“; im Bild heißt die schreibende Frau صفاء – so steht es gedruckt." }, items: LIVING_Q },
+    { kind: "cloze", slug: "step-11", title: "Übung 8 (2): Fragen zum Bild", navLabel: "Übung 8 (2)", instruction: { arabic: "٢) اُكْتُبْ سُؤَالًا عَنِ الْأَشْخَاصِ فِي الصُّورَةِ ثُمَّ أَجِبْ عَنِ السُّؤَالِ. اسْتَخْدِمْ: هَلْ / مَاذَا / مَنْ / أَيْنَ؟ مِثَال: هَلْ سَنَاء تَلْعَبُ؟ – لَا، سَنَاء لَا تَلْعَبُ. – مَاذَا تَفْعَلُ سَنَاء؟ – هِيَ تَتَكَلَّمُ فِي التِّلِيفُونِ.", german: "Frage und Antwort zu den Personen im Bild." }, items: LIVING_Q },
     { kind: "quiz", slug: "step-12", title: "Übung 9 (1): Huwaidas Wochenende", navLabel: "Übung 9 (1)", instruction: { arabic: "تَدْرِيبٌ (٩): ١) مَاذَا تَعْمَلُ هُوَيْدَا فِي الْإِجَازَةِ الْأُسْبُوعِيَّةِ؟ اخْتَرْ (✓) أَوْ (×). مِثَال: هُوَيْدَا لَا تُشَاهِدُ التِّلِيفِزْيُونَ فِي الْإِجَازَةِ.", german: "Übung 9: Was macht Huwaida am Wochenende? Die Kreuze (×) im Bild zeigen, was sie nicht macht." }, items: tick("huwaida", "هُوَيْدَا", HUWAIDA) },
     { kind: "quiz", slug: "step-13", title: "Übung 9 (2): Das Wochenende ihres Vaters", navLabel: "Übung 9 (2)", instruction: { arabic: "٢) مَاذَا يَفْعَلُ وَالِدُ هُوَيْدَا فِي الْإِجَازَةِ الْأُسْبُوعِيَّةِ؟ اخْتَرْ (✓) أَوْ (×). مِثَال: وَالِدُ هُوَيْدَا يَسْمَعُ الْمُوسِيقَى فِي الْإِجَازَةِ.", german: "Und ihr Vater?" }, items: tick("father", "وَالِدُ هُوَيْدَا", FATHER) },
   ],

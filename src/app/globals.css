@@ -102,9 +102,11 @@
 }
 
 /* Interface in Arabic (html dir="rtl"): a text not yet translated stays German, left to right
-   with its punctuation in place; the forward / back arrows point the Arabic way. (Outside the
+   with its punctuation in place (not where right to left is given: Arabic built from boxes, one per word, has
+   no letters of its own to tell the direction and would run left to right). The forward / back arrows
+   point the Arabic way. (Outside the
    layers: the icon classes are not in the sources, Tailwind would drop the rule.) */
-html[dir="rtl"] :is(p, h1, h2, h3, h4, h5, h6, li, label, dt, dd, figcaption) {
+html[dir="rtl"] :is(p, h1, h2, h3, h4, h5, h6, li, label, dt, dd, figcaption):not([dir="rtl"]):not([lang="ar"]) {
   unicode-bidi: plaintext;
 }
 html[dir="rtl"] :is(.lucide-arrow-left, .lucide-arrow-right) {

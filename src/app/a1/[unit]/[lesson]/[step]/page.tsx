@@ -155,7 +155,7 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
             <TMixed text={step.instruction.german} />
           </p>
           {step.instruction.note && (
-            <p className="mt-1 text-sm text-muted-foreground" data-testid="step-instruction-note">
+            <p className="mt-1 whitespace-pre-line text-sm text-muted-foreground" data-testid="step-instruction-note">
               <TMixed text={step.instruction.note} />
             </p>
           )}

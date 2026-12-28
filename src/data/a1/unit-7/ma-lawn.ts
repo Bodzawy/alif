@@ -131,7 +131,7 @@ const SENTENCE_ITEMS: ClozeItem[] = SENTENCES.map(([noun, m, colour], n) => {
   const right = `${m ? "هَذَا" : "هَذِهِ"} ${noun} ${colourOf(colour, m)}.`;
   const wrongGender = `${m ? "هَذَا" : "هَذِهِ"} ${noun} ${colourOf(colour, !m)}.`;
   const wrongDem = `${m ? "هَذِهِ" : "هَذَا"} ${noun} ${colourOf(colour, m)}.`;
-  return { id: `s${n + 1}`, hint: n === 0 ? "Beispiel im Buch: هَذَا مَطْبَخٌ. … هَذَا مَطْبَخٌ أَحْمَرُ." : undefined, lines: [{ label: String(n + 1), parts: n === 0 ? [right] : [gap([right], sorted([right, wrongGender, wrongDem]))] }] };
+  return { id: `s${n + 1}`, hint: n === 0 ? "Beispiel: هَذَا مَطْبَخٌ. … هَذَا مَطْبَخٌ أَحْمَرُ." : undefined, lines: [{ label: String(n + 1), parts: n === 0 ? [right] : [gap([right], sorted([right, wrongGender, wrongDem]))] }] };
 });
 
 /** تدريب ٤: the answer may be yes or no – it must agree with the noun. */
@@ -228,7 +228,7 @@ export const a1MaLawn: A1Lesson = {
       slug: "step-2",
       title: "Die Farben",
       navLabel: "Farben",
-      instruction: { arabic: "اُدْخُلْ إِلَى الْمَوْقِعِ لِتَتَعَرَّفَ عَلَى هَذِهِ الْأَلْوَانِ: أَحْمَر – أَبْيَض – أَخْضَر – أَصْفَر – أَسْوَد – أَزْرَق – فِضِّيّ – ذَهَبِيّ – بُرْتُقَالِيّ", german: "Die Farben (männliche Form). Im Buch lernt man sie auf der Website des Verlags; hier mit Bild und Aussprache." },
+      instruction: { arabic: "تَعَرَّفْ عَلَى هَذِهِ الْأَلْوَانِ: أَحْمَر – أَبْيَض – أَخْضَر – أَصْفَر – أَسْوَد – أَزْرَق – فِضِّيّ – ذَهَبِيّ – بُرْتُقَالِيّ", german: "Die Farben (männliche Form) – mit Bild und Aussprache." },
       groups: [{ id: "colours", title: "الْأَلْوَانُ", words: COLOURS.map(([id, m, f, de]) => word(`colour-${id}`, m, `${de} (weiblich: ${f})`, `${IMG}/color-${id}.svg`, de)) }],
     },
     {
@@ -248,7 +248,7 @@ export const a1MaLawn: A1Lesson = {
       title: `${de}`,
       navLabel: n === 0 ? "Wohnung" : de.replace(/^Das ist (das|die|der) /, ""),
       instruction: n === 0
-        ? { arabic: "تَقْدِيمٌ (٢ ب): هَذِهِ شَقَّتِي · ١) اِقْرَأْ وَتَابِعِ الصُّورَةَ: أَنَا اسْمِي شَرِيف وَهَذِهِ شَقَّتِي.", german: "Scharif zeigt seine Wohnung, Zimmer für Zimmer. Hör die Wörter und sprich nach.", note: "Teil 2 im Buch: die Nummer jedes Dings ins Bild schreiben." }
+        ? { arabic: "تَقْدِيمٌ (٢ ب): هَذِهِ شَقَّتِي · ١) اِقْرَأْ وَتَابِعِ الصُّورَةَ: أَنَا اسْمِي شَرِيف وَهَذِهِ شَقَّتِي.", german: "Scharif zeigt seine Wohnung, Zimmer für Zimmer. Hör die Wörter und sprich nach." }
         : { arabic: `${title}:`, german: `${de}. Hör die Wörter und sprich nach.` },
       groups: [{ id, title: `${title}`, words: [word(`room-${id}`, title.replace(/^هَذِهِ |^هَذَا /, ""), de.replace("Das ist ", ""), ROOMS[n]![3]), ...things.map(([tid, a, g, src]) => word(`thing-${tid}`, a, g, src))] }],
     })),
@@ -294,15 +294,15 @@ export const a1MaLawn: A1Lesson = {
         { id: "neg", prompt: "„Das ist kein weißes Hemd.“", options: ["هَذَا لَيْسَ قَمِيصٌ أَبْيَضُ.", "هَذَا لَيْسَ قَمِيصًا أَبْيَضَ.", "هَذِهِ لَيْسَتْ قَمِيصًا بَيْضَاءَ."], answer: 1 },
       ],
     },
-    { kind: "match", slug: "step-14", title: "Übung 1: Sätze verbinden", navLabel: "Übung 1", instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): صِلْ لِتُكَوِّنَ جُمْلَةً.", german: "Übung 1: Verbinde (أ) und (ب) zu einem Satz. Achte auf männlich / weiblich.", note: "Wo mehrere Enden grammatisch passen, ist jedes richtig. Übung 2 im Buch („اُدْخُلْ إِلَى الْمَوْقِعِ“) ist auf der Website des Verlags." }, match: T1 },
+    { kind: "match", slug: "step-14", title: "Übung 1: Sätze verbinden", navLabel: "Übung 1", instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): صِلْ لِتُكَوِّنَ جُمْلَةً.", german: "Übung 1: Verbinde (أ) und (ب) zu einem Satz. Achte auf männlich / weiblich.", note: "Wo mehrere Enden grammatisch passen, ist jedes richtig." }, match: T1 },
     { kind: "gaps", slug: "step-15", title: "Übung 3 (1): die Wörter", navLabel: "Übung 3 (Wörter)", instruction: { arabic: "تَدْرِيبٌ (٣): اُكْتُبِ الِاسْمَ (هَذَا … / هَذِهِ …) ثُمَّ اكْتُبِ الْجُمَلَ كَالْمِثَالِ.", german: "Übung 3: Ordne die Buchstaben zum Wort – von rechts nach links." }, gaps: gaps2("picture", ["م"], ARRANGE.map(arrangeItem), { clip: "shared/arrange_intro", text: "Ordne die Buchstaben: Leg sie von rechts nach links in die Felder, so dass das Wort zum Bild entsteht." }) },
-    { kind: "cloze", slug: "step-16", title: "Übung 3 (2): die Sätze", navLabel: "Übung 3 (Sätze)", instruction: { arabic: "… ثُمَّ اكْتُبِ الْجُمَلَ كَالْمِثَالِ: هَذَا مَطْبَخٌ. هَلْ هَذَا مَطْبَخٌ لَوْنُهُ أَخْضَرُ؟ لَا، هَذَا لَيْسَ مَطْبَخًا أَخْضَرَ. هَذَا مَطْبَخٌ أَحْمَرُ.", german: "Schreib den letzten Satz – mit der Farbe, die das Buch angibt, männlich oder weiblich.", note: "Die Frage mit هَلْ … ؟ und das „Nein“ wählst du im Buch selbst; die Farbe am Ende ist vorgegeben (bei Sofa und Kühlschrank druckt das Buch keine)." }, items: SENTENCE_ITEMS },
+    { kind: "cloze", slug: "step-16", title: "Übung 3 (2): die Sätze", navLabel: "Übung 3 (Sätze)", instruction: { arabic: "… ثُمَّ اكْتُبِ الْجُمَلَ كَالْمِثَالِ: هَذَا مَطْبَخٌ. هَلْ هَذَا مَطْبَخٌ لَوْنُهُ أَخْضَرُ؟ لَا، هَذَا لَيْسَ مَطْبَخًا أَخْضَرَ. هَذَا مَطْبَخٌ أَحْمَرُ.", german: "Schreib den letzten Satz – mit der vorgegebenen Farbe, männlich oder weiblich." }, items: SENTENCE_ITEMS },
     {
       kind: "cloze",
       slug: "step-17",
       title: "Übung 4: ganze Antworten",
       navLabel: "Übung 4",
-      instruction: { arabic: "تَدْرِيبٌ (٤): ١) أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ إِجَابَةً كَامِلَةً. ٢) تَبَادَلْ مَعَ زَمِيلِكَ الْأَسْئِلَةَ لِتَعْرِفَ إِجَابَتَهُ.", german: "Übung 4: Antworte in ganzen Sätzen. Ja oder Nein – beides ist richtig, wenn die Form stimmt.", note: "Die Bilder des Buchs sind schwarz-weiß; die Farbe ist frei." },
+      instruction: { arabic: "تَدْرِيبٌ (٤): ١) أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ إِجَابَةً كَامِلَةً. ٢) تَبَادَلْ مَعَ زَمِيلِكَ الْأَسْئِلَةَ لِتَعْرِفَ إِجَابَتَهُ.", german: "Übung 4: Antworte in ganzen Sätzen. Ja oder Nein – beides ist richtig, wenn die Form stimmt.", note: "Die Farbe ist frei." },
       items: T4.map(([q, yes, no, wrong], n) => ({ id: `t4-${n + 1}`, lines: [{ label: String(n + 1), parts: [q] }, { label: "", parts: [gap([yes, no], sorted([yes, no, wrong]))] }] })),
     },
     { kind: "cloze", slug: "step-18", title: "Übung 5: die Fragen zu den Antworten", navLabel: "Übung 5", instruction: { arabic: "تَدْرِيبٌ (٥): ١) اُكْتُبْ أَسْئِلَةً لِهَذِهِ الْإِجَابَاتِ. ٢) تَبَادَلِ السُّؤَالَ وَالْإِجَابَةَ مَعَ زَمِيلِكَ لِتُصَحِّحَ إِجَابَتَكَ.", german: "Übung 5: Welche Frage passt zur Antwort?" }, items: T5.map(([answer, q, wrong], n) => ({ id: `t5-${n + 1}`, lines: [{ label: String(n + 1), parts: [gap([q], sorted([q, ...wrong]))] }, { label: "", parts: [answer] }] })) },

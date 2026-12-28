@@ -57,8 +57,6 @@ type Vowel = keyof typeof VOWELS;
 
 type StepInput = A1Step extends infer S ? (S extends A1Step ? Omit<S, "slug"> : never) : never;
 
-const WEBSITE_NOTE = "Die Übungen 5–7 im Buch („اُدْخُلْ إِلَى الْمَوْقِعِ“) verweisen auf die Website des Buchverlags; im Buch selbst stehen dazu keine Aufgaben.";
-
 /** The tiles of one letter: with Fatha, Kasra, Damma, Sukun (أ: the Hamza seats). */
 export const letterTiles = (letter: string) => (letter === "أ" ? ["أَ", "إِ", "أُ", "أْ"] : vowelTiles(letter));
 
@@ -163,7 +161,7 @@ export function unit3Letter(spec: Unit3LetterSpec): A1Lesson {
     instruction: {
       arabic: "تَدْرِيبٌ (٣): اِسْمَعْ مِنَ الْمُدَرِّسِ وَاكْتُبِ الْكَلِمَاتِ مَرَّةً أُخْرَى بِالتَّشْكِيلِ.",
       german: `Übung 3: Hör zu und schreib das ${letter.name} mit dem Vokalzeichen, das du hörst.`,
-      note: note.listen ?? "Im Buch: „صَحِّحْ مَعَ زَمِيلِكَ“ – vergleiche mit deinem Lernpartner. Hier prüft Alif deine Antwort sofort.",
+      note: note.listen,
     },
     gaps: gaps2("listen", choices, spec.listen.map(letterGap("listen", false))),
   });
@@ -176,7 +174,7 @@ export function unit3Letter(spec: Unit3LetterSpec): A1Lesson {
       instruction: {
         arabic: "تَدْرِيبٌ (٤): اِسْمَعْ وَكَرِّرْ بَعْدَ الْمُدَرِّسِ وَاكْتُبِ الْحَرْفَ بِالتَّشْكِيلِ.",
         german: `Übung 4: Hör zu, sprich nach und schreib das ${letter.name} mit seinem Vokalzeichen.`,
-        note: note.repeat ?? WEBSITE_NOTE,
+        note: note.repeat,
       },
       gaps: { ...gaps2("listen", choices, spec.repeat.words.map(letterGap("repeat", false))), repeat: true },
     });
@@ -188,7 +186,7 @@ export function unit3Letter(spec: Unit3LetterSpec): A1Lesson {
       instruction: {
         arabic: "تَدْرِيبٌ (٤): اِسْمَعْ وَكَرِّرْ بَعْدَ الْمُدَرِّسِ مَعَ التَّشْكِيلِ.",
         german: "Übung 4: Hör zu und sprich jedes Wort genau nach – mit allen Vokalen.",
-        note: note.repeat ?? WEBSITE_NOTE,
+        note: note.repeat,
       },
       groups: [
         {
@@ -207,7 +205,7 @@ export function unit3Letter(spec: Unit3LetterSpec): A1Lesson {
     instruction: {
       arabic: "تَدْرِيبٌ (٨): (أ) اِسْمَعْ وَاكْتُبِ الْكَلِمَةَ مَعَ التَّشْكِيلِ.",
       german: "Übung 8: Diktat – hör zu und schreib das ganze Wort mit seinen Zeichen.",
-      note: note.dictation ?? "Die Lösungswörter stehen im Buch unter „حَلُّ تَدْرِيبِ (٨)“. Ein Buchstabe am Wortende ohne Vokal wird mit Sukun geschrieben.",
+      note: note.dictation ?? "Ein Buchstabe am Wortende ohne Vokal wird mit Sukun geschrieben.",
     },
     gaps: gaps2("listen", [letter.glyph], spec.dictation.map(([arabic, id, german], n) => dictationItem(`dictation-${n + 1}-${id}`, blank(arabic), arabic, german, audio(id))), WRITE_INTRO),
   });
@@ -239,8 +237,7 @@ export function unit3Letter(spec: Unit3LetterSpec): A1Lesson {
       navLabel: "Unterschied",
       instruction: {
         arabic: `تَدْرِيبٌ (٩): الْفَرْقُ فِي الصَّوْتِ بَيْنَ (${a} / ${b}): اِسْمَعْ مِنَ الْمُدَرِّسِ وَاكْتُبْ (${a}) أَوْ (${b}).`,
-        german: `Übung 9: Hör genau hin – ${a} oder ${b}? Schreib den Buchstaben mit seinem Vokalzeichen.`,
-        note: "Im Buch stehen immer zwei Wörter nebeneinander; die Lösungen stehen unter „حَلُّ تَدْرِيبِ (٩)“.",
+        german: `Übung 9: Hör genau hin – ${a} oder ${b}? Schreib den Buchstaben mit seinem Vokalzeichen.`,
       },
       gaps: gaps2(
         "listen",
@@ -257,8 +254,7 @@ export function unit3Letter(spec: Unit3LetterSpec): A1Lesson {
       navLabel: "Alle Buchstaben",
       instruction: {
         arabic: "تَدْرِيبٌ (٩): تَدْرِيبٌ عَامٌّ عَلَى الْحُرُوفِ الَّتِي سَبَقَ دِرَاسَتُهَا.",
-        german: "Übung 9: Wiederholung aller Buchstaben – hör zu und schreib das ganze Wort.",
-        note: "Die Lösungswörter stehen im Buch unter „حَلُّ تَدْرِيبِ (٩)“.",
+        german: "Übung 9: Wiederholung aller Buchstaben – hör zu und schreib das ganze Wort.",
       },
       gaps: gaps2("listen", [letter.glyph], spec.alphabet.map(([arabic, id, german], n) => dictationItem(`alphabet-${n + 1}-${id}`, blank(arabic), arabic, german, audio(id))), WRITE_INTRO),
     });

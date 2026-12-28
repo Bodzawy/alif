@@ -127,7 +127,7 @@ const ALI: Array<[right: string, wrong: string[]]> = [
 /** تدريب ٢: a sentence under each picture with the given pronoun. */
 const T2: Array<[pronoun: string, right: string, wrong: string[], de: string]> = [
   ["أَنْتِ", "أَنْتِ تَشْرَبِينَ الشَّايَ.", ["أَنْتِ تَشْرَبُ الشَّايَ.", "أَنْتِ تَقْرَئِينَ كِتَابًا."], "Eine Frau trinkt Tee."],
-  ["هِيَ", "هِيَ تَقْرَأُ كِتَابًا السَّاعَةَ التَّاسِعَةَ.", [], "Beispiel im Buch"],
+  ["هِيَ", "هِيَ تَقْرَأُ كِتَابًا السَّاعَةَ التَّاسِعَةَ.", [], "Beispiel"],
   ["هُوَ", "هُوَ يَلْبَسُ مَلَابِسَهُ.", ["هُوَ تَلْبَسُ مَلَابِسَهُ.", "هُوَ يَرْكَبُ سَيَّارَتَهُ."], "Ein Mann zieht sich an."],
   ["أَنَا", "أَنَا أُشَاهِدُ التِّلِيفِزْيُونَ.", ["أَنَا يُشَاهِدُ التِّلِيفِزْيُونَ.", "أَنَا أَنَامُ."], "Ein Mann vor dem Fernseher"],
   ["أَنْتِ", "أَنْتِ تُفْطِرِينَ.", ["أَنْتِ تُفْطِرُ.", "أَنْتِ تَغْسِلِينَ."], "Eine Mutter füttert ein Kind."],
@@ -239,7 +239,7 @@ export const a1Yawm: A1Lesson = {
       slug: "step-1",
       title: "Basims Tag",
       navLabel: "Basims Tag",
-      instruction: { arabic: "تَقْدِيمٌ (١): يَوْمٌ فِي حَيَاةِ بَاسِم · أ) اِقْرَأِ الْقِصَّةَ. مَاذَا يَفْعَلُ بَاسِم كُلَّ يَوْمٍ؟", german: "Lies, was Basim jeden Tag macht – und wann. Hör jeden Satz und wähle die Uhrzeit: Sie steht auf der Uhr im Bild.", note: "Die Uhrzeiten sind die der Uhren im Buch; das erste Bild nennt ٦ صَبَاحًا." },
+      instruction: { arabic: "تَقْدِيمٌ (١): يَوْمٌ فِي حَيَاةِ بَاسِم · أ) اِقْرَأِ الْقِصَّةَ. مَاذَا يَفْعَلُ بَاسِم كُلَّ يَوْمٍ؟", german: "Lies, was Basim jeden Tag macht – und wann. Hör jeden Satz und wähle die Uhrzeit: Sie steht auf der Uhr im Bild." },
       items: DAY.map(([sentence, time, timeWords, de], n) => {
         const options = sorted([time, DAY_TIMES[(n + 3) % DAY.length]!, DAY_TIMES[(n + 6) % DAY.length]!]);
         return { id: `day-${n + 1}`, arabic: `${sentence} السَّاعَةَ …`, spoken: `${sentence} السَّاعَةَ ${timeWords}.`, german: de, image: pic(`basim-${String(n + 1).padStart(2, "0")}`, true), questions: [{ prompt: "Wann?", options, answer: options.indexOf(time) }] } satisfies QuizItem;
@@ -286,7 +286,7 @@ export const a1Yawm: A1Lesson = {
       slug: "step-7",
       title: "Übung 1: Was macht Ali jetzt?",
       navLabel: "Übung 1",
-      instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): ١) اُكْتُبْ جُمْلَةً تَحْتَ كُلِّ صُورَةٍ. مَاذَا يَفْعَلُ عَلِي الْآنَ؟", german: "Übung 1: Was macht Ali jetzt? Wähle den Satz zum Bild (Reihenfolge wie im Buch).", note: "Die Bilder zeigen dieselben Tätigkeiten wie Basims Tag; die erste Antwort gibt das Buch vor." },
+      instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): ١) اُكْتُبْ جُمْلَةً تَحْتَ كُلِّ صُورَةٍ. مَاذَا يَفْعَلُ عَلِي الْآنَ؟", german: "Übung 1: Was macht Ali jetzt? Wähle den Satz zum Bild.", note: "Die Bilder zeigen dieselben Tätigkeiten wie Basims Tag; die erste Antwort ist das Beispiel." },
       items: ALI.map(([right, wrong], n) => ({ id: `ali-${n + 1}`, image: pic(`ali-${String(n + 1).padStart(2, "0")}`), lines: [{ label: String(n + 1), parts: n === 0 ? [right] : [gap([right], sorted([right, ...wrong]))] }] })),
     },
     {
@@ -322,7 +322,7 @@ export const a1Yawm: A1Lesson = {
       slug: "step-12",
       title: "Übung 5: ein passendes Verb",
       navLabel: "Übung 5",
-      instruction: { arabic: "تَدْرِيبٌ (٥): اُكْتُبْ فِعْلًا مُنَاسِبًا.", german: "Übung 5: Ergänze ein passendes Verb – mit der richtigen Form für die Person.", note: "Das Buch lässt das Verb offen; Alif bietet je ein passendes Verb in drei Formen an. Übung 6 ist auf der Website des Verlags." },
+      instruction: { arabic: "تَدْرِيبٌ (٥): اُكْتُبْ فِعْلًا مُنَاسِبًا.", german: "Übung 5: Ergänze ein passendes Verb – mit der richtigen Form für die Person.", note: "Alif bietet je ein passendes Verb in drei Formen an." },
       items: T5.map(([before, right, after, options], n) => ({ id: `t5-${n + 1}`, lines: [{ label: String(n + 1), parts: [`${before} `, gap([right], sorted(options)), ` ${after}`] }] })),
     },
     {
@@ -333,7 +333,7 @@ export const a1Yawm: A1Lesson = {
       instruction: { arabic: "تَدْرِيبٌ (٧): ١) اُنْظُرْ إِلَى الصُّورَةِ وَاسْأَلْ زَمِيلَكَ: أَيْنَ مَجْدِي؟ مَاذَا يَفْعَلُ الْآنَ؟ ٢) اُكْتُبْ جُمَلًا عَنْ كُلِّ صُورَةٍ تَصِفُ مَا فِي الصُّورَةِ. مِثَال: ١ – مَجْدِي يَأْخُذُ حَمَّامًا الْآنَ. الْحَمَّامُ كَبِيرٌ. الْحَوْضُ خَلْفَ الْبَابِ. الْمِنْشَفَةُ عَلَى الْكُرْسِيِّ.", german: "Übung 7: Ein Haus, acht Zimmer: Was macht jede Person gerade?", note: "Nützliche Wörter: يَطْبُخُ (kocht) – يُذَاكِرُ (lernt) – يَأْخُذُ حَمَّامًا (duscht, badet). Die weiteren Sätze zu jedem Bild schreibst du frei." },
       items: PICTURE7.map(([name, right, wrong], n) => {
         const options = n === 0 ? [right] : sorted([right, ...wrong]);
-        return { id: `p7-${n + 1}`, arabic: `مَاذَا يَفْعَلُ ${name} الْآنَ؟`, image: pic(HOUSE[n]!, true), german: n === 0 ? "Beispiel im Buch" : undefined, spoken: `${name} ${right}`, questions: [{ prompt: name, options, answer: options.indexOf(right) }] } satisfies QuizItem;
+        return { id: `p7-${n + 1}`, arabic: `مَاذَا يَفْعَلُ ${name} الْآنَ؟`, image: pic(HOUSE[n]!, true), german: n === 0 ? "Beispiel" : undefined, spoken: `${name} ${right}`, questions: [{ prompt: name, options, answer: options.indexOf(right) }] } satisfies QuizItem;
       }),
     },
     ...TEXTS.map(([id, title, sentences], n) => ({
@@ -354,7 +354,7 @@ export const a1Yawm: A1Lesson = {
       instruction: { arabic: "١) … وَاكْتُبْ رَقْمَ الصُّورَةِ الْمُنَاسِبِ أَمَامَ النَّصِّ الصَّحِيحِ.", german: "Welches Bild gehört zu welchem Text? Bild 1: ein Lehrer an der Tafel – Bild 2: eine Sekretärin am Schreibtisch – Bild 3: eine Ärztin mit einem Kind." },
       items: TEXTS.map(([id, title, sentences, picture], n) => ({ id: `pic-${id}`, arabic: `${title} ${sentences[0]}`, ...(n === 0 ? { image: pic("texts", true) } : {}), questions: [{ prompt: "Das Bild:", options: ["(١) مُدَرِّسٌ", "(٢) سِكْرِتِيرَةٌ", "(٣) طَبِيبَةٌ"], answer: picture - 1 }] })),
     },
-    { kind: "cloze", slug: "step-18", title: "Übung 8 (2): Fragen zu Mustafa", navLabel: "Übung 8 (Fragen)", instruction: { arabic: "٢) تَبَادَلْ مَعَ زَمِيلِكَ أَسْئِلَةً عَنْ كُلِّ نَصٍّ كَالْمِثَالِ: ١ – مَاذَا يَعْمَلُ مُصْطَفَى؟ ٢ – مَتَى يَسْتَيْقِظُ؟ …", german: "Antworte auf die Fragen des Buchs zu Mustafas Text (ج).", note: "Die Umfrage der „المحادثة“ (Fragen an vier Mitschüler, eine Tabelle, ein Text über deinen Tag) braucht eine Klasse." }, items: MUSTAFA_Q },
+    { kind: "cloze", slug: "step-18", title: "Übung 8 (2): Fragen zu Mustafa", navLabel: "Übung 8 (Fragen)", instruction: { arabic: "٢) تَبَادَلْ مَعَ زَمِيلِكَ أَسْئِلَةً عَنْ كُلِّ نَصٍّ كَالْمِثَالِ: ١ – مَاذَا يَعْمَلُ مُصْطَفَى؟ ٢ – مَتَى يَسْتَيْقِظُ؟ …", german: "Antworte auf die Fragen zu Mustafas Text (ج).", note: "Die Umfrage der „المحادثة“ (Fragen an vier Mitschüler, eine Tabelle, ein Text über deinen Tag) braucht eine Klasse." }, items: MUSTAFA_Q },
   ],
 };
 
@@ -499,7 +499,7 @@ export const a1Ijaza: A1Lesson = {
       navLabel: "Fragen",
       instruction: { arabic: "أَجِبْ عَنِ الْأَسْئِلَةِ: ١ – هَلْ حُسَيْن يُنَظِّفُ الْبَيْتَ يَوْمَ الْجُمْعَةِ؟ لَا، حُسَيْن لَا يُنَظِّفُ الْبَيْتَ يَوْمَ الْجُمْعَةِ. ٢ – هَلْ هَالَة تُشَاهِدُ فِيلْمًا فِي الْإِجَازَةِ؟", german: "Antworte auf die Fragen – mit „nein, … nicht“ (لَا + Verb)." },
       items: [
-        { id: "q1", hint: "Beispiel im Buch", lines: [{ label: "١", parts: ["هَلْ حُسَيْن يُنَظِّفُ الْبَيْتَ يَوْمَ الْجُمْعَةِ؟"] }, { label: "", parts: ["لَا، حُسَيْن لَا يُنَظِّفُ الْبَيْتَ يَوْمَ الْجُمْعَةِ."] }] },
+        { id: "q1", hint: "Beispiel", lines: [{ label: "١", parts: ["هَلْ حُسَيْن يُنَظِّفُ الْبَيْتَ يَوْمَ الْجُمْعَةِ؟"] }, { label: "", parts: ["لَا، حُسَيْن لَا يُنَظِّفُ الْبَيْتَ يَوْمَ الْجُمْعَةِ."] }] },
         { id: "q2", lines: [{ label: "٢", parts: ["هَلْ هَالَة تُشَاهِدُ فِيلْمًا فِي الْإِجَازَةِ؟"] }, { label: "", parts: [gap(["لَا، هَالَة لَا تُشَاهِدُ فِيلْمًا، هَالَة تَزُورُ عَائِلَتَهَا."], ["لَا، هَالَة لَا تُشَاهِدُ فِيلْمًا، هَالَة تَزُورُ عَائِلَتَهَا.", "نَعَمْ، هَالَة تُشَاهِدُ فِيلْمًا.", "لَا، هَالَة لَا يُشَاهِدُ فِيلْمًا."])] }] },
         { id: "q3", lines: [{ label: "٣", parts: ["هَلْ حُسَيْن يَدْرُسُ يَوْمَ الْجُمْعَةِ؟"] }, { label: "", parts: [gap(["لَا، حُسَيْن لَا يَدْرُسُ، حُسَيْن يَذْهَبُ إِلَى السِّينِمَا."], ["لَا، حُسَيْن لَا يَدْرُسُ، حُسَيْن يَذْهَبُ إِلَى السِّينِمَا.", "نَعَمْ، حُسَيْن يَدْرُسُ.", "لَا، حُسَيْن لَا تَدْرُسُ."])] }] },
         { id: "q4", lines: [{ label: "٤", parts: ["مَاذَا تَفْعَلُ هَالَة يَوْمَ السَّبْتِ؟"] }, { label: "", parts: [gap(["هَالَة تَزُورُ أَبَاهَا وَأُمَّهَا."], ["هَالَة تَزُورُ أَبَاهَا وَأُمَّهَا.", "هَالَة تَلْعَبُ التِّنِسَ.", "هَالَة تَتَعَشَّى فِي مَطْعَمٍ."])] }] },
@@ -538,7 +538,7 @@ export const a1Ijaza: A1Lesson = {
       slug: "step-6",
       title: "Übung 2: Im Urlaub",
       navLabel: "Übung 2",
-      instruction: { arabic: "تَدْرِيبٌ (٢): فِي الْإِجَازَةِ · أَكْمِلِ الْإِجَابَةَ.", german: "Übung 2: Ergänze die Antworten zu den sechs Bildern (Musik hören, fernsehen, Tennis, schreiben, lesen, putzen).", note: "Übung 3 im Buch („اُدْخُلْ إِلَى الْمَوْقِعِ“) ist auf der Website des Verlags." },
+      instruction: { arabic: "تَدْرِيبٌ (٢): فِي الْإِجَازَةِ · أَكْمِلِ الْإِجَابَةَ.", german: "Übung 2: Ergänze die Antworten zu den sechs Bildern (Musik hören, fernsehen, Tennis, schreiben, lesen, putzen)." },
       items: [
         { id: "i1", image: pic18("ijaza-1"), lines: [{ label: "١", parts: ["هَلْ أَنَا أَنَامُ الْآنَ؟"] }, { label: "", parts: ["لَا، أَنْتَ لَا ", gap(["تَنَامُ الْآنَ."], ["تَنَامُ الْآنَ.", "تَنَامِينَ الْآنَ.", "يَنَامُ الْآنَ."]), " أَنْتَ ", gap(["تَسْمَعُ الْمُوسِيقَى."], ["تَسْمَعُ الْمُوسِيقَى.", "تُشَاهِدُ التِّلِيفِزْيُونَ."])] }] },
         { id: "i2", image: pic18("ijaza-2"), lines: [{ label: "٢", parts: ["هَلْ مِدْحَت يَرْكَبُ الْأُوتُوبِيسَ؟"] }, { label: "", parts: ["لَا، ", gap(["مِدْحَت لَا يَرْكَبُ الْأُوتُوبِيسَ."], ["مِدْحَت لَا يَرْكَبُ الْأُوتُوبِيسَ.", "مِدْحَت لَا تَرْكَبُ الْأُوتُوبِيسَ."]), " هُوَ ", gap(["يُشَاهِدُ التِّلِيفِزْيُونَ."], ["يُشَاهِدُ التِّلِيفِزْيُونَ.", "يَلْعَبُ التِّنِسَ."])] }] },
@@ -548,7 +548,7 @@ export const a1Ijaza: A1Lesson = {
         { id: "i6", image: pic18("ijaza-6"), lines: [{ label: "٦", parts: ["هَلْ أَنْتِ تَلْعَبِينَ التِّنِسَ الْآنَ؟"] }, { label: "", parts: ["لَا، أَنَا ", gap(["لَا أَلْعَبُ التِّنِسَ."], ["لَا أَلْعَبُ التِّنِسَ.", "لَا تَلْعَبِينَ التِّنِسَ."]), " أَنَا ", gap(["أُنَظِّفُ الْبَيْتَ."], ["أُنَظِّفُ الْبَيْتَ.", "أَقْرَأُ كِتَابًا."])] }] },
       ],
     },
-    { kind: "dialogue", mode: "listen", slug: "step-7", title: "Übung 4: Samstag", navLabel: "Übung 4 (hören)", instruction: { arabic: "تَدْرِيبٌ (٤): يَوْمُ السَّبْتِ · ١) اِسْمَعِ الْحِوَارَ وَأَجِبْ: أَيْنَ عِمَاد الْآنَ؟", german: "Übung 4: Hör zu – wo ist Emad jetzt?", note: "Nützliche Wörter: يُحِبُّ (mag) – يَجْرِي (läuft) – يَجْلِسُ (sitzt). Der Hörtext steht im Buch auf S. 264." }, dialogue: emadFawwaz },
+    { kind: "dialogue", mode: "listen", slug: "step-7", title: "Übung 4: Samstag", navLabel: "Übung 4 (hören)", instruction: { arabic: "تَدْرِيبٌ (٤): يَوْمُ السَّبْتِ · ١) اِسْمَعِ الْحِوَارَ وَأَجِبْ: أَيْنَ عِمَاد الْآنَ؟", german: "Übung 4: Hör zu – wo ist Emad jetzt?", note: "Nützliche Wörter: يُحِبُّ (mag) – يَجْرِي (läuft) – يَجْلِسُ (sitzt)." }, dialogue: emadFawwaz },
     {
       kind: "quiz",
       slug: "step-8",

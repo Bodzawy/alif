@@ -240,10 +240,10 @@ const pickIdafa = (id: string, arabic: string, german: string, idafa: boolean, n
   questions: [{ prompt: "Idafa oder andere Wortgruppe?", options: [IDAFA, OTHER], answer: idafa ? 0 : 1 }],
 });
 const PICK_IDAFA: QuizItem[] = [
-  pickIdafa("pi1", "بِنْتٌ جَمِيلَةٌ", "ein schönes Mädchen", false, "Nomen + Adjektiv – das Adjektiv richtet sich nach dem Nomen (beide mit Tanwin): keine Idafa.", { arabic: "اِقْرَأْ وَعَيِّنِ الْإِضَافَةَ:", german: "Lies und bestimme: Ist es eine Idafa? Das Buch nennt als Beispiel كُشْكُ الْجَرَائِدِ." }),
+  pickIdafa("pi1", "بِنْتٌ جَمِيلَةٌ", "ein schönes Mädchen", false, "Nomen + Adjektiv – das Adjektiv richtet sich nach dem Nomen (beide mit Tanwin): keine Idafa.", { arabic: "اِقْرَأْ وَعَيِّنِ الْإِضَافَةَ:", german: "Lies und bestimme: Ist es eine Idafa? Beispiel: كُشْكُ الْجَرَائِدِ." }),
   pickIdafa("pi2", "الرَّجُلُ الطَّوِيلُ", "der große Mann", false, "Nomen + Adjektiv, beide mit الـ: keine Idafa."),
   pickIdafa("pi3", "حِذَائِي جَدِيدٌ", "Mein Schuh ist neu.", false, "Ein ganzer Satz: حِذَائِي (Subjekt) + جَدِيدٌ (Prädikat)."),
-  pickIdafa("pi4", "كُشْكُ الْجَرَائِدِ", "der Zeitungskiosk", true, "Das Beispiel des Buches: كُشْكُ (Mudaf) + الْجَرَائِدِ (Mudaf ilaihi, Genitiv)."),
+  pickIdafa("pi4", "كُشْكُ الْجَرَائِدِ", "der Zeitungskiosk", true, "Beispiel: كُشْكُ (Mudaf) + الْجَرَائِدِ (Mudaf ilaihi, Genitiv)."),
   pickIdafa("pi5", "حَقِيبَةُ طَبِيبٍ", "eine Arzttasche", true, "حَقِيبَةُ + طَبِيبٍ: Idafa mit unbestimmtem Mudaf ilaihi (لِلتَّخْصِيصِ)."),
   pickIdafa("pi6", "مَكْتَبُ الْمُدِيرِ", "das Büro des Direktors", true, "مَكْتَبُ + الْمُدِيرِ (Genitiv): Idafa."),
   pickIdafa("pi7", "بَيْتُ جَدَّتِي", "das Haus meiner Großmutter", true, "بَيْتُ + جَدَّتِي: Idafa."),
@@ -262,7 +262,7 @@ const MUDAF_ILAIHI: ClozeItem[] = [
   one("mi4", "٤", ["مَكْتَبُ ", g(["الْمُدِيرِ"], ["مُدِيرٌ", "الْكِتَابُ"]), " مُضِيءٌ."], "Das Mudaf ilaihi steht im Genitiv (ـِ)."),
   one("mi5", "٥", ["مَدِينَةُ ", g(["وَاشِنْطُن"], ["ضَخْمَةٌ", "كَبِيرَةٌ"]), " عَاصِمَةُ أَمْرِيكَا."], "Eine Stadt mit Namen: مَدِينَةُ + der Name."),
   one("mi6", "٦", ["هُوَ ابْنُ ", g(["الْمُدِيرِ"], ["السَّبُّورَةِ", "بِنْتُ"]), "."], "Wessen Sohn? Eine Person – im Genitiv."),
-  one("mi7", "٧", ["هَذِهِ ", g(["كُرَّاسَتِي"], ["كُرَّاسَةُ الْمِتْرُو", "كُرَّاسَةُ الْقِطَّةُ"]), "."], "Das Buch bietet ـي an: كُرَّاسَةُ + أَنَا = كُرَّاسَتِي."),
+  one("mi7", "٧", ["هَذِهِ ", g(["كُرَّاسَتِي"], ["كُرَّاسَةُ الْمِتْرُو", "كُرَّاسَةُ الْقِطَّةُ"]), "."], "كُرَّاسَةُ + أَنَا = كُرَّاسَتِي."),
 ];
 
 // ------------------------------------------------------------------ p. 61 · تدريب ٣: "أكتب الإضافة تحت وظيفتها في الجدول كالمثال"
@@ -278,16 +278,16 @@ const kindOf = (id: string, arabic: string, german: string, right: string, note:
   questions: [{ prompt: "Wofür steht die Idafa?", options: [OWN, DEF, NAME], answer: [OWN, DEF, NAME].indexOf(right) }],
 });
 const IDAFA_KINDS: QuizItem[] = [
-  kindOf("ik1", "حُجْرَةُ السُّفْرَةِ", "das Esszimmer", DEF, "Welches Zimmer? Das Zimmer zum Essen – nähere Bestimmung.", { arabic: "اُكْتُبِ الْإِضَافَةَ تَحْتَ وَظِيفَتِهَا:", german: "Ordne jede Idafa ihrer Aufgabe zu: Besitz, nähere Bestimmung oder Name. Die Beispiele des Buches: مَحْفَظَتُهُ – مَدْخَلُ الْمُسْتَشْفَى – عَبْدُ اللَّهِ." }),
-  kindOf("ik2", "مَدْخَلُ الْمُسْتَشْفَى", "der Eingang des Krankenhauses", DEF, "Das Beispiel des Buches für تَحْدِيدٌ."),
+  kindOf("ik1", "حُجْرَةُ السُّفْرَةِ", "das Esszimmer", DEF, "Welches Zimmer? Das Zimmer zum Essen – nähere Bestimmung.", { arabic: "اُكْتُبِ الْإِضَافَةَ تَحْتَ وَظِيفَتِهَا:", german: "Ordne jede Idafa ihrer Aufgabe zu: Besitz, nähere Bestimmung oder Name. Die Beispiele: مَحْفَظَتُهُ – مَدْخَلُ الْمُسْتَشْفَى – عَبْدُ اللَّهِ." }),
+  kindOf("ik2", "مَدْخَلُ الْمُسْتَشْفَى", "der Eingang des Krankenhauses", DEF, "Beispiel für تَحْدِيدٌ."),
   kindOf("ik3", "بَابُ زُوَيْلَة", "Bab Zuwaila (ein altes Stadttor in Kairo)", NAME, "Der Name eines Tores in Kairo."),
   kindOf("ik4", "سُوقُ الْحَمِيدِيَّةِ", "der Suq al-Hamidiyya (in Damaskus)", NAME, "Der Name eines Marktes in Damaskus."),
   kindOf("ik5", "شَارِعُ عَدْلِي", "die Adli-Straße", NAME, "Der Name einer Straße."),
   kindOf("ik6", "نَوَافِذُ الْعِمَارَةِ", "die Fenster des Wohnhauses", DEF, "Welche Fenster? Die des Hauses – nähere Bestimmung."),
   kindOf("ik7", "مَعْهَدُ اللُّغَاتِ", "das Sprachinstitut", DEF, "Welches Institut? Eines für Sprachen – nähere Bestimmung."),
-  kindOf("ik8", "عَبْدُ اللَّهِ", "Abdallah (ein Name)", NAME, "Das Beispiel des Buches für اسْمُ عَلَمٍ."),
+  kindOf("ik8", "عَبْدُ اللَّهِ", "Abdallah (ein Name)", NAME, "Beispiel für اسْمُ عَلَمٍ."),
   kindOf("ik9", "قَلْعَةُ صَلَاحِ الدِّينِ", "die Zitadelle Saladins (in Kairo)", NAME, "Der Name der Zitadelle in Kairo."),
-  kindOf("ik10", "مَحْفَظَتُهُ", "seine Geldbörse", OWN, "Das Beispiel des Buches für مِلْكِيَّةٌ: مَحْفَظَةُ + هُوَ."),
+  kindOf("ik10", "مَحْفَظَتُهُ", "seine Geldbörse", OWN, "Beispiel für مِلْكِيَّةٌ: مَحْفَظَةُ + هُوَ."),
   kindOf("ik11", "مَيْدَانُ الْعَتَبَةِ", "der Ataba-Platz (in Kairo)", NAME, "Der Name eines Platzes in Kairo."),
   kindOf("ik12", "كُتُبُهُمْ", "ihre Bücher", OWN, "كُتُبُ + هُمْ: wem die Bücher gehören."),
   kindOf("ik13", "كَوْكَبُ الزُّهَرَةِ", "der Planet Venus", NAME, "Der Name eines Planeten."),
@@ -349,7 +349,7 @@ const NEGATIVE: QuizItem[] = [
 ];
 
 // ------------------------------------------------------------------ p. 63 · تدريب ٦ ٧
-const PICTURES = "Die acht Bilder des Buches: ein Hund, ein Haus, ein Kleid, ein Anzug, Socken, eine Teekanne, ein bekannter Mann, eine Tür.";
+const PICTURES = "Die acht Bilder: ein Hund, ein Haus, ein Kleid, ein Anzug, Socken, eine Teekanne, ein bekannter Mann, eine Tür.";
 const PICTURE_GAPS: FreeGapItem[] = [
   { id: "pg2", number: "٢", parts: [null, "الْعَائِلَةِ مَشْهُورٌ."], gaps: [{ model: "بَيْتُ" }] },
   { id: "pg4", number: "٤", parts: [null, "سُعَاد ضَيِّقٌ."], gaps: [{ model: "فُسْتَانُ" }] },
@@ -471,7 +471,7 @@ export const RULE_PAST: TableBlock[] = [
       [cell("هُمْ", "sie (m)"), cell("لَبِسُوا"), label("ـُوا")],
       [cell("هُنَّ", "sie (f)"), cell("لَبِسْنَ"), label("ـْنَ")],
     ],
-    note: "Den Dual (هُمَا، أَنْتُمَا) musst du jetzt noch nicht lernen – das Buch nennt ihn freiwillig. Alle Formen der Vergangenheit kommen ausführlich in Einheit 5 und 6.",
+    note: "Den Dual (هُمَا، أَنْتُمَا) musst du jetzt noch nicht lernen. Alle Formen der Vergangenheit kommen ausführlich in Einheit 5 und 6.",
   },
 ];
 export const Q_PAST: TableQuiz[] = [
@@ -837,7 +837,7 @@ const TRANSPORT: WordGroup = {
 };
 const TRANSPORT_MORE: WordGroup = {
   id: "transport-more",
-  title: "Die Bilder des Buches",
+  title: "Die Bilder",
   titleArabic: "كَلِمَاتٌ مُفِيدَةٌ",
   words: [
     word("a2-3-m10", "تْرَامٌ", "die Straßenbahn", pic("tram", "Eine Straßenbahn")),
@@ -887,7 +887,7 @@ export const a2Amakin: A1Lesson = {
       kind: "match",
       title: "Orte aus zwei Wörtern",
       navLabel: "Wörter",
-      instruction: rules("تَقْدِيمٌ (١أ): أَمَاكِنُ وَمُوَاصَلَاتٌ. كَوِّنْ تَرْكِيبَاتٍ مِنْ ١، ٢ كَالْمِثَالِ وَادْرُسِ الْمُفْرَدَاتِ. مِثَالٌ: مَحَطَّةُ الْأُوتُوبِيسِ – كُشْكُ الْجَرَائِدِ", "Bilde aus Liste (١) und Liste (٢) Ortsnamen aus zwei Wörtern, wie im Beispiel „die Bushaltestelle – der Zeitungskiosk“. Das Buch gibt keine Lösung – wo ein anderes Wort auch passt, zählt es."),
+      instruction: rules("تَقْدِيمٌ (١أ): أَمَاكِنُ وَمُوَاصَلَاتٌ. كَوِّنْ تَرْكِيبَاتٍ مِنْ ١، ٢ كَالْمِثَالِ وَادْرُسِ الْمُفْرَدَاتِ. مِثَالٌ: مَحَطَّةُ الْأُوتُوبِيسِ – كُشْكُ الْجَرَائِدِ", "Bilde aus Liste (١) und Liste (٢) Ortsnamen aus zwei Wörtern, wie im Beispiel „die Bushaltestelle – der Zeitungskiosk“. Wo ein anderes Wort auch passt, zählt es."),
       match: COMPOUNDS,
     },
     {
@@ -949,7 +949,7 @@ export const a2Amakin: A1Lesson = {
       kind: "worksheet",
       title: "Übung ٤: verbinden und Sätze schreiben",
       navLabel: "Übung ٤",
-      instruction: rules("تَدْرِيبٌ (٤): صِلْ كُلَّ كَلِمَةٍ بِالْمُضَافِ إِلَيْهِ الْمُنَاسِبِ وَاكْتُبْ جُمْلَةً.", "Übung 4: Verbinde jedes Wort mit seinem Mudaf ilaihi. Dann ergänze die Sätze mit deinen Wortgruppen – das Buch gibt keine Lösung, jede passende Antwort zählt."),
+      instruction: rules("تَدْرِيبٌ (٤): صِلْ كُلَّ كَلِمَةٍ بِالْمُضَافِ إِلَيْهِ الْمُنَاسِبِ وَاكْتُبْ جُمْلَةً.", "Übung 4: Verbinde jedes Wort mit seinem Mudaf ilaihi. Dann ergänze die Sätze mit deinen Wortgruppen – jede passende Antwort zählt."),
       parts: [
         { kind: "match", match: CONNECT },
         { heading: { arabic: "أَكْمِلِ الْجُمَلَ:", german: "Ergänze die Sätze mit einer Idafa." }, kind: "free-gaps", items: COMPLETE_SENTENCES },
@@ -991,7 +991,7 @@ export const a2Amakin: A1Lesson = {
       kind: "words",
       title: "Was hat Wafaa gestern gemacht? Die Verben",
       navLabel: "Verben",
-      instruction: rules("تَقْدِيمٌ (١ب): مَاذَا فَعَلَتْ وَفَاء أَمْسِ؟ اُدْرُسْ هَذِهِ الْأَفْعَالَ – اِسْمَعْ وَاكْتُبِ الْفِعْلَ تَحْتَ الصُّورَةِ الْمُنَاسِبَةِ.", "Lerne die Verben von Wafaas Tag (im Buch zu zwölf Bildern) und die Wörter für die Vergangenheit. Hör jedes Verb und sprich es nach."),
+      instruction: rules("تَقْدِيمٌ (١ب): مَاذَا فَعَلَتْ وَفَاء أَمْسِ؟ اُدْرُسْ هَذِهِ الْأَفْعَالَ – اِسْمَعْ وَاكْتُبِ الْفِعْلَ تَحْتَ الصُّورَةِ الْمُنَاسِبَةِ.", "Lerne die Verben von Wafaas Tag und die Wörter für die Vergangenheit. Hör jedes Verb und sprich es nach."),
       groups: [VERBS, PAST_WORDS],
     },
     {
@@ -1004,7 +1004,7 @@ export const a2Amakin: A1Lesson = {
       reading: [
         { heading: { arabic: "٢ – تَسَلْسُلُ الْأَحْدَاثِ", german: "Was geschah nacheinander?" }, kind: "quiz", items: WAFAA_QUESTIONS },
         {
-          heading: { arabic: "٤ – اِمْلَأِ الْجَدْوَلَ:", german: "Was haben Wafaa und ihre Familie wann gemacht? Die erste Zeile ist das Beispiel des Buches; schreib zu jeder Tageszeit mehr aus dem Text." },
+          heading: { arabic: "٤ – اِمْلَأِ الْجَدْوَلَ:", german: "Was haben Wafaa und ihre Familie wann gemacht? Die erste Zeile ist das Beispiel; schreib zu jeder Tageszeit mehr aus dem Text." },
           kind: "fill-table",
           first: "مَتَى حَدَثَ الْفِعْلُ؟",
           columns: ["مَاذَا فَعَلَتْ وَفَاء أَوْ عَائِلَتُهَا؟"],
@@ -1039,7 +1039,7 @@ export const a2Amakin: A1Lesson = {
       kind: "match",
       title: "Übung ١ (ب): Satzhälften verbinden",
       navLabel: "Übung ١ ب",
-      instruction: rules("تَدْرِيبَاتٌ عَلَى الْقَوَاعِدِ وَالْمُفْرَدَاتِ – تَدْرِيبٌ (١): صِلِ الْجُمْلَةَ أ مَعَ الْجُمْلَةِ ب.", "Übung 1: Verbinde die Satzanfänge (أ) mit den passenden Fortsetzungen (ب). Das Buch gibt keine Lösung – es zählt, was Sinn ergibt."),
+      instruction: rules("تَدْرِيبَاتٌ عَلَى الْقَوَاعِدِ وَالْمُفْرَدَاتِ – تَدْرِيبٌ (١): صِلِ الْجُمْلَةَ أ مَعَ الْجُمْلَةِ ب.", "Übung 1: Verbinde die Satzanfänge (أ) mit den passenden Fortsetzungen (ب). Es zählt, was Sinn ergibt."),
       match: HALVES,
     },
     {
@@ -1074,7 +1074,7 @@ export const a2Amakin: A1Lesson = {
       kind: "worksheet",
       title: "Übung ٥ (ب): Was geschah an diesem Tag?",
       navLabel: "Übung ٥ ب",
-      instruction: rules("تَدْرِيبٌ (٥): ١ – مَاذَا حَدَثَ فِي هَذَا الْيَوْمِ؟ صِلِ الْجُمْلَةَ أ مَعَ الْجُمْلَةِ ب لِتَعْرِفَ مَعْلُومَاتٍ جَدِيدَةً.", "Übung 5: Was geschah an welchem Tag? Verbinde Datum und Ereignis. (Das Buch druckt die Mondlandung als 1690 – gemeint ist 1969.) Dann stell Fragen zu den Sätzen."),
+      instruction: rules("تَدْرِيبٌ (٥): ١ – مَاذَا حَدَثَ فِي هَذَا الْيَوْمِ؟ صِلِ الْجُمْلَةَ أ مَعَ الْجُمْلَةِ ب لِتَعْرِفَ مَعْلُومَاتٍ جَدِيدَةً.", "Übung 5: Was geschah an welchem Tag? Verbinde Datum und Ereignis. Dann stell Fragen zu den Sätzen."),
       parts: [
         { kind: "match", match: DATES },
         { heading: { arabic: "٢ – كَوِّنْ أَسْئِلَةً عَنْ كُلِّ جُمْلَةٍ مِنَ الْجُمَلِ السَّابِقَةِ: مَنْ / مَتَى / أَيْنَ / مَاذَا / هَلْ …؟", german: "Schreib zu jedem Satz eine Frage mit مَنْ / مَتَى / أَيْنَ / مَاذَا / هَلْ." }, kind: "write", count: 5, rows: 1, words: ["مَنْ", "مَتَى", "أَيْنَ", "مَاذَا", "هَلْ", "سَافَرَ", "بَدَأَتْ", "عَمِلَتْ", "مَاتَ", "خَتَمَ"], noun: "Fragen", minWords: 3, model: "مَتَى مَاتَ جُون كِينِيدِي؟" },
@@ -1111,7 +1111,7 @@ export const a2Amakin: A1Lesson = {
       kind: "worksheet",
       title: "Übung ٨: der Text des Dialogs",
       navLabel: "Tabelle",
-      instruction: rules("٣ – اِقْرَأْ نَصَّ الْحِوَارِ وَأَجِبْ كَالْمِثَالِ فِي الْجَدْوَلِ:", "Lies den Text des Dialogs und suche je ein Beispiel: einen verneinten Satz, eine Idafa, einen Satz aus Subjekt und Prädikat, ein Nomen mit Adjektiv. Die erste Zeile ist das Beispiel des Buches."),
+      instruction: rules("٣ – اِقْرَأْ نَصَّ الْحِوَارِ وَأَجِبْ كَالْمِثَالِ فِي الْجَدْوَلِ:", "Lies den Text des Dialogs und suche je ein Beispiel: einen verneinten Satz, eine Idafa, einen Satz aus Subjekt und Prädikat, ein Nomen mit Adjektiv. Die erste Zeile ist das Beispiel."),
       parts: [
         { kind: "text", blocks: [{ lines: amHassan.lines.map((line) => `${line.speaker === "basil" ? "بَاسِل" : "فُؤَاد"}: ${line.arabic}`) }] },
         { kind: "fill-table", first: "", columns: ["جُمْلَةٌ فِي النَّفْيِ", "إِضَافَةٌ", "جُمْلَةُ مُبْتَدَأٍ وَخَبَرٍ", "اسْمٌ وَصِفَةٌ"], rows: 5, example: ["شَكْلُهُمْ لَيْسُوا أَغْنِيَاءَ", "أَوْلَادُهُمَا", "هَؤُلَاءِ عَائِلَةُ عَمِّ حَسَن", "فُسْتَانٌ مُقَطَّعٌ"] },
@@ -1135,7 +1135,7 @@ export const a2Amakin: A1Lesson = {
       groups: [{ id: "arab-family", title: "Die arabische Familie", titleArabic: "الْعَائِلَةُ الْعَرَبِيَّةُ", flow: true, items: ARAB_FAMILY }],
       reading: [
         { kind: "quiz", items: ARAB_FAMILY_QUESTIONS },
-        { heading: { arabic: "(اُنْظُرِ الشَّكْلَ التَّالِيَ)", german: "Der Stammbaum des Buches" }, kind: "text", blocks: [{ lines: FAMILY_TREE }] },
+        { heading: { arabic: "(اُنْظُرِ الشَّكْلَ التَّالِيَ)", german: "Der Stammbaum" }, kind: "text", blocks: [{ lines: FAMILY_TREE }] },
         { heading: { arabic: "مُهِمَّةٌ ١ وَ ٢: اِسْأَلْ زَمِيلَكَ عَنْ عَائِلَتِهِ:", german: "Frag deinen Partner nach seiner Familie und schreib seine Antworten auf." }, kind: "text", blocks: [{ lines: FAMILY_TALK }] },
         { kind: "write", count: 3, rows: 2, words: ["لَهُ", "لَهَا", "جَدٌّ", "جَدَّةٌ", "أَخٌ", "أُخْتٌ", "عَمٌّ", "عَمَّةٌ", "خَالٌ", "خَالَةٌ", "يَسْكُنُ", "تَسْكُنُ"], noun: "Antworten", minWords: 3, model: "لَهُ جَدٌّ وَجَدَّةٌ. يَسْكُنُ جَدُّهُ فِي الْقَاهِرَةِ." },
       ],
@@ -1175,7 +1175,7 @@ export const a2Amakin: A1Lesson = {
           { lines: ["صُورَةٌ ٢"], image: pic("poor-girl", "Ein armes Mädchen in einem zerrissenen Rock mit einer alten, geflickten Tasche.") },
         ] },
         {
-          heading: { arabic: "٣ – اُكْتُبْ عَنْ كُلِّ صُورَةٍ ٣ سُطُورٍ مُسْتَخْدِمًا الْإِضَافَةَ:", german: "Die zwei Bilder des Buches: eine reiche, elegante Dame mit Pelz, Perlenkette, einem Cabrio und einem kleinen Hund – und ein armes Mädchen mit langem Haar, zerrissenem Rock und einer alten Tasche. Schreib über jede drei Zeilen." },
+          heading: { arabic: "٣ – اُكْتُبْ عَنْ كُلِّ صُورَةٍ ٣ سُطُورٍ مُسْتَخْدِمًا الْإِضَافَةَ:", german: "Die zwei Bilder: eine reiche, elegante Dame mit Pelz, Perlenkette, einem Cabrio und einem kleinen Hund – und ein armes Mädchen mit langem Haar, zerrissenem Rock und einer alten Tasche. Schreib über jede drei Zeilen." },
           kind: "write",
           count: 2,
           rows: 3,
@@ -1194,7 +1194,7 @@ export const a2Amakin: A1Lesson = {
       kind: "words",
       title: "Gespräch ١: Verkehrsmittel",
       navLabel: "Verkehr",
-      instruction: rules("تَدْرِيبَاتُ الْمُحَادَثَةِ: مُحَادَثَةٌ ١ – تَدْرِيبٌ (١٢): مُوَاصَلَاتُ الْمَدِينَةِ. أَنْوَاعُ الْمُوَاصَلَاتِ كَثِيرَةٌ مِنْهَا …", "Übung 12: Die Verkehrsmittel der Stadt. Hör jedes Wort und sprich es nach (im Buch: Tuk-Tuk, Straßenbahn, Magnetschwebebahn, Gondel und Fähre als Bilder)."),
+      instruction: rules("تَدْرِيبَاتُ الْمُحَادَثَةِ: مُحَادَثَةٌ ١ – تَدْرِيبٌ (١٢): مُوَاصَلَاتُ الْمَدِينَةِ. أَنْوَاعُ الْمُوَاصَلَاتِ كَثِيرَةٌ مِنْهَا …", "Übung 12: Die Verkehrsmittel der Stadt. Hör jedes Wort und sprich es nach."),
       groups: [TRANSPORT, TRANSPORT_MORE],
     },
     {
@@ -1204,7 +1204,7 @@ export const a2Amakin: A1Lesson = {
       navLabel: "Gespräch ١",
       instruction: rules("١ – اِسْأَلْ زَمِيلَكَ كَالْحِوَارِ. ٢ – كَرِّرَا الْحِوَارَ وَغَيِّرَا الزُّمَلَاءَ.", "Frag deinen Partner wie im Beispiel nach den Verkehrsmitteln in seiner Stadt – und schreib seine Antworten auf. Dann wechselt die Partner."),
       parts: [
-        { heading: { arabic: "تَعْبِيرَاتٌ مُفِيدَةٌ وَمِثَالُ الْحِوَارِ:", german: "Nützliche Ausdrücke und das Beispiel des Buches (Fragen von Schüler 1 – Antworten von Schüler 2)" }, kind: "text", blocks: [{ lines: TRANSPORT_TALK }] },
+        { heading: { arabic: "تَعْبِيرَاتٌ مُفِيدَةٌ وَمِثَالُ الْحِوَارِ:", german: "Nützliche Ausdrücke und ein Beispiel (Fragen von Schüler 1 – Antworten von Schüler 2)" }, kind: "text", blocks: [{ lines: TRANSPORT_TALK }] },
         { kind: "write", count: 4, rows: 2, words: ["عِنْدَنَا", "لَيْسَ عِنْدَنَا", "أَرْكَبُ", "مُوَاصَلَةٌ", "سَرِيعٌ", "رَخِيصٌ", "غَالٍ", "مُمْتَازَةٌ", "مَقْبُولَةٌ", "مِتْرُو الْأَنْفَاقِ", "التَّاكْسِي"], noun: "Antworten", minWords: 3, model: "عِنْدَنَا مِتْرُو الْأَنْفَاقِ. هُوَ سَرِيعٌ وَرَخِيصٌ – مُوَاصَلَةٌ مُمْتَازَةٌ." },
       ],
     },

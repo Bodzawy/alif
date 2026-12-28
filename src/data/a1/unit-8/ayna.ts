@@ -186,7 +186,7 @@ export const a1Ayna: A1Lesson = {
       navLabel: "Übung 1",
       instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): ١) اُكْتُبِ السُّؤَالَ وَالْإِجَابَةَ تَحْتَ كُلِّ صُورَةٍ: أ – أَيْنَ الْجَوَارِبُ؟ ب – الْجَوَارِبُ تَحْتَ السَّرِيرِ.", german: "Übung 1: Wo ist es? Schreib die Antwort zum Bild.", note: "Teil 2 (mit dem Partner wiederholen) braucht einen Partner. Übung 2 (Bilder ohne Text, Fragen an den Partner) braucht einen Partner." },
       items: [
-        { id: "socks", hint: "Beispiel im Buch", image: { src: "/images/a1/unit-4/sarir.svg", alt: "Socken unter dem Bett" }, lines: [{ label: "أ", parts: ["أَيْنَ الْجَوَارِبُ؟"] }, { label: "ب", parts: ["الْجَوَارِبُ تَحْتَ السَّرِيرِ."] }] },
+        { id: "socks", hint: "Beispiel", image: { src: "/images/a1/unit-4/sarir.svg", alt: "Socken unter dem Bett" }, lines: [{ label: "أ", parts: ["أَيْنَ الْجَوَارِبُ؟"] }, { label: "ب", parts: ["الْجَوَارِبُ تَحْتَ السَّرِيرِ."] }] },
         { id: "jacket", image: { src: "/images/a1/kaf/kursi.svg", alt: "Eine Jacke auf einem Stuhl" }, lines: [{ label: "أ", parts: [gap(["أَيْنَ"], ["أَيْنَ", "مَنْ", "هَلْ"]), " الْجَاكِتَّةُ؟"] }, { label: "ب", parts: ["الْجَاكِتَّةُ ", prepGap(["فَوْقَ", "عَلَى"]), " الْكُرْسِيِّ."] }] },
         { id: "glasses", image: { src: "/images/a1/unit-7/tilifizyun.svg", alt: "Eine Brille auf dem Fernseher" }, lines: [{ label: "أ", parts: ["أَيْنَ ", gap(["النَّظَّارَةُ؟"], ["النَّظَّارَةُ؟", "الْجَوَارِبُ؟", "التِّلِفِزْيُونُ؟"])] }, { label: "ب", parts: ["النَّظَّارَةُ ", prepGap(["فَوْقَ", "عَلَى"]), " التِّلِفِزْيُونِ."] }] },
         { id: "nadim", image: { src: `${IMG}/three-men.svg`, alt: "Drei junge Männer, Nadim in der Mitte" }, lines: [{ label: "أ", parts: ["أَيْنَ نَدِيم؟"] }, { label: "ب", parts: ["نَدِيم ", prepGap(["بَيْنَ"]), " صَدِيقَيْهِ."] }] },
@@ -216,7 +216,7 @@ export const a1Ayna: A1Lesson = {
       slug: "step-9",
       title: "Übung 4: In der Küche",
       navLabel: "Übung 4",
-      instruction: { arabic: "تَدْرِيبٌ (٤): فِي الْمَطْبَخِ · هَذَا مَطْبَخُ نَدَى. مَطْبَخُهَا وَاسِعٌ وَجَمِيلٌ. هَذَا هِشَام زَوْجُ نَدَى. ١) اُكْتُبْ جُمَلًا لِأَسْئِلَةِ هِشَام عَنِ الْأَشْيَاءِ الَّتِي عَلَيْهَا أَرْقَامٌ فِي الْمَطْبَخِ.", german: "Übung 4: Hischam fragt seine Frau Nada, wo die Sachen in der Küche sind. Antworte mit dem Bild.", note: "Nützliche Wörter: سِكِّين (Messer) – فِنْجَان (Tasse) – مِنْشَفَة (Handtuch) – خُبْز (Brot) – طَبَق (Teller) – سَلَّةُ مُهْمَلَاتٍ (Mülleimer) – عُلْبَةُ لَبَنٍ (Milchpackung) – مِكْنَسَة (Besen) – زُجَاجَةُ مَاءٍ (Wasserflasche). Die ersten beiden Antworten stehen im Buch." },
+      instruction: { arabic: "تَدْرِيبٌ (٤): فِي الْمَطْبَخِ · هَذَا مَطْبَخُ نَدَى. مَطْبَخُهَا وَاسِعٌ وَجَمِيلٌ. هَذَا هِشَام زَوْجُ نَدَى. ١) اُكْتُبْ جُمَلًا لِأَسْئِلَةِ هِشَام عَنِ الْأَشْيَاءِ الَّتِي عَلَيْهَا أَرْقَامٌ فِي الْمَطْبَخِ.", german: "Übung 4: Hischam fragt seine Frau Nada, wo die Sachen in der Küche sind. Antworte mit dem Bild.", note: "Nützliche Wörter: سِكِّين (Messer) – فِنْجَان (Tasse) – مِنْشَفَة (Handtuch) – خُبْز (Brot) – طَبَق (Teller) – سَلَّةُ مُهْمَلَاتٍ (Mülleimer) – عُلْبَةُ لَبَنٍ (Milchpackung) – مِكْنَسَة (Besen) – زُجَاجَةُ مَاءٍ (Wasserflasche)." },
       items: KITCHEN.map(([q, thing, prep, where], n) => ({ id: `k${n + 1}`, image: { ...pic("kitchen", "Nadas Küche mit den nummerierten Sachen: 1 Messer, 2 Teetasse, 3 Brot, 4 Mülleimer, 5 Besen, 6 Milchpackung, 7 Kühlschrank."), wide: true }, lines: [{ label: "طَالِب (أ)", parts: [q] }, { label: "طَالِب (ب)", parts: n < 2 ? [`${thing} ${prep[0]} ${where}`] : [`${thing} `, prepGap(prep), ` ${where}`] }] })),
     },
     {
@@ -254,7 +254,7 @@ export const a1Ayna: A1Lesson = {
         ],
       }],
     },
-    { kind: "dialogue", mode: "listen", slug: "step-13", title: "Übung 6: Salims Feier", navLabel: "Übung 6 (hören)", instruction: { arabic: "تَدْرِيبٌ (٦): هَذَا حَفْلُ عِيدِ مِيلَادِ سَالِم. حَمِيد صَدِيقُ سَالِم مِنْ لِيبْيَا، هُوَ يَسْأَلُ عَنْ أَصْدِقَاءِ سَالِم فِي الْحَفْلِ.", german: "Übung 6: Salims Geburtstagsfeier. Hamid fragt, wer wo ist. Hör zu.", note: "Nützliche Wörter: حَفْل (Feier) – عِيدُ مِيلَادٍ (Geburtstag) – يَسْأَلُ (er fragt). Der Hörtext steht im Buch auf S. 235." }, dialogue: partyDialogue },
+    { kind: "dialogue", mode: "listen", slug: "step-13", title: "Übung 6: Salims Feier", navLabel: "Übung 6 (hören)", instruction: { arabic: "تَدْرِيبٌ (٦): هَذَا حَفْلُ عِيدِ مِيلَادِ سَالِم. حَمِيد صَدِيقُ سَالِم مِنْ لِيبْيَا، هُوَ يَسْأَلُ عَنْ أَصْدِقَاءِ سَالِم فِي الْحَفْلِ.", german: "Übung 6: Salims Geburtstagsfeier. Hamid fragt, wer wo ist. Hör zu.", note: "Nützliche Wörter: حَفْل (Feier) – عِيدُ مِيلَادٍ (Geburtstag) – يَسْأَلُ (er fragt)." }, dialogue: partyDialogue },
     {
       kind: "quiz",
       slug: "step-14",
@@ -263,7 +263,7 @@ export const a1Ayna: A1Lesson = {
       instruction: { arabic: "١) اِسْمَعْ وَاكْتُبِ اسْمَ الشَّخْصِ. ٢) اِسْمَعْ وَاكْتُبْ فِي الْجَدْوَلِ مَكَانَ الْأَصْدِقَاءِ. مِثَال: ١ مَاجِد – بَيْنَ سَلْوَى وَعَبْلَة", german: "Wer ist wo? Wähle den Ort jeder Person." },
       items: PARTY_NAMES.map((name, n) => {
         const options = sorted(PARTY_PLACES);
-        return { id: `party-${n + 1}`, arabic: name, german: n === 0 ? "Beispiel im Buch" : undefined, image: { ...pic("party", "Die Geburtstagsfeier mit den Namensschildern von Ziyad, Abla, Salwa und Samih."), wide: true }, questions: [{ prompt: "الْمَكَانُ:", options, answer: options.indexOf(PARTY_PLACES[n]!) }] };
+        return { id: `party-${n + 1}`, arabic: name, german: n === 0 ? "Beispiel" : undefined, image: { ...pic("party", "Die Geburtstagsfeier mit den Namensschildern von Ziyad, Abla, Salwa und Samih."), wide: true }, questions: [{ prompt: "الْمَكَانُ:", options, answer: options.indexOf(PARTY_PLACES[n]!) }] };
       }),
     },
     { kind: "dialogue", mode: "listen", slug: "step-15", title: "Gespräch: An der Information", navLabel: "Gespräch (hören)", instruction: { arabic: "الْمُحَادَثَةُ: ١) اِسْتَخْدِمْ أَسْمَاءَ الْأَمَاكِنِ فِي تَدْرِيبِ ٤ وَلَوْحَةَ إِرْشَادَاتِ الْمَطَارِ لِتَسْأَلَ عَنْ بَعْضِ الْأَمَاكِنِ كَالْمِثَالِ: (طَالِب (أ) مُوَظَّفُ اسْتِعْلَامَاتِ الْمَطَارِ وَطَالِب (ب) رَاكِبٌ)", german: "Hör das Beispiel: Eine Reisende fragt an der Information nach dem Duty-free." }, dialogue: airportDialogue },
@@ -370,11 +370,11 @@ export const a1AynaSaydaliyya: A1Lesson = {
       slug: "step-2",
       title: "Die Nummer auf dem Stadtplan",
       navLabel: "Stadtplan",
-      instruction: { arabic: "اُكْتُبِ الرَّقْمَ أَمَامَ الِاسْمِ: --- مَكْتَبُ بَرِيدٍ --- صَيْدَلِيَّة --- مَغْسَلَة --- مَقْهًى --- مَسْجِد --- كَنِيسَة --- مَطْعَم --- مَسْرَح · اِسْمَعْ لِتُصَحِّحَ إِجَابَتَكَ.", german: "Welche Nummer hat jeder Ort auf dem Stadtplan des Buchs? (Die Pfeile zeigen von den Bildern zu den Nummern.)", note: "Auf dem Plan: Ramses-, Kleopatra-, Misr-und-Sudan-, Damaskus-, Libanon-Straße. Die Nummern sind aus den Pfeilen des Buchs abgelesen." },
+      instruction: { arabic: "اُكْتُبِ الرَّقْمَ أَمَامَ الِاسْمِ: --- مَكْتَبُ بَرِيدٍ --- صَيْدَلِيَّة --- مَغْسَلَة --- مَقْهًى --- مَسْجِد --- كَنِيسَة --- مَطْعَم --- مَسْرَح · اِسْمَعْ لِتُصَحِّحَ إِجَابَتَكَ.", german: "Welche Nummer hat jeder Ort auf dem Stadtplan? (Die Pfeile zeigen von den Bildern zu den Nummern.)", note: "Auf dem Plan: Ramses-, Kleopatra-, Misr-und-Sudan-, Damaskus-, Libanon-Straße." },
       items: PLACES.map(([n, id, a, g]) => ({ id: `num-${id}`, arabic: a, german: g, image: { ...pic("city-map", "Ein Stadtplan mit acht Nummern: Postamt (1), Apotheke (2), Wäscherei (3), Café (4), Moschee (5), Kirche (6), Restaurant (7), Theater (8)."), wide: true }, questions: [{ prompt: "Die Nummer:", options: ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨"], answer: n - 1 }] })),
     },
     { kind: "phrases", slug: "step-3", title: "Den Weg beschreiben", navLabel: "Wegwörter", instruction: { arabic: "اُدْرُسِ الْكَلِمَاتِ:", german: "Lerne die Wörter für den Weg – hör zu und sprich nach." }, groups: [{ id: "dirs", title: "وَصْفُ الطَّرِيقِ", image: pic("directions", "Eine Kreuzung mit den Wegwörtern: Platz, geradeaus, rechts, links, einbiegen, Ecke, vor und nach der Kreuzung."), items: DIRECTIONS.map(([a, g], n) => phrase(`dir-${n + 1}`, a, g)) }] },
-    { kind: "dialogue", mode: "listen", slug: "step-4", title: "Anhören: Wo ist die Post?", navLabel: "Anhören", instruction: { arabic: "اُنْظُرْ إِلَى الْخَرِيطَةِ السَّابِقَةِ · ٢) اِقْرَأِ الْحِوَارَ، ثُمَّ أَجِبْ: «أَيْنَ السَّائِحَةُ؟»", german: "Schau auf den Stadtplan und hör zu: Wo ist die Touristin?", note: "Die Touristin fragt nach der Post – der Mann beschreibt aber den Weg zur Apotheke; so steht es im Buch. Danach: „Wo ist die Apotheke?“" }, dialogue: touristDialogue },
+    { kind: "dialogue", mode: "listen", slug: "step-4", title: "Anhören: Wo ist die Post?", navLabel: "Anhören", instruction: { arabic: "اُنْظُرْ إِلَى الْخَرِيطَةِ السَّابِقَةِ · ٢) اِقْرَأِ الْحِوَارَ، ثُمَّ أَجِبْ: «أَيْنَ السَّائِحَةُ؟»", german: "Schau auf den Stadtplan und hör zu: Wo ist die Touristin?", note: "Die Touristin fragt nach der Post – der Mann beschreibt aber den Weg zur Apotheke. Danach: „Wo ist die Apotheke?“" }, dialogue: touristDialogue },
     { kind: "dialogue", mode: "repeat", slug: "step-5", title: "Nachsprechen", navLabel: "Nachsprechen", instruction: { arabic: "كَرِّرِ الْحِوَارَ مَعَ زَمِيلِكَ وَأَجِبْ أَيْنَ الصَّيْدَلِيَّةُ؟", german: "Sprich jede Zeile nach." }, dialogue: touristDialogue },
     { kind: "dialogue", mode: "roleplay", slug: "step-6", title: "Rollenspiel", navLabel: "Rollenspiel", instruction: { arabic: "كَرِّرِ الْحِوَارَ مَعَ زَمِيلِكَ.", german: "Spiel die Touristin oder den Mann." }, dialogue: touristDialogue },
     {
@@ -418,10 +418,10 @@ export const a1AynaSaydaliyya: A1Lesson = {
       slug: "step-8",
       title: "Übung 1: Wie heißen die Orte?",
       navLabel: "Übung 1",
-      instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): اُكْتُبْ أَسْمَاءَ هَذِهِ الْأَمَاكِنِ.", german: "Übung 1: Schreib den Namen jedes Orts – Beispiel im Buch: هَذَا مَسْجِد.", note: "Nützliche Wörter: قِسْمُ الْبُولِيسِ – الْمَتْحَف – مَحَطَّةُ أُوتُوبِيس – مَسْجِد." },
+      instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): اُكْتُبْ أَسْمَاءَ هَذِهِ الْأَمَاكِنِ.", german: "Übung 1: Schreib den Namen jedes Orts – Beispiel: هَذَا مَسْجِد.", note: "Nützliche Wörter: قِسْمُ الْبُولِيسِ – الْمَتْحَف – مَحَطَّةُ أُوتُوبِيس – مَسْجِد." },
       items: T1_PLACES.map(([id, a, g], n) => ({ id: `t1-${id}`, image: { src: `${IMG}/${id}.svg`, alt: g }, lines: [{ label: "", parts: n === 0 ? [`هَذَا ${a}`] : [gap([a], sorted([a, T1_OPTIONS[(n + 1) % 6]!, T1_OPTIONS[(n + 3) % 6]!]))] }] })),
     },
-    { kind: "match", slug: "step-9", title: "Übung 2: Wo liegt es auf dem Plan?", navLabel: "Übung 2", instruction: { arabic: "تَدْرِيبٌ (٢): ١) صِلْ جُمْلَةَ (أ) مَعَ (ب) حَسَبَ الْخَرِيطَةِ.", german: "Übung 2: Verbinde jeden Ort (أ) mit seiner Lage auf dem Plan (ب).", note: "Nützliche Wörter: سِفَارَة (Botschaft) – حَلَّاق (Friseur) – جَامِعَة (Universität) – حَدِيقَة (Park) – كَنِيسَة (Kirche). Teil 2 (nach den anderen Orten fragen) braucht einen Partner; Übung 3 ist auf der Website des Verlags." }, match: { ...MAP_MATCH, image: pic("block-map", "Ein Plan mit nummerierten Straßen: Botschaft, Einkaufszentren, Universität, Café, Busbahnhof, Moschee, Schule, Friseur, Wäscherei, Apotheke, Cafeteria, Kirche, Bibliothek, Museum, Kino, Postamt, Supermarkt, Polizeiwache, Park, Krankenhaus.") } },
+    { kind: "match", slug: "step-9", title: "Übung 2: Wo liegt es auf dem Plan?", navLabel: "Übung 2", instruction: { arabic: "تَدْرِيبٌ (٢): ١) صِلْ جُمْلَةَ (أ) مَعَ (ب) حَسَبَ الْخَرِيطَةِ.", german: "Übung 2: Verbinde jeden Ort (أ) mit seiner Lage auf dem Plan (ب).", note: "Nützliche Wörter: سِفَارَة (Botschaft) – حَلَّاق (Friseur) – جَامِعَة (Universität) – حَدِيقَة (Park) – كَنِيسَة (Kirche)." }, match: { ...MAP_MATCH, image: pic("block-map", "Ein Plan mit nummerierten Straßen: Botschaft, Einkaufszentren, Universität, Café, Busbahnhof, Moschee, Schule, Friseur, Wäscherei, Apotheke, Cafeteria, Kirche, Bibliothek, Museum, Kino, Postamt, Supermarkt, Polizeiwache, Park, Krankenhaus.") } },
     {
       kind: "phrases",
       slug: "step-10",
@@ -441,8 +441,8 @@ export const a1AynaSaydaliyya: A1Lesson = {
         ].map(([a, g], n) => phrase(`shadi-${n + 1}`, a!.replace(/٦٥/, "خَمْسَة وَسِتُّونَ").replace(/٤٦/, "سِتَّة وَأَرْبَعُونَ"), g!)),
       }],
     },
-    { kind: "cloze", slug: "step-11", title: "Übung 4: Fragen zur Nachricht", navLabel: "Übung 4 (Fragen)", instruction: { arabic: "اِقْرَأْ مَرَّةً ثَانِيَةً وَأَجِبْ: ١ – عُنْوَانُ شَادِي ٢ – طَرِيقَةُ الْوُصُولِ ٣ – اُكْتُبِ اسْمَ الشَّارِعِ وَارْسُمْ مَكَانَ الْعِمَارَةِ عَلَى الْخَرِيطَةِ.", german: "Antworte mit der Nachricht.", note: "Das Haus auf der kleinen Karte einzeichnen (Teil 3) machst du im Buch." }, items: SHADI_Q },
-    { kind: "cloze", slug: "step-12", title: "Übung 5: Heute ist eine Feier", navLabel: "Übung 5", instruction: { arabic: "تَدْرِيبٌ (٥): الْيَوْمَ حَفْلَةٌ · هَذِهِ دَعْوَةُ زَمِيلٍ فِي الْفَصْلِ لِحَفْلَةٍ. اِقْرَأِ الدَّعْوَةَ. مَتَى مَوْعِدُ الْحَفْلَةِ؟ ١ – مَا وَصْفُ الطَّرِيقِ؟ ٢ – مَا عُنْوَانُ صَاحِبِ الْحَفْلَةِ؟", german: "Übung 5: Lies die Einladung: Wann ist die Feier? Wie ist der Weg? Wie ist die Adresse?", note: "بِجَانِبِ = بِجِوَارِ (neben). Die Einladung im Buch: „Die Feier ist am Donnerstag um 18 Uhr. Das Haus ist am Ende der Mustafa-Mahmud-Straße neben dem al-Hurriyya-Krankenhaus, gegenüber der Apotheke an-Nur nach der Kreuzung mit der Ahmad-Ragab-Straße. Adresse: Mustafa-Mahmud-Straße, 2. Stock, Wohnung 12. Handy: ٠١٢٢٤٥٦٧٤٩.“ Teil 3 (deine eigene Einladung) ist frei." }, items: PARTY_INVITE },
+    { kind: "cloze", slug: "step-11", title: "Übung 4: Fragen zur Nachricht", navLabel: "Übung 4 (Fragen)", instruction: { arabic: "اِقْرَأْ مَرَّةً ثَانِيَةً وَأَجِبْ: ١ – عُنْوَانُ شَادِي ٢ – طَرِيقَةُ الْوُصُولِ ٣ – اُكْتُبِ اسْمَ الشَّارِعِ وَارْسُمْ مَكَانَ الْعِمَارَةِ عَلَى الْخَرِيطَةِ.", german: "Antworte mit der Nachricht." }, items: SHADI_Q },
+    { kind: "cloze", slug: "step-12", title: "Übung 5: Heute ist eine Feier", navLabel: "Übung 5", instruction: { arabic: "تَدْرِيبٌ (٥): الْيَوْمَ حَفْلَةٌ · هَذِهِ دَعْوَةُ زَمِيلٍ فِي الْفَصْلِ لِحَفْلَةٍ. اِقْرَأِ الدَّعْوَةَ. مَتَى مَوْعِدُ الْحَفْلَةِ؟ ١ – مَا وَصْفُ الطَّرِيقِ؟ ٢ – مَا عُنْوَانُ صَاحِبِ الْحَفْلَةِ؟", german: "Übung 5: Lies die Einladung: Wann ist die Feier? Wie ist der Weg? Wie ist die Adresse?", note: "بِجَانِبِ = بِجِوَارِ (neben). Die Einladung: „Die Feier ist am Donnerstag um 18 Uhr. Das Haus ist am Ende der Mustafa-Mahmud-Straße neben dem al-Hurriyya-Krankenhaus, gegenüber der Apotheke an-Nur nach der Kreuzung mit der Ahmad-Ragab-Straße. Adresse: Mustafa-Mahmud-Straße, 2. Stock, Wohnung 12. Handy: ٠١٢٢٤٥٦٧٤٩.“" }, items: PARTY_INVITE },
     {
       kind: "quiz",
       slug: "step-13",
@@ -456,7 +456,7 @@ export const a1AynaSaydaliyya: A1Lesson = {
       slug: "step-14",
       title: "Gespräch 2: Orte auf dem Stadtplan",
       navLabel: "Gespräch 2",
-      instruction: { arabic: "تَدْرِيبٌ (٢): تَبَادَلُوا السُّؤَالَ عَنْ هَذِهِ الْأَمَاكِنِ ثُمَّ اكْتُبُوا الْإِجَابَةَ أَمَامَ كُلِّ مَكَانٍ. اِسْتَخْدِمُوا الْخَرِيطَةَ التَّالِيَةَ لِوَصْفِ هَذِهِ الْأَمَاكِنِ.", german: "Gespräch 2: Wo ist …? Antworte mit dem Stadtplan (Mohandessin, Dokki, Giza) im Buch, S. 244.", note: "Die Antworten sind aus dem Stadtplan des Buchs (englisch beschriftet) abgelesen." },
+      instruction: { arabic: "تَدْرِيبٌ (٢): تَبَادَلُوا السُّؤَالَ عَنْ هَذِهِ الْأَمَاكِنِ ثُمَّ اكْتُبُوا الْإِجَابَةَ أَمَامَ كُلِّ مَكَانٍ. اِسْتَخْدِمُوا الْخَرِيطَةَ التَّالِيَةَ لِوَصْفِ هَذِهِ الْأَمَاكِنِ.", german: "Gespräch 2: Wo ist …? Antworte mit dem Stadtplan (Mohandessin, Dokki, Giza)." },
       items: CITY.map(([q, a, wrong], n) => {
         const options = sorted([a, ...wrong]);
         return { id: `city-${n + 1}`, arabic: q, image: { ...pic("city-areas", "Ein Stadtplan von Kairo: al-Muhandisin oben, ad-Duqqi in der Mitte, al-Gisa unten, rechts der Nil."), wide: true }, questions: [{ prompt: "Wo?", options, answer: options.indexOf(a) }] };

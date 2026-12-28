@@ -25,7 +25,7 @@ const SUFFIX: Record<string, [string, string]> = {
 
 /** The presentation: [question, answer, short answer] – the gaps of the book (rows 2–4 leave the thing open: Alif uses كِتَاب). */
 const PRESENTATION: ClozeItem[] = [
-  { id: "p1", image: CLASS_TABLE, hint: "Beispiel im Buch", lines: [{ label: "١", parts: ["مِفْتَاحُ مَنْ هَذَا؟"] }, { label: "", parts: ["هَذَا مِفْتَاحُ مَاجِدَة."] }, { label: "", parts: ["هَذَا مِفْتَاحُهَا."] }] },
+  { id: "p1", image: CLASS_TABLE, hint: "Beispiel", lines: [{ label: "١", parts: ["مِفْتَاحُ مَنْ هَذَا؟"] }, { label: "", parts: ["هَذَا مِفْتَاحُ مَاجِدَة."] }, { label: "", parts: ["هَذَا مِفْتَاحُهَا."] }] },
   { id: "p2", image: CLASS_TABLE, hint: "Wail – ein Mann", lines: [{ label: "٢", parts: ["كِتَابُ مَنْ هَذَا؟"] }, { label: "", parts: ["هَذَا كِتَابُ وَائِل."] }, { label: "", parts: [gap(["هَذَا كِتَابُهُ."], sorted(["هَذَا كِتَابُهُ.", "هَذَا كِتَابُهَا.", "هَذَا كِتَابِي."]))] }] },
   { id: "p3", image: CLASS_TABLE, hint: "du (ein Mann)", lines: [{ label: "٣", parts: ["كِتَابُ مَنْ هَذَا؟"] }, { label: "", parts: ["هَذَا كِتَابُ … أَنْتَ."] }, { label: "", parts: [gap(["هَذَا كِتَابُكَ."], sorted(["هَذَا كِتَابُكَ.", "هَذَا كِتَابِي.", "هَذَا كِتَابُهُ."]))] }] },
   { id: "p4", image: CLASS_TABLE, hint: "ich", lines: [{ label: "٤", parts: ["كِتَابُ مَنْ هَذَا؟"] }, { label: "", parts: ["هَذَا كِتَابُ … أَنَا."] }, { label: "", parts: [gap(["هَذَا كِتَابِي."], sorted(["هَذَا كِتَابِي.", "هَذَا كِتَابُكَ.", "هَذَا كِتَابُنَا."]))] }] },
@@ -104,7 +104,7 @@ const T2: ClozeItem[] = [
   },
   ...T2_PRONOUNS.map(([pronoun, school, cls], n) => ({
     id: `pr${n + 1}`,
-    hint: n === 0 ? "Beispiel im Buch" : undefined,
+    hint: n === 0 ? "Beispiel" : undefined,
     lines: [{ label: pronoun, parts: n === 0 ? [school, " ", cls] : [gap([school], sorted([school, ...SCHOOLS.filter((x) => x !== school).slice(n % 3, (n % 3) + 2)])), " ", gap([cls], sorted([cls, ...CLASSES.filter((x) => x !== cls).slice((n + 1) % 3, ((n + 1) % 3) + 2)]))] }],
   })),
 ];
@@ -232,7 +232,7 @@ export const a1KitabMan: A1Lesson = {
       slug: "step-1",
       title: "Wessen … ist das? (Khalids Klasse)",
       navLabel: "Wessen?",
-      instruction: { arabic: "كِتَابُ مَنْ هَذَا؟ · هَذَا فَصْلُ خَالِد – خَالِد سَأَلَ عَنْ مَاذَا؟ اِقْرَأِ السُّؤَالَ وَالْإِجَابَةَ وَاكْتُبْ … مِثَال: خَالِد: كِتَابُ مَنْ هَذَا؟ هَذَا كِتَابُ حُسَيْن. هَذَا كِتَابُهُ. – كُرَّاسَةُ مَنْ هَذِهِ؟ هَذِهِ كُرَّاسَةُ إِيمَان. هَذِهِ كُرَّاسَتُهَا.", german: "Khalid fragt in seiner Klasse: Wem gehört das? Ergänze die Antworten – zuerst mit dem Namen, dann kurz mit der Endung (sein / ihr / unser …).", note: "Nützliche Wörter: مِسْطَرَة (Lineal) – مِقْلَمَة (Federmäppchen) – أَوْرَاق (Papiere) – كُرَّاسَة (Heft) – صُوَر (Bilder). In Zeile 2–4 lässt das Buch das Ding offen; Alif nimmt كِتَاب." },
+      instruction: { arabic: "كِتَابُ مَنْ هَذَا؟ · هَذَا فَصْلُ خَالِد – خَالِد سَأَلَ عَنْ مَاذَا؟ اِقْرَأِ السُّؤَالَ وَالْإِجَابَةَ وَاكْتُبْ … مِثَال: خَالِد: كِتَابُ مَنْ هَذَا؟ هَذَا كِتَابُ حُسَيْن. هَذَا كِتَابُهُ. – كُرَّاسَةُ مَنْ هَذِهِ؟ هَذِهِ كُرَّاسَةُ إِيمَان. هَذِهِ كُرَّاسَتُهَا.", german: "Khalid fragt in seiner Klasse: Wem gehört das? Ergänze die Antworten – zuerst mit dem Namen, dann kurz mit der Endung (sein / ihr / unser …).", note: "Nützliche Wörter: مِسْطَرَة (Lineal) – مِقْلَمَة (Federmäppchen) – أَوْرَاق (Papiere) – كُرَّاسَة (Heft) – صُوَر (Bilder)." },
       items: PRESENTATION,
     },
     {
@@ -293,7 +293,7 @@ export const a1KitabMan: A1Lesson = {
     },
     { kind: "cloze", slug: "step-9", title: "Übung 4: Fragen zum Text", navLabel: "Übung 4 (1–5)", instruction: { arabic: "١ – اِقْرَأْ مَرَّةً أُخْرَى وَأَجِبْ: بَيْتُ مَنْ هَذَا؟ ٢ – أَكْمِلْ … ٥ – مِنْ أَيْنَ زَيْد؟", german: "Übung 4, Fragen 1–5: Antworte mit dem Text." }, items: ZAID_CLOZE },
     { kind: "match", slug: "step-10", title: "Übung 4: Sätze verbinden", navLabel: "Übung 4 (6)", instruction: { arabic: "٦ – صِلْ (أ) مَعَ (ب) لِتُكَوِّنَ جُمْلَةً كَامِلَةً. صَحِّحْ مِنَ النَّصِّ.", german: "Übung 4, Frage 6: Verbinde (أ) und (ب) zu einem Satz aus dem Text.", note: "„هُوَ صَدِيقُ“ steht zweimal: beide Freundespaare passen." }, match: ZAID_MATCH },
-    { kind: "dialogue", mode: "listen", slug: "step-11", title: "Übung 5: Khalid fragt – Anhören", navLabel: "Übung 5 (hören)", instruction: { arabic: "تَدْرِيبٌ (٥): خَالِد يَسْأَلُ عَنْ أَصْحَابِ هَذِهِ الْأَشْيَاءِ. اِسْمَعْ وَأَجِبْ.", german: "Übung 5: Khalid fragt, wem die Dinge gehören. Hör zu.", note: "Neue Wörter: طَبَق (Teller) – كُوب (Becher) – زُجَاجَة (Flasche) – مِطْوَاة (Taschenmesser). Der Hörtext steht im Buch auf S. 159. Die Liste aller Dinge im Bild (Teil 1) ist eine freie Aufgabe." }, dialogue: khalidShaimaa },
+    { kind: "dialogue", mode: "listen", slug: "step-11", title: "Übung 5: Khalid fragt – Anhören", navLabel: "Übung 5 (hören)", instruction: { arabic: "تَدْرِيبٌ (٥): خَالِد يَسْأَلُ عَنْ أَصْحَابِ هَذِهِ الْأَشْيَاءِ. اِسْمَعْ وَأَجِبْ.", german: "Übung 5: Khalid fragt, wem die Dinge gehören. Hör zu.", note: "Neue Wörter: طَبَق (Teller) – كُوب (Becher) – زُجَاجَة (Flasche) – مِطْوَاة (Taschenmesser)." }, dialogue: khalidShaimaa },
     {
       kind: "quiz",
       slug: "step-12",
@@ -321,7 +321,7 @@ export const a1KitabMan: A1Lesson = {
       slug: "step-15",
       title: "Übung 6: die anderen Dinge im Bild",
       navLabel: "Übung 6",
-      instruction: { arabic: "تَدْرِيبٌ (٦): اُكْتُبْ سُؤَالًا وَإِجَابَةً كَالتَّدْرِيبِ السَّابِقِ لِبَاقِي الْأَشْيَاءِ فِي صُورَةِ تَدْرِيبِ (٤) وَاخْتَرْ صَاحِبَهَا: س: طَبَقُ مَنْ هَذَا؟ ج: هَذَا طَبَقُ زَيْد. هَذَا طَبَقُهُ.", german: "Übung 6: Frag nach den anderen Dingen im Bild – der Besitzer steht beim Bild.", note: "Im Buch wählst du den Besitzer selbst; Alif gibt ihn vor, damit die Endung geprüft werden kann. Übung 7 (über deinen eigenen Freund schreiben) und die Gruppenspiele der „المحادثة“ (تدريب ١–٣) brauchen eine Klasse." },
+      instruction: { arabic: "تَدْرِيبٌ (٦): اُكْتُبْ سُؤَالًا وَإِجَابَةً كَالتَّدْرِيبِ السَّابِقِ لِبَاقِي الْأَشْيَاءِ فِي صُورَةِ تَدْرِيبِ (٤) وَاخْتَرْ صَاحِبَهَا: س: طَبَقُ مَنْ هَذَا؟ ج: هَذَا طَبَقُ زَيْد. هَذَا طَبَقُهُ.", german: "Übung 6: Frag nach den anderen Dingen im Bild – der Besitzer steht beim Bild." },
       items: T6_ITEMS,
     },
   ],

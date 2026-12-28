@@ -234,7 +234,7 @@ export const a1HurufAlMadd: A1Lesson = {
       slug: "step-4",
       title: "Übung 1: Ergänzen",
       navLabel: "Übung 1",
-      instruction: { arabic: "تَدْرِيبٌ (١): اُكْتُبِ الْحَرْفَ النَّاقِصَ بِالتَّشْكِيلِ.", german: "Übung 1: Schreib die fehlenden Buchstaben – mit ihren Zeichen.", note: "Die Lösungswörter stehen im Buch auf Seite 39. Ein Buchstabe am Wortende ohne Vokal wird mit Sukun geschrieben." },
+      instruction: { arabic: "تَدْرِيبٌ (١): اُكْتُبِ الْحَرْفَ النَّاقِصَ بِالتَّشْكِيلِ.", german: "Übung 1: Schreib die fehlenden Buchstaben – mit ihren Zeichen.", note: "Ein Buchstabe am Wortende ohne Vokal wird mit Sukun geschrieben." },
       gaps: gaps2(
         "picture",
         ["ا", "و", "ي"],
@@ -256,7 +256,7 @@ export const a1HurufAlMadd: A1Lesson = {
       slug: "step-5",
       title: "Übung 2: Hören – ا · و · ي",
       navLabel: "Übung 2",
-      instruction: { arabic: "تَدْرِيبٌ (٢): اِسْمَعْ مِنَ الْمُدَرِّسِ وَاكْتُبِ الْحَرْفَ (ا، و، ي) النَّاقِصَ بِالتَّشْكِيلِ.", german: "Übung 2: Hör zu und ergänze das fehlende ا, و oder ي.", note: "Im Buch steht سُبُّورَة; hier steht die übliche Form سَبُّورَة (Tafel)." },
+      instruction: { arabic: "تَدْرِيبٌ (٢): اِسْمَعْ مِنَ الْمُدَرِّسِ وَاكْتُبِ الْحَرْفَ (ا، و، ي) النَّاقِصَ بِالتَّشْكِيلِ.", german: "Übung 2: Hör zu und ergänze das fehlende ا, و oder ي." },
       gaps: gaps2("listen", ["ا", "و", "ي"], [
         longItem(1, "صُ_رَة", "صُورَة", "Bild"),
         longItem(2, "كِتَ_ب", "كِتَاب", "Buch"),
@@ -278,7 +278,7 @@ export const a1HurufAlMadd: A1Lesson = {
       instruction: {
         arabic: "تَدْرِيبٌ (٣): كَرِّرْ بَعْدَ الْمُدَرِّسِ وَاكْتُبِ التَّشْكِيلَ.",
         german: "Übung 3: Sprich die langen Vokale nach und schreib das Wort mit seinen Zeichen.",
-        note: "Die Übung 4 im Buch („اُدْخُلْ إِلَى الْمَوْقِعِ“) verweist auf die Website des Buchverlags; im Buch stehen dazu keine Aufgaben. Die Endung ة steht hier schon da.",
+        note: "Die Endung ة steht hier schon da.",
       },
       gaps: {
         ...gaps2(
@@ -365,7 +365,7 @@ export const a1HurufAlMadd: A1Lesson = {
       instruction: {
         arabic: "تَدْرِيبٌ (٩): اُكْتُبْ مَا يُمْلَى عَلَيْكَ.",
         german: "Übung 9: Diktat – hör zu und schreib das ganze Wort.",
-        note: "Im Buch wählt der Lehrer Wörter aus Übung 7. Alif diktiert diese zehn Wörter aus Übung 7 (nur Buchstaben, die du schon kennst).",
+        note: "Alif diktiert zehn Wörter aus Übung 7 (nur Buchstaben, die du schon kennst).",
       },
       gaps: gaps2(
         "listen",

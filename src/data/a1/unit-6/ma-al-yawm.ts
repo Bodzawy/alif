@@ -74,7 +74,7 @@ const PAIRS: Array<[a: [number, number], b: [number, number]]> = [
 const LETTERS = ["أ", "ب", "ج", "د", "هـ", "و"];
 const LISTEN_TIMES: QuizItem[] = PAIRS.map(([a, b], n) => {
   const options = [hm(...a), hm(...b)];
-  return { id: `t${n + 1}`, arabic: `(${LETTERS[n]})`, spoken: `السَّاعَةُ ${timeWords(...a)}`, show: true, german: n === 0 ? "Beispiel im Buch: ٨,١٥ ✓" : undefined, questions: [{ prompt: "Welche Uhrzeit hörst du?", options, answer: 0 }] };
+  return { id: `t${n + 1}`, arabic: `(${LETTERS[n]})`, spoken: `السَّاعَةُ ${timeWords(...a)}`, show: true, german: n === 0 ? "Beispiel: ٨,١٥ ✓" : undefined, questions: [{ prompt: "Welche Uhrzeit hörst du?", options, answer: 0 }] };
 });
 
 /** تدريب ٢: the five clocks of the book (right to left), read from the drawings. */
@@ -150,7 +150,7 @@ const TICKET_GAP: QuizItem[] = (
   ] as Array<[string, string, string[]]>
 ).map(([q, right, wrong], n) => {
   const options = sorted([right, ...wrong]);
-  return { id: `ticket-${n + 1}`, image: TICKET_PIC, arabic: q, spoken: spokenDigits(`${q.replace(/ … /g, " ")}: ${right.replace("→", "إِلَى").replace(/[()]/g, "").replace(/,/g, " وَ")}`), show: true, german: "Frag deinen Partner nach seiner Fahrkarte (Student أ, S. 203).", questions: [{ prompt: "Die Antwort:", options, answer: options.indexOf(right) }] };
+  return { id: `ticket-${n + 1}`, image: TICKET_PIC, arabic: q, spoken: spokenDigits(`${q.replace(/ … /g, " ")}: ${right.replace("→", "إِلَى").replace(/[()]/g, "").replace(/,/g, " وَ")}`), show: true, german: "Frag deinen Partner nach seiner Fahrkarte (Student أ).", questions: [{ prompt: "Die Antwort:", options, answer: options.indexOf(right) }] };
 });
 
 /** تذكر (٤): the ordinals 1–20 as the book prints them. */
@@ -224,13 +224,13 @@ export const a1MaAlYawm: A1Lesson = {
         { id: "to", prompt: "10:45 Uhr:", options: ["الْعَاشِرَةُ إِلَّا الرُّبْعَ", "الْحَادِيَةَ عَشْرَةَ إِلَّا الرُّبْعَ", "الْعَاشِرَةُ وَالرُّبْعُ"], answer: 1 },
       ],
     },
-    { kind: "quiz", slug: "step-6", title: "Übung 1: Welche Uhrzeit hörst du?", navLabel: "Übung 1", instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): ١) اِسْمَعْ وَضَعْ (✓) عَلَى الْوَقْتِ الصَّحِيحِ.", german: "Übung 1: Hör zu und wähle die Uhrzeit, die du hörst.", note: "Das Buch druckt die Lösung nur für (أ) – ٨,١٥. Die Aufnahme ist auf der CD; Alif spricht in jeder Zeile die erste Uhrzeit. Teil 2 (dein Partner liest vor) braucht einen Partner." }, items: LISTEN_TIMES },
+    { kind: "quiz", slug: "step-6", title: "Übung 1: Welche Uhrzeit hörst du?", navLabel: "Übung 1", instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): ١) اِسْمَعْ وَضَعْ (✓) عَلَى الْوَقْتِ الصَّحِيحِ.", german: "Übung 1: Hör zu und wähle die Uhrzeit, die du hörst." }, items: LISTEN_TIMES },
     {
       kind: "cloze",
       slug: "step-7",
       title: "Übung 2: Wie spät ist es?",
       navLabel: "Übung 2",
-      instruction: { arabic: "تَدْرِيبٌ (٢): ١) اِسْأَلْ زَمِيلَكَ بِالتَّبَادُلِ كَمِ السَّاعَةُ الْآنَ. اُكْتُبِ الْوَقْتَ تَحْتَ كُلِّ سَاعَةٍ.", german: "Übung 2: Lies jede Uhr und schreib die Uhrzeit darunter.", note: "Die Uhrzeiten sind aus den Zeichnungen des Buchs abgelesen (von rechts nach links)." },
+      instruction: { arabic: "تَدْرِيبٌ (٢): ١) اِسْأَلْ زَمِيلَكَ بِالتَّبَادُلِ كَمِ السَّاعَةُ الْآنَ. اُكْتُبِ الْوَقْتَ تَحْتَ كُلِّ سَاعَةٍ.", german: "Übung 2: Lies jede Uhr und schreib die Uhrzeit darunter." },
       items: CLOCKS_EX2.map(([h, m], n) => ({ id: `c${n + 1}`, image: clock(h, m), lines: [{ label: "", parts: ["السَّاعَةُ ", gap([timeWords(h, m)], sorted([timeWords(h, m), timeWords(next(h), m), timeWords(h, m === 0 ? 30 : 0)]))] }] })),
     },
     {
@@ -238,7 +238,7 @@ export const a1MaAlYawm: A1Lesson = {
       slug: "step-8",
       title: "Übung 3: Lies die Zeit – welche Uhr?",
       navLabel: "Übung 3",
-      instruction: { arabic: "تَدْرِيبٌ (٣): اِقْرَأِ الْوَقْتَ ثُمَّ ارْسُمِ السَّاعَةَ. كَمِ السَّاعَةُ الْآنَ؟", german: "Übung 3: Lies die Uhrzeit und wähle die Uhr, die sie zeigt.", note: "Im Buch zeichnest du die Zeiger selbst ein. Teil 2 (mit dem Partner) und Übung 4 (eigene Uhrzeiten zeichnen) brauchen einen Partner bzw. sind frei." },
+      instruction: { arabic: "تَدْرِيبٌ (٣): اِقْرَأِ الْوَقْتَ ثُمَّ ارْسُمِ السَّاعَةَ. كَمِ السَّاعَةُ الْآنَ؟", german: "Übung 3: Lies die Uhrzeit und wähle die Uhr, die sie zeigt." },
       items: EX3.map(([h, m], n) => {
         const options = [clockSrc([h, m]), ...EX3_DISTRACT[`${h}:${String(m).padStart(2, "0")}`]!.map(clockSrc)].sort();
         return { id: `e3-${n + 1}`, arabic: `السَّاعَةُ ${timeWords(h, m)}`, german: DE_TIME(h, m), questions: [{ prompt: "Welche Uhr?", options, answer: options.indexOf(clockSrc([h, m])) }] };
@@ -253,10 +253,10 @@ export const a1MaAlYawm: A1Lesson = {
       instruction: { arabic: "٢) اِقْرَأْ تَذْكِرَةَ الْقِطَارِ ثُمَّ أَجِبْ: ١ – فِي أَيِّ يَوْمِ الرِّحْلَةُ؟ ضَعْ عَلَامَةَ (✓) عَلَى الْيَوْمِ.", german: "Lies die Fahrkarte (Datum: ٦/٩/٢٠٠٨): An welchem Wochentag ist die Reise?", note: "Der 6. September 2008 war ein Samstag." },
       items: [{ id: "day", image: TICKET_PIC, arabic: "فِي أَيِّ يَوْمٍ الرِّحْلَةُ؟", questions: [{ prompt: "Der Tag:", options: DAYS.map((d) => d[0]), answer: 6 }] }],
     },
-    { kind: "cloze", slug: "step-11", title: "Übung 5 (3): die Fahrkarte", navLabel: "Übung 5 (Karte)", instruction: { arabic: "٣) اِقْرَأْ مَرَّةً أُخْرَى ثُمَّ أَجِبْ.", german: "Lies die Fahrkarte noch einmal: Zug, Wagen, Sitz, Strecke, Seriennummer, Ausgabedatum, Klasse, Preis.", note: "Die Angaben stehen auf der Fahrkarte im Buch (S. 201): Zug ٠٩٢٦, Wagen ٠٦, Sitz ٠٥٥, Abfahrt ١٩,٠٠." }, items: TICKET_QUESTIONS },
+    { kind: "cloze", slug: "step-11", title: "Übung 5 (3): die Fahrkarte", navLabel: "Übung 5 (Karte)", instruction: { arabic: "٣) اِقْرَأْ مَرَّةً أُخْرَى ثُمَّ أَجِبْ.", german: "Lies die Fahrkarte noch einmal: Zug, Wagen, Sitz, Strecke, Seriennummer, Ausgabedatum, Klasse, Preis.", note: "Die Fahrkarte: Zug ٠٩٢٦, Wagen ٠٦, Sitz ٠٥٥, Abfahrt ١٩,٠٠." }, items: TICKET_QUESTIONS },
     { kind: "dialogue", mode: "roleplay", slug: "step-12", title: "Übung 5: Rollenspiel", navLabel: "Rollenspiel", instruction: { arabic: "الْأُسْتَاذُ رَائِف وَالْآنِسَةُ مُنَى", german: "Spiel die kurze Unterhaltung als Raif oder Muna." }, dialogue: raifMuna },
-    { kind: "quiz", slug: "step-13", title: "Gespräch 1: Majid Ziyads Termine", navLabel: "Terminkalender", instruction: { arabic: "الْمُحَادَثَةُ · تَدْرِيبٌ (١): هَذِهِ أَجِنْدَةُ السَّيِّدِ مَاجِد زِيَاد، اِسْأَلْ عَنِ الْمَوَاعِيدِ وَاكْتُبْهَا فِي الْيَوْمِ الْمُنَاسِبِ كَالْمِثَالِ: طَالِب (أ): مَا الْمَوْعِدُ يَوْمَ الْأَرْبِعَاءِ؟ طَالِب (ب): الْأَرْبِعَاء ١١ مَوْعِدٌ مَعَ طَبِيبِ الْأَسْنَانِ السَّاعَةَ التَّاسِعَةَ وَالرُّبْعَ مَسَاءً.", german: "Du bist Student (أ): Frag nach den Terminen, die auf der Seite deines Partners (ب) stehen, und hör seine Antwort.", note: "Nützliche Wörter: صَبَاحًا (morgens) – ظُهْرًا (mittags) – مَسَاءً (abends) – النَّادِي (der Klub). Die Termine stehen auf der Seite von Student (ب) im Buch (S. 202); die Fragen von Student (ب) brauchen einen Partner." }, items: DIARY_QUIZ },
-    { kind: "quiz", slug: "step-14", title: "Gespräch 2: die Fahrkarte des Partners", navLabel: "Fahrkarten", instruction: { arabic: "تَدْرِيبٌ (٢): هَذِهِ تَذَاكِرُ قِطَارٍ. طَالِب (ب): اِسْأَلْ طَالِب (أ) عَنْ مَوْعِدِ قِطَارِهِ، وَرَقْمِ الْمَقْعَدِ، وَالْقِطَارِ، وَالْعَرَبَةِ.", german: "Du bist Student (ب): Frag nach der Fahrkarte von Student (أ) (Sohag → Kairo) und hör die Antworten.", note: "Die Fahrkarte von Student (أ) steht im Buch auf S. 203: Zug ٠٩٨٣, Wagen ٠٧, Sitz ٠٣٠, ١٥,٠٠ Uhr, ٧/١١/٢٠٠٨, ثانية مكيفة, ٣٨ Pfund." }, items: TICKET_GAP },
+    { kind: "quiz", slug: "step-13", title: "Gespräch 1: Majid Ziyads Termine", navLabel: "Terminkalender", instruction: { arabic: "الْمُحَادَثَةُ · تَدْرِيبٌ (١): هَذِهِ أَجِنْدَةُ السَّيِّدِ مَاجِد زِيَاد، اِسْأَلْ عَنِ الْمَوَاعِيدِ وَاكْتُبْهَا فِي الْيَوْمِ الْمُنَاسِبِ كَالْمِثَالِ: طَالِب (أ): مَا الْمَوْعِدُ يَوْمَ الْأَرْبِعَاءِ؟ طَالِب (ب): الْأَرْبِعَاء ١١ مَوْعِدٌ مَعَ طَبِيبِ الْأَسْنَانِ السَّاعَةَ التَّاسِعَةَ وَالرُّبْعَ مَسَاءً.", german: "Du bist Student (أ): Frag nach den Terminen, die auf der Seite deines Partners (ب) stehen, und hör seine Antwort.", note: "Nützliche Wörter: صَبَاحًا (morgens) – ظُهْرًا (mittags) – مَسَاءً (abends) – النَّادِي (der Klub)." }, items: DIARY_QUIZ },
+    { kind: "quiz", slug: "step-14", title: "Gespräch 2: die Fahrkarte des Partners", navLabel: "Fahrkarten", instruction: { arabic: "تَدْرِيبٌ (٢): هَذِهِ تَذَاكِرُ قِطَارٍ. طَالِب (ب): اِسْأَلْ طَالِب (أ) عَنْ مَوْعِدِ قِطَارِهِ، وَرَقْمِ الْمَقْعَدِ، وَالْقِطَارِ، وَالْعَرَبَةِ.", german: "Du bist Student (ب): Frag nach der Fahrkarte von Student (أ) (Sohag → Kairo) und hör die Antworten.", note: "Die Fahrkarte von Student (أ): Zug ٠٩٨٣, Wagen ٠٧, Sitz ٠٣٠, ١٥,٠٠ Uhr, ٧/١١/٢٠٠٨, ثانية مكيفة, ٣٨ Pfund." }, items: TICKET_GAP },
     {
       kind: "table",
       slug: "step-15",
