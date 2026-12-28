@@ -9,7 +9,7 @@ import { LogoMark } from "./logo";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+    <header className="sticky top-0 z-30 border-b border-brand-gold/35 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="container flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5 rounded-lg focus-ring" aria-label="Alif – Startseite">
           <LogoMark />
@@ -27,7 +27,7 @@ export function SiteHeader() {
               A2
             </Link>
           )}
-          <TrackSwitch className="ml-1" />
+          <TrackSwitch className="ml-1" compact />
           <LanguageSwitch />
           <AccountMenu className="ml-1" />
         </nav>

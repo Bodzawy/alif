@@ -14,6 +14,18 @@ export const UI: Translations = table([
   ["1 Teil", "1 part", "1 bölüm", "1 pjesë", "1 partie", "1 parte", "1 parte", "جزء واحد"],
   ["{n} Teile", "{n} parts", "{n} bölüm", "{n} pjesë", "{n} parties", "{n} parti", "{n} partes", "{n} أجزاء"],
   ["{n} Schritte", "{n} steps", "{n} adım", "{n} hapa", "{n} étapes", "{n} passi", "{n} pasos", "{n} خطوات"],
+  // --- Progress: finished lessons, lessons begun, the celebration ------------------------------
+  ["Super! Lektion geschafft", "Great! Lesson done", "Harika! Ders tamamlandı", "Bravo! Mësimi u përfundua", "Bravo ! Leçon terminée", "Bravo! Lezione completata", "¡Genial! Lección terminada", "أحسنت! أنهيت الدرس"],
+  ["{done} von {total} Teilen", "{done} of {total} parts", "{total} bölümden {done}", "{done} nga {total} pjesë", "{done} sur {total} parties", "{done} di {total} parti", "{done} de {total} partes", "{done} من {total} أجزاء"],
+  ["Lektion begonnen", "Lesson started", "Derse başladın", "Mësimi ka filluar", "Leçon commencée", "Lezione iniziata", "Lección empezada", "بدأت الدرس"],
+  ["{done} von {total} Schritten", "{done} of {total} steps", "{total} adımdan {done}", "{done} nga {total} hapa", "{done} sur {total} étapes", "{done} di {total} passi", "{done} de {total} pasos", "{done} من {total} خطوات"],
+  ["Weitermachen", "Continue", "Devam et", "Vazhdo", "Continuer", "Continua", "Continuar", "تابِع"],
+  ["Noch keine Lektion geschafft – fang mit Lektion 1 an!", "No lesson done yet – start with lesson 1!", "Henüz tamamlanan ders yok – 1. dersle başla!", "Ende asnjë mësim i përfunduar – fillo me mësimin 1!", "Aucune leçon terminée pour l'instant – commence par la leçon 1 !", "Nessuna lezione completata finora – inizia dalla lezione 1!", "Todavía no has terminado ninguna lección: ¡empieza con la lección 1!", "لم تُنهِ أي درس بعد – ابدأ بالدرس 1!"],
+  ["{done} von {total} Lektionen geschafft – weiter so!", "{done} of {total} lessons done – keep it up!", "{total} dersten {done} tanesi tamamlandı – böyle devam!", "{done} nga {total} mësime të përfunduara – vazhdo kështu!", "{done} leçons terminées sur {total} – continue comme ça !", "{done} lezioni completate su {total} – continua così!", "{done} de {total} lecciones terminadas: ¡sigue así!", "الدروس المنتهية: {done} من {total} – واصل هكذا!"],
+  ["Alle {total} Lektionen geschafft – großartig!", "All {total} lessons done – amazing!", "{total} dersin hepsi tamamlandı – harika!", "Të gjitha {total} mësimet u përfunduan – shkëlqyeshëm!", "Les {total} leçons sont terminées – génial !", "Tutte le {total} lezioni completate – fantastico!", "Las {total} lecciones terminadas: ¡increíble!", "أنهيت جميع الدروس ({total}) – رائع!"],
+  ["Super gemacht!", "Well done!", "Harika iş çıkardın!", "Të lumtë!", "Bien joué !", "Ben fatto!", "¡Muy bien hecho!", "أحسنت صنعًا!"],
+  ["Du hast die ganze Lektion geschafft:", "You finished the whole lesson:", "Dersin tamamını bitirdin:", "E përfundove gjithë mësimin:", "Tu as terminé toute la leçon :", "Hai completato tutta la lezione:", "Has terminado toda la lección:", "لقد أنهيت الدرس كاملًا:"],
+  ["Zu allen Lektionen", "To all lessons", "Tüm derslere", "Te të gjitha mësimet", "Vers toutes les leçons", "A tutte le lezioni", "A todas las lecciones", "إلى كل الدروس"],
   ["Zurück:", "Back:", "Geri:", "Prapa:", "Retour :", "Indietro:", "Atrás:", "السابق:"],
   ["Weiter:", "Next:", "İleri:", "Para:", "Suite :", "Avanti:", "Siguiente:", "التالي:"],
 

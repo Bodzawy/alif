@@ -28,8 +28,8 @@ const escapeHtml = (value: string) => value.replace(/[&<>"]/g, (c) => ({ "&": "&
 
 function layout(title: string, body: string, buttonLabel: string, url: string) {
   return `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#14213d">
-<h2 style="color:#13719c">${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p>
-<p><a href="${url}" style="display:inline-block;background:#13719c;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">${escapeHtml(buttonLabel)}</a></p>
+<h2 style="color:#136d76">${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p>
+<p><a href="${url}" style="display:inline-block;background:#136d76;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">${escapeHtml(buttonLabel)}</a></p>
 <p style="font-size:12px;color:#667">${escapeHtml(url)}</p></div>`;
 }
 

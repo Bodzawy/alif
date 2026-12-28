@@ -19,13 +19,13 @@ export function AlphabetOverview({ nextLevelHref }: { nextLevelHref: string }) {
 
   return (
     <div className="container max-w-5xl py-8 sm:py-12">
-      <Link href={`/${ALPHABET_LEVEL.slug}`} className="mb-6 inline-flex items-center gap-1 rounded-md text-sm text-muted-foreground hover:text-foreground focus-ring" data-testid="back-to-a0">
+      <Link href={`/${ALPHABET_LEVEL.slug}`} className="mb-6 inline-flex items-center gap-1.5 rounded-full border bg-card/80 px-3.5 py-1.5 text-sm font-medium text-muted-foreground shadow-sm transition hover:border-primary/40 hover:text-primary focus-ring" data-testid="back-to-a0">
         <ArrowLeft className="h-4 w-4" aria-hidden /> {ALPHABET_LEVEL.code}
       </Link>
 
-      <header className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <header className="level-header flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex items-center gap-4">
-          <span className="rounded-2xl bg-primary px-4 py-3 text-3xl font-bold text-primary-foreground">{ALPHABET_LEVEL.code}</span>
+          <span className="level-badge">{ALPHABET_LEVEL.code}</span>
           <div>
             <h1 className="text-3xl font-bold tracking-tight"><T>{ALPHABET_LEVEL.title}</T></h1>
             <p className="mt-1 max-w-xl text-muted-foreground"><T>{ALPHABET_LEVEL.description}</T></p>
@@ -82,7 +82,8 @@ export function AlphabetOverview({ nextLevelHref }: { nextLevelHref: string }) {
               <StatusBadge status={status} className="mt-1.5" />
             </>
           );
-          const tileClass = "flex flex-col items-center rounded-2xl border bg-card px-2 pb-3 pt-1 text-center shadow-card transition";
+          // Each letter behind its own little arched door.
+          const tileClass = "flex flex-col items-center rounded-b-2xl rounded-t-[3.25rem] border bg-card px-2 pb-3 pt-3 text-center shadow-card transition";
           return (
             <li key={letter.id} data-testid={`alphabet-tile-${letter.id}`} data-status={status}>
               {status === "locked" ? (

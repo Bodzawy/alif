@@ -133,7 +133,7 @@ test("A0 → Wörter → Lesson 1 → listen → record → feedback → retry �
   await expect(page.getByRole("link", { name: /Nächste Lektion/ })).toHaveAttribute("href", "/a0/words/lesson-2/intro");
   await expect(page.getByTestId("back-to-level")).toHaveCount(0);
   await page.goto("/a0/words");
-  await expect(page.getByTestId("lesson-link-lesson-1")).toContainText("Abgeschlossen");
+  await expect(page.getByTestId("lesson-link-lesson-1")).toContainText("Lektion geschafft");
   // Second visit: the card still opens the intro, now with a prominent skip button.
   await page.getByTestId("lesson-link-lesson-1").click();
   await expect(page).toHaveURL(/\/a0\/words\/lesson-1\/intro$/);
@@ -294,5 +294,5 @@ test("the last lesson (28) ends with \"Zurück zu A0 · Wörter\"", async ({ pag
   await expect(page.getByRole("link", { name: /Nächste Lektion/ })).toHaveCount(0);
   await page.getByTestId("back-to-level").click();
   await expect(page).toHaveURL(/\/a0\/words$/);
-  await expect(page.getByTestId("lesson-link-lesson-28")).toContainText("Abgeschlossen");
+  await expect(page.getByTestId("lesson-link-lesson-28")).toContainText("Lektion geschafft");
 });

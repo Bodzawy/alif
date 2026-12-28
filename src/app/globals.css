@@ -6,12 +6,12 @@
   :root {
     color-scheme: only light;
     --background: 40 38% 97%;          /* warm cream */
-    --foreground: 200 32% 12%;         /* ink */
+    --foreground: 192 32% 12%;         /* ink */
     --card: 0 0% 100%;
-    --card-foreground: 200 32% 12%;
-    --primary: 201 78% 34%;            /* sky blue */
+    --card-foreground: 192 32% 12%;
+    --primary: 186 72% 27%;            /* dark teal */
     --primary-foreground: 0 0% 100%;
-    --primary-soft: 200 75% 94%;
+    --primary-soft: 183 52% 92%;
     --accent: 36 92% 50%;              /* saffron */
     --accent-foreground: 30 60% 14%;
     --accent-soft: 42 96% 92%;
@@ -25,19 +25,19 @@
     --destructive-foreground: 0 0% 100%;
     --destructive-soft: 0 84% 96%;
     --muted: 40 22% 94%;
-    --muted-foreground: 200 10% 38%;
+    --muted-foreground: 192 10% 36%;
     --border: 36 18% 87%;
-    --ring: 201 78% 40%;
-    --brand-emerald: 199 78% 34%;
-    --brand-emerald-dark: 199 81% 26%;
+    --ring: 186 72% 34%;
+    --brand-emerald: 186 72% 29%;
+    --brand-emerald-dark: 189 78% 20%;
     --brand-gold: 41 50% 51%;
     --brand-gold-soft: 41 53% 80%;
     --brand-navy: 220 51% 16%;
     --brand-cream: 40 67% 95%;
     --brand-ivory: 43 100% 99%;
-    --lv-a1: 213 70% 53%;
-    --lv-a1-card: 213 70% 95%;
-    --lv-a1-text: 213 55% 46%;
+    --lv-a1: 218 62% 55%;
+    --lv-a1-card: 218 70% 95%;
+    --lv-a1-text: 218 50% 44%;
   }
 
   /* Girls: the whole site in shades of rose pink (set from the account's gender, see theme-sync.tsx). */
@@ -85,9 +85,9 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    opacity: 0.1;
+    opacity: 0.13;
     background-color: hsl(var(--background));
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='280' viewBox='0 0 320 280'%3E%3Cg fill='%2317766b' font-family='serif' font-weight='600'%3E%3Ctext x='24' y='54' font-size='34' transform='rotate(-12 24 54)'%3E%D8%A8%3C/text%3E%3Ctext x='104' y='34' font-size='25' transform='rotate(14 104 34)'%3E%D8%B3%3C/text%3E%3Ctext x='228' y='70' font-size='39' transform='rotate(-8 228 70)'%3E%D9%85%3C/text%3E%3Ctext x='65' y='150' font-size='40' transform='rotate(9 65 150)'%3E%D8%B9%3C/text%3E%3Ctext x='174' y='137' font-size='27' transform='rotate(-16 174 137)'%3E%D9%86%3C/text%3E%3Ctext x='266' y='177' font-size='32' transform='rotate(12 266 177)'%3E%D9%84%3C/text%3E%3Ctext x='15' y='239' font-size='28' transform='rotate(8 15 239)'%3E%D9%82%3C/text%3E%3Ctext x='126' y='230' font-size='38' transform='rotate(-10 126 230)'%3E%D8%B1%3C/text%3E%3Ctext x='226' y='268' font-size='25' transform='rotate(15 226 268)'%3E%D9%87%3C/text%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='280' viewBox='0 0 320 280'%3E%3Cg fill='%23b8923a' font-family='serif' font-weight='600'%3E%3Ctext x='24' y='54' font-size='34' transform='rotate(-12 24 54)'%3E%D8%A8%3C/text%3E%3Ctext x='104' y='34' font-size='25' transform='rotate(14 104 34)'%3E%D8%B3%3C/text%3E%3Ctext x='228' y='70' font-size='39' transform='rotate(-8 228 70)'%3E%D9%85%3C/text%3E%3Ctext x='65' y='150' font-size='40' transform='rotate(9 65 150)'%3E%D8%B9%3C/text%3E%3Ctext x='174' y='137' font-size='27' transform='rotate(-16 174 137)'%3E%D9%86%3C/text%3E%3Ctext x='266' y='177' font-size='32' transform='rotate(12 266 177)'%3E%D9%84%3C/text%3E%3Ctext x='15' y='239' font-size='28' transform='rotate(8 15 239)'%3E%D9%82%3C/text%3E%3Ctext x='126' y='230' font-size='38' transform='rotate(-10 126 230)'%3E%D8%B1%3C/text%3E%3Ctext x='226' y='268' font-size='25' transform='rotate(15 226 268)'%3E%D9%87%3C/text%3E%3C/g%3E%3C/svg%3E");
     background-size: 320px 280px;
   }
 
@@ -132,8 +132,11 @@ html[dir="rtl"] :is(.lucide-arrow-left, .lucide-arrow-right) {
   width: min(70vw, 66rem);
   object-fit: cover;
   object-position: center right;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 34%);
-  mask-image: linear-gradient(90deg, transparent 0%, black 34%);
+  /* Fades out to the left (behind the text) and at the bottom (above the levels). */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 34%), linear-gradient(180deg, black 78%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0%, black 34%), linear-gradient(180deg, black 78%, transparent 100%);
+  mask-composite: intersect;
 }
 
 @media (min-width: 1024px) {
@@ -160,6 +163,143 @@ html[dir="rtl"] :is(.lucide-arrow-left, .lucide-arrow-right) {
     overflow-x: auto;
     padding-bottom: 0.6rem;
   }
+}
+
+/* ── Homepage "spirit": Arabic letters, gold ornaments, arches, gentle motion ──
+   Colours come from the theme variables, so the blue (boys) and the rose (girls)
+   theme both get it. Motion stops for people who ask for less motion. */
+
+/* Big, faint Arabic letters drifting slowly behind the hero text. */
+@keyframes float-letter {
+  0% { translate: 0 0; rotate: var(--tilt, 0deg); }
+  50% { translate: 0 -18px; rotate: calc(var(--tilt, 0deg) + 4deg); }
+  100% { translate: 0 0; rotate: var(--tilt, 0deg); }
+}
+.hero-letter {
+  position: absolute;
+  font-family: "Scheherazade New", "Noto Naskh Arabic", "Geeza Pro", serif;
+  line-height: 1 !important;
+  color: hsl(var(--brand-gold) / 0.2);
+  pointer-events: none;
+  user-select: none;
+  animation: float-letter var(--dur, 12s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Things rising into place: the level cards on load, the sections while scrolling.
+   (translate, not transform: the cards keep their hover lift.) */
+@keyframes rise-in {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: none; }
+}
+.rise-in {
+  animation: rise-in 0.6s cubic-bezier(.2,.7,.3,1) var(--delay, 0s) backwards;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+:root {
+  --ornament-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='20' viewBox='0 0 48 20'%3E%3Cpath d='M0 9.6h48v.8H0z'/%3E%3Crect x='18.5' y='4.5' width='11' height='11'/%3E%3Crect x='18.5' y='4.5' width='11' height='11' transform='rotate(45 24 10)'/%3E%3Crect x='-2' y='8' width='4' height='4' transform='rotate(45 0 10)'/%3E%3Crect x='46' y='8' width='4' height='4' transform='rotate(45 48 10)'/%3E%3C/svg%3E");
+  /* The star lattice as a mask (coloured by a background colour). */
+  --stars-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='black' stroke-width='1.2'%3E%3Crect x='18' y='18' width='20' height='20'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3Cpath d='M0 0l8 8M56 0l-8 8M0 56l8-8M56 56l-8-8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* A gold tile border between the sections: eight-pointed stars on a thin line. */
+.ornament-band {
+  height: 20px;
+  background-color: hsl(var(--brand-gold) / 0.6);
+  -webkit-mask: var(--ornament-mask) center / 48px 20px repeat-x;
+  mask: var(--ornament-mask) center / 48px 20px repeat-x;
+}
+
+/* Eight-pointed star lattice, drawn in white: inside the coloured arch. */
+.pattern-stars {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='white' stroke-width='1.2'%3E%3Crect x='18' y='18' width='20' height='20'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3Cpath d='M0 0l8 8M56 0l-8 8M0 56l8-8M56 56l-8-8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 56px;
+}
+
+/* ── Level and lesson pages: the same spirit ── */
+
+/* The level code (A0, A1 …) in an arch with a gold inner line and a star lattice. */
+.level-badge {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.6rem;
+  height: 5.2rem;
+  padding: 1rem 0.95rem 0.5rem;
+  border-radius: 2.3rem 2.3rem 1rem 1rem;
+  overflow: hidden;
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1;
+  color: white;
+  background: linear-gradient(180deg, hsl(var(--primary)), hsl(var(--brand-emerald-dark)));
+  outline: 2px solid hsl(var(--brand-gold) / 0.75);
+  outline-offset: -6px;
+  box-shadow: 0 12px 26px -14px hsl(var(--primary) / 0.75);
+  isolation: isolate;
+}
+.level-badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: rgb(255 255 255 / 0.16);
+  -webkit-mask: var(--stars-mask) center / 40px 40px;
+  mask: var(--stars-mask) center / 40px 40px;
+}
+
+/* A page's header ends in the gold star band. */
+.level-header {
+  position: relative;
+  padding-bottom: 2.25rem;
+}
+.level-header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 20px;
+  background-color: hsl(var(--brand-gold) / 0.55);
+  -webkit-mask: var(--ornament-mask) center / 48px 20px repeat-x;
+  mask: var(--ornament-mask) center / 48px 20px repeat-x;
+}
+
+/* The gold seal of a finished lesson pops in. */
+@keyframes seal-in {
+  0% { opacity: 0; transform: scale(0.2) rotate(-60deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* A line that only repeats the Arabic next to it: hidden when the interface itself is Arabic. */
+html[lang="ar"] .hide-in-ar {
+  display: none;
+}
+
+/* The lesson banner over an exercise: a faint star lattice in the theme colour. */
+.lesson-banner {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate; /* the lattice (z-index -1) stays behind the content, over the card's background */
+}
+.lesson-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: hsl(var(--primary) / 0.07);
+  -webkit-mask: var(--stars-mask) center / 56px 56px;
+  mask: var(--stars-mask) center / 56px 56px;
+  pointer-events: none;
+  z-index: -1;
 }
 
 @keyframes record-progress {

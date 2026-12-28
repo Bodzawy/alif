@@ -25,7 +25,7 @@ function useTrack() {
   return { hydrated, track };
 }
 
-export function TrackSwitch({ className }: { className?: string }) {
+export function TrackSwitch({ className, compact = false }: { className?: string; compact?: boolean }) {
   const { hydrated, track } = useTrack();
   const t = useT();
   return (
@@ -42,7 +42,8 @@ export function TrackSwitch({ className }: { className?: string }) {
       )}
     >
       <span className={cn("h-2 w-2 rounded-full", track === "speaking" ? "bg-accent" : "bg-primary")} aria-hidden />
-      {track ? TRACKS[track].level : t("Programm")}
+      {/* compact: on a small phone only the dot (the button's label still names the programme), so the header fits. */}
+      <span className={cn(compact && "max-[419px]:hidden")}>{track ? TRACKS[track].level : t("Programm")}</span>
       <ChevronDown className="h-4 w-4 text-muted-foreground" aria-hidden />
     </button>
   );

@@ -15,7 +15,7 @@ import { logout, useMe } from "./use-me";
 export function AccountMenu({ home = false, className }: { home?: boolean; className?: string }) {
   const me = useMe();
   const button = home
-    ? "flex h-11 items-center gap-2 rounded-full bg-brand-emerald px-5 text-[0.95rem] font-semibold text-white shadow-[0_8px_18px_-8px_rgb(19_113_156/0.7)] transition hover:bg-brand-emerald-dark focus-ring"
+    ? "flex h-11 items-center gap-2 rounded-full bg-brand-emerald px-5 text-[0.95rem] font-semibold text-white shadow-[0_8px_18px_-8px_rgb(21_117_127/0.7)] transition hover:bg-brand-emerald-dark focus-ring"
     : "flex h-10 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:opacity-90 focus-ring";
 
   // Until we know, an empty place of the same size (no flash of "Anmelden" for a learner who is logged in).

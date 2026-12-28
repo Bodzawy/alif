@@ -72,7 +72,7 @@ test("progress saved under the old A1 keys shows up in A0 → Wörter and is not
   }, JSON.stringify(old));
 
   await page.goto("/a0/words");
-  for (const n of [1, 2, 3]) await expect(page.getByTestId(`lesson-link-lesson-${n}`)).toContainText("Abgeschlossen");
+  for (const n of [1, 2, 3]) await expect(page.getByTestId(`lesson-link-lesson-${n}`)).toContainText("Lektion geschafft");
   await expect(page.getByTestId("lesson-link-lesson-4")).not.toHaveAttribute("data-locked", "true");
   await expect(page.getByTestId("lesson-link-lesson-5")).toHaveAttribute("data-locked", "true");
 
