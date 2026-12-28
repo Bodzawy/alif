@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, RotateCcw } from "lucide-react";
 
 import { GuidedSteps } from "@/components/a1/guided/guided-sound-words";
 import type { GuidedBlock } from "@/components/a1/guided/guided-flow";
@@ -212,6 +212,18 @@ function FlowText({ group, guided }: { group: PhraseGroup; guided: GuidedView })
               >
                 {item.arabic}
               </span>{" "}
+              {!isActive && mark && guided.repeat && (
+                <button
+                  type="button"
+                  onClick={() => guided.repeat?.(id)}
+                  aria-label={`${t("Wiederholen")}: ${item.arabic}`}
+                  title={t("Wiederholen")}
+                  data-testid={`repeat-${id}`}
+                  className="pointer-events-auto inline-flex h-8 w-8 items-center justify-center rounded-full border border-primary/30 bg-card align-middle text-primary shadow-sm hover:bg-primary-soft"
+                >
+                  <RotateCcw className="h-4 w-4" aria-hidden />
+                </button>
+              )}{" "}
             </span>
           );
         })}

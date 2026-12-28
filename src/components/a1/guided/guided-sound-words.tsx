@@ -37,6 +37,8 @@ import { useGuidedFlow, type BlockMark, type GuidedBlock, type GuidedDeps } from
 // learner knows why the word is played again.
 // On the active block itself: arrows to the block before (right, RTL) and after
 // (left) at any time; jumping on saves the word as skipped, like "Überspringen".
+// On every answered block: "Wiederholen" asks only that block again (no need to go
+// through the words before it, and only one evaluation).
 
 type Groups = WordRow[];
 
@@ -196,16 +198,22 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
     },
   });
 
-  async function start() {
-    // Inside the tap: unlock audio (one reused element) and ask for the microphone.
+  /** Inside a tap: unlock audio (one reused element) and ask for the microphone; false = the buttons. */
+  async function openAudio() {
     narrator.current?.unlock();
+    if (mic.current) return true;
     try {
       mic.current = await openGuidedMic();
+      return true;
     } catch {
       setNote(NOTE.mic);
       setMode("fallback");
-      return;
+      return false;
     }
+  }
+
+  async function start() {
+    if (!(await openAudio())) return;
     const saved = getLessonProgress(progressKey);
     const marks: Record<string, BlockMark> = {};
     for (const id of saved.skipped ?? []) marks[id] = "practice";
@@ -226,19 +234,16 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
 
   async function restart() {
     setConfirmRestart(false);
-    narrator.current?.unlock();
     // At the end the microphone was released; this tap may open it again.
-    if (!mic.current) {
-      try {
-        mic.current = await openGuidedMic();
-      } catch {
-        setNote(NOTE.mic);
-        setMode("fallback");
-        return;
-      }
-    }
+    if (!(await openAudio())) return;
     resetLessonProgress(progressKey);
     flow.restart();
+  }
+
+  async function repeat(id: string) {
+    if (!(await openAudio())) return;
+    setMode("guided");
+    flow.repeat(id, marks);
   }
 
   function toggleMute() {
@@ -265,7 +270,15 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
   const active = mode === "guided" ? flow.active : null;
   activeRef.current = active;
   const stage = flow.state.stage;
-  const finished = mode === "guided" && stage === "finished";
+  const solo = flow.state.solo;
+  const finished = mode === "guided" && (stage === "finished" || solo === "finished");
+
+  // A word repeated from the start card is answered: back to the start card.
+  useEffect(() => {
+    if (mode !== "guided" || stage !== "idle") return;
+    releaseMic();
+    setMode("start");
+  }, [mode, stage, releaseMic]);
 
   // Clear the reason of a wrong answer once the word is right or another word starts.
   useEffect(() => {
@@ -350,6 +363,17 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
           )}
           {cheering && <Stars />}
         </div>
+        {!inline && !isActive && mark !== undefined && !confirmRestart && (
+          <button
+            type="button"
+            onClick={() => void repeat(id)}
+            data-testid={`repeat-${id}`}
+            className="pointer-events-auto absolute -bottom-4 left-1/2 z-10 flex min-h-10 -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-primary/30 bg-card px-3 text-sm font-semibold text-primary shadow transition hover:bg-primary-soft"
+          >
+            <RotateCcw className="h-4 w-4" aria-hidden />
+            {t("Wiederholen")}
+          </button>
+        )}
         {isActive && stage === "listen" && (
           // Listening sign on the block (a microphone in a pulsing ring – shape, not colour only; static
           // when motion is reduced). The words "Jetzt du!" are in the caption below the block.
@@ -408,7 +432,7 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
         </Button>
       </div>
 
-      {mode === "start" && (
+      {(mode === "start" || solo === "idle") && (
         <div className="mb-6 flex flex-col items-center justify-center gap-4 rounded-3xl border bg-card p-8 text-center shadow-card" data-testid="start-overlay">
           <p className="max-w-sm text-muted-foreground">{t(intro)}</p>
           <Button size="lg" onClick={() => void start()} disabled={!narrator.current} data-testid="start-button" className="min-h-14">
@@ -432,7 +456,7 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
         {t(caption).replace(" …", "").replace("!", "")}
       </p>
 
-      {render({ frame, passed: (id) => marks[id] === "done", active, mark: (id) => marks[id] })}
+      {render({ frame, passed: (id) => marks[id] === "done", active, mark: (id) => marks[id], repeat: confirmRestart ? undefined : (id) => void repeat(id) })}
 
       {mode === "guided" && (
         // Stays at the bottom of the screen while the words scroll. "Überspringen" (only after two
@@ -455,6 +479,7 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
               <ChevronLeft className="h-4 w-4" aria-hidden />
             </Button>
           )}
+          {!solo && (
           <div className="pointer-events-auto flex max-w-full items-center gap-1 rounded-2xl border bg-card/90 p-1 shadow-sm backdrop-blur">
             {confirmRestart ? (
               <div dir="ltr" role="group" aria-labelledby="guided-restart-question" data-testid="guided-restart-confirm" className="flex animate-fade-in flex-col items-center gap-1 px-2 py-1 sm:flex-row sm:gap-2">
@@ -485,6 +510,7 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
               </>
             )}
           </div>
+          )}
         </div>
       )}
     </div>

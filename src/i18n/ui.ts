@@ -46,6 +46,7 @@ export const UI: Translations = table([
   ["Los geht's!", "Let's go!", "Haydi başlayalım!", "Fillojmë!", "C'est parti !", "Si comincia!", "¡Vamos!", "هيا نبدأ!"],
   ["Weiter", "Next", "İleri", "Vazhdo", "Suivant", "Avanti", "Siguiente", "التالي"],
   ["Zurück", "Back", "Geri", "Prapa", "Retour", "Indietro", "Atrás", "رجوع"],
+  ["Wiederholen", "Repeat", "Tekrarla", "Përsërite", "Répéter", "Ripeti", "Repetir", "أعِدها"],
   ["Nochmal", "Again", "Tekrar", "Përsëri", "Encore", "Ancora", "Otra vez", "مرة أخرى"],
   ["Nochmal hören", "Listen again", "Tekrar dinle", "Dëgjo përsëri", "Réécouter", "Riascolta", "Volver a escuchar", "استمع مرة أخرى"],
   ["Nochmal anhören", "Listen again", "Tekrar dinle", "Dëgjo përsëri", "Réécouter", "Riascolta", "Volver a escuchar", "استمع مرة أخرى"],
