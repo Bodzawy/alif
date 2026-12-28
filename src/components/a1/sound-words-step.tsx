@@ -27,6 +27,8 @@ export type GuidedView = {
   active: string | null;
   /** "done" / "practice" (skipped) once a block was answered. */
   mark: (id: string) => "done" | "practice" | undefined;
+  /** Asks one answered block again (for running texts; cards get their button from `frame`). */
+  repeat?: (id: string) => void;
 };
 
 /** A row of "Wörter": the sound and its words – or (step "words") a titled group of picture words. */

@@ -25,6 +25,9 @@ import type { Verdict } from "./evaluate";
 //   forward  – the block after the active one (in the page's order), at any time; the active
 //              block is marked "needs practice" unless it was passed
 //   restart  – every block from the first one, without any marks
+//   repeat   – one answered block again ("Wiederholen" on its card), only that block is asked and
+//              evaluated. During a run the flow then goes on where it was; before the start or after
+//              the end it goes back there (`solo`), the other blocks are not asked.
 //
 // Start on a step passed before (every block "done"): a review round over all blocks – they play
 // again and are asked as usual, and the saved marks stay (nothing is reset, unlike restart). Before,
@@ -70,6 +73,8 @@ export type GuidedState = {
   run: number;
   /** Why the flow fell back to the buttons: the evaluation kept failing, or the microphone stopped. */
   fallbackReason: FallbackReason | null;
+  /** One block is repeated outside a run: the stage to return to afterwards. */
+  solo: "idle" | "finished" | null;
 };
 
 export type FallbackReason = "service" | "microphone";
@@ -88,9 +93,10 @@ type Action =
   | { type: "skip" }
   | { type: "previous" }
   | { type: "forward" }
-  | { type: "restart" };
+  | { type: "restart" }
+  | { type: "repeat"; id: string; order: string[]; marks: Record<string, BlockMark> };
 
-export const initialGuidedState: GuidedState = { stage: "idle", order: [], queue: [], round: 1, attempts: 0, failures: 0, retry: false, marks: {}, practice: [], errors: 0, run: 0, fallbackReason: null };
+export const initialGuidedState: GuidedState = { stage: "idle", order: [], queue: [], round: 1, attempts: 0, failures: 0, retry: false, marks: {}, practice: [], errors: 0, run: 0, fallbackReason: null, solo: null };
 
 /** Stages in which a block is being worked on (the child's controls act only then). */
 const WORKING: Stage[] = ["focus", "play", "listen", "check", "right", "paused"];
@@ -103,13 +109,13 @@ export function canSkip(s: GuidedState): boolean {
 /** The block before the active one, or null on the first block. */
 export function previousBlock(s: GuidedState): string | null {
   const index = s.order.indexOf(s.queue[0] ?? "");
-  return WORKING.includes(s.stage) && index > 0 ? s.order[index - 1]! : null;
+  return !s.solo && WORKING.includes(s.stage) && index > 0 ? s.order[index - 1]! : null;
 }
 
 /** The block after the active one, or null on the last block. */
 export function nextBlock(s: GuidedState): string | null {
   const index = s.order.indexOf(s.queue[0] ?? "");
-  return WORKING.includes(s.stage) && index >= 0 && index < s.order.length - 1 ? s.order[index + 1]! : null;
+  return !s.solo && WORKING.includes(s.stage) && index >= 0 && index < s.order.length - 1 ? s.order[index + 1]! : null;
 }
 
 function fail(s: GuidedState): GuidedState {
@@ -126,6 +132,7 @@ function next(s: GuidedState): GuidedState {
   const queue = s.queue.slice(1);
   const base = { ...s, attempts: 0, failures: 0, retry: false, run: s.run + 1 };
   if (queue.length > 0) return { ...base, queue, stage: "focus" };
+  if (s.solo) return { ...base, queue: [], stage: s.solo, solo: null };
   if (s.round === 1 && s.practice.length > 0) return { ...base, queue: s.practice, round: 2, stage: "focus" };
   return { ...base, queue: [], stage: "finished" };
 }
@@ -184,6 +191,14 @@ export function guidedReducer(s: GuidedState, a: Action): GuidedState {
     }
     case "restart":
       return { ...initialGuidedState, order: s.order, queue: s.order, stage: s.order.length ? "focus" : "finished", run: s.run + 1 };
+    case "repeat": {
+      if (s.stage === "idle" || s.stage === "finished") return { ...initialGuidedState, order: a.order, marks: a.marks, queue: [a.id], solo: s.stage, stage: "focus", run: s.run + 1 };
+      if (!WORKING.includes(s.stage)) return s;
+      // Outside a run only the latest choice is asked; during a run it comes first, then on as before
+      // (a block just answered right is not asked a second time).
+      const rest = s.solo ? [] : s.stage === "right" ? s.queue.slice(1) : s.queue;
+      return { ...s, queue: [a.id, ...rest.filter((q) => q !== a.id)], stage: "focus", attempts: 0, failures: 0, retry: false, errors: 0, run: s.run + 1 };
+    }
   }
 }
 
@@ -294,6 +309,11 @@ export function useGuidedFlow(
     restart: () => {
       saved.current.clear();
       dispatch({ type: "restart" });
+    },
+    /** One answered block again; `marks` are the saved ones (needed before the start). */
+    repeat: (id: string, marks: Record<string, BlockMark>) => {
+      for (const [key, mark] of Object.entries(marks)) saved.current.add(`${key}:${mark}`);
+      dispatch({ type: "repeat", id, order: blocks.map((b) => b.id), marks });
     },
     /** Stops sound and recording (e.g. while a question is asked); resume() starts the block again from "play". */
     pause: () => dispatch({ type: "pause" }),
