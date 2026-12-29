@@ -20,7 +20,7 @@
           "exercise": {
             "id": "alif-fatha",
             "target": "أَ",
-            "modelText": "أَ"
+            "modelText": "أَا"
           }
         },
         {
@@ -34,7 +34,7 @@
           "exercise": {
             "id": "alif-kasra",
             "target": "إِ",
-            "modelText": "إِ"
+            "modelText": "إِي"
           }
         },
         {
@@ -48,7 +48,7 @@
           "exercise": {
             "id": "alif-damma",
             "target": "أُ",
-            "modelText": "أُ"
+            "modelText": "ؤُ"
           }
         }
       ]
@@ -71,15 +71,15 @@
             "exercise": {
               "id": "alif-fatha",
               "target": "أَ",
-              "modelText": "أَ"
+              "modelText": "أَا"
             }
           },
           "words": [
             {
               "id": "ab",
-              "arabic": "أَب",
+              "arabic": "أَبٌ",
               "german": "Vater",
-              "transliteration": "Ab",
+              "transliteration": "Abun",
               "image": {
                 "src": "/images/a1/lesson-1/ab.svg",
                 "alt": "Ein Vater"
@@ -107,9 +107,9 @@
             },
             {
               "id": "amir",
-              "arabic": "أَمِير",
+              "arabic": "أَمِيرٌ",
               "german": "Prinz",
-              "transliteration": "Amīr",
+              "transliteration": "Amīrun",
               "image": {
                 "src": "/images/a1/lesson-1/amir.svg",
                 "alt": "Ein Prinz mit Krone"
@@ -134,15 +134,15 @@
             "exercise": {
               "id": "alif-kasra",
               "target": "إِ",
-              "modelText": "إِ"
+              "modelText": "إِي"
             }
           },
           "words": [
             {
               "id": "ibra",
-              "arabic": "إِبْرَة",
+              "arabic": "إِبْرَةٌ",
               "german": "Nadel",
-              "transliteration": "Ibra",
+              "transliteration": "Ibratun",
               "image": {
                 "src": "/images/a1/lesson-1/ibra.svg",
                 "alt": "Eine Nähnadel mit Faden"
@@ -155,9 +155,9 @@
             },
             {
               "id": "isba",
-              "arabic": "إِصْبَع",
+              "arabic": "إِصْبَعٌ",
               "german": "Finger",
-              "transliteration": "Iṣbaʿ",
+              "transliteration": "Iṣbaʿun",
               "image": {
                 "src": "/images/a1/lesson-1/isba.svg",
                 "alt": "Ein ausgestreckter Zeigefinger"
@@ -170,9 +170,9 @@
             },
             {
               "id": "ibriq",
-              "arabic": "إِبْرِيق",
+              "arabic": "إِبْرِيقٌ",
               "german": "Kanne",
-              "transliteration": "Ibrīq",
+              "transliteration": "Ibrīqun",
               "image": {
                 "src": "/images/a1/lesson-1/ibriq.svg",
                 "alt": "Eine Kanne"
@@ -197,15 +197,15 @@
             "exercise": {
               "id": "alif-damma",
               "target": "أُ",
-              "modelText": "أُ"
+              "modelText": "ؤُ"
             }
           },
           "words": [
             {
               "id": "udhun",
-              "arabic": "أُذُن",
+              "arabic": "أُذُنٌ",
               "german": "Ohr",
-              "transliteration": "Udhun",
+              "transliteration": "Udhunun",
               "image": {
                 "src": "/images/a1/lesson-1/udhun.svg",
                 "alt": "Ein Ohr"
@@ -218,9 +218,9 @@
             },
             {
               "id": "umm",
-              "arabic": "أُمّ",
+              "arabic": "أُمٌّ",
               "german": "Mutter",
-              "transliteration": "Umm",
+              "transliteration": "Ummun",
               "image": {
                 "src": "/images/a1/lesson-1/umm.svg",
                 "alt": "Eine Mutter"
@@ -233,9 +233,9 @@
             },
             {
               "id": "usra",
-              "arabic": "أُسْرَة",
+              "arabic": "أُسْرَةٌ",
               "german": "Familie",
-              "transliteration": "Usra",
+              "transliteration": "Usratun",
               "image": {
                 "src": "/images/a1/lesson-1/usra.svg",
                 "alt": "Eine Familie: Vater, Mutter und Kind"
@@ -471,7 +471,8 @@
         "items": [
           {
             "id": "ab",
-            "arabic": "أَب",
+            "arabic": "أَبٌ",
+            "spoken": "أَبٌ",
             "german": "Vater",
             "audio": "ab",
             "image": {
@@ -482,6 +483,7 @@
           {
             "id": "ana",
             "arabic": "أَنَا",
+            "spoken": "أَنَا",
             "german": "ich",
             "audio": "ana",
             "image": {
@@ -491,7 +493,8 @@
           },
           {
             "id": "amir",
-            "arabic": "أَمِير",
+            "arabic": "أَمِيرٌ",
+            "spoken": "أَمِيرٌ",
             "german": "Prinz",
             "audio": "amir",
             "image": {
@@ -501,7 +504,8 @@
           },
           {
             "id": "ibra",
-            "arabic": "إِبْرَة",
+            "arabic": "إِبْرَةٌ",
+            "spoken": "إِبْرَةٌ",
             "german": "Nadel",
             "audio": "ibra",
             "image": {
@@ -511,7 +515,8 @@
           },
           {
             "id": "isba",
-            "arabic": "إِصْبَع",
+            "arabic": "إِصْبَعٌ",
+            "spoken": "إِصْبَعٌ",
             "german": "Finger",
             "audio": "isba",
             "image": {
@@ -521,7 +526,8 @@
           },
           {
             "id": "ibriq",
-            "arabic": "إِبْرِيق",
+            "arabic": "إِبْرِيقٌ",
+            "spoken": "إِبْرِيقٌ",
             "german": "Kanne",
             "audio": "ibriq",
             "image": {
@@ -531,7 +537,8 @@
           },
           {
             "id": "udhun",
-            "arabic": "أُذُن",
+            "arabic": "أُذُنٌ",
+            "spoken": "أُذُنٌ",
             "german": "Ohr",
             "audio": "udhun",
             "image": {
@@ -541,7 +548,8 @@
           },
           {
             "id": "umm",
-            "arabic": "أُمّ",
+            "arabic": "أُمٌّ",
+            "spoken": "أُمٌّ",
             "german": "Mutter",
             "audio": "umm",
             "image": {
@@ -551,7 +559,8 @@
           },
           {
             "id": "usra",
-            "arabic": "أُسْرَة",
+            "arabic": "أُسْرَةٌ",
+            "spoken": "أُسْرَةٌ",
             "german": "Familie",
             "audio": "usra",
             "image": {
@@ -583,61 +592,71 @@
         "items": [
           {
             "id": "udhun",
-            "arabic": "أُذُن",
+            "arabic": "أُذُنٌ",
+            "spoken": "أُذُنٌ",
             "german": "Ohr",
             "audio": "udhun"
           },
           {
             "id": "isba",
-            "arabic": "إِصْبَع",
+            "arabic": "إِصْبَعٌ",
+            "spoken": "إِصْبَعٌ",
             "german": "Finger",
             "audio": "isba"
           },
           {
             "id": "ab",
-            "arabic": "أَب",
+            "arabic": "أَبٌ",
+            "spoken": "أَبٌ",
             "german": "Vater",
             "audio": "ab"
           },
           {
             "id": "ibra",
-            "arabic": "إِبْرَة",
+            "arabic": "إِبْرَةٌ",
+            "spoken": "إِبْرَةٌ",
             "german": "Nadel",
             "audio": "ibra"
           },
           {
             "id": "umm",
-            "arabic": "أُمّ",
+            "arabic": "أُمٌّ",
+            "spoken": "أُمٌّ",
             "german": "Mutter",
             "audio": "umm"
           },
           {
             "id": "ibriq",
-            "arabic": "إِبْرِيق",
+            "arabic": "إِبْرِيقٌ",
+            "spoken": "إِبْرِيقٌ",
             "german": "Kanne",
             "audio": "ibriq"
           },
           {
             "id": "ana",
             "arabic": "أَنَا",
+            "spoken": "أَنَا",
             "german": "ich",
             "audio": "ana"
           },
           {
             "id": "amir",
-            "arabic": "أَمِير",
+            "arabic": "أَمِيرٌ",
+            "spoken": "أَمِيرٌ",
             "german": "Prinz",
             "audio": "amir"
           },
           {
             "id": "usra",
-            "arabic": "أُسْرَة",
+            "arabic": "أُسْرَةٌ",
+            "spoken": "أُسْرَةٌ",
             "german": "Familie",
             "audio": "usra"
           },
           {
             "id": "ras",
-            "arabic": "رَأْس",
+            "arabic": "رَأْسٌ",
+            "spoken": "رَأْسٌ",
             "german": "Kopf",
             "audio": "ras"
           }

@@ -68,7 +68,7 @@ export const nazikDinaDialogue: Dialogue = {
   },
 };
 
-const REPEAT_AND_ANSWER = { arabic: "كَرِّرْ بَعْدَ الْمُدَرِّسِ ثُمَّ أَجِبْ.", german: "Hör zu, sprich nach – und beantworte dann die Frage." };
+const REPEAT_AND_ANSWER = { arabic: "اِسْتَمِعْ وَرَدِّدْ ثُمَّ أَجِبْ.", german: "Hör zu, sprich nach – und beantworte dann die Frage." };
 const EXERCISE_1 = {
   arabic: "١- كَرِّرِ الْمُحَادَثَةَ مَعَ زَمِيلِكَ / زَمِيلَتِكَ.",
   german: "Übung 1: Spiele die Unterhaltung mit deinem Lernpartner oder deiner Lernpartnerin nach.",
@@ -82,9 +82,9 @@ export const a1MasaAlKhayr: A1Lesson = {
   labelGerman: "Guten Abend",
   steps: [
     { kind: "dialogue", mode: "listen", slug: "step-1", title: "Anhören 1: Adnan & Khalid", navLabel: "Anhören 1", instruction: { arabic: `الْمُحَادَثَةُ الْأُولَى: ${REPEAT_AND_ANSWER.arabic}`, german: `Die erste Unterhaltung. ${REPEAT_AND_ANSWER.german}` }, dialogue: adnanKhalidDialogue },
-    { kind: "dialogue", mode: "repeat", slug: "step-2", title: "Nachsprechen 1: Adnan & Khalid", navLabel: "Nachsprechen 1", instruction: { arabic: "الْمُحَادَثَةُ الْأُولَى: كَرِّرْ بَعْدَ الْمُدَرِّسِ.", german: "Sprich jede Zeile nach – so oft du willst, bis sie richtig ist." }, dialogue: adnanKhalidDialogue },
+    { kind: "dialogue", mode: "repeat", slug: "step-2", title: "Nachsprechen 1: Adnan & Khalid", navLabel: "Nachsprechen 1", instruction: { arabic: "الْمُحَادَثَةُ الْأُولَى: اِسْتَمِعْ وَرَدِّدْ.", german: "Sprich jede Zeile nach – so oft du willst, bis sie richtig ist." }, dialogue: adnanKhalidDialogue },
     { kind: "dialogue", mode: "listen", slug: "step-3", title: "Anhören 2: Nazik & Dina", navLabel: "Anhören 2", instruction: { arabic: `الْمُحَادَثَةُ الثَّانِيَةُ: ${REPEAT_AND_ANSWER.arabic}`, german: `Die zweite Unterhaltung. ${REPEAT_AND_ANSWER.german}` }, dialogue: nazikDinaDialogue },
-    { kind: "dialogue", mode: "repeat", slug: "step-4", title: "Nachsprechen 2: Nazik & Dina", navLabel: "Nachsprechen 2", instruction: { arabic: "الْمُحَادَثَةُ الثَّانِيَةُ: كَرِّرْ بَعْدَ الْمُدَرِّسِ.", german: "Sprich jede Zeile nach – so oft du willst, bis sie richtig ist." }, dialogue: nazikDinaDialogue },
+    { kind: "dialogue", mode: "repeat", slug: "step-4", title: "Nachsprechen 2: Nazik & Dina", navLabel: "Nachsprechen 2", instruction: { arabic: "الْمُحَادَثَةُ الثَّانِيَةُ: اِسْتَمِعْ وَرَدِّدْ.", german: "Sprich jede Zeile nach – so oft du willst, bis sie richtig ist." }, dialogue: nazikDinaDialogue },
     {
       kind: "table",
       slug: "step-5",

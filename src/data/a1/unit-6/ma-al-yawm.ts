@@ -191,7 +191,7 @@ export const a1MaAlYawm: A1Lesson = {
       slug: "step-3",
       title: "Die Zahlen 40–100: nachsprechen",
       navLabel: "Zahlen sprechen",
-      instruction: { arabic: "ب) كَرِّرِ الْأَرْقَامَ بَعْدَ الْمُدَرِّسِ.", german: "Sprich die Zahlen nach." },
+      instruction: { arabic: "ب) اِسْتَمِعْ وَرَدِّدِ الْأَرْقَامَ.", german: "Sprich die Zahlen nach." },
       groups: [{ id: "tens", title: "الْعُقُود", items: [40, 41, 50, 56, 60, 64, 68, 70, 75, 80, 87, 90, 100].map((n) => phrase(`num-${n}`, numberWord(n), toArabicDigits(n))) }],
     },
     {
@@ -199,7 +199,7 @@ export const a1MaAlYawm: A1Lesson = {
       slug: "step-4",
       title: "Wie spät ist es?",
       navLabel: "Uhrzeit",
-      instruction: { arabic: "٣) كَمِ السَّاعَةُ الْآنَ مِنْ فَضْلِكَ؟ أ) اِسْمَعْ وَكَرِّرْ بَعْدَ الْمُدَرِّسِ.", german: "Hör zu und sprich nach: die Uhrzeiten der Bilder 1–9." },
+      instruction: { arabic: "٣) كَمِ السَّاعَةُ الْآنَ مِنْ فَضْلِكَ؟ أ) اِسْتَمِعْ وَرَدِّدْ.", german: "Hör zu und sprich nach: die Uhrzeiten der Bilder 1–9." },
       groups: [
         { id: "a", title: "(١) – (٣)", words: [timeWord(2, 0, 1), timeWord(10, 0, 2), timeWord(10, 10, 3)] },
         { id: "b", title: "(٤) – (٧)", words: [timeWord(10, 15, 4, false), timeWord(10, 20, 5, false), timeWord(10, 30, 6, false), timeWord(10, 45, 7, false)] },

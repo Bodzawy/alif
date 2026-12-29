@@ -319,7 +319,7 @@ describe.each(Object.keys(LETTERS))("%s – step pages", (slug) => {
     for (const n of [1, 2, 3, 4, 5]) {
       await renderStep(`step-${n}`);
       expect(screen.getByTestId("step-position")).toHaveTextContent(`Schritt ${n} von 5`);
-      expect(screen.getByText("A1 · Lektion 1 · Guten Morgen")).toBeInTheDocument();
+      expect(screen.getByTestId("lesson-title").parentElement).toHaveTextContent("A1Lektion 1Guten Morgen");
       expect(screen.getByTestId("back-to-unit")).toHaveAttribute("href", "/a1/lesson-1");
       if (n > 1) expect(screen.getByTestId("step-prev")).toHaveAttribute("href", `/a1/lesson-1/${slug}/step-${n - 1}`);
       if (n < 5) expect(screen.getByTestId("step-next")).toHaveAttribute("href", `/a1/lesson-1/${slug}/step-${n + 1}`);

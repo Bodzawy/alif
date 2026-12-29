@@ -107,7 +107,7 @@ export function unit2Letter(spec: Unit2LetterSpec): A1Lesson {
     kind: "sound-words",
     title: `Wörter mit ${sounds.map((s) => s.glyph).join(" · ")}`,
     navLabel: "Wörter",
-    instruction: { arabic: "(١) النُّطْقُ: كَرِّرْ بَعْدَ الْمُدَرِّسِ", german: "Aussprache: Hör zu und sprich nach – erst den Laut, dann die Wörter." },
+    instruction: { arabic: "(١) النُّطْقُ: اِسْتَمِعْ وَرَدِّدْ", german: "Aussprache: Hör zu und sprich nach – erst den Laut, dann die Wörter." },
     groups: vowels.map((vowel, i) => ({
       sound: sounds[i]!,
       // Shown and spoken with Tanwin; the target is the pausal word without harakat.
@@ -166,7 +166,7 @@ export function unit2Letter(spec: Unit2LetterSpec): A1Lesson {
     title: "Hören, nachsprechen, schreiben",
     navLabel: "Nachsprechen & schreiben",
     instruction: {
-      arabic: "تَدْرِيبٌ (٤): اِسْمَعْ وَكَرِّرْ بَعْدَ الْمُدَرِّسِ وَاكْتُبِ الْحَرْفَ بِالتَّشْكِيلِ.",
+      arabic: "تَدْرِيبٌ (٤): اِسْتَمِعْ وَرَدِّدْ وَاكْتُبِ الْحَرْفَ بِالتَّشْكِيلِ.",
       german: `Übung 4: Hör zu, sprich nach und schreib das ${letter.name} mit seinem Vokalzeichen.`,
     },
     gaps: { ...gaps2("listen", choices, spec.repeatWrite.map(letterGap("repeat", false))), repeat: true },

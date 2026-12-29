@@ -408,10 +408,10 @@ export const a1ManAnta: A1Lesson = {
   label: "مَنْ أَنْتَ؟",
   labelGerman: "Wer bist du?",
   steps: [
-    { kind: "dialogue", mode: "listen", slug: "step-1", title: "Anhören (أ): Wer bist du?", navLabel: "Anhören (أ)", instruction: { arabic: "الْمُحَادَثَةُ · تَقْدِيمٌ (أ): اِسْمَعْ وَكَرِّرْ بَعْدَ الْمُدَرِّسِ.", german: "Hör zu: Wer bist du? – zu einem, zu zwei und zu mehreren, zu Männern und zu Frauen." }, dialogue: manAntaA },
-    { kind: "dialogue", mode: "repeat", slug: "step-2", title: "Nachsprechen (أ)", navLabel: "Nachsprechen (أ)", instruction: { arabic: "تَقْدِيمٌ (أ): اِسْمَعْ وَكَرِّرْ بَعْدَ الْمُدَرِّسِ.", german: "Sprich jede Zeile nach – so oft du willst, bis sie richtig ist.", note: "Die Bewertung kann مَنْ أَنْتُمْ und مَنْ أَنْتُنَّ (‑um / ‑unna) nicht sicher unterscheiden, ebenso ‑ta / ‑ti. Achte selbst auf die Endung." }, dialogue: manAntaA },
-    { kind: "dialogue", mode: "listen", slug: "step-3", title: "Anhören (ب): Wie heißt du?", navLabel: "Anhören (ب)", instruction: { arabic: "تَقْدِيمٌ (ب): اِسْمَعْ وَكَرِّرْ بَعْدَ الْمُدَرِّسِ.", german: "Hör zu: Wer bist du? Wie heißt du?" }, dialogue: manAntaB },
-    { kind: "dialogue", mode: "repeat", slug: "step-4", title: "Nachsprechen (ب)", navLabel: "Nachsprechen (ب)", instruction: { arabic: "تَقْدِيمٌ (ب): اِسْمَعْ وَكَرِّرْ بَعْدَ الْمُدَرِّسِ.", german: "Sprich jede Zeile nach – so oft du willst, bis sie richtig ist." }, dialogue: manAntaB },
+    { kind: "dialogue", mode: "listen", slug: "step-1", title: "Anhören (أ): Wer bist du?", navLabel: "Anhören (أ)", instruction: { arabic: "الْمُحَادَثَةُ · تَقْدِيمٌ (أ): اِسْتَمِعْ وَرَدِّدْ.", german: "Hör zu: Wer bist du? – zu einem, zu zwei und zu mehreren, zu Männern und zu Frauen." }, dialogue: manAntaA },
+    { kind: "dialogue", mode: "repeat", slug: "step-2", title: "Nachsprechen (أ)", navLabel: "Nachsprechen (أ)", instruction: { arabic: "تَقْدِيمٌ (أ): اِسْتَمِعْ وَرَدِّدْ.", german: "Sprich jede Zeile nach – so oft du willst, bis sie richtig ist.", note: "Die Bewertung kann مَنْ أَنْتُمْ und مَنْ أَنْتُنَّ (‑um / ‑unna) nicht sicher unterscheiden, ebenso ‑ta / ‑ti. Achte selbst auf die Endung." }, dialogue: manAntaA },
+    { kind: "dialogue", mode: "listen", slug: "step-3", title: "Anhören (ب): Wie heißt du?", navLabel: "Anhören (ب)", instruction: { arabic: "تَقْدِيمٌ (ب): اِسْتَمِعْ وَرَدِّدْ.", german: "Hör zu: Wer bist du? Wie heißt du?" }, dialogue: manAntaB },
+    { kind: "dialogue", mode: "repeat", slug: "step-4", title: "Nachsprechen (ب)", navLabel: "Nachsprechen (ب)", instruction: { arabic: "تَقْدِيمٌ (ب): اِسْتَمِعْ وَرَدِّدْ.", german: "Sprich jede Zeile nach – so oft du willst, bis sie richtig ist." }, dialogue: manAntaB },
     {
       kind: "table",
       slug: "step-5",

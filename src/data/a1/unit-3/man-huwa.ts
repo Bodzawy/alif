@@ -123,10 +123,10 @@ export const a1ManHuwa: A1Lesson = {
   label: "مَنْ هُوَ؟",
   labelGerman: "Wer ist er?",
   steps: [
-    { kind: "dialogue", mode: "listen", slug: "step-1", title: "Anhören (أ): Wer ist er?", navLabel: "Anhören (أ)", instruction: { arabic: "الْمُحَادَثَةُ: مَنْ هُوَ؟ · تَقْدِيمٌ (أ): مَنْ هُوَ؟ مَا اسْمُهُ؟ اِقْرَأْ وَكَرِّرْ بَعْدَ الْمُدَرِّسِ.", german: "Hör zu: Wer ist er? Wie heißt er? – über einen, zwei und drei Männer." }, dialogue: manHuwaA },
-    { kind: "dialogue", mode: "repeat", slug: "step-2", title: "Nachsprechen (أ)", navLabel: "Nachsprechen (أ)", instruction: { arabic: "تَقْدِيمٌ (أ): اِقْرَأْ وَكَرِّرْ بَعْدَ الْمُدَرِّسِ.", german: "Sprich jede Zeile nach – so oft du willst, bis sie richtig ist.", note: "Die Bewertung kann ‑hu / ‑hā und ‑hum / ‑hunna nicht sicher unterscheiden. Achte selbst auf die Endung." }, dialogue: manHuwaA },
-    { kind: "dialogue", mode: "listen", slug: "step-3", title: "Anhören (ب): Wer ist sie?", navLabel: "Anhören (ب)", instruction: { arabic: "تَقْدِيمٌ (ب): مَنْ هِيَ؟ مَا اسْمُهَا؟ اِقْرَأْ وَكَرِّرْ بَعْدَ الْمُدَرِّسِ.", german: "Hör zu: Wer ist sie? Wie heißt sie? – über eine, zwei und drei Frauen." }, dialogue: manHiyaB },
-    { kind: "dialogue", mode: "repeat", slug: "step-4", title: "Nachsprechen (ب)", navLabel: "Nachsprechen (ب)", instruction: { arabic: "تَقْدِيمٌ (ب): اِقْرَأْ وَكَرِّرْ بَعْدَ الْمُدَرِّسِ.", german: "Sprich jede Zeile nach – so oft du willst, bis sie richtig ist." }, dialogue: manHiyaB },
+    { kind: "dialogue", mode: "listen", slug: "step-1", title: "Anhören (أ): Wer ist er?", navLabel: "Anhören (أ)", instruction: { arabic: "الْمُحَادَثَةُ: مَنْ هُوَ؟ · تَقْدِيمٌ (أ): مَنْ هُوَ؟ مَا اسْمُهُ؟ اِقْرَأْ وَرَدِّدْ.", german: "Hör zu: Wer ist er? Wie heißt er? – über einen, zwei und drei Männer." }, dialogue: manHuwaA },
+    { kind: "dialogue", mode: "repeat", slug: "step-2", title: "Nachsprechen (أ)", navLabel: "Nachsprechen (أ)", instruction: { arabic: "تَقْدِيمٌ (أ): اِقْرَأْ وَرَدِّدْ.", german: "Sprich jede Zeile nach – so oft du willst, bis sie richtig ist.", note: "Die Bewertung kann ‑hu / ‑hā und ‑hum / ‑hunna nicht sicher unterscheiden. Achte selbst auf die Endung." }, dialogue: manHuwaA },
+    { kind: "dialogue", mode: "listen", slug: "step-3", title: "Anhören (ب): Wer ist sie?", navLabel: "Anhören (ب)", instruction: { arabic: "تَقْدِيمٌ (ب): مَنْ هِيَ؟ مَا اسْمُهَا؟ اِقْرَأْ وَرَدِّدْ.", german: "Hör zu: Wer ist sie? Wie heißt sie? – über eine, zwei und drei Frauen." }, dialogue: manHiyaB },
+    { kind: "dialogue", mode: "repeat", slug: "step-4", title: "Nachsprechen (ب)", navLabel: "Nachsprechen (ب)", instruction: { arabic: "تَقْدِيمٌ (ب): اِقْرَأْ وَرَدِّدْ.", german: "Sprich jede Zeile nach – so oft du willst, bis sie richtig ist." }, dialogue: manHiyaB },
     {
       kind: "dialogue",
       mode: "roleplay",

@@ -276,7 +276,7 @@ export const a1HurufAlMadd: A1Lesson = {
       title: "Übung 3: Nachsprechen & schreiben",
       navLabel: "Übung 3",
       instruction: {
-        arabic: "تَدْرِيبٌ (٣): كَرِّرْ بَعْدَ الْمُدَرِّسِ وَاكْتُبِ التَّشْكِيلَ.",
+        arabic: "تَدْرِيبٌ (٣): اِسْتَمِعْ وَرَدِّدْ وَاكْتُبِ التَّشْكِيلَ.",
         german: "Übung 3: Sprich die langen Vokale nach und schreib das Wort mit seinen Zeichen.",
         note: "Die Endung ة steht hier schon da.",
       },

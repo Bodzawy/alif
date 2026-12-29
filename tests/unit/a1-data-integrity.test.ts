@@ -114,7 +114,7 @@ describe("A1: what is heard is what is written", () => {
     expect(words.filter((word) => word.startsWith("طَبَخ") && word !== "طَبَخَ")).toEqual([]);
   });
 
-  it("نَضَجَ has no recording until it is re-recorded (the old clip was reported as نضد)", () => {
-    expect("نَضَجَ" in clips).toBe(false);
+  it("نَضَجَ has its new recording (the old clip was reported as نضد, re-recorded 2026-11-22)", () => {
+    expect(clips["نَضَجَ"]).toBe("r001.86469fbc");
   });
 });

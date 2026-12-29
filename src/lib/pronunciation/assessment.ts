@@ -1,8 +1,9 @@
 import type { Track } from "@/lib/track";
 
 import { containsShare, evaluateLetterConditions, normalizedText } from "./condition-engine";
+import { MIM_NUN_MIN_ACCURACY, MIM_NUN_SECOND_JUDGE, mimNunReadings } from "./mim-nun";
 import { evaluateNearest } from "./nearest-letters";
-import { BEGINNER_RULES } from "./rules";
+import { BEGINNER_RULES, VOCABULARY_RULES } from "./rules";
 import { evaluateSound, judgesSound } from "./sound-models";
 import { phonemesForRules } from "./tanwin-model";
 import { NO_MATCHING_RULE } from "./types";
@@ -132,28 +133,52 @@ export function buildAssessment({ target, primary, iqra, track = "pronunciation"
 
   const iqraPhonemes = iqra?.phonemes ?? [];
 
-  // ALIF Speaking: once Azure passed it, the gentle beginner rule checks the sounds IQRA heard.
-  // Without such a rule or without IQRA's phonemes, Azure's verdict stands.
-  const strictBeginner =
-    !singleSound && track === "speaking" && azurePassed && iqraPhonemes.length > 0
-      ? evaluateLetterConditions({ target, azureAccuracy: primary.accuracy, azureRecognized: primary.recognized, iqraPhonemes }, BEGINNER_RULES)
-      : null;
-  const beginner = strictBeginner && strictBeginner.rule !== "excellent" && sentenceSoundsHeard(target, iqraPhonemes) ? beginnerExcellent(target) : strictBeginner;
-  const speakingRule = passed ? "excellent" : "needs_improvement";
-  const feedback = singleSound
-    ? evaluateSound({ target, iqraPhonemes, modelPhones: soundModel?.phones ?? null, track })
-    : track === "speaking"
-      ? (beginner ?? { rule: speakingRule, message: SPEAKING_FEEDBACK[speakingRule], conditions: [] })
-      : // A vocabulary word: its letters by «الحرف الأقرب» (nearest-letters.ts, switch NEAREST_LETTERS);
-        // otherwise, or when that does not apply, the word's rules as before.
-        (evaluateNearest({ target, azureAccuracy: primary.accuracy, azureRecognized: primary.recognized, iqraPhonemes, tanwin }) ??
-        evaluateLetterConditions({
-          target,
-          azureAccuracy: primary.accuracy,
-          azureRecognized: primary.recognized,
-          // IQRA's tokens, with the Tanwin n the Tanwin model heard and IQRA did not write.
-          iqraPhonemes: phonemesForRules(target, iqraPhonemes, tanwin),
-        }));
+  /** The word's rule for these sounds. */
+  const judge = (phonemes: string[]) => {
+    // ALIF Speaking: once Azure passed it, the gentle beginner rule checks the sounds IQRA heard.
+    // Without such a rule or without IQRA's phonemes, Azure's verdict stands.
+    const strictBeginner =
+      !singleSound && track === "speaking" && azurePassed && phonemes.length > 0
+        ? evaluateLetterConditions({ target, azureAccuracy: primary.accuracy, azureRecognized: primary.recognized, iqraPhonemes: phonemes }, BEGINNER_RULES)
+        : null;
+    const beginner = strictBeginner && strictBeginner.rule !== "excellent" && sentenceSoundsHeard(target, phonemes) ? beginnerExcellent(target) : strictBeginner;
+    const speakingRule = passed ? "excellent" : "needs_improvement";
+    return singleSound
+      ? evaluateSound({ target, iqraPhonemes: phonemes, modelPhones: soundModel?.phones ?? null, track })
+      : track === "speaking"
+        ? (beginner ?? { rule: speakingRule, message: SPEAKING_FEEDBACK[speakingRule], conditions: [] })
+        : // A vocabulary word: its letters by «الحرف الأقرب» (nearest-letters.ts, switch NEAREST_LETTERS);
+          // otherwise, or when that does not apply, the word's rules as before.
+          (evaluateNearest({ target, azureAccuracy: primary.accuracy, azureRecognized: primary.recognized, iqraPhonemes: phonemes, tanwin }) ??
+          evaluateLetterConditions({
+            target,
+            azureAccuracy: primary.accuracy,
+            azureRecognized: primary.recognized,
+            // IQRA's tokens, with the Tanwin n the Tanwin model heard and IQRA did not write.
+            iqraPhonemes: phonemesForRules(target, phonemes, tanwin),
+          }));
+  };
+
+  let feedback = judge(iqraPhonemes);
+
+  // م heard as ن or the other way round, and Azure is sure of the word (mim-nun.ts).
+  if (
+    MIM_NUN_SECOND_JUDGE &&
+    feedback &&
+    feedback.rule !== "excellent" &&
+    target in VOCABULARY_RULES &&
+    primary.accuracy >= MIM_NUN_MIN_ACCURACY &&
+    azurePassed &&
+    recognizedTarget(primary.recognized, target)
+  ) {
+    for (const reading of mimNunReadings(target, iqraPhonemes)) {
+      const second = judge(reading);
+      if (second?.rule === "excellent") {
+        feedback = second;
+        break;
+      }
+    }
+  }
 
   if (feedback) {
     // The conditions file, not the legacy score alone, decides whether this

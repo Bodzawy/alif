@@ -27,6 +27,7 @@ import { hasWideTable } from "@/components/a1/table/layout";
 import { TableStep } from "@/components/a1/table/table-step";
 import { WordPickStep } from "@/components/a1/word-pick/word-pick-step";
 import { InstructionArabic } from "@/components/a1/instruction-arabic";
+import { BookLine, InstructionTranslation } from "@/components/a1/instruction-translation";
 import { StepSidebar } from "@/components/a1/step-sidebar";
 import { LessonCelebration } from "@/components/progress/lesson-celebration";
 import { buttonClasses } from "@/components/ui/button";
@@ -147,13 +148,13 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
       {step.instruction && (
         <div className="mb-6 rounded-3xl border border-primary/15 bg-primary-soft/60 px-4 py-4 text-center sm:px-6" data-testid="step-instruction">
           {step.instruction.arabic && (
-            <div lang="ar" dir="rtl" data-testid="step-instruction-arabic">
-              <InstructionArabic arabic={step.instruction.arabic} />
-            </div>
+            <BookLine german={step.instruction.german} arabic={step.instruction.arabic}>
+              <div lang="ar" dir="rtl" data-testid="step-instruction-arabic">
+                <InstructionArabic arabic={step.instruction.arabic} />
+              </div>
+            </BookLine>
           )}
-          <p className="mt-3 font-semibold" data-testid="step-instruction-german">
-            <TMixed text={step.instruction.german} />
-          </p>
+          <InstructionTranslation german={step.instruction.german} arabic={step.instruction.arabic} />
           {step.instruction.note && (
             <p className="mt-1 whitespace-pre-line text-sm text-muted-foreground" data-testid="step-instruction-note">
               <TMixed text={step.instruction.note} />

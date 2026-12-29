@@ -9,6 +9,8 @@ import { lesson2Letter } from "./letter-entry";
 
 export const a1Dal = lesson2Letter({
   letter: { id: "dal", glyph: "د", name: "Dal", nameArabic: "الدَّالِ", latin: "d" },
+  instructions: { words: "Hör zu und sprich die Aussprache nach.", positions: "So steht der Buchstabe Dal im Wort – und so klingt er mit Sukun.", listen: { arabic: "التمرين 3: استمع للكلمة، ثم أكمل الحرف الناقص بالحركة المناسبة.", german: "Übung 3: Hör dir das Wort an und ergänze dann den fehlenden Buchstaben mit dem passenden Vokalzeichen." } },
+  notes: { listen: "Hinweis: Die App korrigiert deine Antwort automatisch und sofort." },
   words: {
     fatha: [
       ["dawaa", "دَوَاء", "Medizin", "Dawāʾ", "Medikamente: eine Schachtel, eine Flasche und Tabletten"],

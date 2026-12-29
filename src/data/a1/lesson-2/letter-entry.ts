@@ -49,6 +49,8 @@ export type Lesson2LetterSpec = {
   listenChoicesLabel: string;
   /** Extra German note on a step (e.g. the book's teacher note), by step slug. */
   notes?: Record<string, string>;
+  /** Instructions that differ from the shared ones ("Wörter", "Formen", "Hören"). */
+  instructions?: { words?: string; positions?: string; listen?: { arabic: string; german: string } };
 };
 
 /** A step without its slug (the slugs are numbered in order). */
@@ -196,7 +198,7 @@ export function lesson2Letter(spec: Lesson2LetterSpec): A1Lesson {
     kind: "sound-words",
     title: `Wörter mit ${sounds.map((s) => s.glyph).join(" · ")}`,
     navLabel: "Wörter",
-    instruction: { arabic: "(١) النُّطْقُ: كَرِّرْ بَعْدَ الْمُدَرِّسِ", german: "Aussprache: Hör zu und sprich nach – erst den Laut, dann die Wörter." },
+    instruction: { arabic: "(١) النُّطْقُ: اِسْتَمِعْ وَرَدِّدْ", german: spec.instructions?.words ?? "Aussprache: Hör zu und sprich nach – erst den Laut, dann die Wörter." },
     groups: vowels.map((vowel, i) => ({
       sound: sounds[i]!,
       // Shown and spoken with Tanwin; the target is the pausal word without harakat.
@@ -220,7 +222,7 @@ export function lesson2Letter(spec: Lesson2LetterSpec): A1Lesson {
       kind: "positions",
       title: `Formen: ${[...new Set(spec.positions.items.map((i) => i.shape))].join(" · ")}`,
       navLabel: "Formen",
-      instruction: { arabic: `(٢) كِتَابَةُ ${letter.nameArabic} · (٣) النُّطْقُ مَعَ السُّكُونِ`, german: `So steht das ${letter.name} im Wort – und so klingt es mit Sukun.` },
+      instruction: { arabic: `(٢) كِتَابَةُ ${letter.nameArabic} · (٣) النُّطْقُ مَعَ السُّكُونِ`, german: spec.instructions?.positions ?? `So steht das ${letter.name} im Wort – und so klingt es mit Sukun.` },
       positions: { letter: letter.glyph, name: letter.name, ...spec.positions },
     });
   } else if (spec.forms) {
@@ -270,8 +272,10 @@ export function lesson2Letter(spec: Lesson2LetterSpec): A1Lesson {
     title: `Hören: ${choices.join(" · ")}`,
     navLabel: "Hören",
     instruction: {
-      arabic: `تَدْرِيبٌ (٣): اِسْمَعْ مِنَ الْمُدَرِّسِ وَاكْتُبِ الْحَرْفَ النَّاقِصَ بِالتَّشْكِيلِ ${spec.listenChoicesLabel}.`,
-      german: "Übung 3: Hör zu und ergänze den fehlenden Buchstaben mit Vokalzeichen.",
+      ...(spec.instructions?.listen ?? {
+        arabic: `تَدْرِيبٌ (٣): اِسْمَعْ مِنَ الْمُدَرِّسِ وَاكْتُبِ الْحَرْفَ النَّاقِصَ بِالتَّشْكِيلِ ${spec.listenChoicesLabel}.`,
+        german: "Übung 3: Hör zu und ergänze den fehlenden Buchstaben mit Vokalzeichen.",
+      }),
       note: note("listen"),
     },
     gaps: gaps2("listen", choices, spec.listen.map(gapItem(false, "listen"))),
@@ -283,7 +287,7 @@ export function lesson2Letter(spec: Lesson2LetterSpec): A1Lesson {
     title: `Hören, nachsprechen, schreiben`,
     navLabel: "Nachsprechen & schreiben",
     instruction: {
-      arabic: "تَدْرِيبٌ (٤): اِسْمَعْ وَكَرِّرْ بَعْدَ الْمُدَرِّسِ وَاكْتُبِ الْحَرْفَ بِالتَّشْكِيلِ.",
+      arabic: "تَدْرِيبٌ (٤): اِسْتَمِعْ وَرَدِّدْ وَاكْتُبِ الْحَرْفَ بِالتَّشْكِيلِ.",
       german: `Übung 4: Hör zu, sprich nach und schreib das ${letter.name} mit seinem Vokalzeichen.`,
     },
     gaps: {

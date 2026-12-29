@@ -76,7 +76,7 @@ export const a1Ya = lesson2Letter({
     ["مَفْدِيّ", "mafdiyy", "erlöst"],
     ["سَفِينَة", "safina", "Schiff"],
   ],
-  pronounce: ["يَ", "يُ", "يِ", "يِ", "يَ", "يُ"],
+  pronounce: ["يَ", "يُ", "يِ"],
   dictationLetters: ["أ", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ذ", "و", "ي"],
   notes: {
     dictation:
