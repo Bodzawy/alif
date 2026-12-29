@@ -81,18 +81,18 @@ export function CompareStep({ sections, progressKey }: { sections: CompareSectio
               </p>
             )}
             <h2 id={`compare-${section.id}`} className="text-lg font-bold">
-              {section.title}
+              {t(section.title)}
             </h2>
             {section.note && (
               <p className="mt-1 rounded-2xl border border-primary/15 bg-primary-soft px-4 py-3 text-sm" data-testid={`compare-note-${section.id}`}>
-                <MixedText text={section.note} />
+                <MixedText text={t(section.note)} />
               </p>
             )}
             {section.pictures && (
               <ul className="mt-3 flex flex-wrap justify-center gap-4">
                 {section.pictures.map((picture) => (
                   <li key={picture.src} className="flex flex-col items-center gap-1">
-                    <Image src={picture.src} alt={picture.alt} width={200} height={150} unoptimized className="rounded-2xl border bg-card" data-testid="compare-picture" />
+                    <Image src={picture.src} alt={t(picture.alt)} width={200} height={150} unoptimized className="rounded-2xl border bg-card" data-testid="compare-picture" />
                     <span lang="ar" className="font-arabic text-xl font-bold">
                       {picture.label}
                     </span>
@@ -108,15 +108,15 @@ export function CompareStep({ sections, progressKey }: { sections: CompareSectio
                     <ul dir="rtl" className={cn("grid gap-3", row.length === 2 ? "grid-cols-2" : row.length > 2 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-1")}>
                       {row.map((item) => (
                         <li key={item.id} className={cn("flex flex-col items-center rounded-2xl border bg-background/60 px-2 py-3 text-center", hydrated && isHeard(item) && "border-success/50")} data-testid={`compare-item-${item.id}`} data-heard={hydrated && isHeard(item) ? "true" : "false"}>
-                          {item.image && <Image src={item.image.src} alt={item.image.alt} width={280} height={280} unoptimized className="mb-2 h-auto w-full max-w-[220px] rounded-2xl border bg-card" data-testid={`compare-image-${item.id}`} />}
+                          {item.image && <Image src={item.image.src} alt={t(item.image.alt)} width={280} height={280} unoptimized className="mb-2 h-auto w-full max-w-[220px] rounded-2xl border bg-card" data-testid={`compare-image-${item.id}`} />}
                           {item.label && (
                             <span lang="ar" className="font-arabic text-lg font-bold leading-[2.2] text-muted-foreground" data-testid={`compare-label-${item.id}`}>
                               {item.label}
                             </span>
                           )}
                           {item.tag && (
-                            <span dir="ltr" className={cn("rounded-full border px-2 py-0.5 text-xs font-semibold", TAG[item.tag].className)} data-testid={`compare-tag-${item.id}`}>
-                              {TAG[item.tag].label}
+                            <span dir="auto" className={cn("rounded-full border px-2 py-0.5 text-xs font-semibold", TAG[item.tag].className)} data-testid={`compare-tag-${item.id}`}>
+                              {t(TAG[item.tag].label)}
                             </span>
                           )}
                           <span lang="ar" className="font-arabic text-4xl font-bold leading-[1.9]" data-testid={`compare-arabic-${item.id}`}>
@@ -128,11 +128,11 @@ export function CompareStep({ sections, progressKey }: { sections: CompareSectio
                             </span>
                           )}
                           {item.german && (
-                            <span dir="ltr" className="text-sm font-semibold">
-                              {item.german}
+                            <span dir="auto" className="text-sm font-semibold">
+                              {t(item.german)}
                             </span>
                           )}
-                          <ListenButton text={item.arabic} label={`Anhören: ${item.arabic}`} compact onPlayed={() => played(item)} className="mt-2" testId={`compare-listen-${item.id}`} />
+                          <ListenButton text={item.arabic} label={`${t("Anhören")}: ${item.arabic}`} compact onPlayed={() => played(item)} className="mt-2" testId={`compare-listen-${item.id}`} />
                         </li>
                       ))}
                     </ul>

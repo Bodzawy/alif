@@ -190,6 +190,12 @@ node node_modules/vite-node/vite-node.mjs -c vitest.config.mts scripts/word-form
 
 ---
 
+## الميم والنون: Azure حَكَم تاني (29 ديسمبر 2026)
+
+IQRA يسمع أحيانًا الميم نونًا أو العكس (وئام سُمعت «وئان»). في هذا الخلط وحده تُقبل كلمة المفردات إذا كتب Azure الكلمة نفسها بدرجة 85 أو أكثر، وكان استبدال ميم/نون واحدة فيما سمعه IQRA يكفي لتحقيق قاعدة الكلمة. للإلغاء: `MIM_NUN_SECOND_JUDGE = false` في `src/lib/pronunciation/mim-nun.ts`.
+
+---
+
 ## أوامر التنزيل على السيرفر
 
 بعد أي تغيير رُفع إلى GitHub (ضعي رقم الـ commit مكان `XXXXXXX`):

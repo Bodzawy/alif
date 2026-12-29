@@ -129,7 +129,7 @@ export const a1Hamza: A1Lesson = {
       slug: "step-1",
       title: "Die Formen der Hamza",
       navLabel: "Formen",
-      instruction: { arabic: "أَشْكَالُ كِتَابَةِ الْهَمْزَةِ · اِقْرَأِ الْجَدْوَلَ وَكَرِّرْ بَعْدَ الْمُدَرِّسِ.", german: "So schreibt man die Hamza (ء) – am Anfang, in der Mitte und am Ende des Wortes. Hör dir jedes Wort an." },
+      instruction: { arabic: "أَشْكَالُ كِتَابَةِ الْهَمْزَةِ · اِقْرَأِ الْجَدْوَلَ وَرَدِّدْ.", german: "So schreibt man die Hamza (ء) – am Anfang, in der Mitte und am Ende des Wortes. Hör dir jedes Wort an." },
       tables: [
         {
           id: "hamza",
@@ -176,7 +176,7 @@ export const a1Hamza: A1Lesson = {
       slug: "step-2",
       title: "Nachsprechen: die Wörter der Tabelle",
       navLabel: "Nachsprechen",
-      instruction: { arabic: "اِقْرَأِ الْجَدْوَلَ وَكَرِّرْ بَعْدَ الْمُدَرِّسِ.", german: "Lies die Wörter der Tabelle und sprich sie nach.", note: "Die Bewertung prüft die Konsonanten; die Hamza selbst kann sie nicht sicher hören – sprich sie trotzdem deutlich." },
+      instruction: { arabic: "اِقْرَأِ الْجَدْوَلَ وَرَدِّدْ.", german: "Lies die Wörter der Tabelle und sprich sie nach.", note: "Die Bewertung prüft die Konsonanten; die Hamza selbst kann sie nicht sicher hören – sprich sie trotzdem deutlich." },
       groups: [{ id: "hamza-words", title: "Die Wörter mit Hamza", items: HAMZA_WORDS.map(hamzaPhrase) }],
     },
     {

@@ -65,7 +65,7 @@ export const a1Shadda: A1Lesson = {
       slug: "step-1",
       title: "Wörter mit Schadda ـّ",
       navLabel: "Wörter",
-      instruction: { arabic: "الشَّدَّةُ وَالتَّاءُ الْمَرْبُوطَةُ · (١) النُّطْقُ: كَرِّرْ بَعْدَ الْمُدَرِّسِ.", german: "Aussprache: Hör zu und sprich nach. In jedem Wort steht eine Schadda (ـّ) – der Buchstabe wird doppelt gesprochen." },
+      instruction: { arabic: "الشَّدَّةُ وَالتَّاءُ الْمَرْبُوطَةُ · (١) النُّطْقُ: اِسْتَمِعْ وَرَدِّدْ.", german: "Aussprache: Hör zu und sprich nach. In jedem Wort steht eine Schadda (ـّ) – der Buchstabe wird doppelt gesprochen." },
       groups: [{ id: "shadda-words", words: SHADDA_WORDS }],
     },
     {

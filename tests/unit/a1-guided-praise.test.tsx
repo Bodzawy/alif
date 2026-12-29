@@ -99,14 +99,14 @@ describe("guided mode: \"Super!\" after a right answer", () => {
     expect(active()).toBe("alif-fatha");
     await until(() => texts().includes(GERMAN_CUES.super));
     const superAt = played.find((p) => p.text === GERMAN_CUES.super)!.at;
-    expect(texts()).toEqual(["أَ", GERMAN_CUES.super]);
+    expect(texts()).toEqual(["أَا", GERMAN_CUES.super]);
     expect(tts.speechUrl).toHaveBeenCalledWith("Super!");
     expect(stage()).toBe("right");
 
     // Still "Super!" (1.5 s, longer than the green tint): the next block waits.
     await at(SUPER_MS - 300);
     expect(active()).toBe("alif-fatha");
-    expect(texts()).toEqual(["أَ", GERMAN_CUES.super]);
+    expect(texts()).toEqual(["أَا", GERMAN_CUES.super]);
 
     // "Super!" has ended → the next word (أَب, spoken with Tanwin: أَبٌ) is played.
     await until(() => texts().includes("أَبٌ"));
@@ -114,7 +114,7 @@ describe("guided mode: \"Super!\" after a right answer", () => {
     expect(active()).toBe("ab");
     // Then the next right answer gets its own "Super!".
     await until(() => texts().filter((t) => t === GERMAN_CUES.super).length === 2);
-    expect(texts().slice(0, 4)).toEqual(["أَ", GERMAN_CUES.super, "أَبٌ", GERMAN_CUES.super]);
+    expect(texts().slice(0, 4)).toEqual(["أَا", GERMAN_CUES.super, "أَبٌ", GERMAN_CUES.super]);
   });
 
   it("wrong: no \"Super!\" – the audio again and a new attempt, as before", async () => {
@@ -122,10 +122,10 @@ describe("guided mode: \"Super!\" after a right answer", () => {
     await startGuided();
     await until(() => fetchMock.mock.calls.length === 1);
     await until(() => stage() === "listen" && texts().length === 2);
-    expect(texts()).toEqual(["أَ", "أَ"]);
+    expect(texts()).toEqual(["أَا", "أَا"]);
     expect(active()).toBe("alif-fatha");
     await until(() => texts().includes(GERMAN_CUES.super));
-    expect(texts()).toEqual(["أَ", "أَ", GERMAN_CUES.super]);
+    expect(texts()).toEqual(["أَا", "أَا", GERMAN_CUES.super]);
   });
 
   it("if \"Super!\" cannot be loaded (/api/tts not reachable), the flow goes on anyway", async () => {

@@ -159,7 +159,7 @@ export const a1Ayna: A1Lesson = {
       slug: "step-3",
       title: "Nachsprechen: Wo ist …?",
       navLabel: "Nachsprechen",
-      instruction: { arabic: "كَرِّرْ بَعْدَ الْمُدَرِّسِ.", german: "Sprich die Fragen und Antworten nach." },
+      instruction: { arabic: "اِسْتَمِعْ وَرَدِّدْ.", german: "Sprich die Fragen und Antworten nach." },
       groups: [{ id: "room", title: "أَيْنَ …؟", items: ROOM.map(([thing, prep, where, de], n) => phrase(`room-${n + 1}`, `${thing} ${prep[0]} ${where}`, de)) }],
     },
     {

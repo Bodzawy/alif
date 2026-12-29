@@ -43,8 +43,8 @@ export function PositionsStep({ positions, progressKey }: { positions: LetterPos
     }
     const tile = c.findWord.tiles.find((t) => t.key === key)!;
     const message = tile.target
-      ? `Das ist auch ein ${positions.letter} – gesucht ist das ${positions.letter} ${c.labelGerman}.`
-      : `Das ist ${tile.letter}, kein ${positions.letter}. Versuch es noch einmal.`;
+      ? t("Das ist auch ein {letter} – gesucht ist das {letter} {place}.", { letter: positions.letter, place: c.labelGerman })
+      : t("Das ist {found}, kein {letter}. Versuch es noch einmal.", { found: tile.letter, letter: positions.letter });
     setWrong((current) => ({ ...current, [c.id]: { key, message } }));
   }
 
@@ -56,7 +56,7 @@ export function PositionsStep({ positions, progressKey }: { positions: LetterPos
           <span lang="ar" className="font-arabic text-2xl font-bold text-primary">
             {positions.letter}
           </span>{" "}
-          ({positions.name}).
+          ({t(positions.name)}).
         </p>
         <p className="text-sm text-muted-foreground" aria-live="polite" data-testid="positions-count">
           {hydrated ? t("{n} von {total} gefunden", { n: count, total: cards.length }) : t("{n} Wörter", { n: cards.length })}
@@ -68,7 +68,7 @@ export function PositionsStep({ positions, progressKey }: { positions: LetterPos
           <p lang="ar" dir="rtl" className="font-arabic text-2xl font-bold leading-[2.2] text-primary">
             {positions.rule.arabic}
           </p>
-          <p className="text-sm">{positions.rule.german}</p>
+          <p dir="auto" className="text-sm">{t(positions.rule.german)}</p>
         </div>
       )}
 
@@ -81,8 +81,8 @@ export function PositionsStep({ positions, progressKey }: { positions: LetterPos
               <p lang="ar" className="font-arabic text-xl font-bold leading-[1.8]" data-testid={`position-label-${c.id}`}>
                 {c.label}
               </p>
-              <p dir="ltr" className="text-xs font-semibold text-muted-foreground">
-                {c.labelGerman}
+              <p dir="auto" className="text-xs font-semibold text-muted-foreground">
+                {t(c.labelGerman)}
               </p>
               <p lang="ar" className="mt-1 font-arabic text-6xl font-bold leading-[2.2] text-primary" data-testid={`position-shape-${c.id}`}>
                 {c.shape}
@@ -90,11 +90,11 @@ export function PositionsStep({ positions, progressKey }: { positions: LetterPos
               <p lang="ar" className="font-arabic text-5xl font-bold leading-[2]" data-testid={`position-word-${c.id}`}>
                 <FindableWord word={c.findWord} toneOf={(key) => (ok && key === c.targetKey ? "correct" : miss?.key === key ? "wrong" : null)} onToggle={(key) => tap(c, key)} disabled={ok} />
               </p>
-              <p dir="ltr" className="font-semibold">
-                {c.german}
+              <p dir="auto" className="font-semibold">
+                {t(c.german)}
               </p>
-              <ListenButton text={c.word} label={`Anhören: ${c.german}`} className="mt-2" testId={`position-listen-${c.id}`} />
-              <p dir="ltr" aria-live="polite" className={cn("mt-2 min-h-5 text-sm", ok ? "font-semibold text-success" : "text-destructive")} data-testid={`position-feedback-${c.id}`}>
+              <ListenButton text={c.word} label={`${t("Anhören")}: ${t(c.german)}`} className="mt-2" testId={`position-listen-${c.id}`} />
+              <p dir="auto" aria-live="polite" className={cn("mt-2 min-h-5 text-sm", ok ? "font-semibold text-success" : "text-destructive")} data-testid={`position-feedback-${c.id}`}>
                 {ok ? (
                   <span className="inline-flex items-center gap-1">
                     <CheckCircle2 className="h-4 w-4" aria-hidden /> <T>Richtig!</T>

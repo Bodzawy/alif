@@ -37,6 +37,15 @@ export const TRIM_SILENCE = {
   edgeMinLevel: 0.002,
   /** A quieter gap this short does not end the speech (the closure before a final ق ت ب ك or ف). */
   maxGapMs: 120,
+  /**
+   * A noisy microphone: from this noise floor on, the edges above run on through the hiss and nothing is cut.
+   * Then only the loudest stretch of sound is kept (with padMs). Infinity switches this off.
+   */
+  noisyFloor: 0.01,
+  /** … counted as speech from this share of the way between the floor and the loudest frame. */
+  noisyShare: 0.2,
+  /** … and a gap this long (between two syllables) still belongs to it. */
+  noisyMaxGapMs: 250,
 } as const;
 
 export type TrimResult = {
@@ -74,6 +83,27 @@ export function trimSilence(samples: Float32Array, sampleRate: number, options: 
   unchanged.peak = peak;
   const threshold = Math.max(o.minLevel, floor * o.noiseFactor);
   const run = Math.max(1, Math.ceil(o.minSpeechMs / o.frameMs));
+  const pad = Math.round((sampleRate * o.padMs) / 1000);
+  const cut = (first: number, last: number): TrimResult => {
+    const start = Math.max(0, first * frameLength - pad);
+    const end = Math.min(samples.length, (last + 1) * frameLength + pad);
+    if (start === 0 && end === samples.length) return unchanged;
+    return {
+      samples: samples.subarray(start, end),
+      startMs: (start / sampleRate) * 1000,
+      endMs: (end / sampleRate) * 1000,
+      originalMs,
+      trimmed: true,
+      floor,
+      peak,
+    };
+  };
+
+  if (floor >= o.noisyFloor) {
+    const loud = loudestStretch(levels, floor + (peak - floor) * o.noisyShare, run, Math.round(o.noisyMaxGapMs / o.frameMs));
+    // A peak barely above the hiss is not a voice: send the recording as it is.
+    return loud && peak >= floor * 2 ? cut(loud[0], loud[1]) : unchanged;
+  }
 
   // First frame of the first run of `run` loud frames, last frame of the last run.
   let first = -1;
@@ -112,18 +142,35 @@ export function trimSilence(samples: Float32Array, sampleRate: number, options: 
   first = extend(first, -1);
   last = extend(last, 1);
 
-  const pad = Math.round((sampleRate * o.padMs) / 1000);
-  const start = Math.max(0, first * frameLength - pad);
-  const end = Math.min(samples.length, (last + 1) * frameLength + pad);
-  if (start === 0 && end === samples.length) return unchanged;
+  return cut(first, last);
+}
 
-  return {
-    samples: samples.subarray(start, end),
-    startMs: (start / sampleRate) * 1000,
-    endMs: (end / sampleRate) * 1000,
-    originalMs,
-    trimmed: true,
-    floor,
-    peak,
-  };
+/**
+ * The stretch of frames above `threshold` with the most sound in it, bridging gaps up to `maxGap` frames.
+ * A stretch without `run` loud frames in a row (a click, the tap on "Stopp") does not count.
+ */
+function loudestStretch(levels: Float32Array, threshold: number, run: number, maxGap: number): [number, number] | null {
+  let best: { from: number; to: number; sound: number } | null = null;
+  let from = -1;
+  let to = -1;
+  let sound = 0;
+  let count = 0;
+  let longest = 0;
+  for (let f = 0; f <= levels.length; f++) {
+    if (f < levels.length && levels[f]! >= threshold) {
+      if (from < 0) from = f;
+      to = f;
+      sound += levels[f]!;
+      longest = Math.max(longest, ++count);
+      continue;
+    }
+    count = 0;
+    if (from >= 0 && (f === levels.length || f - to > maxGap)) {
+      if (longest >= run && (!best || sound > best.sound)) best = { from, to, sound };
+      from = -1;
+      sound = 0;
+      longest = 0;
+    }
+  }
+  return best ? [best.from, best.to] : null;
 }

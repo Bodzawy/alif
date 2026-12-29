@@ -147,7 +147,7 @@ export const a1MaAsSir: A1Lesson = {
       slug: "step-1",
       title: "Die Währung und große Zahlen",
       navLabel: "Währung",
-      instruction: { arabic: "تَقْدِيمٌ (١): مَا السِّعْرُ؟ أ) كَرِّرْ بَعْدَ الْمُدَرِّسِ وَادْرُسِ الْعُمْلَةَ.", german: "Sprich nach und lerne die Währung: das ägyptische Pfund (جُنَيْه) – und die großen Zahlen." },
+      instruction: { arabic: "تَقْدِيمٌ (١): مَا السِّعْرُ؟ أ) اِسْتَمِعْ وَرَدِّدْ وَادْرُسِ الْعُمْلَةَ.", german: "Sprich nach und lerne die Währung: das ägyptische Pfund (جُنَيْه) – und die großen Zahlen." },
       groups: [
         { id: "currency", title: "الْعُمْلَةُ", items: CURRENCY.map(([a, g], n) => phrase(`cur-${n + 1}`, a, g)) },
         { id: "big", title: "١٠٠ – ٢٠٠٠٠", items: BIG.map(([n, g]) => phrase(`big-${n}`, `${toArabicDigits(n)} – ${bigWord(n)}`, g, bigWord(n))) },

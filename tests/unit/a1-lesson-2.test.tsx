@@ -158,7 +158,8 @@ describe.each(["dal", "dhal", "waw", "ya"])("the letter %s", (slug) => {
     expect(lesson.steps.map((s) => [s.slug, s.navLabel])).toEqual(LETTER_STEPS.map((label, i) => [`step-${i + 1}`, label]));
     lesson.steps.forEach((step, i) => {
       expect(step.instruction?.german, step.slug).toBeTruthy();
-      if (BOOK_EXERCISE[i]) expect(step.instruction?.arabic, step.slug).toContain(`تَدْرِيبٌ ${BOOK_EXERCISE[i]}`);
+      // The Dal's "Hören" has its own wording instead of the book's line.
+      if (BOOK_EXERCISE[i]) expect(step.instruction?.arabic, step.slug).toContain(slug === "dal" && i === 4 ? "التمرين 3" : `تَدْرِيبٌ ${BOOK_EXERCISE[i]}`);
     });
     expect(lesson.steps[0]!.instruction?.arabic).toContain("(١) النُّطْقُ");
     expect(lesson.steps[1]!.instruction?.arabic).toContain("(٢) كِتَابَةُ");
@@ -202,9 +203,9 @@ describe.each(["dal", "dhal", "waw", "ya"])("the letter %s", (slug) => {
     expect(stepOf(lesson, "step-6", "gaps").gaps.repeat).toBe(true);
   });
 
-  it("تدريب ٨: the letter with its vowels, as in the book, each evaluated by its sound rule", () => {
+  it("تدريب ٨: the letter with its vowels, each once, each evaluated by its sound rule", () => {
     const step = stepOf(lesson, "step-7", "phrases");
-    const expected = { dal: ["دُ", "دَ", "دِ"], dhal: ["ذُ", "ذَ", "ذِ"], waw: ["وُ", "وِ", "وَ"], ya: ["يَ", "يُ", "يِ", "يِ", "يَ", "يُ"] }[slug]!;
+    const expected = { dal: ["دُ", "دَ", "دِ"], dhal: ["ذُ", "ذَ", "ذِ"], waw: ["وُ", "وِ", "وَ"], ya: ["يَ", "يُ", "يِ"] }[slug]!;
     const items = step.groups.flatMap((g) => g.items);
     expect(items.map((i) => i.arabic)).toEqual(expected);
     for (const item of items) {

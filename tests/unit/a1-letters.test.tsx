@@ -220,7 +220,7 @@ describe("/a1 and the step pages of a letter", () => {
     ]);
     expect(screen.getByTestId("lesson-title")).toHaveTextContent("صَبَاحُ الْخَيْر");
     expect(screen.getByTestId("entry-title")).toHaveTextContent("ب Ba");
-    expect(screen.getByText("A1 · Lektion 1 · Guten Morgen")).toBeInTheDocument();
+    expect(screen.getByTestId("lesson-title").parentElement).toHaveTextContent("A1Lektion 1Guten Morgen");
     expect(screen.getByTestId("back-to-unit")).toHaveAttribute("href", "/a1/lesson-1");
     expect(screen.getByTestId("step-position")).toHaveTextContent("Schritt 2 von 5");
     expect(screen.getByTestId("step-prev")).toHaveAttribute("href", "/a1/lesson-1/ba/step-1");

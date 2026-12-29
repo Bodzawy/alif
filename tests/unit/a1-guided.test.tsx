@@ -142,7 +142,7 @@ describe("Schritt 2 guided mode", () => {
     expect(screen.getByTestId("block-card-alif-fatha").className).toContain("motion-safe:animate-drop-in");
     expect(screen.getByTestId("slot-ab")).toBeInTheDocument();
     await until(() => stage() === "listen");
-    expect(played).toEqual(["أَ"]);
+    expect(played).toEqual(["أَا"]);
     expect(screen.getByTestId("listening-sign")).toBeInTheDocument();
     expect(screen.getByTestId("guided-caption")).toHaveTextContent("Jetzt du!");
     await until(() => active() === "ab");
@@ -165,7 +165,7 @@ describe("Schritt 2 guided mode", () => {
     await until(() => stage() === "play");
     expect(screen.getByTestId("guided-caption")).toHaveTextContent("Noch einmal");
     await until(() => stage() === "listen");
-    expect(played).toEqual(["أَ", "أَ"]);
+    expect(played).toEqual(["أَا", "أَا"]);
     await until(() => active() === "ab");
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
@@ -331,7 +331,7 @@ describe("Schritt 2 guided mode", () => {
     await at(0);
     expect(stage()).toBe("play");
     await until(() => stage() === "listen");
-    expect(played).toEqual(["أَ", "أَ"]);
+    expect(played).toEqual(["أَا", "أَا"]);
   });
 
   it("leaving the page releases the microphone and stops recording", async () => {

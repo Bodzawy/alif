@@ -231,7 +231,7 @@ export const a1Hujrati: A1Lesson = {
       slug: "step-3",
       title: "مَا هَذَا؟ – مَا هَذِهِ؟",
       navLabel: "Nachsprechen",
-      instruction: { arabic: "٢) اِسْمَعْ مَرَّةً أُخْرَى وَكَرِّرْ بَعْدَ الْمُدَرِّسِ ثُمَّ اكْتُبِ الْكَلِمَةَ.", german: "Hör noch einmal und sprich nach: هَذَا für männliche Wörter, هَذِهِ für weibliche." },
+      instruction: { arabic: "٢) اِسْتَمِعْ مَرَّةً أُخْرَى وَرَدِّدْ ثُمَّ اكْتُبِ الْكَلِمَةَ.", german: "Hör noch einmal und sprich nach: هَذَا für männliche Wörter, هَذِهِ für weibliche." },
       groups: [
         { id: "ma-hadha", title: "مَا هَذَا؟ – männlich", items: MA_HADHA.map(phrase) },
         { id: "ma-hadhihi", title: "مَا هَذِهِ؟ – weiblich", items: MA_HADHIHI.map(phrase) },

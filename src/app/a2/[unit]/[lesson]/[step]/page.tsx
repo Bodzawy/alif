@@ -24,6 +24,7 @@ import { SpellStep } from "@/components/a1/spell/spell-step";
 import { MatchStep } from "@/components/a1/match/match-step";
 import { PositionsStep } from "@/components/a1/positions/positions-step";
 import { LessonCelebration } from "@/components/progress/lesson-celebration";
+import { BookLine } from "@/components/a1/instruction-translation";
 import { TableStep } from "@/components/a1/table/table-step";
 import { WordPickStep } from "@/components/a1/word-pick/word-pick-step";
 import { buttonClasses } from "@/components/ui/button";
@@ -144,9 +145,11 @@ export default async function A2StepPage({ params }: { params: Promise<Params> }
       {step.instruction && (
         <div className="mb-6 rounded-3xl border border-primary/15 bg-primary-soft/60 px-4 py-4 text-center sm:px-6" data-testid="step-instruction">
           {step.instruction.arabic && (
-            <p lang="ar" dir="rtl" className="font-arabic text-2xl font-bold leading-[2.2] text-primary sm:text-3xl" data-testid="step-instruction-arabic">
-              {step.instruction.arabic}
-            </p>
+            <BookLine german={step.instruction.german} arabic={step.instruction.arabic}>
+              <p lang="ar" dir="rtl" className="font-arabic text-2xl font-bold leading-[2.2] text-primary sm:text-3xl" data-testid="step-instruction-arabic">
+                {step.instruction.arabic}
+              </p>
+            </BookLine>
           )}
           <p className="mt-1 font-semibold" data-testid="step-instruction-german">
             <TMixed text={step.instruction.german} />

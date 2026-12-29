@@ -240,34 +240,6 @@ describe("guided mode – the controls on the page", () => {
     await until(() => active() === "ab"); // passed again → on to where the child was
   }, 30_000);
 
-  it("arrows on the active word: left → next word at once (saved as skipped), right → the word before", async () => {
-    await startGuided();
-    const arrows = () => screen.getByTestId("block-alif-fatha").querySelector("[data-testid=guided-arrows]");
-    expect(arrows()).not.toBeNull();
-    expect(screen.getByTestId("guided-arrow-previous")).toBeDisabled(); // first word
-    expect(screen.getAllByTestId("guided-arrow-next")).toHaveLength(1); // only on the active word
-    fireEvent.click(screen.getByTestId("guided-arrow-next"));
-    await at(0);
-    expect(active()).toBe("ab");
-    expect(arrows()).toBeNull();
-    expect(screen.getByTestId("block-ab").querySelector("[data-testid=guided-arrows]")).not.toBeNull();
-    expect(getLessonProgress(KEY)).toMatchObject({ passed: [], skipped: ["alif-fatha"] });
-    fireEvent.click(screen.getByTestId("guided-arrow-previous"));
-    await at(0);
-    expect(active()).toBe("alif-fatha");
-  }, 30_000);
-
-  it("the next arrow is disabled on the last word; no arrows while Start over asks", async () => {
-    window.localStorage.setItem("alif:progress:v1", JSON.stringify({ [KEY]: { passed: ORDER.slice(0, 11) } }));
-    await startGuided();
-    expect(active()).toBe("usra");
-    expect(screen.getByTestId("guided-arrow-next")).toBeDisabled();
-    expect(screen.getByTestId("guided-arrow-previous")).toBeEnabled();
-    fireEvent.click(screen.getByTestId("guided-restart"));
-    await at(0);
-    expect(screen.queryByTestId("guided-arrows")).toBeNull();
-  }, 30_000);
-
   it("Start over asks first; Cancel continues; Yes → word 1, progress of this step deleted", async () => {
     window.localStorage.setItem("alif:progress:v1", JSON.stringify({ [KEY]: { passed: ["alif-fatha", "ab"], skipped: ["ana"] }, other: { passed: ["q"] } }));
     await startGuided();

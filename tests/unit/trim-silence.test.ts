@@ -178,3 +178,29 @@ describe("trimSilence with real Arabic letters and words", () => {
     }
   }
 });
+
+describe("trimSilence: a noisy microphone", () => {
+  const RATE = 16000;
+  /** Hiss at `floor` for 3 s, with a voice from 1.0 to 1.4 s and a short click at the end. */
+  const noisy = (voice: number) => {
+    const samples = new Float32Array(RATE * 3);
+    for (let i = 0; i < samples.length; i++) {
+      const t = i / RATE;
+      const level = t >= 1 && t < 1.4 ? voice : t >= 2.9 && t < 2.92 ? 0.9 : 0.02;
+      samples[i] = i % 2 ? level : -level;
+    }
+    return samples;
+  };
+
+  it("keeps only the voice and its pad, not the hiss or the click", () => {
+    const result = trimSilence(noisy(0.3), RATE);
+    expect(result.trimmed).toBe(true);
+    expect(Math.round(result.startMs)).toBe(650);
+    expect(Math.round(result.endMs)).toBe(1750);
+  });
+
+  it("sends the recording unchanged when nothing stands out of the hiss", () => {
+    const samples = new Float32Array(RATE * 2).map((_, i) => (i % 2 ? 0.02 : -0.02));
+    expect(trimSilence(samples, RATE).trimmed).toBe(false);
+  });
+});
