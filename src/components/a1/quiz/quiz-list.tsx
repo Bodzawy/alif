@@ -54,11 +54,11 @@ export function QuizList({ items, progressKey }: { items: QuizItem[]; progressKe
                       {item.arabic}
                     </p>
                   )}
-                  <ListenButton text={item.spoken ?? item.arabic} compact label={`Anhören: ${item.german ?? item.arabic}`} testId={`quiz-listen-${item.id}`} />
+                  <ListenButton text={item.spoken ?? item.arabic} compact label={`${t("Anhören")}: ${item.german ? t(item.german) : item.arabic}`} testId={`quiz-listen-${item.id}`} />
                 </div>
                 {item.german && (
                   <p dir="ltr" className="text-right text-sm text-muted-foreground">
-                    {item.german}
+                    {t(item.german)}
                   </p>
                 )}
                 {item.image && (

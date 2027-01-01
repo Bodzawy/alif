@@ -135,7 +135,7 @@ export const LESSON_3: Translations = table([
   ["Morgendämmerung", "Dawn", "Şafak", "Agim", "Aube", "Alba", "Amanecer", "فجر"],
   ["Zigarre", "Cigar", "Puro", "Puro", "Cigare", "Sigaro", "Puro", "سيجار"],
   ["spöttisch", "mocking", "alaycı", "tallës", "moqueur", "beffardo", "burlón", "ساخر"],
-  ["Pizza", "Pizza", "Pizza", "Pica", "Pizza", "Pizza", "Pizza", "بيتزا"],
+  ["Pizza", "Pizza", "Pizza", "Pica", "Pizza", "Pizza", "Pizza", "بيتسا"],
   ["Beispiel: جَرَس: ج – ر – س.", "Example: جَرَس: ج – ر – س.", "Örnek: جَرَس: ج – ر – س.", "Shembull: جَرَس: ج – ر – س.", "Exemple : جَرَس: ج – ر – س.", "Esempio: جَرَس: ج – ر – س.", "Ejemplo: جَرَس: ج – ر – س.", "مثال: جَرَس: ج – ر – س."],
 
   // --- Schin ------------------------------------------------------------------------------------------

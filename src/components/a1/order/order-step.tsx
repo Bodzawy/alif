@@ -117,12 +117,12 @@ export function OrderStep({ order, progressKey }: { order: OrderContent; progres
               return (
                 <li key={id} className="rounded-2xl border border-success bg-success-soft p-3" data-testid={`order-chosen-${id}`}>
                   <div className="flex items-center justify-between gap-2">
-                    <ListenButton text={item.arabic} compact label={`Anhören: ${item.german}`} testId={`order-listen-${id}`} />
+                    <ListenButton text={item.arabic} compact label={`${t("Anhören")}: ${t(item.german)}`} testId={`order-listen-${id}`} />
                     <span lang="ar" dir="rtl" className="font-arabic text-2xl leading-[1.9]">
                       {item.arabic}
                     </span>
                   </div>
-                  <p className="mt-1 text-right text-sm text-muted-foreground">{item.german}</p>
+                  <p className="mt-1 text-right text-sm text-muted-foreground">{t(item.german)}</p>
                 </li>
               );
             })}

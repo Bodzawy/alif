@@ -4,7 +4,7 @@
 // the existing speech gate of voice-activity.ts).
 
 import { MIC_CONSTRAINTS, recordingSupported } from "./recording";
-import { createSpeechGate } from "./voice-activity";
+import { createSpeechGate, VOICE_ACTIVITY } from "./voice-activity";
 
 /**
  * Unprocessed audio, exactly as the button mode (MIC_CONSTRAINTS from recording.ts).
@@ -31,8 +31,8 @@ export const GUIDED_VAD = {
   minSpeechMs: 120,
   /** Lowest RMS level that can count as speech … */
   minLevel: 0.015,
-  /** … and it must be this many times louder than the running noise floor. */
-  noiseFactor: 3,
+  /** … and it must be this many times louder than the background (why 1.8: voice-activity.ts). */
+  noiseFactor: VOICE_ACTIVITY.noiseFactor,
   /** How often the level is read. */
   pollMs: 30,
 } as const;

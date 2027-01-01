@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
 import { AlertTriangle, CheckCircle2, XCircle } from "lucide-react";
 
-import { MixedText } from "@/components/ui/mixed-text";
 import { cn } from "@/lib/utils";
-import { T } from "@/i18n/use-locale";
+import { T, TMixed } from "@/i18n/use-locale";
 
 // The look of an exercise page, one language for every worksheet-type step (questions, reading,
 // sentences, writing): a printed textbook page. The card has a gold rule on top like the book's
@@ -52,8 +51,8 @@ export function TaskBand({ arabic, german, first, testId }: { arabic: string; ge
       <p lang="ar" className="font-arabic text-2xl font-bold leading-[2.2] text-primary">
         {arabic}
       </p>
-      <p dir="ltr" className="text-sm font-medium text-muted-foreground">
-        <MixedText text={german} />
+      <p dir="auto" className="text-sm font-medium text-muted-foreground">
+        <TMixed text={german} />
       </p>
     </div>
   );
@@ -66,8 +65,8 @@ export function TaskHeading({ arabic, german }: { arabic: string; german: string
       <p lang="ar" className="font-arabic text-2xl font-bold leading-[1.7]">
         {arabic}
       </p>
-      <p dir="ltr" className="text-sm font-medium text-muted-foreground">
-        <MixedText text={german} />
+      <p dir="auto" className="text-sm font-medium text-muted-foreground">
+        <TMixed text={german} />
       </p>
     </div>
   );

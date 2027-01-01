@@ -47,7 +47,7 @@ describe("beginner_conditions.json", () => {
     const syllables = Object.keys(BEGINNER_RULES).filter((target) => syllableVowel(target));
     expect(syllables).toHaveLength(84);
     for (const target of syllables) expect(syllable(target).join(), target).toMatch(/'(a|i|u)\|/);
-    expect(BEGINNER_RULES["بيت"]!.excellent!.conditions).toEqual(["iqra_phonemes contains ['b|bb|p|pp','y|yy','t|tt|T|TT|s']"]);
+    expect(BEGINNER_RULES["بيت"]!.excellent!.conditions).toEqual(["iqra_phonemes contains ['b|bb|p|pp','y|yy','t|tt|T|TT|s|d|dd']"]);
     // Sounds added by hand stay (تين: t or d, f, s, k; its n or m).
     expect(BEGINNER_RULES["تين"]!.excellent!.conditions).toEqual(["iqra_phonemes contains ['t|tt|T|TT|s|d|dd|f|ff|k','n|nn|m|mm']"]);
     // أُ in a word: as u, o or the Hamza, where it stands (أُمٌّ, أُذُنٌ; تَقْرَأُ at the end).

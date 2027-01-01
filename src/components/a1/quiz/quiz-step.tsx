@@ -53,12 +53,12 @@ export function QuizStep({ items, progressKey }: { items: QuizItem[]; progressKe
                   {item.arabic}
                 </span>
               )}
-              <ListenButton text={item.spoken ?? item.arabic} compact label={`Anhören: ${item.german ?? item.arabic}`} testId={`quiz-listen-${item.id}`} />
+              <ListenButton text={item.spoken ?? item.arabic} compact label={`${t("Anhören")}: ${item.german ? t(item.german) : item.arabic}`} testId={`quiz-listen-${item.id}`} />
             </div>
             {item.image && (
               <Image src={item.image.src} alt={item.image.alt} width={item.image.wide ? 1200 : 160} height={item.image.wide ? 800 : 120} unoptimized className={item.image.wide ? "mx-auto mt-2 h-auto w-full max-w-md rounded-2xl" : "mx-auto mt-2 rounded-2xl"} data-testid={`quiz-image-${item.id}`} />
             )}
-            {item.german && <p className="text-right text-sm text-muted-foreground">{item.german}</p>}
+            {item.german && <p className="text-right text-sm text-muted-foreground">{t(item.german)}</p>}
             {item.questions.map((q, n) => {
               const key = `${item.id}:${n}`;
               const chosen = answers[key];

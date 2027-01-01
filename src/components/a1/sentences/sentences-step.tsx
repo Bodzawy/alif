@@ -57,7 +57,7 @@ export function SentencesStep({ items, progressKey, image }: { items: SentenceIt
                       <span className="ml-2 text-primary">{item.lead.speaker}:</span>
                       {item.lead.arabic}
                     </p>
-                    <p dir="ltr" className="text-sm text-muted-foreground">{item.lead.german}</p>
+                    <p dir="auto" className="text-sm text-muted-foreground">{t(item.lead.german)}</p>
                   </div>
                 )}
                 {item.lead && (

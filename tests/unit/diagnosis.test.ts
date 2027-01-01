@@ -1,4 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// The Beginner "Azure is enough above 80" test (beginner-azure.ts) is off here: IQRA's own judging is tested.
+vi.mock("@/lib/pronunciation/beginner-azure", async (original) => ({
+  ...(await original<typeof import("@/lib/pronunciation/beginner-azure")>()),
+  BEGINNER_WORD_BY_AZURE: false,
+}));
 
 import { buildAssessment } from "@/lib/pronunciation/assessment";
 import { toStudentFeedback } from "@/lib/pronunciation/client";

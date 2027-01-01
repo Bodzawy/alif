@@ -64,7 +64,7 @@ export function SoundCard({
           {sound.glyph}
         </p>
         <p dir="ltr" className={cn("text-sm text-muted-foreground", side && "-mt-2")}>
-          <span lang="ar" dir="rtl" className="font-arabic text-base text-foreground">{sound.vowelName.arabic}</span> · {sound.vowelName.german} ·{" "}
+          <span lang="ar" dir="rtl" className="font-arabic text-base text-foreground">{sound.vowelName.arabic}</span> · {t(sound.vowelName.german)} ·{" "}
           <span className="font-semibold italic text-foreground">{sound.transliteration}</span>
         </p>
       </div>

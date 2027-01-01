@@ -72,11 +72,30 @@ describe("speech gate", () => {
 
   it("adapts to steady background noise", () => {
     const gate = createSpeechGate();
-    expect(feed(gate, 0.02, 0, 3000).filter(([, e]) => e === "speech-start")).toHaveLength(1);
+    // A noisy microphone: its hiss lies above minLevel from the first moment. It is never speech …
+    expect(feed(gate, 0.02, 0, 3000)).toEqual([]);
+    // … a word said late is found, and ends 700 ms after the voice although the hiss goes on.
+    expect(feed(gate, 0.12, 3000, 3600).map(([, e]) => e)).toEqual(["speech-start"]);
+    const end = feed(gate, 0.02, 3600, 6000);
+    expect(end.map(([, e]) => e)).toEqual(["speech-end"]);
+    expect(end[0]![0]).toBeLessThan(4400);
     const quiet = createSpeechGate();
     // A noise floor that rises slowly is learned instead of being taken for speech.
     let events = 0;
     for (let t = 0; t < 6000; t += 30) if (quiet.update(0.001 + (t / 6000) * 0.012, t)) events++;
     expect(events).toBe(0);
+  });
+
+  it("finds a voice that starts at once, as soon as the first pause shows the background", () => {
+    const gate = createSpeechGate();
+    feed(gate, 0.04, 0, 600);
+    expect(feed(gate, 0.004, 600, 1800).map(([, e]) => e)).toEqual(["speech-start", "speech-end"]);
+  });
+
+  it("does not take a microphone that is still silent (0) for the background", () => {
+    const gate = createSpeechGate();
+    feed(gate, 0, 0, 300);
+    expect(feed(gate, 0.02, 300, 400)).toEqual([]);
+    expect(feed(gate, 0.02, 400, 4000)).toEqual([]);
   });
 });
