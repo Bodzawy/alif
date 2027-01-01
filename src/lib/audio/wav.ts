@@ -23,48 +23,45 @@ function trimSilenceEnabled(): boolean {
   }
 }
 
+/**
+ * Decoding in a 16 kHz context makes the browser convert the sample rate with its low-pass filter.
+ * Until January 2027 the recording was decoded at the device's rate (48 kHz) and then PLAYED into a
+ * 16 kHz context, which does not filter: everything above 8 kHz (the hiss of a noisy microphone, half
+ * of a ز or س) came back inside the speech at full strength (measured in Chrome: a 10 kHz tone at
+ * 0.5 arrived as a 6 kHz tone at 0.5; now 0.009).
+ */
 export async function blobTo16KhzMonoWav(blob: Blob): Promise<Blob> {
   const input = await blob.arrayBuffer();
 
-  const AudioContextConstructor =
-    window.AudioContext ||
-    (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-
-  if (!AudioContextConstructor) {
+  if (typeof OfflineAudioContext === "undefined") {
     throw new Error("AudioContext is not supported.");
   }
 
-  const audioContext = new AudioContextConstructor();
+  const sampleRate = TARGET_SAMPLE_RATE;
+  const decoded = await new OfflineAudioContext(1, 1, sampleRate).decodeAudioData(input);
+  const channel = mixToMono(decoded);
+  const trimmed = trimSilenceEnabled()
+    ? trimSilence(channel, sampleRate)
+    : { samples: channel, startMs: 0, endMs: (channel.length / sampleRate) * 1000, originalMs: (channel.length / sampleRate) * 1000 };
+  const wav = encodeWav(trimmed.samples, sampleRate);
+  setRecordingInfo(wav, {
+    recordedMs: trimmed.originalMs,
+    sentMs: trimmed.endMs - trimmed.startMs,
+    ...("trimmed" in trimmed ? { trimmed: trimmed.trimmed, floor: trimmed.floor, peak: trimmed.peak } : {}),
+  });
+  return wav;
+}
 
-  try {
-    const decoded = await audioContext.decodeAudioData(input.slice(0));
-
-    const sampleRate = TARGET_SAMPLE_RATE;
-    const frameCount = Math.max(1, Math.ceil(decoded.duration * sampleRate));
-
-    const offlineContext = new OfflineAudioContext(1, frameCount, sampleRate);
-    const source = offlineContext.createBufferSource();
-    source.buffer = decoded;
-    source.connect(offlineContext.destination);
-    source.start();
-
-    const rendered = await offlineContext.startRendering();
-    const channel = rendered.getChannelData(0);
-    const trimmed = trimSilenceEnabled()
-      ? trimSilence(channel, sampleRate)
-      : { samples: channel, startMs: 0, endMs: (channel.length / sampleRate) * 1000, originalMs: (channel.length / sampleRate) * 1000 };
-    const wav = encodeWav(trimmed.samples, sampleRate);
-    setRecordingInfo(wav, {
-      recordedMs: trimmed.originalMs,
-      sentMs: trimmed.endMs - trimmed.startMs,
-      ...("trimmed" in trimmed ? { trimmed: trimmed.trimmed, floor: trimmed.floor, peak: trimmed.peak } : {}),
-    });
-    return wav;
-  } finally {
-    // Masaar closed the context only on success; closing it on failure too
-    // avoids leaking an AudioContext per failed attempt.
-    await audioContext.close().catch(() => undefined);
+/** One channel: the average of all (the recording is mono; some devices deliver stereo anyway). */
+function mixToMono(buffer: AudioBuffer): Float32Array {
+  const first = buffer.getChannelData(0);
+  if (buffer.numberOfChannels === 1) return first;
+  const mono = new Float32Array(first.length);
+  for (let c = 0; c < buffer.numberOfChannels; c++) {
+    const data = buffer.getChannelData(c);
+    for (let i = 0; i < mono.length; i++) mono[i]! += data[i]! / buffer.numberOfChannels;
   }
+  return mono;
 }
 
 export function encodeWav(samples: Float32Array, sampleRate: number): Blob {

@@ -1,7 +1,9 @@
 import type { Track } from "@/lib/track";
 
+import { ACCEPTED_BY_AZURE, BEGINNER_AZURE_ACCEPTS, BEGINNER_WORD_BY_AZURE } from "./beginner-azure";
 import { containsShare, evaluateLetterConditions, normalizedText } from "./condition-engine";
 import { MIM_NUN_MIN_ACCURACY, MIM_NUN_SECOND_JUDGE, mimNunReadings } from "./mim-nun";
+import { ARABIC_LETTERS } from "./letters";
 import { evaluateNearest } from "./nearest-letters";
 import { BEGINNER_RULES, VOCABULARY_RULES } from "./rules";
 import { evaluateSound, judgesSound } from "./sound-models";
@@ -178,6 +180,23 @@ export function buildAssessment({ target, primary, iqra, track = "pronunciation"
         break;
       }
     }
+  }
+
+  // ALIF Speaking, one word, UNDER TEST: Azure is sure of exactly this word (beginner-azure.ts).
+  if (
+    BEGINNER_WORD_BY_AZURE &&
+    track === "speaking" &&
+    !singleSound &&
+    !isSentence(target) &&
+    !ARABIC_LETTERS.some((letter) => letter.referenceText === target) &&
+    feedback &&
+    feedback.rule !== "excellent" &&
+    target in BEGINNER_RULES &&
+    azurePassed &&
+    primary.accuracy > BEGINNER_AZURE_ACCEPTS &&
+    recognizedTarget(primary.recognized, target)
+  ) {
+    feedback = { ...beginnerExcellent(target), conditions: [ACCEPTED_BY_AZURE] };
   }
 
   if (feedback) {

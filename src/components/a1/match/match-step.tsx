@@ -171,11 +171,11 @@ export function MatchStep({ match, progressKey }: { match: MatchContent; progres
                   </button>
                   {p.result && solved && (
                     <div className="mt-1 flex items-center justify-end gap-2 pr-2" data-testid={`match-result-${p.id}`}>
-                      <span className="text-sm text-muted-foreground">{p.result.german}</span>
+                      <span className="text-sm text-muted-foreground">{t(p.result.german)}</span>
                       <span lang="ar" className="font-arabic text-3xl font-bold leading-[2.2] text-success">
                         {p.result.arabic}
                       </span>
-                      <ListenButton text={p.result.arabic} compact label={`Anhören: ${p.result.german}`} />
+                      <ListenButton text={p.result.arabic} compact label={`${t("Anhören")}: ${t(p.result.german)}`} />
                     </div>
                   )}
                 </li>

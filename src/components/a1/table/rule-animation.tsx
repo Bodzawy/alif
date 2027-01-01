@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react"
 import { MixedText } from "@/components/ui/mixed-text";
 import type { RuleAnimation, RuleFrame, RuleRole, RuleRow } from "@/data/types";
 import { cn } from "@/lib/utils";
-import { T } from "@/i18n/use-locale";
+import { T, useT } from "@/i18n/use-locale";
 
 // "Zuschauen" for a grammar rule (A2): the sentence or word is built up on screen,
 // piece by piece – subject, predicate, لَيْسَ, a pronoun ending – each piece in the
@@ -71,6 +71,7 @@ function prefersReducedMotion() {
 }
 
 export function RuleAnimationPanel({ animation, stepId }: { animation: RuleAnimation; stepId: string }) {
+  const t = useT();
   const [sceneIndex, setSceneIndex] = useState(0);
   const [frameIndex, setFrameIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -180,11 +181,11 @@ export function RuleAnimationPanel({ animation, stepId }: { animation: RuleAnima
               </p>
               {row.german && (
                 <p
-                  dir="ltr"
+                  dir="auto"
                   className={cn("text-sm font-semibold text-muted-foreground", rowOrders.length > 0 && "rule-seg-new")}
                   style={rowOrders.length > 0 ? { animationDelay: `${labelDelay}ms` } : undefined}
                 >
-                  {row.german}
+                  {t(row.german)}
                 </p>
               )}
             </div>

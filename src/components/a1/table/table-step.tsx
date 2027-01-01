@@ -10,7 +10,7 @@ import { MixedText } from "@/components/ui/mixed-text";
 import type { RuleAnimation, TableBlock, TableCell, TableQuiz } from "@/data/types";
 import { getLessonProgress, markLessonCompleted, subscribeProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
-import { T } from "@/i18n/use-locale";
+import { T, useT } from "@/i18n/use-locale";
 
 // Step type "table" – the book's grammar tables ("لاحظ القواعد", "تذكر"): the
 // columns as in the book (right to left), each Arabic cell with its German
@@ -45,6 +45,7 @@ const noop = () => () => undefined;
 
 /** A cell's texts – the same in the table and on a card. */
 function CellBody({ cell }: { cell: TableCell }) {
+  const t = useT();
   return (
     <>
       {cell.gender && (
@@ -67,8 +68,8 @@ function CellBody({ cell }: { cell: TableCell }) {
         </span>
       )}
       {cell.german && (
-        <span dir="ltr" className="block text-sm font-semibold">
-          {cell.german}
+        <span dir="auto" className="block text-sm font-semibold">
+          {t(cell.german)}
         </span>
       )}
     </>
@@ -77,13 +78,14 @@ function CellBody({ cell }: { cell: TableCell }) {
 
 /** A column heading's texts – the same on top of the table and of a card. */
 function ColumnHeading({ column }: { column: TableBlock["columns"][number] }) {
+  const t = useT();
   return (
     <>
       <span lang="ar" className="block font-arabic text-xl font-bold leading-[2.2] text-primary">
         {column.arabic}
       </span>
-      <span dir="ltr" className="block text-xs font-semibold text-muted-foreground">
-        {column.german}
+      <span dir="auto" className="block text-xs font-semibold text-muted-foreground">
+        {column.german && t(column.german)}
       </span>
     </>
   );

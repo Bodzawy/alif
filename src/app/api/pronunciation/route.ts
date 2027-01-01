@@ -1,5 +1,6 @@
 import { MAX_UPLOAD_BYTES, MIN_AUDIO_MS, readWavHeader } from "@/lib/audio/wav-header";
 import { buildAssessment, hasUsableAzureScores, speakingAzurePassed, speakingNeedsIqra } from "@/lib/pronunciation/assessment";
+import { ACCEPTED_BY_AZURE } from "@/lib/pronunciation/beginner-azure";
 import { ruleDecidedWithoutIqra } from "@/lib/pronunciation/condition-engine";
 import { azureConfig, iqraUrl } from "@/lib/pronunciation/config";
 import { apiError } from "@/lib/pronunciation/errors";
@@ -177,6 +178,7 @@ export async function POST(request: Request) {
       ...(soundModel ? { soundModelPhones: soundModel.phones.join(" ") } : {}),
       matchedRule: assessment.conditionEvaluation.matchedRule,
       passed: assessment.passed,
+      ...(assessment.conditionEvaluation.conditions.includes(ACCEPTED_BY_AZURE) ? { acceptedByAzure: true } : {}),
       failureReason: assessment.failureReason,
       timings,
       tookMs: Date.now() - startedAt,

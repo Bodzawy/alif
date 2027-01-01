@@ -66,8 +66,8 @@ export function SpellStep({ words, progressKey }: { words: SpellWord[]; progress
         <p lang="ar" dir="rtl" className="font-arabic text-6xl font-bold leading-[1.8]" data-testid="spell-word">
           {word.arabic}
         </p>
-        <p className="font-semibold">{word.german}</p>
-        <ListenButton text={word.arabic} label={`Anhören: ${word.german}`} className="mt-2" testId="spell-listen" />
+        <p dir="auto" className="font-semibold">{t(word.german)}</p>
+        <ListenButton text={word.arabic} label={`${t("Anhören")}: ${t(word.german)}`} className="mt-2" testId="spell-listen" />
 
         <p className="mt-5 text-sm text-muted-foreground"><T>Schreib die Buchstaben getrennt – von rechts nach links.</T></p>
         <ol dir="rtl" className="mt-2 flex flex-wrap justify-center gap-2" aria-label={t("Buchstaben")} data-testid="spell-slots">

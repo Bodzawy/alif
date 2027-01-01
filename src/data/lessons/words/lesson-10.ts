@@ -47,7 +47,7 @@ export const lesson10: Lesson = {
       arabic: "رَجُل",
       german: "der Mann",
       transliteration: "radschul",
-      image: { src: "/images/vocabulary/rajul.svg", alt: "Ein Mann mit Bart" },
+      image: { src: "/images/vocabulary/rajul.svg", alt: "Ein Mann" },
       exercise: { id: "rajul", target: "رجل", modelText: "رَجُل" },
     },
   ],

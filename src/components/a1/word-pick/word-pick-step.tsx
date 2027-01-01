@@ -25,6 +25,8 @@ const KINDS: MaddKind[] = ["alif", "waw", "ya"];
 
 export function WordPickStep({ pick, progressKey }: { pick: WordPick; progressKey: string }) {
   const t = useT();
+  /** The same translator, for places where a word token is called `t`. */
+  const translateText = t;
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const completedBefore = useSyncExternalStore(subscribeProgress, () => Boolean(getLessonProgress(progressKey).completedAt), () => false);
   const tokens = useMemo(() => pickTokens(pick), [pick]);
@@ -206,7 +208,7 @@ export function WordPickStep({ pick, progressKey }: { pick: WordPick; progressKe
                     </span>
                     {verdict === "right" && (
                       <span dir="ltr" className="w-full text-left text-xs text-success">
-                        {t.madd.map((k) => MADD_NAME[k].german).join(" und ")}
+                        {t.madd.map((k) => translateText(MADD_NAME[k].german)).join(" + ")}
                       </span>
                     )}
                   </li>
