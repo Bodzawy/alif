@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/tts/player", () => ({ speakArabic: vi.fn(async () => undefined), speechUrl: vi.fn(), localSpeechUrl: vi.fn(), speakLocal: vi.fn(), stopSpeaking: vi.fn() }));
 
-import { TestGate } from "@/components/a1/picture-test/test-gate";
+import { LOCK_AFTER_TEST, TestGate } from "@/components/a1/picture-test/test-gate";
 import { PictureTestStep } from "@/components/a1/picture-test/picture-test-step";
 import { a1Entries, getA1Lesson } from "@/data/a1";
 import { getLessonProgress, markExercisePassed, markLessonCompleted } from "@/lib/progress";
@@ -71,7 +71,16 @@ describe("picture test after the words of a letter", () => {
     expect(getLessonProgress(KEY).completedAt).toBeDefined();
   });
 
-  it("keeps the next exercises closed until it is passed", () => {
+  it.runIf(!LOCK_AFTER_TEST)("with the lock switched off the next exercises are open", () => {
+    render(
+      <TestGate testKey={KEY} testHref="/a1/lesson-1/ba/test">
+        <p>exercise</p>
+      </TestGate>
+    );
+    expect(screen.getByText("exercise")).toBeTruthy();
+  });
+
+  it.runIf(LOCK_AFTER_TEST)("keeps the next exercises closed until it is passed", () => {
     render(
       <TestGate testKey={KEY} testHref="/a1/lesson-1/ba/test">
         <p>exercise</p>

@@ -11,10 +11,14 @@ import { cn } from "@/lib/utils";
 
 // The steps of a letter after its picture test open only once the test is passed.
 
+/** Switched off for now (Reham, 2 January 2027): every step is open. `true` locks them again. */
+export const LOCK_AFTER_TEST: boolean = false;
+
 const noop = () => () => undefined;
 
 /** Whether the test is passed; `null` on the server and while hydrating (the browser's progress is unknown there). */
-export function useTestPassed(testKey: string | undefined): boolean | null {
+export function useTestPassed(key: string | undefined): boolean | null {
+  const testKey = LOCK_AFTER_TEST ? key : undefined;
   return useSyncExternalStore(
     testKey ? subscribeProgress : noop,
     () => (testKey ? Boolean(getLessonProgress(testKey).completedAt) : true),
