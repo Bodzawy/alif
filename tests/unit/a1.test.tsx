@@ -36,7 +36,7 @@ describe("A1 · Lesson 1 content", () => {
     expect(arabicLessonLabel(a1Unit1.number)).toBe("الدرس الأول");
     expect(a1Unit1.title).toBe("صَبَاحُ الْخَيْر");
     expect(lesson).toMatchObject({ slug: "alif", kind: "letter", label: "أ", labelGerman: "Alif" });
-    expect(lesson.steps.map((s) => [s.slug, s.kind])).toEqual([["step-1", "sound-words"], ["step-2", "forms"], ["step-3", "writing"], ["step-4", "gaps"], ["step-5", "gaps"]]);
+    expect(lesson.steps.map((s) => [s.slug, s.kind])).toEqual([["step-1", "sound-words"], ["test", "picture-test"], ["step-2", "forms"], ["step-3", "writing"], ["step-4", "gaps"], ["step-5", "gaps"]]);
     // The former step 1 "Laute": every word row starts with its vowel (listen and speak).
     expect(wordsStep!.kind === "sound-words" && wordsStep!.groups.map((g) => g.sound.glyph)).toEqual(["أَ", "إِ", "أُ"]);
     expect(a1StepHref(a1Unit1, lesson, "step-2")).toBe("/a1/lesson-1/alif/step-2");

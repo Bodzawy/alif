@@ -133,29 +133,26 @@ function letterNameMessage(target: string, tokens: readonly string[], accuracy: 
   return `سمعنا «${heard}» بدل «${target}»${why}. ${next}`;
 }
 
-/** A single sound (sound-models.ts): what IQRA and the Tanwin model heard, and whether the letter or the vowel was missing. */
+/** A single sound (sound-models.ts): whether the letter or the vowel was missing (not what each model heard). */
 function soundMessage(target: string, tokens: readonly string[], phones: readonly string[] | null, rule: string, context: DiagnosisContext): string {
   if (rule === NO_MATCHING_RULE) return DIAGNOSIS.servicesDown;
   const hint = soundProblem(context);
   if (tokens.length === 0 && (phones?.length ?? 0) === 0) {
-    return hint ?? "لم يسمع إقرأ ولا النموذج الثاني أي صوت. قل الصوت بوضوح بعد سماعه مباشرة.";
+    return hint ?? "لم نسمع أي صوت. قل الصوت بوضوح بعد سماعه مباشرة.";
   }
-  const iqra = tokens.length > 0 ? `«${iqraToArabic(tokens)}»` : "لا شيء";
-  const model = phones === null ? "لم يردّ" : phones.length > 0 ? `سمع «${iqraToArabic(modelTokens(phones))}»` : "لم يسمع شيئًا";
-  const heard = `سمع إقرأ ${iqra}، والنموذج الثاني ${model}`;
   const letter = plain(target);
   const want = VOWEL_NAMES[soundVowel(target)];
   const said = decidingVowel(target, tokens, phones ?? []).vowel;
   const vowelPart = `الحركة المطلوبة ${want}، ${said === null ? "ولم تُسمع حركة" : VOWEL_NAMES[said] === want ? "وسُمعت معها حركة أخرى" : `وسُمعت ${VOWEL_NAMES[said]}`}`;
   const why =
     rule === "said_wrong_letter"
-      ? `: حرف ${letter} لم يُسمع`
+      ? `حرف ${letter} لم يُسمع. `
       : rule === "said_wrong_vowel"
-        ? `: ${vowelPart}`
+        ? `${vowelPart}. `
         : rule === "needs_improvement" && phones !== null
-          ? `: حرف ${letter} لم يُسمع، و${vowelPart}`
+          ? `حرف ${letter} لم يُسمع، و${vowelPart}. `
           : "";
-  const message = `${heard}${why}. لو نطقته صحيحًا فأعد المحاولة.`;
+  const message = `${why}لو نطقته صحيحًا فأعد المحاولة.`;
   return hint ? `${message} ${hint}` : message;
 }
 

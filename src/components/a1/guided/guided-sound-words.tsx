@@ -214,7 +214,9 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
 
   async function start() {
     if (!(await openAudio())) return;
-    const saved = getLessonProgress(progressKey);
+    // Sent back by the picture test (?repeat=1): every word again, from the first one.
+    const again = new URLSearchParams(window.location.search).has("repeat");
+    const saved = again ? { passed: [], skipped: [] } : getLessonProgress(progressKey);
     const marks: Record<string, BlockMark> = {};
     for (const id of saved.skipped ?? []) marks[id] = "practice";
     for (const id of saved.passed) marks[id] = "done";

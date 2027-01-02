@@ -105,7 +105,7 @@ describe("buildAssessment: Azure has no say for a single sound", () => {
   it("refused by the models: never «low_accuracy»; the diagnosis says what each model heard", () => {
     const result = buildAssessment({ target: "أُ", primary: silentAzure, iqra: { phonemes: ["<", "a"] }, track: "pronunciation", soundModel: { phones: ["a"], heard: false } });
     expect(result).toMatchObject({ passed: false, failureReason: "rule_not_matched", feedback: { rule: "said_wrong_vowel" } });
-    expect(toStudentFeedback(result).diagnosis).toBe("سمع إقرأ «أَ»، والنموذج الثاني سمع «ـَ»: الحركة المطلوبة الضمة، وسُمعت الفتحة. لو نطقته صحيحًا فأعد المحاولة.");
+    expect(toStudentFeedback(result).diagnosis).toBe("الحركة المطلوبة الضمة، وسُمعت الفتحة. لو نطقته صحيحًا فأعد المحاولة.");
   });
 
   it("the Tanwin model did not answer: IQRA alone decides, still without Azure", () => {

@@ -42,8 +42,8 @@ describe("Lektion 1: ten entries in book order", () => {
       ["sabah-al-khayr", "phrase", "صَبَاحُ الْخَيْر"],
       ["tahiyya-wa-taqdim", "phrase", "التَّحِيَّةُ وَتَقْدِيمُ النَّفْسِ"],
     ]);
-    for (const lesson of a1Unit1.lessons.filter((l) => l.kind === "letter")) {
-      expect(lesson.steps.map((s) => [s.slug, s.kind]), lesson.slug).toEqual([["step-1", "sound-words"], ["step-2", "forms"], ["step-3", "writing"], ["step-4", "gaps"], ["step-5", "gaps"]]);
+    for (const lesson of a1Unit1.lessons.filter((l) => l.kind === "letter").map((l) => getA1Lesson("lesson-1", l.slug)!)) {
+      expect(lesson.steps.map((s) => [s.slug, s.kind]), lesson.slug).toEqual([["step-1", "sound-words"], ["test", "picture-test"], ["step-2", "forms"], ["step-3", "writing"], ["step-4", "gaps"], ["step-5", "gaps"]]);
       expect(gapsSteps(lesson).map((s) => s.gaps.mode), lesson.slug).toEqual(["picture", "listen"]);
     }
     // No entry has a separate "Laute" step any more.

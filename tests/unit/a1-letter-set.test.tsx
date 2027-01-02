@@ -124,14 +124,15 @@ describe.each(Object.entries(LETTERS))("%s – lesson data", (slug, x) => {
     const gapTiles = `${vowelled} · ${x.glyph}ْ`;
     expect(lesson.steps.map((s) => [s.slug, s.kind, s.title])).toEqual([
       ["step-1", "sound-words", `Wörter mit ${vowelled}`],
+      ["test", "picture-test", "Test: Was ist auf dem Bild?"],
       ["step-2", "forms", `Formen: ${shapes}`],
       ["step-3", "writing", `Schreiben: ${shapes}`],
       ["step-4", "gaps", `Ergänzen: ${gapTiles}`],
       ["step-5", "gaps", `Hören: ${gapTiles}`],
     ]);
     expect(shapes).toBe(`${x.glyph}ـ · ـ${x.glyph}ـ · ـ${x.glyph} · ${x.glyph}`);
-    expect(lesson.steps.map((s) => a1StepHref(a1Unit1, lesson, s.slug))).toEqual([1, 2, 3, 4, 5].map((n) => `/a1/lesson-1/${slug}/step-${n}`));
-    expect(lesson.steps.map((s) => a1StepKey(a1Unit1, lesson, s.slug))).toEqual([1, 2, 3, 4, 5].map((n) => `a1/lesson-1/${slug}/step-${n}`));
+    expect(lesson.steps.map((s) => a1StepHref(a1Unit1, lesson, s.slug))).toEqual(["step-1", "test", "step-2", "step-3", "step-4", "step-5"].map((s) => `/a1/lesson-1/${slug}/${s}`));
+    expect(lesson.steps.map((s) => a1StepKey(a1Unit1, lesson, s.slug))).toEqual(["step-1", "test", "step-2", "step-3", "step-4", "step-5"].map((s) => `a1/lesson-1/${slug}/${s}`));
   });
 
   it("Wörter rows start with the letter with Fatha, Kasra, Damma (the former step Laute)", () => {
@@ -314,16 +315,18 @@ describe.each(Object.keys(LETTERS))("%s – step pages", (slug) => {
 
   const renderStep = async (s: string) => render(await A1StepPage({ params: Promise.resolve({ unit: "lesson-1", lesson: slug, step: s }) }));
 
-  it("Schritt N von 5; Weiter / Zurück; the last step leads back to the lesson and on to the next entry", async () => {
+  it("Schritt N von 6; Weiter / Zurück; the last step leads back to the lesson and on to the next entry", async () => {
     const entries = a1Unit1.lessons.map((l) => l.slug);
-    for (const n of [1, 2, 3, 4, 5]) {
-      await renderStep(`step-${n}`);
-      expect(screen.getByTestId("step-position")).toHaveTextContent(`Schritt ${n} von 5`);
+    const slugs = ["step-1", "test", "step-2", "step-3", "step-4", "step-5"];
+    for (const [i, step] of slugs.entries()) {
+      const n = i + 1;
+      await renderStep(step);
+      expect(screen.getByTestId("step-position")).toHaveTextContent(`Schritt ${n} von 6`);
       expect(screen.getByTestId("lesson-title").parentElement).toHaveTextContent("A1Lektion 1Guten Morgen");
       expect(screen.getByTestId("back-to-unit")).toHaveAttribute("href", "/a1/lesson-1");
-      if (n > 1) expect(screen.getByTestId("step-prev")).toHaveAttribute("href", `/a1/lesson-1/${slug}/step-${n - 1}`);
-      if (n < 5) expect(screen.getByTestId("step-next")).toHaveAttribute("href", `/a1/lesson-1/${slug}/step-${n + 1}`);
-      if (n === 5) {
+      if (n > 1) expect(screen.getByTestId("step-prev")).toHaveAttribute("href", `/a1/lesson-1/${slug}/${slugs[i - 1]}`);
+      if (n < 6) expect(screen.getByTestId("step-next")).toHaveAttribute("href", `/a1/lesson-1/${slug}/${slugs[i + 1]}`);
+      if (n === 6) {
         expect(screen.queryByTestId("step-next")).toBeNull();
         expect(screen.getByTestId("back-to-unit-end")).toHaveAttribute("href", "/a1/lesson-1");
         expect(screen.getByTestId("next-entry")).toHaveAttribute("href", `/a1/lesson-1/${entries[entries.indexOf(slug) + 1]}`);

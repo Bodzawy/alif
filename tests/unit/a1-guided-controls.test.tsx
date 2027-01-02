@@ -294,4 +294,14 @@ describe("guided mode – the controls on the page", () => {
     await until(() => stage() === "listen");
     expect(mic.records).toBeGreaterThan(1);
   }, 30_000);
+
+  it("?repeat=1 (sent back by the picture test): every word again from the first one, although all were passed", async () => {
+    window.localStorage.setItem("alif:progress:v1", JSON.stringify({ [KEY]: { passed: ORDER, completedAt: "2027-01-01" } }));
+    window.history.replaceState(null, "", "?repeat=1");
+    await startGuided();
+    expect(active()).toBe("alif-fatha");
+    await until(() => active() === "ab");
+    expect(getLessonProgress(KEY).completedAt).toBe("2027-01-01"); // nothing is reset
+    window.history.replaceState(null, "", "/");
+  }, 30_000);
 });

@@ -160,6 +160,9 @@ type A1StepBase = {
   instruction?: { arabic?: string; german: string; note?: string };
 };
 
+/** One question of the picture test; `options` holds `arabic` and two other words. */
+export type PictureTestItem = { id: string; arabic: string; spoken: string; image: string; options: string[] };
+
 export type A1Step =
   | (A1StepBase & {
       kind: "sound-words";
@@ -229,6 +232,11 @@ export type A1Step =
   | (A1StepBase & {
       kind: "quiz";
       items: QuizItem[];
+    })
+  | (A1StepBase & {
+      /** After the words of a letter: a picture and three words (src/data/a1/picture-test.ts). */
+      kind: "picture-test";
+      items: PictureTestItem[];
     })
   | (A1StepBase & {
       kind: "cloze";

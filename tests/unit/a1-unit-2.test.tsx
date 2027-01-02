@@ -117,12 +117,13 @@ describe.each(letters.map((l) => [l.slug, l] as const))("the letter %s", (slug, 
   const letter = lesson.letter!.glyph;
 
   it("ten steps in book order, each with the book's instruction (exercises 5–7 are the publisher's website)", () => {
-    expect(lesson.steps.map((s) => [s.navLabel, s.kind])).toEqual(STEPS.map((n, i) => [n, KINDS[i]]));
-    lesson.steps.forEach((s, i) => {
+    const book = lesson.steps.filter((s) => s.kind !== "picture-test");
+    expect(book.map((s) => [s.navLabel, s.kind])).toEqual(STEPS.map((n, i) => [n, KINDS[i]]));
+    book.forEach((s, i) => {
       expect(s.instruction?.german, s.slug).toBeTruthy();
       if (BOOK_EX[i]) expect(s.instruction?.arabic, s.slug).toContain(`تَدْرِيبٌ ${BOOK_EX[i]}`);
     });
-    expect(lesson.steps[5]!.instruction?.note ?? "").not.toMatch(/Buch/);
+    expect(book[5]!.instruction?.note ?? "").not.toMatch(/Buch/);
   });
 
   it("(١) النطق: the sound with Fatha, Kasra, Damma and exactly the book's nine words – each with its own existing picture, German, transliteration, a rule", () => {

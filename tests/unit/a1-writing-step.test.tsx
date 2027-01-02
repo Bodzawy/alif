@@ -1,3 +1,4 @@
+import { markLessonCompleted } from "@/lib/progress";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -18,12 +19,13 @@ afterEach(() => {
 const lesson = getA1Lesson("lesson-1", "alif")!;
 
 async function renderStep(step: string) {
+  markLessonCompleted("a1/lesson-1/alif/test"); // the steps after the picture test are open
   render(await A1StepPage({ params: Promise.resolve({ unit: "lesson-1", lesson: "alif", step }) }));
 }
 
 describe("A1 · Lektion 1 · Schritt 4 Schreiben – registration and navigation", () => {
   it("is registered as step-3 of kind 'writing' with the Alif letter set", () => {
-    const step = lesson.steps[2]!;
+    const step = lesson.steps.find((s) => s.slug === "step-3")!;
     expect(step).toMatchObject({ slug: "step-3", kind: "writing", title: "Schreiben: ا · ـا · أ · ـأ", navLabel: "Schreiben" });
     if (step.kind !== "writing") throw new Error();
     expect(step.letterSet).toBe(alifWriting);
@@ -32,24 +34,25 @@ describe("A1 · Lektion 1 · Schritt 4 Schreiben – registration and navigation
     expect(alifWriting.forms.filter((f) => f.strokes.length === 2).every((f) => f.strokes[1]!.thin && !f.strokes[0]!.thin)).toBe(true);
   });
 
-  it("shows five pills (Laute is part of Wörter); Formen's last button leads to Schreiben", async () => {
+  it("shows six pills (Laute is part of Wörter); Formen's last button leads to Schreiben", async () => {
     await renderStep("step-2");
     const pills = within(screen.getByRole("list", { name: "Schritte" })).getAllByRole("link");
     expect(pills.map((p) => p.textContent?.replace(/\s+/g, " ").trim())).toEqual([
       "1 Wörter mit أَ · إِ · أُ",
-      "2 Formen: أ · ـأ",
-      "3 Schreiben: ا · ـا · أ · ـأ",
-      "4 Ergänzen: أَ · إِ · أُ",
-      "5 Hören: أْ · أَ · إِ · أُ",
+      "Test: Was ist auf dem Bild?", // passed: a tick instead of the number
+      "3 Formen: أ · ـأ",
+      "4 Schreiben: ا · ـا · أ · ـأ",
+      "5 Ergänzen: أَ · إِ · أُ",
+      "6 Hören: أْ · أَ · إِ · أُ",
     ]);
-    expect(screen.getByTestId("step-position")).toHaveTextContent("Schritt 2 von 5");
+    expect(screen.getByTestId("step-position")).toHaveTextContent("Schritt 3 von 6");
     expect(screen.getByTestId("step-next")).toHaveTextContent("Weiter: Schreiben");
     expect(screen.getByTestId("step-next")).toHaveAttribute("href", "/a1/lesson-1/alif/step-3");
   });
 
-  it("Schreiben: Zurück: Formen on the left, Weiter: Ergänzen on the right, Schritt 3 von 5", async () => {
+  it("Schreiben: Zurück: Formen on the left, Weiter: Ergänzen on the right, Schritt 4 von 6", async () => {
     await renderStep("step-3");
-    expect(screen.getByTestId("step-position")).toHaveTextContent("Schritt 3 von 5");
+    expect(screen.getByTestId("step-position")).toHaveTextContent("Schritt 4 von 6");
     expect(screen.getByTestId("step-prev")).toHaveTextContent("Zurück: Formen");
     expect(screen.getByTestId("step-prev")).toHaveAttribute("href", "/a1/lesson-1/alif/step-2");
     expect(screen.getByTestId("step-next")).toHaveTextContent("Weiter: Ergänzen");

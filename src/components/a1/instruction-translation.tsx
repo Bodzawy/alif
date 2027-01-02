@@ -1,16 +1,27 @@
 "use client";
 
-import { TMixed, useT } from "@/i18n/use-locale";
+import { ListenButton } from "@/components/a1/listen-button";
+import { TMixed, useLocale, useT } from "@/i18n/use-locale";
 import { repeatsBookLine } from "@/lib/arabic/instruction-duplicate";
 
-/** The instruction in the learner's language; left out when it only repeats the Arabic line above it. */
-export function InstructionTranslation({ german, arabic }: { german: string; arabic?: string }) {
+/**
+ * The instruction in the learner's language; left out when it only repeats the Arabic line above it.
+ * `listen`: a button that reads it aloud, for a child who cannot read it yet (the grammar rules).
+ */
+export function InstructionTranslation({ german, arabic, listen = false }: { german: string; arabic?: string; listen?: boolean }) {
   const t = useT();
-  if (arabic && t(german) === arabic) return null;
+  const locale = useLocale();
+  const text = t(german);
+  if (arabic && text === arabic) return null;
+  // One voice reads one language: a German (English …) sentence with Arabic words in it gets no button.
+  const speakable = locale === "ar" || !/[\u0600-\u06FF]/.test(text);
   return (
-    <p className="mt-3 font-semibold" data-testid="step-instruction-german">
-      <TMixed text={german} />
-    </p>
+    <div className="mt-3 flex items-center justify-center gap-3">
+      <p className="font-semibold" data-testid="step-instruction-german">
+        <TMixed text={german} />
+      </p>
+      {listen && speakable && <ListenButton text={german} local compact label={t("Anhören")} testId="step-instruction-listen" className="shrink-0" />}
+    </div>
   );
 }
 

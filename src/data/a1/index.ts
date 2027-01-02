@@ -12,6 +12,7 @@ import { a1Jim } from "./letters/jim";
 import { a1Kha } from "./letters/kha";
 import { a1Ta } from "./letters/ta";
 import { a1Tha } from "./letters/tha";
+import { withPictureTests } from "./picture-test";
 import { a1Review } from "./review";
 import { a1SabahAlKhayr } from "./sabah-al-khayr";
 import { a1Unit2 } from "./lesson-2";
@@ -53,7 +54,7 @@ export const A1_LEVEL = {
   title: "Lektionen",
   description: "Lerne Lektion für Lektion – hören, nachsprechen und sofort Feedback bekommen.",
   // The vocabulary words in their Tanwin form, in every lesson (src/data/vocabulary-tanwin.ts).
-  units: [a1Unit1, a1Unit2, a1Unit3, a1Unit4, a1Unit5, a1Unit6, a1Unit7, a1Unit8, a1Unit9, a1Unit10, a1Unit11, a1Unit12, a1Unit13, a1Unit14, a1Unit15, a1Unit16, a1Unit17, a1Unit18, a1Unit19, a1Unit20].map(vocabularyTanwin),
+  units: [a1Unit1, a1Unit2, a1Unit3, a1Unit4, a1Unit5, a1Unit6, a1Unit7, a1Unit8, a1Unit9, a1Unit10, a1Unit11, a1Unit12, a1Unit13, a1Unit14, a1Unit15, a1Unit16, a1Unit17, a1Unit18, a1Unit19, a1Unit20].map(vocabularyTanwin).map(withPictureTests),
 } as const;
 
 export function getA1Unit(slug: string): A1Unit | undefined {

@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { Check, Lock } from "lucide-react";
+
+import { useTestPassed } from "@/components/a1/picture-test/test-gate";
 
 import { T, TPillTitle } from "@/i18n/use-locale";
 import { getLessonProgress, subscribeProgress } from "@/lib/progress";
@@ -23,8 +25,11 @@ function useDone(items: StepSidebarItem[]): string {
  * The exercises of a lesson: a vertical list in a column beside the page on wide screens,
  * a horizontally scrolling strip above the page on narrow ones.
  */
-export function StepSidebar({ items, current }: { items: StepSidebarItem[]; current: number }) {
+export function StepSidebar({ items, current, gate }: { items: StepSidebarItem[]; current: number; gate?: { testKey: string; after: number } }) {
   const done = useDone(items);
+  const passed = useTestPassed(gate?.testKey);
+  /** Closed until the letter's picture test is passed. */
+  const locked = (i: number) => gate !== undefined && i > gate.after && passed === false;
   const doneCount = done.split("").filter((c) => c === "1").length;
   const stripRef = useRef<HTMLOListElement>(null);
 
@@ -50,7 +55,7 @@ export function StepSidebar({ items, current }: { items: StepSidebarItem[]; curr
                 i === current ? "border-primary bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
             >
-              {done[i] === "1" && i !== current ? <Check className="h-4 w-4 text-primary" aria-hidden /> : <span className="font-bold">{i + 1}</span>} <TPillTitle title={item.title} />
+              {locked(i) ? <Lock className="h-4 w-4" aria-hidden /> : done[i] === "1" && i !== current ? <Check className="h-4 w-4 text-primary" aria-hidden /> : <span className="font-bold">{i + 1}</span>} <TPillTitle title={item.title} />
             </Link>
           </li>
         ))}
@@ -91,7 +96,7 @@ export function StepSidebar({ items, current }: { items: StepSidebarItem[]; curr
                         i === current ? "bg-primary-foreground/20" : isDone ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
                       )}
                     >
-                      {isDone && i !== current ? <Check className="h-4 w-4" aria-hidden /> : i + 1}
+                      {locked(i) ? <Lock className="h-4 w-4" aria-hidden /> : isDone && i !== current ? <Check className="h-4 w-4" aria-hidden /> : i + 1}
                     </span>
                     <span className="min-w-0 flex-1 leading-snug">
                       <TPillTitle title={item.title} />

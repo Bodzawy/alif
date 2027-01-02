@@ -14,7 +14,7 @@ import { a1LessonExercises, a1StepHref, a1StepKey, a1Unit1, getA1Lesson } from "
 import { baWriting } from "@/data/letters/ba";
 import type { A1Lesson } from "@/data/types";
 import { analyzeWord, hasHand, splitTiles } from "@/lib/arabic/letter-form";
-import { getLessonProgress } from "@/lib/progress";
+import { getLessonProgress, markLessonCompleted } from "@/lib/progress";
 import { buildAssessment } from "@/lib/pronunciation/assessment";
 import { CONDITION_RULES } from "@/lib/pronunciation/rules";
 import { isAllowedTarget, isAllowedTtsText } from "@/lib/pronunciation/targets";
@@ -38,16 +38,17 @@ describe("Ba – lesson data", () => {
     expect(ba).toMatchObject({ slug: "ba", kind: "letter", label: "ب", labelGerman: "Ba", letter: { id: "ba", glyph: "ب", name: "Ba" } });
   });
 
-  it("has five steps with the book titles, URLs and progress keys", () => {
+  it("has five book steps and the picture test, with titles, URLs and progress keys", () => {
     expect(ba.steps.map((s) => [s.slug, s.kind, s.title, s.navLabel ?? null])).toEqual([
       ["step-1", "sound-words", "Wörter mit بَ · بِ · بُ", "Wörter"],
+      ["test", "picture-test", "Test: Was ist auf dem Bild?", "Test"],
       ["step-2", "forms", "Formen: بـ · ـبـ · ـب · ب", "Formen"],
       ["step-3", "writing", "Schreiben: بـ · ـبـ · ـب · ب", "Schreiben"],
       ["step-4", "gaps", "Ergänzen: بَ · بِ · بُ · بْ", "Ergänzen"],
       ["step-5", "gaps", "Hören: بَ · بِ · بُ · بْ", "Hören"],
     ]);
-    expect(ba.steps.map((s) => a1StepHref(a1Unit1, ba, s.slug))).toEqual([1, 2, 3, 4, 5].map((n) => `/a1/lesson-1/ba/step-${n}`));
-    expect(ba.steps.map((s) => a1StepKey(a1Unit1, ba, s.slug))).toEqual([1, 2, 3, 4, 5].map((n) => `a1/lesson-1/ba/step-${n}`));
+    expect(ba.steps.map((s) => a1StepHref(a1Unit1, ba, s.slug))).toEqual(["step-1", "test", "step-2", "step-3", "step-4", "step-5"].map((s) => `/a1/lesson-1/ba/${s}`));
+    expect(ba.steps.map((s) => a1StepKey(a1Unit1, ba, s.slug))).toEqual(["step-1", "test", "step-2", "step-3", "step-4", "step-5"].map((s) => `a1/lesson-1/ba/${s}`));
   });
 
   it("Wörter rows start with بَ بِ بُ and their vowel names (the former step Laute)", () => {
@@ -150,7 +151,7 @@ describe("Alif keeps its content", () => {
     // The Laute content (أَ إِ أُ with listen and speak) is the sound of each Wörter row.
     const words = getA1Lesson("lesson-1", "alif")!.steps[0]!;
     expect(words.kind === "sound-words" && words.groups.map((g) => g.sound)).toEqual(laute.sounds);
-    const now = JSON.parse(JSON.stringify(getA1Lesson("lesson-1", "alif")!.steps));
+    const now = JSON.parse(JSON.stringify(getA1Lesson("lesson-1", "alif")!.steps.filter((s) => s.kind !== "picture-test")));
     for (const s of now) {
       if (s.kind === "forms") for (const w of [...s.forms.explain, ...s.forms.build, ...s.forms.sort]) if (w.id !== "ana") delete w.image;
     }
@@ -206,31 +207,35 @@ describe("/a1 and the step pages of a letter", () => {
     expect(screen.getByTestId("back-to-a1")).toHaveAttribute("href", "/a1");
   });
 
-  const renderStep = async (slug: string) => render(await A1StepPage({ params: Promise.resolve({ unit: "lesson-1", lesson: "ba", step: slug }) }));
+  const renderStep = async (slug: string) => {
+    markLessonCompleted("a1/lesson-1/ba/test"); // the steps after the picture test are open
+    return render(await A1StepPage({ params: Promise.resolve({ unit: "lesson-1", lesson: "ba", step: slug }) }));
+  };
 
-  it("Schritt N von 5; Weiter / Zurück between the steps; the last step leads back to the lesson or on to ت", async () => {
+  it("Schritt N von 6; Weiter / Zurück between the steps; the last step leads back to the lesson or on to ت", async () => {
     await renderStep("step-2");
     const pills = within(screen.getByRole("list", { name: "Schritte" })).getAllByRole("link");
     expect(pills.map((p) => p.textContent?.replace(/\s+/g, " ").trim())).toEqual([
       "1 Wörter mit بَ · بِ · بُ",
-      "2 Formen: بـ · ـبـ · ـب · ب",
-      "3 Schreiben: بـ · ـبـ · ـب · ب",
-      "4 Ergänzen: بَ · بِ · بُ · بْ",
-      "5 Hören: بَ · بِ · بُ · بْ",
+      "Test: Was ist auf dem Bild?", // passed: a tick instead of the number
+      "3 Formen: بـ · ـبـ · ـب · ب",
+      "4 Schreiben: بـ · ـبـ · ـب · ب",
+      "5 Ergänzen: بَ · بِ · بُ · بْ",
+      "6 Hören: بَ · بِ · بُ · بْ",
     ]);
     expect(screen.getByTestId("lesson-title")).toHaveTextContent("صَبَاحُ الْخَيْر");
     expect(screen.getByTestId("entry-title")).toHaveTextContent("ب Ba");
     expect(screen.getByTestId("lesson-title").parentElement).toHaveTextContent("A1Lektion 1Guten Morgen");
     expect(screen.getByTestId("back-to-unit")).toHaveAttribute("href", "/a1/lesson-1");
-    expect(screen.getByTestId("step-position")).toHaveTextContent("Schritt 2 von 5");
-    expect(screen.getByTestId("step-prev")).toHaveAttribute("href", "/a1/lesson-1/ba/step-1");
-    expect(screen.getByTestId("step-prev")).toHaveTextContent("Zurück: Wörter");
+    expect(screen.getByTestId("step-position")).toHaveTextContent("Schritt 3 von 6");
+    expect(screen.getByTestId("step-prev")).toHaveAttribute("href", "/a1/lesson-1/ba/test");
+    expect(screen.getByTestId("step-prev")).toHaveTextContent("Zurück: Test");
     expect(screen.getByTestId("step-next")).toHaveAttribute("href", "/a1/lesson-1/ba/step-3");
     expect(screen.getByTestId("step-next")).toHaveTextContent("Weiter: Schreiben");
     cleanup();
 
     await renderStep("step-5");
-    expect(screen.getByTestId("step-position")).toHaveTextContent("Schritt 5 von 5");
+    expect(screen.getByTestId("step-position")).toHaveTextContent("Schritt 6 von 6");
     expect(screen.queryByTestId("step-next")).toBeNull();
     expect(screen.getByTestId("back-to-unit-end")).toHaveAttribute("href", "/a1/lesson-1");
     expect(screen.getByTestId("next-entry")).toHaveAttribute("href", "/a1/lesson-1/ta");
@@ -238,7 +243,7 @@ describe("/a1 and the step pages of a letter", () => {
     cleanup();
 
     await renderStep("step-1");
-    expect(screen.getByTestId("step-position")).toHaveTextContent("Schritt 1 von 5");
+    expect(screen.getByTestId("step-position")).toHaveTextContent("Schritt 1 von 6");
     expect(screen.queryByTestId("step-prev")).toBeNull();
     expect(screen.getByTestId("sound-glyph-ba-fatha")).toHaveTextContent("بَ");
   });

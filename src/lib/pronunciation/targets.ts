@@ -1,6 +1,6 @@
 import { allTranslations, translate } from "@/i18n/translate";
 import { LOCALE_ORDER } from "@/lib/locale";
-import { a1FormsFallbackTexts, a1SpokenTexts } from "@/data/a1";
+import { a1Entries, a1FormsFallbackTexts, a1SpokenTexts } from "@/data/a1";
 import { a2SpokenTexts } from "@/data/a2";
 import { allExercises } from "@/data/curriculum";
 import { ARABIC_LETTERS } from "./letters";
@@ -34,6 +34,8 @@ const LESSON_TTS_TEXTS = [
   ...a1FormsFallbackTexts(),
   ...Object.values(FEEDBACK_CUES),
   ...Object.values(GERMAN_CUES),
+  // The "Anhören" button of a grammar rule's instruction (instruction-translation.tsx).
+  ...a1Entries().flatMap(({ lesson }) => lesson.steps.flatMap((step) => (step.kind === "table" && step.instruction ? [step.instruction.german] : []))),
 ];
 
 const ARABIC_SCRIPT = /[؀-ۿ]/;
