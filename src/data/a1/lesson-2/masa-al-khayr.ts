@@ -72,7 +72,7 @@ const REPEAT_AND_ANSWER = { arabic: "اِسْتَمِعْ وَرَدِّدْ ث�
 const EXERCISE_1 = {
   arabic: "١- كَرِّرِ الْمُحَادَثَةَ مَعَ زَمِيلِكَ / زَمِيلَتِكَ.",
   german: "Übung 1: Spiele die Unterhaltung mit deinem Lernpartner oder deiner Lernpartnerin nach.",
-  note: "Hier spricht Alif die andere Rolle. Wähle, wer du bist – erst nach deiner richtig gesprochenen Zeile antwortet die andere Person.",
+  note: "Hier spricht Arabisan die andere Rolle. Wähle, wer du bist – erst nach deiner richtig gesprochenen Zeile antwortet die andere Person.",
 };
 
 export const a1MasaAlKhayr: A1Lesson = {

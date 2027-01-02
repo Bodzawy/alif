@@ -108,8 +108,8 @@ export function MatchStep({ match, progressKey }: { match: MatchContent; progres
       {match.image && <Image src={match.image.src} alt={match.image.alt} width={1200} height={760} unoptimized className="mx-auto mb-6 h-auto w-full max-w-2xl rounded-3xl border bg-card" data-testid="match-image" />}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section aria-label={match.promptTitle}>
-          <h2 className="mb-2 text-sm font-bold text-muted-foreground">{match.promptTitle}</h2>
+        <section aria-label={match.promptTitle && t(match.promptTitle)}>
+          <h2 className="mb-2 text-sm font-bold text-muted-foreground">{match.promptTitle && t(match.promptTitle)}</h2>
           <ol className="flex flex-col gap-2" data-testid="match-prompts">
             {match.prompts.map((p, i) => {
               const status = statusOf(p);
@@ -184,10 +184,10 @@ export function MatchStep({ match, progressKey }: { match: MatchContent; progres
           </ol>
         </section>
 
-        <section aria-label={match.optionTitle}>
+        <section aria-label={match.optionTitle && t(match.optionTitle)}>
           {match.pronouns && (
             <div className="mb-5" data-testid="match-pronouns">
-              <h2 className="mb-2 text-sm font-bold text-muted-foreground">{match.pronouns.title}</h2>
+              <h2 className="mb-2 text-sm font-bold text-muted-foreground">{t(match.pronouns.title)}</h2>
               <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4" dir="rtl">
                 {match.pronouns.options.map((word) => (
                   <li key={word}>
@@ -209,7 +209,7 @@ export function MatchStep({ match, progressKey }: { match: MatchContent; progres
               </ul>
             </div>
           )}
-          <h2 className="mb-2 text-sm font-bold text-muted-foreground">{match.optionTitle}</h2>
+          <h2 className="mb-2 text-sm font-bold text-muted-foreground">{match.optionTitle && t(match.optionTitle)}</h2>
           <ul className={cn("grid gap-3", match.options.some((o) => o.image) ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-3")} data-testid="match-options">
             {match.options.map((option) => {
               const users = match.prompts.filter((p) => assigned[p.id] === option.id).map((p) => match.prompts.indexOf(p) + 1);

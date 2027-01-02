@@ -55,7 +55,7 @@ export const a1Ha = unit3Letter({
   fill: ["hamza", "hilal", "haram", "hadiyya", "hudhud", "huda", "hindi", "hunud", "hilb"],
   listen: ["hamza", "hilal", "haram", "hadiyya", "hudhud", "huda", "hindi", "hunud", "hilb", ["أَهْلاً", "ahlan", "Willkommen"]],
   notes: {
-    listen: "Alif diktiert die Wörter aus Übung 2.",
+    listen: "Arabisan diktiert die Wörter aus Übung 2.",
   },
   repeat: {
     write: true,
@@ -136,7 +136,7 @@ export const a1Tta = unit3Letter({
   fill: ["tuyur", "tamatim", "turbid", "tiin", "tifl", "taira", "tabaq", "tubul", "tisht"],
   listen: ["tuyur", "taira", "turbid", "tiin", "tifl", "tamatim", "tabaq", "tubul", "tisht", ["عُطْلَة", "utla", "Ferien"]],
   notes: {
-    listen: "Alif diktiert die Wörter aus Übung 2.",
+    listen: "Arabisan diktiert die Wörter aus Übung 2.",
   },
   repeat: {
     write: true,

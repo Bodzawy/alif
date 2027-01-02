@@ -5,6 +5,7 @@ import { AccountMenu } from "@/components/auth/account-menu";
 import { LanguageSwitch } from "@/components/locale/language-switch";
 import { TrackSwitch } from "@/components/track/track-switch";
 import { cn } from "@/lib/utils";
+import { BrandName } from "@/components/ui/logo";
 import { T } from "@/i18n/use-locale";
 
 // The homepage header, over the hero: logo and tagline, the page's sections,
@@ -13,21 +14,21 @@ import { T } from "@/i18n/use-locale";
 
 export const HOME_NAV = [
   { href: "/", label: "Startseite", active: true },
-  { href: "/#ueber-alif", label: "Über Alif" },
+  { href: "/#ueber-alif", label: "Über Arabisan" },
   { href: "/#lernweg", label: "Lernweg" },
   { href: "/#fragen", label: "Häufige Fragen" },
 ] as const;
 
 export function HomeLogo({ className }: { className?: string }) {
   return (
-    <Link href="/" className={cn("flex items-center gap-3 rounded-2xl focus-ring", className)} aria-label="Alif – Startseite" data-testid="home-logo">
-      <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-emerald pb-1 font-arabic text-3xl font-bold leading-none text-white shadow-[0_6px_16px_-6px_hsl(var(--brand-emerald-dark)/0.6)] sm:h-12 sm:w-12 sm:text-4xl">
-        أ
+    <Link href="/" className={cn("flex items-center gap-3 rounded-2xl focus-ring", className)} aria-label="Arabisan – Startseite" data-testid="home-logo">
+      <span className="flex shrink-0 flex-col items-center gap-0.5">
+        <span aria-hidden className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-emerald pt-1.5 font-arabic text-2xl font-bold leading-none text-white shadow-[0_6px_16px_-6px_hsl(var(--brand-emerald-dark)/0.6)] sm:h-12 sm:w-12 sm:text-[1.75rem]">
+          أ
+        </span>
+        <BrandName className="text-sm text-brand-navy sm:text-base" />
       </span>
-      <span className="leading-tight">
-        <span className="block text-xl font-bold tracking-tight text-brand-navy sm:text-[1.55rem]">Alif</span>
-        <span className="block text-xs text-brand-navy/70 sm:text-[0.82rem]"><T>Arabisch lernen. Für jedes Alter.</T></span>
-      </span>
+      <span className="text-xs leading-tight text-brand-navy/70 sm:text-[0.82rem]"><T>Arabisch lernen. Für jedes Alter.</T></span>
     </Link>
   );
 }

@@ -21,8 +21,8 @@ test.describe("phone 390", () => {
     const errors = collectPageErrors(page);
     await page.goto("/");
     await expect(dialog(page)).toBeVisible();
-    await expect(dialog(page)).toContainText("ALIF Speaking – Beginner");
-    await expect(dialog(page)).toContainText("ALIF Pronunciation – Advanced");
+    await expect(dialog(page)).toContainText("ARABISAN Speaking – Beginner");
+    await expect(dialog(page)).toContainText("ARABISAN Pronunciation – Advanced");
     await expect(page.getByTestId("track-close")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await shot(page, "track-1-first-visit");

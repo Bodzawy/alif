@@ -125,7 +125,7 @@ export function WordPickStep({ pick, progressKey }: { pick: WordPick; progressKe
     <div data-testid="word-pick" data-done={done ? "true" : "false"}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="font-semibold" data-testid="pick-goal">
-          {pick.goal} <span className="text-muted-foreground">(<T params={{ n: total }}>{"{n} Wörter"}</T>)</span>
+          {t(pick.goal)} <span className="text-muted-foreground">(<T params={{ n: total }}>{"{n} Wörter"}</T>)</span>
         </p>
         {hydrated && (done || completedBefore) && (
           <p className="inline-flex items-center gap-1 rounded-full bg-success px-2.5 py-1 text-xs font-semibold text-success-foreground shadow" data-testid="step-completed">
@@ -146,11 +146,11 @@ export function WordPickStep({ pick, progressKey }: { pick: WordPick; progressKe
       ) : (
         <div className="flex flex-col gap-5" data-testid="pick-dialogues">
           {(pick.dialogues ?? []).map((dialogue) => (
-            <ol key={dialogue.id} className="flex flex-col gap-2 rounded-[2rem] border border-primary/10 bg-card/60 p-3 sm:p-5" aria-label={dialogue.intro}>
-              <p className="px-1 text-sm font-semibold text-muted-foreground">{dialogue.intro}</p>
+            <ol key={dialogue.id} className="flex flex-col gap-2 rounded-[2rem] border border-primary/10 bg-card/60 p-3 sm:p-5" aria-label={t(dialogue.intro)}>
+              <p className="px-1 text-sm font-semibold text-muted-foreground">{t(dialogue.intro)}</p>
               {dialogue.lines.map((line) => (
                 <li key={line.id} className="rounded-3xl border bg-card px-4 py-2 shadow-card">
-                  <p className="text-xs font-semibold text-muted-foreground">{dialogue.speakers.find((s) => s.id === line.speaker)?.name}</p>
+                  <p className="text-xs font-semibold text-muted-foreground">{t(dialogue.speakers.find((s) => s.id === line.speaker)?.name ?? "")}</p>
                   <p dir="rtl" className="flex flex-wrap gap-x-1">
                     {tokens.filter((t) => t.key.startsWith(`${line.id}:`)).map((t) => (
                       <span key={t.key}>{chip(t)}</span>

@@ -151,7 +151,7 @@ export function stepSpokenTexts(step: A1Lesson["steps"][number]): string[] {
     case "gaps":
       return step.gaps.items.map((item) => item.spoken ?? item.arabic);
     case "positions":
-      return [...step.positions.items.map((item) => item.word), step.positions.sukun.word];
+      return [...step.positions.items.map((item) => item.word), step.positions.sukun.word, ...(step.positions.sukun.more ?? []).map((item) => item.word)];
     case "compare":
       return step.sections.flatMap((section) => section.rows.flat().map((item) => item.arabic));
     case "match":

@@ -6,7 +6,7 @@ import { T } from "@/i18n/use-locale";
 import { requireAdmin } from "@/lib/server/admin";
 import { azurePrices, dailyUsage, formatUsd as usd, monthOrCurrent, monthSummary, topUsers, usageMonths, type CostedSums } from "@/lib/server/azure-usage";
 
-export const metadata: Metadata = { title: "Azure · Alif" };
+export const metadata: Metadata = { title: "Azure · Arabisan" };
 export const dynamic = "force-dynamic";
 
 const minutes = (ms: number) => (ms / 60_000).toLocaleString("en-US", { maximumFractionDigits: 1 });
@@ -67,7 +67,7 @@ export default async function AzureUsagePage({ searchParams }: { searchParams: P
       <div className="space-y-2">
         <h1 className="text-3xl font-bold"><T>Azure-Verbrauch</T></h1>
         <p className="max-w-3xl text-sm text-muted-foreground">
-          <T>Gezählt wird nur, was die Alif-Seite bei Azure verbraucht, seit es diesen Zähler gibt. Die alte Masaar-Plattform, Tests auf einem lokalen Rechner und die Herstellung der Intro-Videos nutzen denselben Azure-Schlüssel und fehlen hier. Die genaue Rechnung steht im Azure-Portal.</T>
+          <T>Gezählt wird nur, was die Arabisan-Seite bei Azure verbraucht, seit es diesen Zähler gibt. Die alte Masaar-Plattform, Tests auf einem lokalen Rechner und die Herstellung der Intro-Videos nutzen denselben Azure-Schlüssel und fehlen hier. Die genaue Rechnung steht im Azure-Portal.</T>
         </p>
       </div>
 

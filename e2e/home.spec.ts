@@ -15,7 +15,7 @@ test.describe("desktop 1536", () => {
   test("hero, header and the seven levels in one row; only A0 and A1 are links", async ({ page }) => {
     const errors = collectPageErrors(page);
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Arabisch lernen\s*mit Alif\./);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Arabisch lernen\s*mit Arabisan\./);
     await expect(page.getByText("Dein Weg zur arabischen Sprache")).toBeVisible();
     await expect(page.getByTestId("home-header").getByRole("link", { name: "Startseite", exact: true })).toHaveAttribute("aria-current", "page");
     // The site header of the other pages is not shown twice.
@@ -38,16 +38,16 @@ test.describe("desktop 1536", () => {
     expect(errors).toEqual([]);
   });
 
-  test("navigation: Lernweg, Über Alif, Häufige Fragen lead to their sections; level cards to A0 / A1", async ({ page }) => {
+  test("navigation: Lernweg, Über Arabisan, Häufige Fragen lead to their sections; level cards to A0 / A1", async ({ page }) => {
     await page.goto("/");
     const nav = page.getByTestId("home-header").getByRole("navigation");
-    for (const [label, id] of [["Lernweg", "lernweg"], ["Über Alif", "ueber-alif"], ["Häufige Fragen", "fragen"]] as const) {
+    for (const [label, id] of [["Lernweg", "lernweg"], ["Über Arabisan", "ueber-alif"], ["Häufige Fragen", "fragen"]] as const) {
       await nav.getByRole("link", { name: label }).click();
       await expect(page).toHaveURL(new RegExp(`#${id}$`));
       await expect(page.locator(`#${id}`)).toBeInViewport();
     }
     await page.getByTestId("faq").getByText("Brauche ich ein Konto?").click();
-    await expect(page.getByTestId("faq")).toContainText("Alif speichert deinen Fortschritt in deinem Browser.");
+    await expect(page.getByTestId("faq")).toContainText("Damit speichert Arabisan deinen Fortschritt und deine Ergebnisse.");
     await page.getByTestId("level-card-a1").click();
     await expect(page).toHaveURL(/\/a1$/);
     await expect(page.getByRole("banner")).toContainText("A0"); // the site header on every other page

@@ -11,7 +11,7 @@ import { GrantForm } from "@/components/billing/grant-form";
 import { openLevels, purchasesOf, usageOf } from "@/lib/server/billing";
 import { resultsOf, summarize } from "@/lib/server/progress-store";
 
-export const metadata: Metadata = { title: "Lernende(r) · Alif" };
+export const metadata: Metadata = { title: "Lernende(r) · Arabisan" };
 export const dynamic = "force-dynamic";
 
 const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" }) : "–");

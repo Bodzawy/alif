@@ -17,7 +17,7 @@ import { MarkPart } from "./mark-part";
 import { NumberPart } from "./number-part";
 import { WritePart } from "./write-part";
 import type { CheckContext } from "./writing-check";
-import { T } from "@/i18n/use-locale";
+import { T, useT } from "@/i18n/use-locale";
 
 // A worksheet page: optionally a text that is only READ (no sound, no microphone; step type "phrases"
 // with `reading`), and below it ALL its tasks on one page, in book order. Every task keeps its own
@@ -30,6 +30,7 @@ const taskOf = (part: ReadingPart) => (part.heading ? `${part.heading.arabic} / 
 const partKey = (progressKey: string, index: number) => `${progressKey}#${index}`;
 
 export function ReadingStep({ group, parts, lexicon, adjectives, progressKey }: { group?: PhraseGroup; parts: ReadingPart[]; /** Stems of the words of the lesson and of its adjectives – for checking what the learner writes. */ lexicon: string[]; adjectives: string[]; progressKey: string }) {
+  const t = useT();
   const check = useMemo<CheckContext>(() => ({ lexicon: new Set(lexicon), adjectives: new Set(adjectives) }), [lexicon, adjectives]);
   const tasks = parts.map((part, i) => i).filter((i) => parts[i]!.kind !== "text");
   const doneCount = useSyncExternalStore(
@@ -69,7 +70,7 @@ export function ReadingStep({ group, parts, lexicon, adjectives, progressKey }: 
               </p>
             )}
             <p lang="ar" dir="rtl" className="font-arabic text-3xl font-bold leading-[2.3] sm:text-[2rem]" data-testid="reading-body">
-              {body.map((item) => item.arabic).join(" ")}
+              {body.map((item) => t(item.arabic)).join(" ")}
             </p>
           </article>
         </Sheet>
@@ -102,7 +103,7 @@ export function ReadingStep({ group, parts, lexicon, adjectives, progressKey }: 
                   <div className="px-5 py-4">
                     {block.lines.map((line, l) => (
                       <p key={l} lang="ar" dir="rtl" className="font-arabic text-2xl font-bold leading-[2]">
-                        {line}
+                        {t(line)}
                       </p>
                     ))}
                   </div>

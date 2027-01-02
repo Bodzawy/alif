@@ -86,7 +86,7 @@ export function GuidedSoundWords({ groups, progressKey }: { groups: Groups; prog
   }, [groups]);
   return (
     <GuidedSteps blocks={blocks} partners={partners} progressKey={progressKey} intro="Hör zu und sprich nach – Wort für Wort. Das Mikrofon hört dir zu.">
-      {(guided) => <SoundWordsStep groups={groups} guided={guided} />}
+      {(guided) => <SoundWordsStep groups={groups} progressKey={progressKey} guided={guided} />}
     </GuidedSteps>
   );
 }
@@ -268,6 +268,12 @@ export function GuidedSteps({ blocks, progressKey, intro, partners, arrows = "pi
     for (const id of saved.passed ?? []) result[id] = "done";
     return result;
   }, [mode, flow.state.marks, savedMarks]);
+  // Every block passed = the step is done, however it got there: a block repeated with
+  // "Wiederholen", the buttons (fallback), or leaving the page before the run ended.
+  useEffect(() => {
+    const saved = JSON.parse(savedMarks) as { passed?: string[] };
+    if (blocks.length > 0 && blocks.every((b) => saved.passed?.includes(b.id))) markLessonCompleted(progressKey);
+  }, [savedMarks, blocks, progressKey]);
   const firstOpen = blocks.find((b) => marks[b.id] !== "done")?.id ?? null;
   const active = mode === "guided" ? flow.active : null;
   activeRef.current = active;

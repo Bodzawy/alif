@@ -322,7 +322,7 @@ export const a1Yawm: A1Lesson = {
       slug: "step-12",
       title: "Übung 5: ein passendes Verb",
       navLabel: "Übung 5",
-      instruction: { arabic: "تَدْرِيبٌ (٥): اُكْتُبْ فِعْلاً مُنَاسِباً.", german: "Übung 5: Ergänze ein passendes Verb – mit der richtigen Form für die Person.", note: "Alif bietet je ein passendes Verb in drei Formen an." },
+      instruction: { arabic: "تَدْرِيبٌ (٥): اُكْتُبْ فِعْلاً مُنَاسِباً.", german: "Übung 5: Ergänze ein passendes Verb – mit der richtigen Form für die Person.", note: "Arabisan bietet je ein passendes Verb in drei Formen an." },
       items: T5.map(([before, right, after, options], n) => ({ id: `t5-${n + 1}`, lines: [{ label: String(n + 1), parts: [`${before} `, gap([right], sorted(options)), ` ${after}`] }] })),
     },
     {

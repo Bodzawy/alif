@@ -220,7 +220,7 @@ export const a1Review10: A1Lesson = {
       slug: "step-7",
       title: "Übung 6: Das Wetter in drei Städten",
       navLabel: "Übung 6",
-      instruction: { arabic: "تَدْرِيبٌ (٦): طَالِب (أ): اِسْأَلْ زَمِيلَكَ ثُمَّ امْلَأِ الْفَرَاغَ، اسْتَخْدِمْ: حَارّ – دَافِئ – مُعْتَدِل – بَارِد – بَارِد جِدّاً كَالْمِثَالِ: أ – كَيْفَ حَالُ الْجَوِّ فِي سِيَاتِل فِي شَهْرَيْ يَنَايِر وَفِبْرَايِر؟ ب – الْجَوُّ مُمْطِرٌ وَحَارٌّ.", german: "Übung 6: Du bist Student (أ). Frag nach den leeren Feldern deiner Tabelle (Ägypten, Sydney, Seattle) – die Antworten stehen in der Tabelle von Student (ب).", note: "Alif fragt nach Temperatur und Wetter-Zeichen der Tabelle." },
+      instruction: { arabic: "تَدْرِيبٌ (٦): طَالِب (أ): اِسْأَلْ زَمِيلَكَ ثُمَّ امْلَأِ الْفَرَاغَ، اسْتَخْدِمْ: حَارّ – دَافِئ – مُعْتَدِل – بَارِد – بَارِد جِدّاً كَالْمِثَالِ: أ – كَيْفَ حَالُ الْجَوِّ فِي سِيَاتِل فِي شَهْرَيْ يَنَايِر وَفِبْرَايِر؟ ب – الْجَوُّ مُمْطِرٌ وَحَارٌّ.", german: "Übung 6: Du bist Student (أ). Frag nach den leeren Feldern deiner Tabelle (Ägypten, Sydney, Seattle) – die Antworten stehen in der Tabelle von Student (ب).", note: "Arabisan fragt nach Temperatur und Wetter-Zeichen der Tabelle." },
       items: WEATHER6.map(([q, temp, w, wrongT], n) => {
         const options = sorted([temp, wrongT]);
         const ws = sorted([w, w === "مُشْمِس" ? "مُمْطِر" : "مُشْمِس"]);

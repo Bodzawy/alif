@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { AuthCard, ForgotForm } from "@/components/auth/auth-forms";
 
-export const metadata: Metadata = { title: "Passwort vergessen · Alif" };
+export const metadata: Metadata = { title: "Passwort vergessen · Arabisan" };
 
 export default function ForgotPasswordPage() {
   return (

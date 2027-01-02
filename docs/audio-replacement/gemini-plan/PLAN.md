@@ -82,6 +82,7 @@ Styles: see STYLE-gemini.md (words: pause 1 s; sentences and dialogues: pause 3 
 | 72 | `72-dialogue-fix-female-2.txt` | 1 | 0.1 | **CANCELLED 2026-12-17 – do not record.** Leda – dialogue style – re-record, as 70 | `audio-in/dialogue-fix-female-2.mp3` |
 | 73 | `73-batch-zfix-more.txt` | 20 | 1.3 | male teacher (Charon), sentences style – re-record: 5 sentences of 06 with the names as the lesson writes them (no Tanwin); 13 clips of 13–33 whose pronoun ending came out wrong (ـكَ heard as ـكِ or without its vowel, ـنَّ / ـهُ / ـهِ without their vowel); s0761 (the voice added «سَاعَة»), s0972 (it skipped «(كَنَبَةٌ)»; the paste text writes it between commas) and s1277 (it said «أَزُورُهُ»; the paste text writes «أَزُورْ»). The paste text writes ـكَا / ـنَّا / ـهُو / ـهِي as in 66 and 70 | `audio-in/batch-zfix-more.mp3` |
 | 74 | `74-batch-zfix-more2.txt` | 2 | 0.2 | male teacher (Charon), sentences style – re-record, as 73: s0355 (skipped in part 36, so it has no clip yet) and s0644 (part 39: the voice added a digit «أَرْبَعَة» at the end of the phone number; its clip is held back) | `audio-in/batch-zfix-more2.mp3` |
+| 75 | `75-batch-qism.txt` | 1 | 0.1 | male teacher (Charon), words style – the word قِسْمٌ (Lektion 3, Sin, step 2) had no recording | `audio-in/batch-qism.mp3` |
 
 From part 13 on, the paste texts (.txt) write the final vowel of the pronouns at a pause as in 66 (decision 2026-12-15: نَحْنُ، أَنْتَ، ـكَ، ـنَّ keep their vowel at a stop); the .json keeps the lesson text, so the clips are filed under it.
 

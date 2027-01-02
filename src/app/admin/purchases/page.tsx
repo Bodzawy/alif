@@ -8,7 +8,7 @@ import { formatPrice } from "@/lib/billing";
 import { requireAdmin } from "@/lib/server/admin";
 import { getDb } from "@/lib/server/db";
 
-export const metadata: Metadata = { title: "Käufe · Alif" };
+export const metadata: Metadata = { title: "Käufe · Arabisan" };
 export const dynamic = "force-dynamic";
 
 const day = (seconds: number) => new Date(seconds * 1000).toLocaleDateString("de-DE");

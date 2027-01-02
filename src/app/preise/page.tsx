@@ -9,7 +9,7 @@ import { currentUser } from "@/lib/server/auth";
 import { freeLimits, openLevels, usageOf } from "@/lib/server/billing";
 import { stripeReady } from "@/lib/server/stripe";
 
-export const metadata: Metadata = { title: "Preise · Alif" };
+export const metadata: Metadata = { title: "Preise · Arabisan" };
 export const dynamic = "force-dynamic";
 
 const date = (seconds: number) => new Date(seconds * 1000).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });

@@ -1,8 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import { VocabularyCard } from "@/components/lessons/vocabulary-card";
+import { markExercisePassed } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 import type { A1Word, SoundItem } from "@/data/types";
 
@@ -34,10 +35,19 @@ export type GuidedView = {
 /** A row of "Wörter": the sound and its words – or (step "words") a titled group of picture words. */
 export type WordRow = { sound?: SoundItem; id?: string; title?: string; titleArabic?: string; paired?: boolean; words: A1Word[] };
 
-export function SoundWordsStep({ groups, guided }: { groups: WordRow[]; guided?: GuidedView }) {
+export function SoundWordsStep({ groups, progressKey, guided }: { groups: WordRow[]; progressKey?: string; guided?: GuidedView }) {
   const session = usePracticeSession();
   const t = useT();
   const passed = (id: string) => (guided ? guided.passed(id) : session.passed.has(id));
+
+  // With the buttons (no microphone flow) a right answer is saved too, under the guided block's id.
+  useEffect(() => {
+    if (!progressKey) return;
+    for (const { sound, words } of groups) {
+      if (sound && session.passed.has(sound.exercise.id)) markExercisePassed(progressKey, sound.id);
+      for (const word of words) if (session.passed.has(word.exercise.id)) markExercisePassed(progressKey, word.id);
+    }
+  }, [session.passed, groups, progressKey]);
 
   const wordCard = (word: A1Word) =>
     guided ? (

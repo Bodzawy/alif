@@ -313,7 +313,7 @@ export const a1Drills4: A1Lesson = {
       slug: "step-4",
       title: "Übung 4: Wie heißen die Studenten?",
       navLabel: "Übung 4",
-      instruction: { arabic: "تَدْرِيبٌ (٤): اِسْأَلْ زَمِيلَكَ عَنِ الْأَسْمَاءِ النَّاقِصَةِ فِي الصُّوَرِ. مِثَال: مَا اسْمُ طَالِبِ أ، مَا اسْمُهُ؟", german: "Übung 4: In Bild 1 fehlen andere Namen als in Bild 2. Frag nach den fehlenden Namen – hier gibt dir Alif die Antwort aus dem Bild deines Partners." },
+      instruction: { arabic: "تَدْرِيبٌ (٤): اِسْأَلْ زَمِيلَكَ عَنِ الْأَسْمَاءِ النَّاقِصَةِ فِي الصُّوَرِ. مِثَال: مَا اسْمُ طَالِبِ أ، مَا اسْمُهُ؟", german: "Übung 4: In Bild 1 fehlen andere Namen als in Bild 2. Frag nach den fehlenden Namen – hier gibt dir Arabisan die Antwort aus dem Bild deines Partners." },
       items: STUDENTS.map(([letter, name, female, asks]) => ({
         id: `student-${asks}-${letter === "هـ" ? "h" : letter.charCodeAt(0)}`,
         arabic: female ? `مَا اسْمُ طَالِبَةِ ${letter}؟ مَا اسْمُهَا؟` : `مَا اسْمُ طَالِبِ ${letter}؟ مَا اسْمُهُ؟`,
@@ -522,7 +522,7 @@ export const a1AnaMisri: A1Lesson = {
       slug: "step-4",
       title: "Rollenspiel: Übung 1",
       navLabel: "Rollenspiel 1",
-      instruction: { arabic: "تَدْرِيبٌ (١): كَرِّرْ حِوَارَ الْمُحَادَثَةِ فِي التَّقْدِيمِ السَّابِقِ مَعَ تَغْيِيرِ أَسْمَاءِ الْبِلَادِ وَالشَّخْصِيَّاتِ مَعَ زَمِيلِكَ.", german: "Übung 1: Wiederhole die Unterhaltung – du sprichst eine Rolle, Alif die andere." },
+      instruction: { arabic: "تَدْرِيبٌ (١): كَرِّرْ حِوَارَ الْمُحَادَثَةِ فِي التَّقْدِيمِ السَّابِقِ مَعَ تَغْيِيرِ أَسْمَاءِ الْبِلَادِ وَالشَّخْصِيَّاتِ مَعَ زَمِيلِكَ.", german: "Übung 1: Wiederhole die Unterhaltung – du sprichst eine Rolle, Arabisan die andere." },
       dialogue: mustafaYamahu,
     },
     { kind: "dialogue", mode: "listen", slug: "step-5", title: "Anhören 2: Im Flugzeug", navLabel: "Anhören 2", instruction: { arabic: "تَدْرِيبٌ (٢): اِقْرَأْ هَذَا الْحِوَارَ.", german: "Übung 2: Lies und hör die Unterhaltung.", note: "Nützliches Wort: فِي إِجَازَةٍ – im Urlaub." }, dialogue: planeDialogue },
@@ -533,7 +533,7 @@ export const a1AnaMisri: A1Lesson = {
       slug: "step-7",
       title: "Rollenspiel 2: Im Flugzeug",
       navLabel: "Rollenspiel 2",
-      instruction: { arabic: "كَرِّرِ الْحِوَارَ مَرَّةً أُخْرَى مُسْتَخْدِماً بِلَاداً وَأَسْمَاءً مُخْتَلِفَةً.", german: "Spiel eine Rolle – Alif spricht die andere.", note: "Mit anderen Ländern und Namen: dafür ist Übung 5 und 6 da." },
+      instruction: { arabic: "كَرِّرِ الْحِوَارَ مَرَّةً أُخْرَى مُسْتَخْدِماً بِلَاداً وَأَسْمَاءً مُخْتَلِفَةً.", german: "Spiel eine Rolle – Arabisan spricht die andere.", note: "Mit anderen Ländern und Namen: dafür ist Übung 5 und 6 da." },
       dialogue: planeDialogue,
     },
     {
@@ -557,7 +557,7 @@ export const a1AnaMisri: A1Lesson = {
       slug: "step-10",
       title: "Übung 6: Wähle das Land",
       navLabel: "Übung 6",
-      instruction: { arabic: "تَدْرِيبٌ (٦): أ – اِخْتَرْ بَلَداً مِنْ بَيْنِ الْقَوْسَيْنِ وَأَجِبْ عَنِ الْأَسْئِلَةِ. ب – صَحِّحْ وَكَرِّرْ مَعَ زَمِيلِكَ.", german: "Übung 6: Wähle eins der beiden Länder und antworte mit dem Land und der Nationalität.", note: "Alif nimmt jeweils das Land, zu dem der Name passt; die Nationalität muss zur Person passen." },
+      instruction: { arabic: "تَدْرِيبٌ (٦): أ – اِخْتَرْ بَلَداً مِنْ بَيْنِ الْقَوْسَيْنِ وَأَجِبْ عَنِ الْأَسْئِلَةِ. ب – صَحِّحْ وَكَرِّرْ مَعَ زَمِيلِكَ.", german: "Übung 6: Wähle eins der beiden Länder und antworte mit dem Land und der Nationalität.", note: "Arabisan nimmt jeweils das Land, zu dem der Name passt; die Nationalität muss zur Person passen." },
       items: CHOOSE_ITEMS,
     },
     {

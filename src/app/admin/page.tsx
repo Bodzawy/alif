@@ -8,7 +8,7 @@ import { COUNTRY_CODES, countryName } from "@/lib/countries";
 import { listLearners, overview, requireAdmin } from "@/lib/server/admin";
 import { formatUsd, monthOrCurrent, monthSummary } from "@/lib/server/azure-usage";
 
-export const metadata: Metadata = { title: "Verwaltung · Alif" };
+export const metadata: Metadata = { title: "Verwaltung · Arabisan" };
 export const dynamic = "force-dynamic";
 
 const date = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }) : "–");

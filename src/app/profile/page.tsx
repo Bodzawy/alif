@@ -12,7 +12,7 @@ import { currentUser } from "@/lib/server/auth";
 import { freeLimits, openLevels, paywallOn, usageOf } from "@/lib/server/billing";
 import { resultsOf, summarize } from "@/lib/server/progress-store";
 
-export const metadata: Metadata = { title: "Mein Profil · Alif" };
+export const metadata: Metadata = { title: "Mein Profil · Arabisan" };
 export const dynamic = "force-dynamic";
 
 export default async function ProfilePage({ searchParams }: { searchParams: Promise<{ verified?: string }> }) {

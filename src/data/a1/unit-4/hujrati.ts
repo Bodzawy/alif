@@ -363,7 +363,7 @@ export const a1Hujrati: A1Lesson = {
       items: SHOP_ITEMS,
     },
     { kind: "dialogue", mode: "listen", slug: "step-14", title: "Übung 3: Wie schreibt man das? – Anhören", navLabel: "Hören: Hefter", instruction: { arabic: "تَدْرِيبٌ (٣): مَا الْهِجَاءُ؟ ١) اِسْمَعِ الْحِوَارَ ثُمَّ قُلْ: عَمَّ يَسْأَلُ الْمُوَظَّفَ؟", german: "Übung 3: Hör die Unterhaltung: Wonach fragt der Kunde?", note: "Nützliche Wörter: دَبَّاسَة (Hefter) – سَمَّاعَة (Kopfhörer) – فَتَّاحَة (Brieföffner) – ظَرْف (Umschlag) – كَيْفَ تَقُولُ بِالْعَرَبِيَّةِ؟ (Wie sagt man auf Arabisch?) – مَا هُوَ الْهِجَاءُ؟ (Wie schreibt man es?) – مِمْحَاة (Radiergummi)." }, dialogue: spellingDialogue },
-    { kind: "dialogue", mode: "roleplay", slug: "step-15", title: "Übung 3: Rollenspiel", navLabel: "Rollenspiel", instruction: { arabic: "٢) اِقْرَأْ وَكَرِّرِ الْحِوَارَ مَعَ زَمِيلِكَ.", german: "Lies und wiederhole die Unterhaltung – du sprichst eine Rolle, Alif die andere." }, dialogue: spellingDialogue },
+    { kind: "dialogue", mode: "roleplay", slug: "step-15", title: "Übung 3: Rollenspiel", navLabel: "Rollenspiel", instruction: { arabic: "٢) اِقْرَأْ وَكَرِّرِ الْحِوَارَ مَعَ زَمِيلِكَ.", german: "Lies und wiederhole die Unterhaltung – du sprichst eine Rolle, Arabisan die andere." }, dialogue: spellingDialogue },
     {
       kind: "spell",
       slug: "step-16",

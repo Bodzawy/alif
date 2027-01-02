@@ -14,7 +14,7 @@ const FEATURES = [
 
 export function FeatureStrip() {
   return (
-    <section aria-label="Was Alif bietet" className="mx-auto max-w-[92rem] px-4 pb-10 pt-10 sm:px-8 lg:px-12 home-feature-strip">
+    <section aria-label="Was Arabisan bietet" className="mx-auto max-w-[92rem] px-4 pb-10 pt-10 sm:px-8 lg:px-12 home-feature-strip">
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5" data-testid="feature-strip">
         {FEATURES.map(({ icon: Icon, title, text, card, bubble }) => (
           <li key={title} className={`reveal group flex items-center gap-4 rounded-3xl border-b-4 bg-white p-5 shadow-card transition hover:-translate-y-1 hover:shadow-[0_16px_30px_-18px_rgb(20_33_61/0.35)] motion-reduce:hover:translate-y-0 ${card}`}>

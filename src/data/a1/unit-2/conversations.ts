@@ -142,12 +142,12 @@ export const a1Wajdi: A1Lesson = {
       navLabel: "Rollenspiel 1",
       instruction: {
         arabic: "تَدْرِيبٌ (١): اِقْرَأْ كُلَّ حِوَارٍ مَعَ زَمِيلِكَ وَكَرِّرْهُ.",
-        german: "Übung 1: Lies jede Unterhaltung mit deinem Lernpartner und wiederhole sie. Hier spricht Alif die anderen Rollen.",
+        german: "Übung 1: Lies jede Unterhaltung mit deinem Lernpartner und wiederhole sie. Hier spricht Arabisan die anderen Rollen.",
         note: "Übe die Rollenspiele mit verschiedenen Rollen.",
       },
       dialogue: wajdiDialogue,
     },
-    { kind: "dialogue", mode: "roleplay", slug: "step-7", title: "Rollenspiel 2: Übung 1 – Teresa, Esther, Susi", navLabel: "Rollenspiel 2", instruction: { arabic: "تَدْرِيبٌ (١): اِقْرَأْ كُلَّ حِوَارٍ مَعَ زَمِيلِكَ وَكَرِّرْهُ.", german: "Übung 1: die zweite Unterhaltung. Alif spricht die anderen Rollen." }, dialogue: suziDialogue },
+    { kind: "dialogue", mode: "roleplay", slug: "step-7", title: "Rollenspiel 2: Übung 1 – Teresa, Esther, Susi", navLabel: "Rollenspiel 2", instruction: { arabic: "تَدْرِيبٌ (١): اِقْرَأْ كُلَّ حِوَارٍ مَعَ زَمِيلِكَ وَكَرِّرْهُ.", german: "Übung 1: die zweite Unterhaltung. Arabisan spricht die anderen Rollen." }, dialogue: suziDialogue },
     {
       kind: "quiz",
       slug: "step-8",
@@ -464,7 +464,7 @@ export const a1ManAnta: A1Lesson = {
       slug: "step-6",
       title: "Rollenspiel: Übung 1 – Präsentation (أ)",
       navLabel: "Rollenspiel (أ)",
-      instruction: { arabic: "تَدْرِيبٌ (١): اِقْرَأْ وَكَرِّرِ الْحِوَارَ فِي تَقْدِيمِ (أ) مَعَ زَمِيلِكَ.", german: "Übung 1: Lies und wiederhole die Unterhaltung aus (أ) mit deinem Lernpartner. Wähle: Du fragst – oder du antwortest. Alif spricht die anderen." },
+      instruction: { arabic: "تَدْرِيبٌ (١): اِقْرَأْ وَكَرِّرِ الْحِوَارَ فِي تَقْدِيمِ (أ) مَعَ زَمِيلِكَ.", german: "Übung 1: Lies und wiederhole die Unterhaltung aus (أ) mit deinem Lernpartner. Wähle: Du fragst – oder du antwortest. Arabisan spricht die anderen." },
       dialogue: manAntaA,
     },
     { kind: "match", slug: "step-7", title: "Übung 2: Pronomen und Frage", navLabel: "Übung 2", instruction: { arabic: "تَدْرِيبٌ (٢): صِلِ الضَّمِيرَ بِالسُّؤَالِ الْمُنَاسِبِ.", german: "Übung 2: Welche Frage passt zu welchem Pronomen?" }, match: PRONOUN_MATCH },
@@ -480,7 +480,7 @@ export const a1ManAnta: A1Lesson = {
       navLabel: "Rollenspiel (ب)",
       instruction: {
         arabic: "تَدْرِيبٌ (٧): كَرِّرِ الْحِوَارَ فِي تَقْدِيمِ (ب) مَعَ زُمَلَائِكَ.",
-        german: "Übung 7: Wiederhole die Unterhaltung aus (ب). Wähle eine Rolle – Alif spricht die anderen.",
+        german: "Übung 7: Wiederhole die Unterhaltung aus (ب). Wähle eine Rolle – Arabisan spricht die anderen.",
         note: "Eigene Namen kann die Bewertung nicht prüfen – sprich die Namen aus dem Dialog.",
       },
       dialogue: manAntaB,

@@ -365,7 +365,7 @@ export const a1HurufAlMadd: A1Lesson = {
       instruction: {
         arabic: "تَدْرِيبٌ (٩): اُكْتُبْ مَا يُمْلَى عَلَيْكَ.",
         german: "Übung 9: Diktat – hör zu und schreib das ganze Wort.",
-        note: "Alif diktiert zehn Wörter aus Übung 7 (nur Buchstaben, die du schon kennst).",
+        note: "Arabisan diktiert zehn Wörter aus Übung 7 (nur Buchstaben, die du schon kennst).",
       },
       gaps: gaps2(
         "listen",

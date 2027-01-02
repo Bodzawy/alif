@@ -36,12 +36,12 @@ export async function createCheckout(user: User, level: PaidLevel, baseUrl: stri
         price_data: {
           currency: CURRENCY,
           unit_amount: plan.cents,
-          product_data: { name: `Alif ${plan.name} – ${ACCESS_MONTHS} Monate Zugang`, description: plan.title },
+          product_data: { name: `Arabisan ${plan.name} – ${ACCESS_MONTHS} Monate Zugang`, description: plan.title },
         },
       },
     ],
     metadata: { app: "alif", user_id: String(user.id), level },
-    payment_intent_data: { metadata: { app: "alif", user_id: String(user.id), level }, description: `Alif ${plan.name}` },
+    payment_intent_data: { metadata: { app: "alif", user_id: String(user.id), level }, description: `Arabisan ${plan.name}` },
     success_url: `${baseUrl}/preise?paid=1`,
     cancel_url: `${baseUrl}/preise?paid=0`,
   });

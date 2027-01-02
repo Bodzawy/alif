@@ -136,7 +136,7 @@ export function ClozeStep({ items, bank, progressKey }: { items: ClozeItem[]; ba
                 <div className="min-w-0 flex-1">
                   {item.hint && (
                     <p className="mb-2 text-sm text-muted-foreground">
-                      <MixedText text={item.hint} />
+                      <MixedText text={t(item.hint)} />
                     </p>
                   )}
                   {item.lines.map((line, l) => {
