@@ -2,7 +2,7 @@ import type { WordPick } from "@/data/types";
 
 import { maddLetters, type MaddKind } from "./madd";
 
-// "ضع خطًّا تحت الكلمات …" (Lektion 2): the words of a word-pick step – a list,
+// "ضع خطّاً تحت الكلمات …" (Lektion 2): the words of a word-pick step – a list,
 // or the words of dialogue lines (punctuation cut off) – and which of them the
 // learner has to underline: those with a Dehnungsbuchstabe, or those without.
 

@@ -31,10 +31,10 @@ describe("A0 round score", () => {
   });
 
   it("rates the score", () => {
-    expect(scoreRating(100).arabic).toBe("ممتاز جدًا");
+    expect(scoreRating(100).arabic).toBe("ممتاز جداً");
     expect(scoreRating(95).arabic).toBe("ممتاز");
     expect(scoreRating(90).arabic).toBe("ممتاز");
-    expect(scoreRating(85).arabic).toBe("جيد جدًا");
+    expect(scoreRating(85).arabic).toBe("جيد جداً");
     expect(scoreRating(79).arabic).toBe("يحتاج إلى مزيد من التدريب");
   });
 });

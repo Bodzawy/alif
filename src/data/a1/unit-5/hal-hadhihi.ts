@@ -31,7 +31,7 @@ export const presentationA: Dialogue = {
     ["u5-a-1", "mudarris", "هَلْ هَذِهِ نَظَّارَةٌ؟", "هل هذه نظارة", "Hal hādhihi naẓẓāra?", "Ist das eine Brille?"],
     ["u5-a-2", "talib", "لَا، هَذِهِ لَيْسَتْ نَظَّارَةً. هَذِهِ حَقِيبَةٌ.", "لا هذه ليست نظارة هذه حقيبة", "Lā, hādhihi laysat naẓẓāratan. Hādhihi ḥaqība.", "Nein, das ist keine Brille. Das ist eine Tasche."],
     ["u5-a-3", "mudarris", "هَلْ هَذَا كِتَابٌ؟", "هل هذا كتاب", "Hal hādhā kitāb?", "Ist das ein Buch?"],
-    ["u5-a-4", "taliba", "لَا، هَذَا لَيْسَ كِتَابًا. هَذَا قَلَمٌ.", "لا هذا ليس كتابا هذا قلم", "Lā, hādhā laysa kitāban. Hādhā qalam.", "Nein, das ist kein Buch. Das ist ein Stift."],
+    ["u5-a-4", "taliba", "لَا، هَذَا لَيْسَ كِتَاباً. هَذَا قَلَمٌ.", "لا هذا ليس كتابا هذا قلم", "Lā, hādhā laysa kitāban. Hādhā qalam.", "Nein, das ist kein Buch. Das ist ein Stift."],
   ]),
   question: { prompt: "هَلْ هَذِهِ نَظَّارَةٌ؟ – Was hält der Lehrer im ersten Bild?", options: ["Eine Tasche.", "Eine Brille.", "Ein Buch."], answer: 0 },
 };
@@ -53,14 +53,14 @@ export const presentationB: Dialogue = {
 /** تدريب ١: [question, the thing in the picture, masculine?, picture]. */
 const T1: Array<[q: string, asked: string, askedM: boolean, shown: string, shownM: boolean, src: string, alt: string]> = [
   ["هَلْ هَذِهِ حَقِيبَةٌ؟", "حَقِيبَةً", false, "سَيَّارَةٌ", false, "/images/vocabulary/sayyara.svg", "Ein Auto"],
-  ["هَلْ هَذَا كُرْسِيٌّ؟", "كُرْسِيًّا", true, "مِصْبَاحٌ", true, "/images/a1/unit-4/misbah.svg", "Eine Lampe"],
+  ["هَلْ هَذَا كُرْسِيٌّ؟", "كُرْسِيّاً", true, "مِصْبَاحٌ", true, "/images/a1/unit-4/misbah.svg", "Eine Lampe"],
   ["هَلْ هَذِهِ طَاوِلَةٌ؟", "طَاوِلَةً", false, "كُرَّاسَةٌ", false, "/images/a1/unit-4/kurrasa.svg", "Ein Heft"],
-  ["هَلْ هَذَا مِصْبَاحٌ؟", "مِصْبَاحًا", true, "بَابٌ", true, "/images/vocabulary/bab.svg", "Eine Tür"],
+  ["هَلْ هَذَا مِصْبَاحٌ؟", "مِصْبَاحاً", true, "بَابٌ", true, "/images/vocabulary/bab.svg", "Eine Tür"],
   ["هَلْ هَذِهِ سَجَّادَةٌ؟", "سَجَّادَةً", false, "نَافِذَةٌ", false, "/images/a1/unit-4/nafidha.svg", "Ein Fenster"],
-  ["هَلْ هَذَا سَرِيرٌ؟", "سَرِيرًا", true, "قَلَمٌ", true, "/images/vocabulary/qalam.svg", "Ein Stift"],
+  ["هَلْ هَذَا سَرِيرٌ؟", "سَرِيراً", true, "قَلَمٌ", true, "/images/vocabulary/qalam.svg", "Ein Stift"],
   ["هَلْ هَذِهِ طَاوِلَةٌ؟", "طَاوِلَةً", false, "سِتَارَةٌ", false, "/images/a1/sin/sitara.svg", "Ein Vorhang"],
   ["هَلْ هَذِهِ سَلَّةٌ؟", "سَلَّةً", false, "مَكْتَبَةٌ", false, "/images/a1/unit-4/maktaba.svg", "Bücherregale"],
-  ["هَلْ هَذَا طَالِبٌ؟", "طَالِبًا", true, "مَكْتَبٌ", true, "/images/a1/mim/maktab.svg", "Ein Schreibtisch"],
+  ["هَلْ هَذَا طَالِبٌ؟", "طَالِباً", true, "مَكْتَبٌ", true, "/images/a1/mim/maktab.svg", "Ein Schreibtisch"],
 ];
 const T1_ITEMS: ClozeItem[] = T1.map(([q, asked, askedM, shown, shownM, src, alt], n) => {
   const neg = `${askedM ? "هَذَا لَيْسَ" : "هَذِهِ لَيْسَتْ"} ${asked}،`;
@@ -80,7 +80,7 @@ const T1_ITEMS: ClozeItem[] = T1.map(([q, asked, askedM, shown, shownM, src, alt
 });
 
 const T3: QuizItem[] = [
-  { id: "bab", arabic: "هَلْ هَذَا بَابٌ؟", german: "Beispiel (Bild: ein Stift)", questions: [{ prompt: "Die richtige Antwort:", options: ["نَعَمْ، هَذَا كُرْسِيٌّ.", "لَا، هَذَا بَابٌ.", "لَا، هَذَا لَيْسَ بَابًا. هَذَا قَلَمٌ."], answer: 2 }] },
+  { id: "bab", arabic: "هَلْ هَذَا بَابٌ؟", german: "Beispiel (Bild: ein Stift)", questions: [{ prompt: "Die richtige Antwort:", options: ["نَعَمْ، هَذَا كُرْسِيٌّ.", "لَا، هَذَا بَابٌ.", "لَا، هَذَا لَيْسَ بَاباً. هَذَا قَلَمٌ."], answer: 2 }] },
   { id: "mihfaza", arabic: "هَلْ هَذِهِ مِحْفَظَتُكَ؟", questions: [{ prompt: "Die richtige Antwort:", options: ["لَا، هَذِهِ لَيْسَتْ مِحْفَظَتَنَا.", "لَا، هَذِهِ لَيْسَتْ مِحْفَظَتِي.", "لَا، هَذِهِ لَيْسَتْ مِحْفَظَتَكَ."], answer: 1 }] },
   { id: "sayyara", arabic: "هَلْ هَذِهِ سَيَّارَتُكُمْ؟", questions: [{ prompt: "Die richtige Antwort:", options: ["لَا، هَذِهِ لَيْسَتْ سَيَّارَتَنَا. هَذِهِ سَيَّارَتُهُمْ.", "لَا، هَذِهِ لَيْسَتْ سَيَّارَتَكُمَا. هَذِهِ سَيَّارَتُنَا.", "لَا، هَذِهِ لَيْسَتْ سَيَّارَتِي. هَذِهِ سَيَّارَتُهُ."], answer: 0 }] },
   { id: "mudarris", arabic: "هَلْ هَذَا مُدَرِّسُكُنَّ؟", questions: [{ prompt: "Die richtige Antwort:", options: ["لَا، هَذَا لَيْسَ مُدَرِّسَكُمَا. هَذَا مُدَرِّسِي.", "لَا، هَذَا لَيْسَ مُدَرِّسَكَ. هَذَا مُدَرِّسُهُمَا.", "لَا، هَذَا لَيْسَ مُدَرِّسَنَا. هَذَا مُدَرِّسُهُنَّ."], answer: 2 }] },
@@ -88,7 +88,7 @@ const T3: QuizItem[] = [
 
 const T4: ClozeItem[] = [
   { id: "kitab", hint: "Beispiel: zwei Jungen, ein Mädchen zeigt auf das Buch", lines: [{ label: "س", parts: ["هَلْ هَذَا كِتَابُكَ؟"] }, { label: "ج", parts: ["لَا، هَذَا لَيْسَ كِتَابِي. هَذَا كِتَابُهُمَا."] }] },
-  { id: "awraq", hint: "Zwei Mädchen und ein Mann mit Papieren", lines: [{ label: "س", parts: ["هَلْ هَذِهِ أَوْرَاقٌ؟"] }, { label: "ج", parts: ["لَا، ", gap(["هَذِهِ لَيْسَتْ أَوْرَاقًا."], ["هَذِهِ لَيْسَتْ أَوْرَاقًا.", "هَذَا لَيْسَ أَوْرَاقًا.", "هَذِهِ لَيْسَتْ أَوْرَاقِي."])] }] },
+  { id: "awraq", hint: "Zwei Mädchen und ein Mann mit Papieren", lines: [{ label: "س", parts: ["هَلْ هَذِهِ أَوْرَاقٌ؟"] }, { label: "ج", parts: ["لَا، ", gap(["هَذِهِ لَيْسَتْ أَوْرَاقاً."], ["هَذِهِ لَيْسَتْ أَوْرَاقاً.", "هَذَا لَيْسَ أَوْرَاقاً.", "هَذِهِ لَيْسَتْ أَوْرَاقِي."])] }] },
   { id: "nuqud", hint: "(أَنْتَ) – ein Junge gibt einem anderen Geld", lines: [{ label: "س", parts: ["هَلْ هَذِهِ نُقُودُكَ؟"] }, { label: "ج", parts: ["لَا، ", gap(["هَذِهِ لَيْسَتْ نُقُودِي."], ["هَذِهِ لَيْسَتْ نُقُودِي.", "هَذِهِ لَيْسَتْ نُقُودَكَ.", "هَذَا لَيْسَ نُقُودِي."]), " هَذِهِ ", gap(["نُقُودُكَ."], ["نُقُودُكَ.", "نُقُودِي.", "نُقُودُهُ."]), " (أَنْتَ)"] }] },
 ];
 
@@ -96,7 +96,7 @@ const T5: Array<[q: string, a: string]> = [
   ["هَلْ هَذَا بَيْتُكُمْ؟", "لَا، هَذَا لَيْسَ بَيْتَنَا."],
   ["هَلْ هَذِهِ سَيَّارَتُهُمْ؟", "لَا، هَذِهِ لَيْسَتْ سَيَّارَتَهُمْ."],
   ["هَلْ هَذَا قَلَمُكَ؟", "لَا، هَذَا لَيْسَ قَلَمِي."],
-  ["هَلْ هَذَا بَابٌ؟ (فَصْل)", "لَا، هَذَا لَيْسَ بَابًا. هَذَا فَصْلٌ."],
+  ["هَلْ هَذَا بَابٌ؟ (فَصْل)", "لَا، هَذَا لَيْسَ بَاباً. هَذَا فَصْلٌ."],
   ["هَلْ هَذِهِ مِحْفَظَتُكَ؟", "لَا، هَذِهِ لَيْسَتْ مِحْفَظَتِي."],
   ["هَلْ هَذِهِ دَبَّاسَتُكُمَا؟", "لَا، هَذِهِ لَيْسَتْ دَبَّاسَتَنَا."],
   ["هَلْ هَذِهِ نُقُودُكُنَّ؟", "لَا، هَذِهِ لَيْسَتْ نُقُودَنَا."],
@@ -115,12 +115,12 @@ const NADIM: Array<[arabic: string, german: string]> = [
   ["أُمِّي اسْمُهَا سَلْوَى، هِيَ لَيْسَتْ لُبْنَانِيَّةً، هِيَ سُورِيَّةٌ.", "Meine Mutter heißt Salwa, sie ist keine Libanesin, sie ist Syrerin."],
   ["نَحْنُ الْآنَ فِي بَيْرُوتَ. نَحْنُ عَلَى الشَّاطِئِ.", "Wir sind jetzt in Beirut. Wir sind am Strand."],
   ["هَذِهِ صَدِيقَتُنَا عَالِيَة.", "Das ist unsere Freundin Aliya."],
-  ["هِيَ لَيْسَتْ لُبْنَانِيَّةً، هِيَ سُورِيَّةٌ أَيْضًا وَهَذِهِ أُسْرَتُهَا.", "Sie ist keine Libanesin, sie ist auch Syrerin, und das ist ihre Familie."],
+  ["هِيَ لَيْسَتْ لُبْنَانِيَّةً، هِيَ سُورِيَّةٌ أَيْضاً وَهَذِهِ أُسْرَتُهَا.", "Sie ist keine Libanesin, sie ist auch Syrerin, und das ist ihre Familie."],
 ];
 const NADIM_Q: ClozeItem[] = [
   { id: "n1", image: { ...BEACH, wide: true }, lines: [{ label: "١", parts: ["هَذِهِ صُورَةُ مَنْ؟"] }, { label: "", parts: ["هَذِهِ ", gap(["صُورَةُ أُسْرَةِ نَدِيم."], ["صُورَةُ أُسْرَةِ نَدِيم.", "صُورَةُ أُسْرَةِ عَالِيَة.", "صُورَةُ سَلْوَى."]), " هَذِهِ ", gap(["صُورَةُ أُسْرَتِهِ."], ["صُورَةُ أُسْرَتِهِ.", "صُورَةُ أُسْرَتِهَا.", "صُورَةُ أُسْرَتِي."])] }] },
   { id: "n2", image: { ...BEACH, wide: true }, lines: [{ label: "٢", parts: ["مِنْ أَيْنَ هُوَ؟"] }, { label: "", parts: ["هُوَ مِنْ ", gap(["لُبْنَانَ."], ["لُبْنَانَ.", "سُورِيَا.", "بَيْرُوتَ."]), " هُوَ ", gap(["لُبْنَانِيٌّ."], ["لُبْنَانِيٌّ.", "سُورِيٌّ.", "لُبْنَانِيَّةٌ."])] }] },
-  { id: "n3", image: { ...BEACH, wide: true }, lines: [{ label: "٣", parts: ["هَلْ أُمُّهُ لُبْنَانِيَّةٌ؟"] }, { label: "", parts: [gap(["لَا، هِيَ لَيْسَتْ لُبْنَانِيَّةً، هِيَ سُورِيَّةٌ."], ["لَا، هِيَ لَيْسَتْ لُبْنَانِيَّةً، هِيَ سُورِيَّةٌ.", "نَعَمْ، هِيَ لُبْنَانِيَّةٌ.", "لَا، هُوَ لَيْسَ لُبْنَانِيًّا."])] }] },
+  { id: "n3", image: { ...BEACH, wide: true }, lines: [{ label: "٣", parts: ["هَلْ أُمُّهُ لُبْنَانِيَّةٌ؟"] }, { label: "", parts: [gap(["لَا، هِيَ لَيْسَتْ لُبْنَانِيَّةً، هِيَ سُورِيَّةٌ."], ["لَا، هِيَ لَيْسَتْ لُبْنَانِيَّةً، هِيَ سُورِيَّةٌ.", "نَعَمْ، هِيَ لُبْنَانِيَّةٌ.", "لَا، هُوَ لَيْسَ لُبْنَانِيّاً."])] }] },
   { id: "n4", image: { ...BEACH, wide: true }, lines: [{ label: "٤", parts: ["مِنْ أَيْنَ هِيَ؟"] }, { label: "", parts: ["هِيَ مِنْ ", gap(["سُورِيَا."], ["سُورِيَا.", "لُبْنَانَ.", "مِصْرَ."])] }] },
   { id: "n5", image: { ...BEACH, wide: true }, lines: [{ label: "٥", parts: ["مَا اسْمُ صَدِيقَتِهِمْ؟"] }, { label: "", parts: ["اسْمُهَا ", gap(["عَالِيَة."], ["عَالِيَة.", "سَلْوَى.", "نَدِيم."])] }] },
   { id: "n6", image: { ...BEACH, wide: true }, lines: [{ label: "٦", parts: ["هَلْ صَدِيقَتُهُمْ لُبْنَانِيَّةٌ؟"] }, { label: "", parts: [gap(["لَا، هِيَ لَيْسَتْ لُبْنَانِيَّةً، هِيَ سُورِيَّةٌ."], ["لَا، هِيَ لَيْسَتْ لُبْنَانِيَّةً، هِيَ سُورِيَّةٌ.", "نَعَمْ، هِيَ لُبْنَانِيَّةٌ."])] }] },
@@ -132,7 +132,7 @@ const MAJID: ClozeItem[] = [
   { id: "m1", lines: [{ label: "", parts: ["أَنَا اسْمِي ", gap(["مَاجِد."], ["مَاجِد.", "نَدِيم.", "سَلْوَى."]), " هَذِهِ ", gap(["صُورَةُ"], ["صُورَةُ", "صُورَتُهُ"]), " أُسْرَتِي. أَنَا مِنْ مِصْرَ. أَنَا ", gap(["مِصْرِيٌّ."], ["مِصْرِيٌّ.", "مِصْرِيَّةٌ.", "لُبْنَانِيٌّ."])] }] },
   { id: "m2", lines: [{ label: "", parts: ["أُمِّي اسْمُهَا ", gap(["سُعَاد.", "مُنَى.", "فَاطِمَة."], ["سُعَاد.", "مُنَى.", "فَاطِمَة.", "مَاجِد."]), " هِيَ لَيْسَتْ مِصْرِيَّةً، هِيَ ", gap(["سُورِيَّةٌ.", "لُبْنَانِيَّةٌ.", "مَغْرِبِيَّةٌ."], ["سُورِيَّةٌ.", "لُبْنَانِيَّةٌ.", "مَغْرِبِيَّةٌ.", "مِصْرِيَّةٌ."])] }] },
   { id: "m3", lines: [{ label: "", parts: ["نَحْنُ الْآنَ عَلَى ", gap(["شَاطِئِ"], ["شَاطِئِ", "بَيْتِ"]), " الْإِسْكَنْدَرِيَّةِ."] }] },
-  { id: "m4", lines: [{ label: "", parts: ["هَذِهِ صُورَةُ صَدِيقِي ", gap(["عَادِل.", "سَمِير.", "خَالِد."], ["عَادِل.", "سَمِير.", "خَالِد.", "سُعَاد."]), " هُوَ لَيْسَ ", gap(["مِصْرِيًّا،"], ["مِصْرِيًّا،", "مِصْرِيٌّ،"]), " هُوَ ", gap(["سُودَانِيٌّ.", "سُعُودِيٌّ.", "أُرْدُنِيٌّ."], ["سُودَانِيٌّ.", "سُعُودِيٌّ.", "أُرْدُنِيٌّ.", "مِصْرِيٌّ."])] }] },
+  { id: "m4", lines: [{ label: "", parts: ["هَذِهِ صُورَةُ صَدِيقِي ", gap(["عَادِل.", "سَمِير.", "خَالِد."], ["عَادِل.", "سَمِير.", "خَالِد.", "سُعَاد."]), " هُوَ لَيْسَ ", gap(["مِصْرِيّاً،"], ["مِصْرِيّاً،", "مِصْرِيٌّ،"]), " هُوَ ", gap(["سُودَانِيٌّ.", "سُعُودِيٌّ.", "أُرْدُنِيٌّ."], ["سُودَانِيٌّ.", "سُعُودِيٌّ.", "أُرْدُنِيٌّ.", "مِصْرِيٌّ."])] }] },
 ];
 const QUESTIONS: ClozeItem[] = [
   ["الِاسْم", "مَا اسْمُكَ؟", ["مَا اسْمُكَ؟", "مِنْ أَيْنَ أَنْتَ؟", "صُورَةُ مَنْ هَذِهِ؟"]],
@@ -168,7 +168,7 @@ export const a1HalHadhihi: A1Lesson = {
   labelGerman: "Ist das eine Tasche?",
   steps: [
     { kind: "dialogue", mode: "listen", slug: "step-1", title: "Anhören (٢ أ): Ist das eine Brille?", navLabel: "Anhören (أ)", instruction: { arabic: "تَقْدِيمٌ (٢ أ): هَلْ هَذِهِ حَقِيبَةٌ؟ · اِقْرَأِ الْحِوَارَ ثُمَّ أَجِبْ: هَلْ هَذِهِ نَظَّارَةٌ؟ هَلْ هَذَا كِتَابٌ؟", german: "Hör zu: Der Lehrer fragt, ob es eine Brille / ein Buch ist." }, dialogue: presentationA },
-    { kind: "dialogue", mode: "repeat", slug: "step-2", title: "Nachsprechen (٢ أ)", navLabel: "Nachsprechen (أ)", instruction: { arabic: "تَقْدِيمٌ (٢ أ)", german: "Sprich jede Zeile nach.", note: "Achte auf لَيْسَ (männlich) und لَيْسَتْ (weiblich) und auf das ‑an am Ende: كِتَابًا." }, dialogue: presentationA },
+    { kind: "dialogue", mode: "repeat", slug: "step-2", title: "Nachsprechen (٢ أ)", navLabel: "Nachsprechen (أ)", instruction: { arabic: "تَقْدِيمٌ (٢ أ)", german: "Sprich jede Zeile nach.", note: "Achte auf لَيْسَ (männlich) und لَيْسَتْ (weiblich) und auf das ‑an am Ende: كِتَاباً." }, dialogue: presentationA },
     { kind: "dialogue", mode: "listen", slug: "step-3", title: "Anhören (٢ ب): Ist das deine Tasche?", navLabel: "Anhören (ب)", instruction: { arabic: "تَقْدِيمٌ (٢ ب): هَلْ هَذِهِ حَقِيبَتُكَ؟", german: "Hör zu: Ist das deine Tasche? Ist das dein Stift?" }, dialogue: presentationB },
     { kind: "dialogue", mode: "repeat", slug: "step-4", title: "Nachsprechen (٢ ب)", navLabel: "Nachsprechen (ب)", instruction: { arabic: "تَقْدِيمٌ (٢ ب)", german: "Sprich jede Zeile nach." }, dialogue: presentationB },
     { kind: "dialogue", mode: "roleplay", slug: "step-5", title: "Rollenspiel (٢ ب)", navLabel: "Rollenspiel", instruction: { arabic: "تَقْدِيمٌ (٢ ب)", german: "Spiel eine Rolle: den Lehrer, den Schüler oder die Schülerin." }, dialogue: presentationB },
@@ -177,7 +177,7 @@ export const a1HalHadhihi: A1Lesson = {
       slug: "step-6",
       title: "Grammatik: لَيْسَ / لَيْسَتْ – dein, euer …",
       navLabel: "Grammatik",
-      instruction: { arabic: "لَاحِظِ الْقَوَاعِدَ: ١) السُّؤَالُ عَنِ الْأَشْيَاءِ وَنَفْيُهَا · ٢) لِلسُّؤَالِ عَنْ مِلْكِيَّةِ الْأَشْيَاءِ وَنَفْيِهَا", german: "Achte auf die Regeln: „Das ist nicht …“ heißt لَيْسَ (männlich) / لَيْسَتْ (weiblich); danach ‑an (كِتَابًا) – außer mit Besitzer-Endung (كِتَابِي)." },
+      instruction: { arabic: "لَاحِظِ الْقَوَاعِدَ: ١) السُّؤَالُ عَنِ الْأَشْيَاءِ وَنَفْيُهَا · ٢) لِلسُّؤَالِ عَنْ مِلْكِيَّةِ الْأَشْيَاءِ وَنَفْيِهَا", german: "Achte auf die Regeln: „Das ist nicht …“ heißt لَيْسَ (männlich) / لَيْسَتْ (weiblich); danach ‑an (كِتَاباً) – außer mit Besitzer-Endung (كِتَابِي)." },
       tables: [
         {
           id: "neg",
@@ -186,7 +186,7 @@ export const a1HalHadhihi: A1Lesson = {
           columns: [{ arabic: "", german: "" }, { arabic: "السُّؤَالُ", german: "Frage" }, { arabic: "النَّفْيُ", german: "Verneinung" }],
           rows: [
             [{ arabic: "لِلْمُؤَنَّثِ", german: "weiblich", listen: false }, { arabic: "هَلْ هَذِهِ حَقِيبَةٌ؟" }, { arabic: "لَا، هَذِهِ لَيْسَتْ حَقِيبَةً." }],
-            [{ arabic: "لِلْمُذَكَّرِ", german: "männlich", listen: false }, { arabic: "هَلْ هَذَا كِتَابٌ؟" }, { arabic: "لَا، هَذَا لَيْسَ كِتَابًا." }],
+            [{ arabic: "لِلْمُذَكَّرِ", german: "männlich", listen: false }, { arabic: "هَلْ هَذَا كِتَابٌ؟" }, { arabic: "لَا، هَذَا لَيْسَ كِتَاباً." }],
           ],
         },
         {
@@ -217,9 +217,9 @@ export const a1HalHadhihi: A1Lesson = {
           title: "Das ‑an (Tanwin mit Fatha)",
           columns: [{ arabic: "", german: "" }, { arabic: "", german: "" }],
           rows: [
-            [{ arabic: "«لَيْسَ كِتَابًا»: الْحَرْفُ الْأَخِيرُ يَتَّصِلُ ← ـًا", german: "Der letzte Buchstabe verbindet sich: ـًا", listen: false }, { arabic: "لَيْسَ كِتَابًا" }],
-            [{ arabic: "«لَيْسَ سَرِيرًا»: الْحَرْفُ الْأَخِيرُ لَا يَتَّصِلُ ← رًا", german: "Er verbindet sich nicht: ا allein", listen: false }, { arabic: "لَيْسَ سَرِيرًا" }],
-            [{ arabic: "«هَذَا لَيْسَ كِتَابًا» ✓ تَنْوِينٌ بِالْفَتْحَةِ (نَكِرَة)", german: "Tanwin bei einem unbestimmten Wort", listen: false }, { arabic: "هَذَا لَيْسَ كِتَابًا." }],
+            [{ arabic: "«لَيْسَ كِتَاباً»: الْحَرْفُ الْأَخِيرُ يَتَّصِلُ ← ـاً", german: "Der letzte Buchstabe verbindet sich: ـاً", listen: false }, { arabic: "لَيْسَ كِتَاباً" }],
+            [{ arabic: "«لَيْسَ سَرِيراً»: الْحَرْفُ الْأَخِيرُ لَا يَتَّصِلُ ← راً", german: "Er verbindet sich nicht: ا allein", listen: false }, { arabic: "لَيْسَ سَرِيراً" }],
+            [{ arabic: "«هَذَا لَيْسَ كِتَاباً» ✓ تَنْوِينٌ بِالْفَتْحَةِ (نَكِرَة)", german: "Tanwin bei einem unbestimmten Wort", listen: false }, { arabic: "هَذَا لَيْسَ كِتَاباً." }],
             [{ arabic: "«هَذَا لَيْسَ كِتَابَنَا» ✗ تَنْوِينٌ بِسَبَبِ الْإِضَافَةِ إِلَى الضَّمِيرِ", german: "Kein Tanwin mit Besitzer-Endung", listen: false }, { arabic: "هَذَا لَيْسَ كِتَابَنَا." }],
           ],
           note: "Die Bewertung der Aussprache hört Tanwin (‑an) und die Endungen nicht sicher; achte selbst darauf.",
@@ -227,15 +227,15 @@ export const a1HalHadhihi: A1Lesson = {
       ],
       quiz: [
         { id: "laysat", prompt: "„Das ist keine Tasche.“", options: ["هَذِهِ لَيْسَ حَقِيبَةً.", "هَذِهِ لَيْسَتْ حَقِيبَةً.", "هَذَا لَيْسَتْ حَقِيبَةً."], answer: 1 },
-        { id: "tanwin", prompt: "„Das ist kein Bett.“", options: ["هَذَا لَيْسَ سَرِيرٌ.", "هَذَا لَيْسَ سَرِيرًا.", "هَذَا لَيْسَتْ سَرِيرًا."], answer: 1 },
+        { id: "tanwin", prompt: "„Das ist kein Bett.“", options: ["هَذَا لَيْسَ سَرِيرٌ.", "هَذَا لَيْسَ سَرِيراً.", "هَذَا لَيْسَتْ سَرِيراً."], answer: 1 },
         { id: "kum", prompt: "„Ist das euer Buch?“ (mehrere Männer)", options: ["هَلْ هَذَا كِتَابُكُمْ؟", "هَلْ هَذَا كِتَابُكُنَّ؟", "هَلْ هَذَا كِتَابُكَ؟"], answer: 0 },
-        { id: "no-tanwin", prompt: "„Das ist nicht unser Buch.“", options: ["هَذَا لَيْسَ كِتَابًا.", "هَذَا لَيْسَ كِتَابَنَا.", "هَذَا لَيْسَ كِتَابِي."], answer: 1 },
+        { id: "no-tanwin", prompt: "„Das ist nicht unser Buch.“", options: ["هَذَا لَيْسَ كِتَاباً.", "هَذَا لَيْسَ كِتَابَنَا.", "هَذَا لَيْسَ كِتَابِي."], answer: 1 },
       ],
     },
     { kind: "cloze", slug: "step-7", title: "Übung 1: Nein, das ist …", navLabel: "Übung 1", instruction: { arabic: "تَدْرِيبٌ (١): أ – اُكْتُبِ الْإِجَابَةَ تَحْتَ كُلِّ صُورَةٍ كَالْمِثَالِ. ب – اِسْتَخْدِمِ السُّؤَالَ وَالْإِجَابَةَ مَعَ زَمِيلِكَ لِلتَّصْحِيحِ وَالْمُحَادَثَةِ.", german: "Übung 1: Antworte unter jedem Bild: Nein, das ist kein …, das ist …" }, items: T1_ITEMS },
     { kind: "quiz", slug: "step-8", title: "Übung 3: die richtige Antwort", navLabel: "Übung 3", instruction: { arabic: "تَدْرِيبٌ (٣): اِخْتَرِ الْإِجَابَةَ الصَّحِيحَةَ.", german: "Übung 3: Wähle die richtige Antwort." }, items: T3 },
-    { kind: "cloze", slug: "step-9", title: "Übung 4: Frage und Antwort zum Bild", navLabel: "Übung 4", instruction: { arabic: "تَدْرِيبٌ (٤): اُكْتُبْ سُؤَالًا وَإِجَابَةً تَحْتَ كُلِّ صُورَةٍ كَالْمِثَالِ.", german: "Übung 4: Frage und Antwort zu den Bildern." }, items: T4 },
-    { kind: "cloze", slug: "step-10", title: "Übung 5: Antworte mit Nein", navLabel: "Übung 5", instruction: { arabic: "تَدْرِيبٌ (٥): اُكْتُبْ جَوَابًا بِالنَّفْيِ لِهَذِهِ الْأَسْئِلَةِ: لَا، هَذَا لَيْسَ بَيْتَنَا.", german: "Übung 5: Antworte jedes Mal mit Nein – achte auf die Person." }, items: T5_ITEMS },
+    { kind: "cloze", slug: "step-9", title: "Übung 4: Frage und Antwort zum Bild", navLabel: "Übung 4", instruction: { arabic: "تَدْرِيبٌ (٤): اُكْتُبْ سُؤَالاً وَإِجَابَةً تَحْتَ كُلِّ صُورَةٍ كَالْمِثَالِ.", german: "Übung 4: Frage und Antwort zu den Bildern." }, items: T4 },
+    { kind: "cloze", slug: "step-10", title: "Übung 5: Antworte mit Nein", navLabel: "Übung 5", instruction: { arabic: "تَدْرِيبٌ (٥): اُكْتُبْ جَوَاباً بِالنَّفْيِ لِهَذِهِ الْأَسْئِلَةِ: لَا، هَذَا لَيْسَ بَيْتَنَا.", german: "Übung 5: Antworte jedes Mal mit Nein – achte auf die Person." }, items: T5_ITEMS },
     {
       kind: "phrases",
       slug: "step-11",
@@ -248,7 +248,7 @@ export const a1HalHadhihi: A1Lesson = {
     { kind: "cloze", slug: "step-13", title: "Übung 8: Majid am Strand", navLabel: "Übung 8", instruction: { arabic: "تَدْرِيبٌ (٨): مَاجِد عَلَى الشَّاطِئِ · ١ – اِمْلَأِ الْفَرَاغَ بِكَلِمَةٍ مُنَاسِبَةٍ.", german: "Übung 8: Fülle die Lücken – so wie Nadim über sich schreibt.", note: "Bei Namen und Ländern ist jede passende Wahl richtig." }, items: MAJID },
     { kind: "cloze", slug: "step-14", title: "Gespräch: Übung 1 – Fragen stellen", navLabel: "Gespräch 1", instruction: { arabic: "الْمُحَادَثَةُ · تَدْرِيبٌ (١): ٢ – اُكْتُبْ أَسْئِلَةً عَنِ الْمَعْلُومَاتِ الَّتِي كَتَبْتَهَا فِي تَدْرِيبِ (٨) وَاسْأَلْ زَمِيلَكَ عَنْ هَذِهِ الْأَسْئِلَةِ.", german: "Schreib Fragen zu den Informationen aus Übung 8: nach dem Namen, dem Foto, dem Ort, der Nationalität der Mutter, dem Freund und seiner Nationalität." }, items: QUESTIONS },
     { kind: "dialogue", mode: "listen", slug: "step-15", title: "Gespräch: Übung 2 – Nadim und Aliya", navLabel: "Gespräch 2", instruction: { arabic: "تَدْرِيبٌ (٢): اُنْظُرْ مَرَّةً أُخْرَى إِلَى الصُّورَةِ فِي تَدْرِيبِ (٦) وَاسْمَعِ الْحِوَارَ بَيْنَ نَدِيم وَعَالِيَة. ١ – اِسْمَعْ ثُمَّ أَجِبْ: أ – هَذِهِ شَمْسِيَّةُ مَنْ؟ ب – هَلْ هَذِهِ لُعْبَةُ عَالِيَة؟", german: "Hör die Unterhaltung zwischen Nadim und Aliya.", note: "Nützliche Wörter: شَمْسِيَّة (Sonnenschirm) – طَعَام (Essen) – لُعْبَة (Spielzeug) – مِضْرَب (Schläger) – دَلْو (Eimer)." }, dialogue: nadimAliya },
-    { kind: "dialogue", mode: "roleplay", slug: "step-16", title: "Gespräch: Rollenspiel", navLabel: "Rollenspiel 2", instruction: { arabic: "٢ – اِسْتَخْدِمِ الْأَسْمَاءَ وَالْأَشْيَاءَ الَّتِي فِي الصُّورَةِ لِتُكَوِّنَ حِوَارًا مُمَاثِلًا.", german: "Spiel die Unterhaltung als Nadim oder Aliya.", note: "Mit anderen Namen und Dingen aus dem Bild – das macht ihr in der Klasse." }, dialogue: nadimAliya },
+    { kind: "dialogue", mode: "roleplay", slug: "step-16", title: "Gespräch: Rollenspiel", navLabel: "Rollenspiel 2", instruction: { arabic: "٢ – اِسْتَخْدِمِ الْأَسْمَاءَ وَالْأَشْيَاءَ الَّتِي فِي الصُّورَةِ لِتُكَوِّنَ حِوَاراً مُمَاثِلاً.", german: "Spiel die Unterhaltung als Nadim oder Aliya.", note: "Mit anderen Namen und Dingen aus dem Bild – das macht ihr in der Klasse." }, dialogue: nadimAliya },
     {
       kind: "table",
       slug: "step-17",
@@ -273,7 +273,7 @@ export const a1HalHadhihi: A1Lesson = {
           title: "Fragen und verneinen",
           columns: [{ arabic: "السُّؤَالُ", german: "Frage" }, { arabic: "الْإِجَابَةُ", german: "Antwort" }],
           rows: [
-            [{ arabic: "هَلْ هَذَا كِتَابٌ؟" }, { arabic: "لَا، هَذَا لَيْسَ كِتَابًا. هَذَا قَلَمٌ." }],
+            [{ arabic: "هَلْ هَذَا كِتَابٌ؟" }, { arabic: "لَا، هَذَا لَيْسَ كِتَاباً. هَذَا قَلَمٌ." }],
             [{ arabic: "هَلْ هَذِهِ حَقِيبَةٌ؟" }, { arabic: "لَا، هَذِهِ لَيْسَتْ حَقِيبَةً. هَذِهِ طَاوِلَةٌ." }],
             [{ arabic: "هَلْ هَذَا كِتَابُ أَحْمَد؟" }, { arabic: "لَا، هَذَا لَيْسَ كِتَابَ أَحْمَد." }],
             [{ arabic: "هَلْ هَذِهِ سَيَّارَةُ لَيْلَى؟" }, { arabic: "لَا، هَذِهِ لَيْسَتْ سَيَّارَةَ لَيْلَى." }],
@@ -347,8 +347,8 @@ const R2: MatchContent = {
   // The book's column (ب), top to bottom.
   options: [
     { id: "maghrib", label: "أَنَا مِنَ الْمَغْرِبِ، أَنَا مَغْرِبِيٌّ.", arabic: "أَنَا مِنَ الْمَغْرِبِ، أَنَا مَغْرِبِيٌّ." },
-    { id: "naam", label: "نَعَمْ، شُكْرًا.", arabic: "نَعَمْ، شُكْرًا." },
-    { id: "ahlan", label: "أَهْلًا وَسَهْلًا، مَرْحَبًا بِكِ.", arabic: "أَهْلًا وَسَهْلًا، مَرْحَبًا بِكِ." },
+    { id: "naam", label: "نَعَمْ، شُكْراً.", arabic: "نَعَمْ، شُكْراً." },
+    { id: "ahlan", label: "أَهْلاً وَسَهْلاً، مَرْحَباً بِكِ.", arabic: "أَهْلاً وَسَهْلاً، مَرْحَباً بِكِ." },
     { id: "allah", label: "اللهُ يُسَلِّمُكَ.", arabic: "اللهُ يُسَلِّمُكَ." },
     { id: "number", label: "٢٤٩٦٧٣٨١", arabic: "اثْنَانِ أَرْبَعَةٌ تِسْعَةٌ سِتَّةٌ سَبْعَةٌ ثَلَاثَةٌ ثَمَانِيَةٌ وَاحِدٌ" },
   ],
@@ -368,7 +368,7 @@ const R4: ClozeItem[] = ([
   ["اسْمُهُ رَؤُوف.", "مَا اسْمُهُ؟", ["مَا اسْمُهُ؟", "مَنْ أَنْتَ؟", "مَا اسْمُكَ؟"]],
   ["لَا، هَذِهِ لَيْسَتْ حَقِيبَةَ مُنَى.", "هَلْ هَذِهِ حَقِيبَةُ مُنَى؟", ["هَلْ هَذِهِ حَقِيبَةُ مُنَى؟", "حَقِيبَةُ مَنْ هَذِهِ؟", "هَلْ هَذِهِ حَقِيبَتُكِ؟"]],
   ["هَذَا فَصْلُنَا.", "فَصْلُ مَنْ هَذَا؟", ["فَصْلُ مَنْ هَذَا؟", "مَا هَذِهِ؟", "هَلْ هَذَا فَصْلٌ؟"]],
-  ["لَا، أَنَا لَسْتُ سُودَانِيًّا. أَنَا سُعُودِيٌّ.", "هَلْ أَنْتَ سُودَانِيٌّ؟", ["هَلْ أَنْتَ سُودَانِيٌّ؟", "مِنْ أَيْنَ أَنْتَ؟", "هَلْ أَنْتَ سُعُودِيٌّ؟"]],
+  ["لَا، أَنَا لَسْتُ سُودَانِيّاً. أَنَا سُعُودِيٌّ.", "هَلْ أَنْتَ سُودَانِيٌّ؟", ["هَلْ أَنْتَ سُودَانِيٌّ؟", "مِنْ أَيْنَ أَنْتَ؟", "هَلْ أَنْتَ سُعُودِيٌّ؟"]],
 ] as Array<[string, string, string[]]>).map(([answer, q, options], n) => ({ id: `r4-${n + 1}`, lines: [{ label: "س", parts: [gap([q], sorted(options))] }, { label: "ج", parts: [answer] }] }));
 
 const BOX = ["مِحْفَظَتِي", "لَسْتُ", "آسِفَة", "لُبْنَانِيَّة", "أَنْتِ", "مِحْفَظَتُكَ", "أَنَا", "اسْمِي", "أَنْتَ"];
@@ -377,11 +377,11 @@ const R5: ClozeItem[] = [
   { id: "r5-1", lines: [
     { label: "نَوَال", parts: ["مِنْ فَضْلِكَ!! هَلْ ", box("أَنْتَ"), " السَّيِّدُ مُحْسِن عَلِيّ؟"] },
     { label: "مُخْتَار", parts: ["لَا، أَنَا ", box("لَسْتُ"), " مُحْسِن عَلِيّ. أَنَا مُخْتَار فَهْمِي."] },
-    { label: "نَوَال", parts: [box("أَنَا"), " ", box("آسِفَة"), " جِدًّا."] },
+    { label: "نَوَال", parts: [box("أَنَا"), " ", box("آسِفَة"), " جِدّاً."] },
   ] },
   { id: "r5-2", lines: [
     { label: "نَوَال", parts: ["مِنْ فَضْلِكَ يَا سَيِّد مُخْتَار، هَلْ هَذِهِ ", box("مِحْفَظَتُكَ"), "؟"] },
-    { label: "مُخْتَار", parts: ["نَعَمْ، هَذِهِ ", box("مِحْفَظَتِي"), ". شُكْرًا. مَا اسْمُكِ؟"] },
+    { label: "مُخْتَار", parts: ["نَعَمْ، هَذِهِ ", box("مِحْفَظَتِي"), ". شُكْراً. مَا اسْمُكِ؟"] },
     { label: "نَوَال", parts: [box("اسْمِي"), " نَوَال."] },
     { label: "مُخْتَار", parts: ["هَلْ ", box("أَنْتِ"), " سُورِيَّةٌ يَا نَوَال؟"] },
     { label: "نَوَال", parts: ["لَا. أَنَا ", box("لَسْتُ"), " سُورِيَّةً، أَنَا مِنْ لُبْنَانَ. أَنَا ", box("لُبْنَانِيَّة"), "."] },
@@ -401,7 +401,7 @@ const WEBS: Array<[circle: string, right: string, wrong: string[], example: stri
   ["تَحِيَّات", "مَسَاءُ الْخَيْرِ", ["نَافِذَة", "حَقِيبَتُكَ"], "صَبَاحُ الْخَيْرِ / اللهُ يُسَلِّمُكَ"],
   ["تَحِيَّات", "مَعَ السَّلَامَةِ", ["كُرَّاسَة", "هُوَ"], "صَبَاحُ الْخَيْرِ / اللهُ يُسَلِّمُكَ"],
   ["تَصْرِيفُ حَقِيبَة", "حَقِيبَتُهَا", ["مِصْبَاح", "أَلْمَانِيّ"], "حَقِيبَتُهُ"],
-  ["تَصْرِيفُ حَقِيبَة", "حَقِيبَتُنَا", ["أَهْلًا", "أَنْتِ"], "حَقِيبَتُهُ"],
+  ["تَصْرِيفُ حَقِيبَة", "حَقِيبَتُنَا", ["أَهْلاً", "أَنْتِ"], "حَقِيبَتُهُ"],
 ];
 const R6: QuizItem[] = WEBS.map(([circle, right, wrong, example], n) => {
   const options = sorted([right, ...wrong]);
@@ -409,11 +409,11 @@ const R6: QuizItem[] = WEBS.map(([circle, right, wrong, example], n) => {
 });
 
 const R7: ClozeItem[] = [
-  { id: "keys", image: { src: `${IMG}/mafatih.svg`, alt: "Schlüssel" }, lines: [{ label: "أ", parts: ["هَلْ هَذِهِ نَظَّارَةٌ؟"] }, { label: "ب", parts: [gap(["لَا، هَذِهِ لَيْسَتْ نَظَّارَةً. هَذِهِ مَفَاتِيحُ."], ["لَا، هَذِهِ لَيْسَتْ نَظَّارَةً. هَذِهِ مَفَاتِيحُ.", "نَعَمْ، هَذِهِ نَظَّارَةٌ.", "لَا، هَذَا لَيْسَ مِفْتَاحًا."])] }] },
+  { id: "keys", image: { src: `${IMG}/mafatih.svg`, alt: "Schlüssel" }, lines: [{ label: "أ", parts: ["هَلْ هَذِهِ نَظَّارَةٌ؟"] }, { label: "ب", parts: [gap(["لَا، هَذِهِ لَيْسَتْ نَظَّارَةً. هَذِهِ مَفَاتِيحُ."], ["لَا، هَذِهِ لَيْسَتْ نَظَّارَةً. هَذِهِ مَفَاتِيحُ.", "نَعَمْ، هَذِهِ نَظَّارَةٌ.", "لَا، هَذَا لَيْسَ مِفْتَاحاً."])] }] },
   { id: "china", image: { src: `${IMG}/passport.svg`, alt: "Ein Mann hält einen amerikanischen Reisepass" }, lines: [{ label: "أ", parts: ["هَلْ هُوَ مِنَ الصِّينِ؟"] }, { label: "ب", parts: [gap(["لَا، هُوَ لَيْسَ مِنَ الصِّينِ. هُوَ مِنْ أَمْرِيكَا."], ["لَا، هُوَ لَيْسَ مِنَ الصِّينِ. هُوَ مِنْ أَمْرِيكَا.", "نَعَمْ، هُوَ مِنَ الصِّينِ.", "لَا، هِيَ لَيْسَتْ مِنَ الصِّينِ."])] }] },
   { id: "sami", image: { src: `${IMG}/sami.svg`, alt: "Ein Junge mit dem Namen „سامي“ auf dem T-Shirt" }, lines: [{ label: "أ", parts: ["هَلِ اسْمُهُ مُصْطَفَى؟"] }, { label: "ب", parts: [gap(["لَا، اسْمُهُ سَامِي."], ["لَا، اسْمُهُ سَامِي.", "نَعَمْ، اسْمُهُ مُصْطَفَى.", "لَا، اسْمُهَا سَامِيَة."])] }] },
-  { id: "us", image: { src: `${IMG}/us-shirt.svg`, alt: "Ein Mann mit „U.S.“ auf dem Pullover" }, lines: [{ label: "أ", parts: ["هَلْ هُوَ يَابَانِيٌّ؟"] }, { label: "ب", parts: [gap(["لَا، هُوَ لَيْسَ يَابَانِيًّا. هُوَ أَمْرِيكِيٌّ."], ["لَا، هُوَ لَيْسَ يَابَانِيًّا. هُوَ أَمْرِيكِيٌّ.", "نَعَمْ، هُوَ يَابَانِيٌّ.", "لَا، هُوَ لَيْسَ يَابَانِيٌّ."])] }] },
-  { id: "table", image: { src: "/images/a1/unit-4/tawila.svg", alt: "Ein Tisch" }, lines: [{ label: "أ", parts: ["هَلْ هَذَا قَلَمٌ؟"] }, { label: "ب", parts: [gap(["لَا، هَذَا لَيْسَ قَلَمًا. هَذِهِ طَاوِلَةٌ."], ["لَا، هَذَا لَيْسَ قَلَمًا. هَذِهِ طَاوِلَةٌ.", "نَعَمْ، هَذَا قَلَمٌ.", "لَا، هَذِهِ لَيْسَتْ قَلَمًا."])] }] },
+  { id: "us", image: { src: `${IMG}/us-shirt.svg`, alt: "Ein Mann mit „U.S.“ auf dem Pullover" }, lines: [{ label: "أ", parts: ["هَلْ هُوَ يَابَانِيٌّ؟"] }, { label: "ب", parts: [gap(["لَا، هُوَ لَيْسَ يَابَانِيّاً. هُوَ أَمْرِيكِيٌّ."], ["لَا، هُوَ لَيْسَ يَابَانِيّاً. هُوَ أَمْرِيكِيٌّ.", "نَعَمْ، هُوَ يَابَانِيٌّ.", "لَا، هُوَ لَيْسَ يَابَانِيٌّ."])] }] },
+  { id: "table", image: { src: "/images/a1/unit-4/tawila.svg", alt: "Ein Tisch" }, lines: [{ label: "أ", parts: ["هَلْ هَذَا قَلَمٌ؟"] }, { label: "ب", parts: [gap(["لَا، هَذَا لَيْسَ قَلَماً. هَذِهِ طَاوِلَةٌ."], ["لَا، هَذَا لَيْسَ قَلَماً. هَذِهِ طَاوِلَةٌ.", "نَعَمْ، هَذَا قَلَمٌ.", "لَا، هَذِهِ لَيْسَتْ قَلَماً."])] }] },
   { id: "door", image: { src: "/images/vocabulary/bab.svg", alt: "Eine Tür" }, lines: [{ label: "أ", parts: ["هَلْ هَذِهِ نَافِذَةٌ؟"] }, { label: "ب", parts: [gap(["لَا، هَذِهِ لَيْسَتْ نَافِذَةً. هَذَا بَابٌ."], ["لَا، هَذِهِ لَيْسَتْ نَافِذَةً. هَذَا بَابٌ.", "نَعَمْ، هَذِهِ نَافِذَةٌ.", "لَا، هَذَا لَيْسَ نَافِذَةً."])] }] },
 ];
 
@@ -469,15 +469,15 @@ const R12: ClozeItem[] = [
   ] },
   { id: "wallet", image: { src: `${IMG}/r12-wallet.svg`, alt: "Im Park: ein Mann gibt einem anderen eine Brieftasche" }, lines: [
     { label: "أ", parts: ["هَلْ ", gap(["هَذِهِ"], ["هَذِهِ", "هَذَا"]), " مِحْفَظَتُكَ؟"] },
-    { label: "ب", parts: ["نَعَمْ، ", gap(["هَذِهِ مِحْفَظَتِي."], ["هَذِهِ مِحْفَظَتِي.", "هَذِهِ مِحْفَظَتُكَ.", "هَذَا مِحْفَظَتِي."]), " شُكْرًا."] },
+    { label: "ب", parts: ["نَعَمْ، ", gap(["هَذِهِ مِحْفَظَتِي."], ["هَذِهِ مِحْفَظَتِي.", "هَذِهِ مِحْفَظَتُكَ.", "هَذَا مِحْفَظَتِي."]), " شُكْراً."] },
     { label: "أ", parts: ["وَهَلْ هَذِهِ ", gap(["نُقُودُكَ؟"], ["نُقُودُكَ؟", "نُقُودِي؟"])] },
     { label: "ب", parts: ["لَا، هَذِهِ ", gap(["لَيْسَتْ نُقُودِي."], ["لَيْسَتْ نُقُودِي.", "لَيْسَ نُقُودِي.", "نُقُودِي."])] },
   ] },
   { id: "cola", image: { src: `${IMG}/r12-cola.svg`, alt: "Im Laden neben dem Kühlschrank: ein Mann und eine Frau" }, lines: [
     { label: "أ", parts: [gap(["أَيْنَ"], ["أَيْنَ", "مَنْ", "هَلْ"]), " الْكُوكَاكُولَا مِنْ فَضْلِكَ؟"] },
     { label: "ب", parts: ["الْكُوكَاكُولَا ", gap(["فِي"], ["فِي", "مِنْ"]), " الثَّلَّاجَةِ."] },
-    { label: "أ", parts: ["شُكْرًا ", gap(["جَزِيلًا."], ["جَزِيلًا.", "بِكَ."])] },
-    { label: "ب", parts: [gap(["عَفْوًا."], ["عَفْوًا.", "آسِف.", "مَعَ السَّلَامَةِ."])] },
+    { label: "أ", parts: ["شُكْراً ", gap(["جَزِيلاً."], ["جَزِيلاً.", "بِكَ."])] },
+    { label: "ب", parts: [gap(["عَفْواً."], ["عَفْواً.", "آسِف.", "مَعَ السَّلَامَةِ."])] },
   ] },
   { id: "photo", image: { src: `${IMG}/r12-photo.svg`, alt: "Ein Mann und eine Frau schauen ein Foto an" }, lines: [
     { label: "أ", parts: ["مَنْ ", gap(["هُمَا؟"], ["هُمَا؟", "هُمْ؟", "هِيَ؟"])] },
@@ -487,7 +487,7 @@ const R12: ClozeItem[] = [
   ] },
 ];
 
-const ANSWERS13 = ["لَا، هَذَا كِتَابٌ فَرَنْسِيٌّ.", "نَعَمْ، هَذِهِ مَفَاتِيحُ عَلِيّ.", "لَا، هَذَا لَيْسَ كِتَابًا عَرَبِيًّا. هَذَا قَامُوسٌ.", "الْحَقَائِبُ عَلَى الْحَائِطِ.", "لَا، أَنَا لَسْتُ مُنَى. أَنَا اسْمِي آمَال.", "لَا، هَذِهِ لَيْسَتْ نَظَّارَتِي، هَذِهِ نَظَّارَةُ أَحْمَد."];
+const ANSWERS13 = ["لَا، هَذَا كِتَابٌ فَرَنْسِيٌّ.", "نَعَمْ، هَذِهِ مَفَاتِيحُ عَلِيّ.", "لَا، هَذَا لَيْسَ كِتَاباً عَرَبِيّاً. هَذَا قَامُوسٌ.", "الْحَقَائِبُ عَلَى الْحَائِطِ.", "لَا، أَنَا لَسْتُ مُنَى. أَنَا اسْمِي آمَال.", "لَا، هَذِهِ لَيْسَتْ نَظَّارَتِي، هَذِهِ نَظَّارَةُ أَحْمَد."];
 const R13: QuizItem[] = ([
   ["هَلْ هَذِهِ نَظَّارَتُكَ؟", 5], ["أَيْنَ الْحَقَائِبُ مِنْ فَضْلِكَ؟", 3], ["هَلْ هَذَا كِتَابٌ عَرَبِيٌّ؟", 2], ["هَلْ أَنْتِ السَّيِّدَةُ مُنَى؟", 4], ["هَلْ هَذِهِ مَفَاتِيحُ عَلِيّ؟", 1], ["هَلْ هَذَا كِتَابٌ إِنْجِلِيزِيٌّ؟", 0],
 ] as Array<[string, number]>).map(([q, a], n) => ({ id: `r13-${n + 1}`, arabic: q, questions: [{ prompt: "Die passende Antwort:", options: ANSWERS13, answer: a }] }));
@@ -517,7 +517,7 @@ export const a1Review5: A1Lesson = {
   label: "مُرَاجَعَةٌ عَامَّة",
   labelGerman: "Wiederholung Unit 1–5",
   steps: [
-    { kind: "cloze", slug: "step-1", title: "Übung 1: Namen und Pronomen", navLabel: "Übung 1", instruction: { arabic: "مُرَاجَعَةٌ عَامَّةٌ مِنَ الْوَحْدَةِ الْأُولَى إِلَى الْوَحْدَةِ الْخَامِسَةِ · تَدْرِيبٌ (١): أَكْمِلِ النَّاقِصَ وَاكْتُبِ الِاسْمَ صَحِيحًا.", german: "Übung 1: Ergänze das fehlende Wort (اسْمُهَا, أَسْمَاؤُنَا …) und schreib die Namen aus den Buchstaben." }, items: R1 },
+    { kind: "cloze", slug: "step-1", title: "Übung 1: Namen und Pronomen", navLabel: "Übung 1", instruction: { arabic: "مُرَاجَعَةٌ عَامَّةٌ مِنَ الْوَحْدَةِ الْأُولَى إِلَى الْوَحْدَةِ الْخَامِسَةِ · تَدْرِيبٌ (١): أَكْمِلِ النَّاقِصَ وَاكْتُبِ الِاسْمَ صَحِيحاً.", german: "Übung 1: Ergänze das fehlende Wort (اسْمُهَا, أَسْمَاؤُنَا …) und schreib die Namen aus den Buchstaben." }, items: R1 },
     { kind: "match", slug: "step-2", title: "Übung 2: Was passt?", navLabel: "Übung 2", instruction: { arabic: "تَدْرِيبٌ (٢): صِلِ الْجُمْلَةَ (أ) مَعَ (ب).", german: "Übung 2: Verbinde (أ) mit der passenden Antwort (ب)." }, match: R2 },
     { kind: "quiz", slug: "step-3", title: "Übung 3: das richtige Pronomen", navLabel: "Übung 3", instruction: { arabic: "تَدْرِيبٌ (٣): اِخْتَرِ الضَّمِيرَ الصَّحِيحَ: هُمْ – أَنَا – هِيَ – هُنَّ – هُمَا", german: "Übung 3: Welches Pronomen passt?" }, items: R3 },
     { kind: "cloze", slug: "step-4", title: "Übung 4: die passende Frage", navLabel: "Übung 4", instruction: { arabic: "تَدْرِيبٌ (٤): اُكْتُبِ السُّؤَالَ الْمُنَاسِبَ.", german: "Übung 4: Welche Frage passt zur Antwort?" }, items: R4 },
@@ -542,7 +542,7 @@ export const a1Review5: A1Lesson = {
       instruction: { arabic: "٤) س: أَنْتُمْ / اسْمُكُمْ / هَلْ / سَمِير وَخَالِد وَعَادِل؟", german: "Übung 8, Frage 4: Bring die Wörter in die richtige Reihenfolge.", note: "Beide Reihenfolgen nach هَلْ sind richtig." },
       order: { items: R8[3]!.words.map((w, i) => ({ id: `w${i + 1}`, arabic: w, german: "" })), solutions: [["w3", "w1", "w2", "w4"], ["w3", "w2", "w1", "w4"]] },
     },
-    { kind: "quiz", slug: "step-12", title: "Übung 9: Wem gehört es?", navLabel: "Übung 9", instruction: { arabic: "تَدْرِيبٌ (٩): اُكْتُبْ سُؤَالًا كَالْمِثَالِ: هَلْ هَذَا كِتَابُ أَحْمَد؟ لَا، هَذَا لَيْسَ كِتَابَهُ. – هَلْ هَذَا كِتَابُ سُعَاد؟ نَعَمْ، هَذَا كِتَابُهَا.", german: "Übung 9: Mahmud und Suad an ihren Tischen. Wem gehört das Ding – ihm oder ihr? Wähle die richtige Antwort." }, items: R9 },
+    { kind: "quiz", slug: "step-12", title: "Übung 9: Wem gehört es?", navLabel: "Übung 9", instruction: { arabic: "تَدْرِيبٌ (٩): اُكْتُبْ سُؤَالاً كَالْمِثَالِ: هَلْ هَذَا كِتَابُ أَحْمَد؟ لَا، هَذَا لَيْسَ كِتَابَهُ. – هَلْ هَذَا كِتَابُ سُعَاد؟ نَعَمْ، هَذَا كِتَابُهَا.", german: "Übung 9: Mahmud und Suad an ihren Tischen. Wem gehört das Ding – ihm oder ihr? Wähle die richtige Antwort." }, items: R9 },
     { kind: "match", slug: "step-13", title: "Übung 10 (1): Zahlen", navLabel: "Übung 10 (1)", instruction: { arabic: "تَدْرِيبٌ (١٠): ١) صِلِ الرَّقْمَ بِالْكَلِمَةِ.", german: "Übung 10, Teil 1: Verbinde die Zahl mit dem Wort." }, match: NUMBERS },
     { kind: "quiz", slug: "step-14", title: "Übung 10 (2): Handynummern", navLabel: "Übung 10 (2)", instruction: { arabic: "٢) اُكْتُبْ رَقْمَ التِّلِيفُونِ الْمَحْمُولِ كَالْمِثَالِ.", german: "Übung 10, Teil 2: Hör die Ziffern und wähle die Nummer. Die Vorwahl (٠١٢) steht zuerst." }, items: R10_PHONES },
     { kind: "cloze", slug: "step-15", title: "Übung 12: Ergänze die Unterhaltungen", navLabel: "Übung 12", instruction: { arabic: "تَدْرِيبٌ (١٢): أَكْمِلِ الْحِوَارَ.", german: "Übung 12: Ergänze die vier Unterhaltungen zu den Bildern.", note: "Jede passende Wahl ist richtig." }, items: R12 },

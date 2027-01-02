@@ -69,7 +69,7 @@ export const storeDialogue: Dialogue = {
     ["u8-st-9", "bai", "قِسْمُ الْغَسَّالَاتِ بَيْنَ حَمَّامِ السَّيِّدَاتِ وَحَمَّامِ الرِّجَالِ.", "قسم الغسالات بين حمام السيدات وحمام الرجال", "Qismu l-ghassālāti bayna ḥammāmi s-sayyidāti wa-ḥammāmi r-rijāl.", "Zwischen der Damen- und der Herrentoilette."],
     ["u8-st-10", "zabuna", "وَأَيْنَ الْكَافِتِيرْيَا؟", "وأين الكافتيريا", "Wa-ayna l-kāfitīryā?", "Und wo ist die Cafeteria?"],
     ["u8-st-11", "bai", "الْكَافِتِيرْيَا خَلْفَ قِسْمِ الْكُمْبِيُوتَرَاتِ. أَيُّ خِدْمَةٍ أُخْرَى؟", "الكافتيريا خلف قسم الكمبيوترات أي خدمة أخرى", "Al-kāfitīryā khalfa qismi l-kumbiyūtarāt. Ayyu khidmatin ukhrā?", "Die Cafeteria ist hinter der Computer-Abteilung. Noch etwas?"],
-    ["u8-st-12", "zabuna", "لَا، شُكْرًا. أَنَا أُرِيدُ حَمَّامَ السَّيِّدَاتِ.", "لا شكرا أنا أريد حمام السيدات", "Lā, shukran. Ana urīdu ḥammāma s-sayyidāt.", "Nein, danke. Ich suche die Damentoilette."],
+    ["u8-st-12", "zabuna", "لَا، شُكْراً. أَنَا أُرِيدُ حَمَّامَ السَّيِّدَاتِ.", "لا شكرا أنا أريد حمام السيدات", "Lā, shukran. Ana urīdu ḥammāma s-sayyidāt.", "Nein, danke. Ich suche die Damentoilette."],
   ]),
   question: { prompt: "أَيْنَ قِسْمُ الْكَامِيرَاتِ؟", options: ["بِجَانِبِ الْخَزِينَةِ", "أَمَامَ الْمِصْعَدِ", "خَلْفَ قِسْمِ الثَّلَّاجَاتِ"], answer: 0 },
 };
@@ -210,13 +210,13 @@ export const a1Ayna: A1Lesson = {
         return { id: `dept-${n + 1}`, arabic: `أَيْنَ ${what}؟`, image: { ...pic("store-plan", "Der Plan des Kaufhaus-Stockwerks: Rolltreppe in der Mitte, Damentoilette oben links, Kasse oben rechts, Aufzug rechts, Herrentoilette unten links, Cafeteria unten; die leeren Kästchen sind die Abteilungen."), wide: true }, questions: [{ prompt: "Wo?", options, answer: options.indexOf(where) }] };
       }),
     },
-    { kind: "dialogue", mode: "roleplay", slug: "step-8", title: "Übung 3: Rollenspiel", navLabel: "Übung 3 (Rolle)", instruction: { arabic: "٢) تَبَادَلْ حِوَارًا مُمَاثِلًا مَعَ زَمِيلِكَ.", german: "Spiel die Unterhaltung: Verkäufer oder Kundin." }, dialogue: storeDialogue },
+    { kind: "dialogue", mode: "roleplay", slug: "step-8", title: "Übung 3: Rollenspiel", navLabel: "Übung 3 (Rolle)", instruction: { arabic: "٢) تَبَادَلْ حِوَاراً مُمَاثِلاً مَعَ زَمِيلِكَ.", german: "Spiel die Unterhaltung: Verkäufer oder Kundin." }, dialogue: storeDialogue },
     {
       kind: "cloze",
       slug: "step-9",
       title: "Übung 4: In der Küche",
       navLabel: "Übung 4",
-      instruction: { arabic: "تَدْرِيبٌ (٤): فِي الْمَطْبَخِ · هَذَا مَطْبَخُ نَدَى. مَطْبَخُهَا وَاسِعٌ وَجَمِيلٌ. هَذَا هِشَام زَوْجُ نَدَى. ١) اُكْتُبْ جُمَلًا لِأَسْئِلَةِ هِشَام عَنِ الْأَشْيَاءِ الَّتِي عَلَيْهَا أَرْقَامٌ فِي الْمَطْبَخِ.", german: "Übung 4: Hischam fragt seine Frau Nada, wo die Sachen in der Küche sind. Antworte mit dem Bild.", note: "Nützliche Wörter: سِكِّين (Messer) – فِنْجَان (Tasse) – مِنْشَفَة (Handtuch) – خُبْز (Brot) – طَبَق (Teller) – سَلَّةُ مُهْمَلَاتٍ (Mülleimer) – عُلْبَةُ لَبَنٍ (Milchpackung) – مِكْنَسَة (Besen) – زُجَاجَةُ مَاءٍ (Wasserflasche)." },
+      instruction: { arabic: "تَدْرِيبٌ (٤): فِي الْمَطْبَخِ · هَذَا مَطْبَخُ نَدَى. مَطْبَخُهَا وَاسِعٌ وَجَمِيلٌ. هَذَا هِشَام زَوْجُ نَدَى. ١) اُكْتُبْ جُمَلاً لِأَسْئِلَةِ هِشَام عَنِ الْأَشْيَاءِ الَّتِي عَلَيْهَا أَرْقَامٌ فِي الْمَطْبَخِ.", german: "Übung 4: Hischam fragt seine Frau Nada, wo die Sachen in der Küche sind. Antworte mit dem Bild.", note: "Nützliche Wörter: سِكِّين (Messer) – فِنْجَان (Tasse) – مِنْشَفَة (Handtuch) – خُبْز (Brot) – طَبَق (Teller) – سَلَّةُ مُهْمَلَاتٍ (Mülleimer) – عُلْبَةُ لَبَنٍ (Milchpackung) – مِكْنَسَة (Besen) – زُجَاجَةُ مَاءٍ (Wasserflasche)." },
       items: KITCHEN.map(([q, thing, prep, where], n) => ({ id: `k${n + 1}`, image: { ...pic("kitchen", "Nadas Küche mit den nummerierten Sachen: 1 Messer, 2 Teetasse, 3 Brot, 4 Mülleimer, 5 Besen, 6 Milchpackung, 7 Kühlschrank."), wide: true }, lines: [{ label: "طَالِب (أ)", parts: [q] }, { label: "طَالِب (ب)", parts: n < 2 ? [`${thing} ${prep[0]} ${where}`] : [`${thing} `, prepGap(prep), ` ${where}`] }] })),
     },
     {
@@ -287,7 +287,7 @@ const PLACES: Array<[n: number, id: string, arabic: string, german: string]> = [
 ];
 const DIRECTIONS: Array<[string, string]> = [
   ["مَيْدَان", "Platz"], ["دُرْ = لِفَّ", "dreh um, geh herum"], ["أَمَام", "geradeaus"], ["يَمِين", "rechts"], ["شِمَال", "links"], ["اُدْخُلْ", "bieg ein"],
-  ["نَاصِيَة", "Ecke"], ["قَبْلَ التَّقَاطُعِ", "vor der Kreuzung"], ["بَعْدَ التَّقَاطُعِ مَعَ …", "nach der Kreuzung mit …"], ["اُدْخُلْ يَمِينًا وَاسْتَمِرَّ حَتَّى آخِرِ الشَّارِعِ", "bieg rechts ein und geh bis zum Ende der Straße"],
+  ["نَاصِيَة", "Ecke"], ["قَبْلَ التَّقَاطُعِ", "vor der Kreuzung"], ["بَعْدَ التَّقَاطُعِ مَعَ …", "nach der Kreuzung mit …"], ["اُدْخُلْ يَمِيناً وَاسْتَمِرَّ حَتَّى آخِرِ الشَّارِعِ", "bieg rechts ein und geh bis zum Ende der Straße"],
 ];
 
 export const touristDialogue: Dialogue = {
@@ -297,11 +297,11 @@ export const touristDialogue: Dialogue = {
   speakers: [sp("saiha", "Die Touristin", "female-1", "Eine Touristin mit Stadtplan und Kamera"), sp("rajul", "Der Mann", "male-1", "Ein Mann auf der Straße")],
   lines: lines([
     ["u8-t-1", "saiha", "لَوْ سَمَحْتَ، أَيْنَ مَكْتَبُ الْبَرِيدِ؟", "لو سمحت أين مكتب البريد", "Law samaḥta, ayna maktabu l-barīd?", "Entschuldigung, wo ist die Post?"],
-    ["u8-t-2", "rajul", "أَنْتِ الْآنَ فِي شَارِعِ مِصْرَ وَالسُّودَانِ، اُدْخُلِي يَمِينًا فِي شَارِعِ كِلْيُوبَاتْرَا.", "أنت الآن في شارع مصر والسودان ادخلي يمينا في شارع كليوباترا", "Anti l-āna fī shāriʿi Miṣra wa-s-Sūdān, udkhulī yamīnan fī shāriʿi Kilyūbātrā.", "Sie sind jetzt in der Misr-und-Sudan-Straße; biegen Sie rechts in die Kleopatra-Straße ein."],
-    ["u8-t-3", "saiha", "يَمِينًا فِي شَارِعِ كِلْيُوبَاتْرَا. حَسَنًا.", "يمينا في شارع كليوباترا حسنا", "Yamīnan fī shāriʿi Kilyūbātrā. Ḥasanan.", "Rechts in die Kleopatra-Straße. Gut."],
+    ["u8-t-2", "rajul", "أَنْتِ الْآنَ فِي شَارِعِ مِصْرَ وَالسُّودَانِ، اُدْخُلِي يَمِيناً فِي شَارِعِ كِلْيُوبَاتْرَا.", "أنت الآن في شارع مصر والسودان ادخلي يمينا في شارع كليوباترا", "Anti l-āna fī shāriʿi Miṣra wa-s-Sūdān, udkhulī yamīnan fī shāriʿi Kilyūbātrā.", "Sie sind jetzt in der Misr-und-Sudan-Straße; biegen Sie rechts in die Kleopatra-Straße ein."],
+    ["u8-t-3", "saiha", "يَمِيناً فِي شَارِعِ كِلْيُوبَاتْرَا. حَسَناً.", "يمينا في شارع كليوباترا حسنا", "Yamīnan fī shāriʿi Kilyūbātrā. Ḥasanan.", "Rechts in die Kleopatra-Straße. Gut."],
     ["u8-t-4", "rajul", "اسْتَمِرِّي فِي شَارِعِ كِلْيُوبَاتْرَا حَتَّى بَعْدَ التَّقَاطُعِ مَعَ شَارِعِ رَمْسِيس، الصَّيْدَلِيَّةُ عَلَى الْيَمِينِ وَعَلَى النَّاصِيَةِ.", "استمري في شارع كليوباترا حتى بعد التقاطع مع شارع رمسيس الصيدلية على اليمين وعلى الناصية", "Istamirrī fī shāriʿi Kilyūbātrā ḥattā baʿda t-taqāṭuʿi maʿa shāriʿi Ramsīs, aṣ-ṣaydaliyyatu ʿala l-yamīni wa-ʿala n-nāṣiya.", "Gehen Sie die Kleopatra-Straße entlang bis nach der Kreuzung mit der Ramses-Straße; die Apotheke ist rechts an der Ecke."],
-    ["u8-t-5", "saiha", "الصَّيْدَلِيَّةُ عَلَى الْيَمِينِ. عَلَى النَّاصِيَةِ. شُكْرًا.", "الصيدلية على اليمين على الناصية شكرا", "Aṣ-ṣaydaliyyatu ʿala l-yamīn. ʿAla n-nāṣiya. Shukran.", "Die Apotheke ist rechts. An der Ecke. Danke."],
-    ["u8-t-6", "rajul", "عَفْوًا.", "عفوا", "ʿAfwan.", "Bitte."],
+    ["u8-t-5", "saiha", "الصَّيْدَلِيَّةُ عَلَى الْيَمِينِ. عَلَى النَّاصِيَةِ. شُكْراً.", "الصيدلية على اليمين على الناصية شكرا", "Aṣ-ṣaydaliyyatu ʿala l-yamīn. ʿAla n-nāṣiya. Shukran.", "Die Apotheke ist rechts. An der Ecke. Danke."],
+    ["u8-t-6", "rajul", "عَفْواً.", "عفوا", "ʿAfwan.", "Bitte."],
   ]),
   question: { prompt: "أَيْنَ السَّائِحَةُ؟", options: ["فِي شَارِعِ مِصْرَ وَالسُّودَانِ", "فِي شَارِعِ رَمْسِيس", "فِي شَارِعِ كِلْيُوبَاتْرَا"], answer: 0 },
 };
@@ -343,7 +343,7 @@ const SHADI_Q: ClozeItem[] = [
 ];
 
 const PARTY_INVITE: ClozeItem[] = [
-  { id: "when", image: { ...pic("invitation", "Die Einladungskarte: Donnerstag um sechs Uhr abends, Wegbeschreibung, Adresse und Handynummer."), wide: true }, lines: [{ label: "", parts: ["مَوْعِدُ الْحَفْلَةِ: يَوْمَ ", gap(["الْخَمِيسِ"], ["الْخَمِيسِ", "الْجُمْعَةِ", "السَّبْتِ"]), " السَّاعَةَ ", gap(["السَّادِسَةَ مَسَاءً."], ["السَّادِسَةَ مَسَاءً.", "السَّادِسَةَ صَبَاحًا.", "السَّابِعَةَ مَسَاءً."])] }] },
+  { id: "when", image: { ...pic("invitation", "Die Einladungskarte: Donnerstag um sechs Uhr abends, Wegbeschreibung, Adresse und Handynummer."), wide: true }, lines: [{ label: "", parts: ["مَوْعِدُ الْحَفْلَةِ: يَوْمَ ", gap(["الْخَمِيسِ"], ["الْخَمِيسِ", "الْجُمْعَةِ", "السَّبْتِ"]), " السَّاعَةَ ", gap(["السَّادِسَةَ مَسَاءً."], ["السَّادِسَةَ مَسَاءً.", "السَّادِسَةَ صَبَاحاً.", "السَّابِعَةَ مَسَاءً."])] }] },
   { id: "way", image: { ...pic("invitation", "Die Einladungskarte: Donnerstag um sechs Uhr abends, Wegbeschreibung, Adresse und Handynummer."), wide: true }, lines: [{ label: "١", parts: ["وَصْفُ الطَّرِيقِ: الْبَيْتُ فِي آخِرِ شَارِعِ مُصْطَفَى مَحْمُود ", gap(["بِجِوَارِ مُسْتَشْفَى الْحُرِّيَّةِ"], ["بِجِوَارِ مُسْتَشْفَى الْحُرِّيَّةِ", "خَلْفَ مُسْتَشْفَى الْحُرِّيَّةِ"]), "، أَمَامَ صَيْدَلِيَّةِ النُّورِ ", gap(["بَعْدَ التَّقَاطُعِ"], ["بَعْدَ التَّقَاطُعِ", "قَبْلَ التَّقَاطُعِ"]), " مَعَ شَارِعِ أَحْمَد رَجَب."] }] },
   { id: "addr", image: { ...pic("invitation", "Die Einladungskarte: Donnerstag um sechs Uhr abends, Wegbeschreibung, Adresse und Handynummer."), wide: true }, lines: [{ label: "٢", parts: ["الْعُنْوَانُ: شَارِعُ مُصْطَفَى مَحْمُود – الدَّوْرُ ", gap(["الثَّانِي"], ["الثَّانِي", "الثَّالِثُ"]), "، شَقَّةُ ", gap(["١٢"], ["١٢", "٢١"]), " – مَحْمُول: ", gap(["٠١٢٢٤٥٦٧٤٩"], ["٠١٢٢٤٥٦٧٤٩", "٠١٢٢٤٦٥٧٤٩"])] }] },
 ];
@@ -391,7 +391,7 @@ export const a1AynaSaydaliyya: A1Lesson = {
           columns: [{ arabic: "السُّؤَالُ", german: "Frage" }, { arabic: "الْإِجَابَةُ", german: "Antwort" }],
           rows: [
             [{ arabic: "أَيْنَ الصَّيْدَلِيَّةُ؟" }, { arabic: "اُدْخُلْ فِي شَارِعِ … – اسْتَمِرَّ حَتَّى شَارِعِ …", listen: false }],
-            [{ arabic: "", listen: false }, { arabic: "لِفَّ (دُرْ) الْمَيْدَانَ – اُدْخُلْ يَمِينًا / يَسَارًا" }],
+            [{ arabic: "", listen: false }, { arabic: "لِفَّ (دُرْ) الْمَيْدَانَ – اُدْخُلْ يَمِيناً / يَسَاراً" }],
             [{ arabic: "", listen: false }, { arabic: "الصَّيْدَلِيَّةُ عَلَى الْيَمِينِ / الْيَسَارِ – عَلَى النَّاصِيَةِ" }],
             [{ arabic: "", listen: false }, { arabic: "قَبْلَ تَقَاطُعِ شَارِعِ … – بَعْدَ تَقَاطُعِ شَارِعِ …", listen: false }],
           ],
@@ -408,7 +408,7 @@ export const a1AynaSaydaliyya: A1Lesson = {
         },
       ],
       quiz: [
-        { id: "right", prompt: "„Bieg rechts ein.“", options: ["اُدْخُلْ يَمِينًا.", "اُدْخُلْ يَسَارًا.", "لِفَّ الْمَيْدَانَ."], answer: 0 },
+        { id: "right", prompt: "„Bieg rechts ein.“", options: ["اُدْخُلْ يَمِيناً.", "اُدْخُلْ يَسَاراً.", "لِفَّ الْمَيْدَانَ."], answer: 0 },
         { id: "corner", prompt: "„an der Ecke“", options: ["عَلَى النَّاصِيَةِ", "بَعْدَ التَّقَاطُعِ", "حَتَّى آخِرِ الشَّارِعِ"], answer: 0 },
         { id: "neg", prompt: "„Die Apotheke ist nicht rechts.“", options: ["الصَّيْدَلِيَّةُ لَيْسَ عَلَى الْيَمِينِ.", "الصَّيْدَلِيَّةُ لَيْسَتْ عَلَى الْيَمِينِ."], answer: 1 },
       ],
@@ -449,7 +449,7 @@ export const a1AynaSaydaliyya: A1Lesson = {
       title: "Gespräch 1: Hier ist mein Haus",
       navLabel: "Gespräch 1",
       instruction: { arabic: "الْمُحَادَثَةُ · تَدْرِيبٌ (١): هُنَا بَيْتِي · ١) صِفْ طَرِيقَ بَيْتِكَ لِزَمِيلِكَ. اِسْتَخْدِمِ الْخَرِيطَةَ.", german: "Gespräch 1: Auf dem Plan steht „أَنْتَ هُنَا“ (du bist hier) und „بَيْتِي“ (mein Haus). Welche Beschreibung führt zum Haus?", note: "Auf dem Plan: Ramses-Straße mit zwei Plätzen; das Haus liegt hinter dem zweiten Platz neben der Apotheke. Teil 2 und 3 (dein eigenes Haus) brauchen einen Partner." },
-      items: [{ id: "home", image: { ...pic("my-house-map", "Ein Plan zum Wegbeschreiben: zwei Plätze in der Ramses-Straße, oben „mein Haus“, links oben „Du bist hier“."), wide: true }, arabic: "صِفْ طَرِيقَ بَيْتِكَ.", questions: [{ prompt: "Der Weg:", options: ["اُدْخُلْ فِي شَارِعِ رَمْسِيس، لِفَّ الْمَيْدَانَ الْأَوَّلَ وَالثَّانِيَ، بَيْتِي بِجَانِبِ الصَّيْدَلِيَّةِ.", "اُدْخُلْ يَمِينًا، بَيْتِي أَمَامَ الْمُسْتَشْفَى.", "بَيْتِي خَلْفَ قِسْمِ الْبُولِيسِ."], answer: 0 }] }],
+      items: [{ id: "home", image: { ...pic("my-house-map", "Ein Plan zum Wegbeschreiben: zwei Plätze in der Ramses-Straße, oben „mein Haus“, links oben „Du bist hier“."), wide: true }, arabic: "صِفْ طَرِيقَ بَيْتِكَ.", questions: [{ prompt: "Der Weg:", options: ["اُدْخُلْ فِي شَارِعِ رَمْسِيس، لِفَّ الْمَيْدَانَ الْأَوَّلَ وَالثَّانِيَ، بَيْتِي بِجَانِبِ الصَّيْدَلِيَّةِ.", "اُدْخُلْ يَمِيناً، بَيْتِي أَمَامَ الْمُسْتَشْفَى.", "بَيْتِي خَلْفَ قِسْمِ الْبُولِيسِ."], answer: 0 }] }],
     },
     {
       kind: "quiz",
@@ -471,7 +471,7 @@ export const a1AynaSaydaliyya: A1Lesson = {
       tables: [
         { id: "where", titleArabic: "١) السُّؤَالُ عَنِ الْأَمَاكِنِ:", title: "Nach dem Ort fragen", columns: [{ arabic: "السُّؤَالُ", german: "Frage" }, { arabic: "الْإِجَابَةُ", german: "Antwort" }], rows: [[{ arabic: "أَيْنَ الْقَلَمُ؟" }, { arabic: "الْقَلَمُ تَحْتَ الطَّاوِلَةِ." }], [{ arabic: "هَلِ الْقَلَمُ فَوْقَ الطَّاوِلَةِ؟" }, { arabic: "لَا، الْقَلَمُ لَيْسَ فَوْقَ الطَّاوِلَةِ. الْقَلَمُ تَحْتَ الطَّاوِلَةِ." }], [{ arabic: "هَلِ الْحَقِيبَةُ فَوْقَ الطَّاوِلَةِ؟" }, { arabic: "لَا، الْحَقِيبَةُ لَيْسَتْ فَوْقَ الطَّاوِلَةِ. الْحَقِيبَةُ تَحْتَ الطَّاوِلَةِ." }]] },
         { id: "neg", titleArabic: "٢) لِلنَّفْيِ:", title: "Verneinung", columns: [{ arabic: "مُذَكَّر", german: "männlich" }, { arabic: "مُؤَنَّث", german: "weiblich" }], rows: [[{ arabic: "لَيْسَ" }, { arabic: "لَيْسَتْ + فَوْقَ الطَّاوِلَةِ" }]] },
-        { id: "way", titleArabic: "٣) لِوَصْفِ الطَّرِيقِ:", title: "Den Weg beschreiben", columns: [{ arabic: "", german: "" }], rows: [[{ arabic: "اُدْخُلْ فِي شَارِعِ … اسْتَمِرَّ حَتَّى … اُدْخُلْ يَمِينًا / يَسَارًا", listen: false }], [{ arabic: "لِفَّ حَوْلَ الْمَيْدَانِ – قَبْلَ / بَعْدَ التَّقَاطُعِ" }], [{ arabic: "الْمَكْتَبُ عَلَى الْيَمِينِ – عَلَى الْيَسَارِ" }]] },
+        { id: "way", titleArabic: "٣) لِوَصْفِ الطَّرِيقِ:", title: "Den Weg beschreiben", columns: [{ arabic: "", german: "" }], rows: [[{ arabic: "اُدْخُلْ فِي شَارِعِ … اسْتَمِرَّ حَتَّى … اُدْخُلْ يَمِيناً / يَسَاراً", listen: false }], [{ arabic: "لِفَّ حَوْلَ الْمَيْدَانِ – قَبْلَ / بَعْدَ التَّقَاطُعِ" }], [{ arabic: "الْمَكْتَبُ عَلَى الْيَمِينِ – عَلَى الْيَسَارِ" }]] },
       ],
       quiz: [
         { id: "under", prompt: "„Der Stift ist unter dem Tisch.“", options: ["الْقَلَمُ تَحْتَ الطَّاوِلَةِ.", "الْقَلَمُ فَوْقَ الطَّاوِلَةِ."], answer: 0 },

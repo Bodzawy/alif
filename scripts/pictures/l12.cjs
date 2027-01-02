@@ -59,7 +59,7 @@ pic("ticket-b", "Eine Zugfahrkarte der ägyptischen Eisenbahn: von Alexandria na
 }, [1000, 640]);
 
 // ── the diary of Mr Majid Ziyad (student A's page: his own appointments; the gaps are student B's) ─
-const DIARY_A = { 2: ["دَرْس إِنْجْلِيزِي", "٧ مَسَاءً"], 3: ["الْبَنْك", "٩,٣٠ صَبَاحًا"], 6: ["النَّادِي", "٦ مَسَاءً"], 17: ["الْمَسْرَح", "٦ مَسَاءً"], 22: ["النَّادِي", "٦ مَسَاءً"], 23: ["الْإِسْكَنْدَرِيَّة", "٩,٣٠ صَبَاحًا"], 26: ["مَكْتَب الْمُحَامِي", "٤ مَسَاءً"], 28: ["الْبَنْك", "١٢,٣٠ ظُهْرًا"] };
+const DIARY_A = { 2: ["دَرْس إِنْجْلِيزِي", "٧ مَسَاءً"], 3: ["الْبَنْك", "٩,٣٠ صَبَاحاً"], 6: ["النَّادِي", "٦ مَسَاءً"], 17: ["الْمَسْرَح", "٦ مَسَاءً"], 22: ["النَّادِي", "٦ مَسَاءً"], 23: ["الْإِسْكَنْدَرِيَّة", "٩,٣٠ صَبَاحاً"], 26: ["مَكْتَب الْمُحَامِي", "٤ مَسَاءً"], 28: ["الْبَنْك", "١٢,٣٠ ظُهْراً"] };
 pic("diary-a", "Die Terminseite von Student (أ): „Agenda von Herrn Majid Ziyad“, ein Monat mit 31 Tagen; einige Tage tragen schon einen Termin (Englischkurs, Bank, Klub, Theater, Alexandria, Anwaltsbüro), die übrigen Felder sind leer.", () => {
   let b = `<rect width="1200" height="860" rx="26" fill="#eef2f6"/><rect x="30" y="24" width="1140" height="812" rx="14" fill="#fffef8" stroke="#8a97a3" stroke-width="3"/>`;
   b += `<rect x="30" y="24" width="1140" height="80" rx="14" fill="#7a4e2d"/>` + C.arText(1130, 78, 44, "أَجِنْدَة السَّيِّد مَاجِد زِيَاد", { anchor: "start", weight: "bold", fill: "#ffffff" }) + `<rect x="50" y="42" width="180" height="44" rx="22" fill="#ffffff" opacity=".2"/>` + C.arText(140, 74, 26, "طَالِب (أ)", { weight: "bold", fill: "#ffffff" });

@@ -141,7 +141,7 @@ function laterStep(s: A1Step): A1Step {
     }
     case "cloze": {
       // A line that is one word to pick (the word of a picture, the weather word) – or the example word given –
-      // is a word on its own, with its Tanwin; an option of two words (بَارِد جِدًّا) stays.
+      // is a word on its own, with its Tanwin; an option of two words (بَارِد جِدّاً) stays.
       const one = (w: string) => (/\s/.test(w.trim()) ? w : pausalTanwin(w));
       const items = mapped(s.items, (item) => {
         const lines = mapped(item.lines, (line) => {

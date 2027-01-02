@@ -545,3 +545,16 @@ describe("Rollenspiel – role groups (Unit 2 · مَنْ أَنْتَ؟)", () =
     expect(played.filter((p) => p !== SUPER)).toEqual(answers.map((l) => said(d, d.lines.indexOf(l))));
   });
 });
+
+describe.each([
+  ["Wagdi", wajdiDialogue, "shadi"],
+  ["Susi", suziDialogue, "teriz"],
+])("Rollenspiel %s – the two who answer are one role", (_, d, asker) => {
+  it("the learner says both answers, the app only the questions", async () => {
+    const answers = d.lines.filter((l) => l.speaker !== asker);
+    await startRoleplay(d, "answers");
+    await until(() => screen.queryByTestId("dialogue-done") !== null, 120_000);
+    expect(targets()).toEqual(answers.map((l) => l.exercise.target));
+    expect(played.filter((p) => p !== SUPER)).toEqual(d.lines.flatMap((l, i) => (l.speaker === asker ? [said(d, i)] : [])));
+  });
+});

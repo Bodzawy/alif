@@ -12,9 +12,9 @@ import { ANIM_JARR, ANIM_SHIBH, ANIM_ZARF, ANIM_ZARF_PRONOUNS } from "./rule-ani
 // The lesson follows the book page by page, in the book's order – nothing is added that the book does not have:
 //   p. 86     كلمات مفيدة               the useful words of the presentation                         [words]
 //   p. 86–87  النص (CD 14)              Farid's text, the five questions, "read again and complete"  [phrases + reading parts]
-//   p. 88     لاحظ القواعد أولًا ثانيًا   the prepositions and what they are for; preposition + genitive [table]
-//   p. 89     ثالثًا – خامسًا            لَيْسَ + preposition, شبه الجملة, التركيب الإضافي, pronoun suffixes  [table]
-//   p. 89–90  ظرف المكان · سادسًا        place adverbs (+ pronoun), the negation                       [table]
+//   p. 88     لاحظ القواعد أولاً ثانياً   the prepositions and what they are for; preposition + genitive [table]
+//   p. 89     ثالثاً – خامساً            لَيْسَ + preposition, شبه الجملة, التركيب الإضافي, pronoun suffixes  [table]
+//   p. 89–90  ظرف المكان · سادساً        place adverbs (+ pronoun), the negation                       [table]
 //   p. 90     مثال (CD 15, 16)          place adverb + every pronoun                                  [table]
 //   p. 91–93  تدريب ١ ٢ ٣               prepositions; the two dialogues; open sentences               [cloze · cloze · worksheet]
 //   p. 93–95  تدريب ٤ (CD 17)           where is the station? (listening; the text is on p. 94–95)  [dialogue (audio) · worksheet]
@@ -85,20 +85,20 @@ const USEFUL: WordGroup = {
 // ------------------------------------------------------------------ p. 87 · النص (CD 14)
 // (the book prints "إثنين" – with Hamzat al-Wasl it is اثْنَيْنِ)
 const FARID_TEXT: PhraseItem[] = [
-  ph("a2-4-t-1", "أَنَا اسْمِي فَرِيد. أَنَا أُحِبُّ رِيَاضَةَ الْمَشْيِ كَثِيرًا.", "Ich heiße Farid. Ich mag das Gehen als Sport sehr."),
-  ph("a2-4-t-2", "أَنَا أَمْشِي مِنَ الْمَنْزِلِ إِلَى الْحَدِيقَةِ كُلَّ يَوْمٍ السَّاعَةَ السَّادِسَةَ صَبَاحًا.", "Ich gehe jeden Tag um sechs Uhr morgens von zu Hause zum Park."),
+  ph("a2-4-t-1", "أَنَا اسْمِي فَرِيد. أَنَا أُحِبُّ رِيَاضَةَ الْمَشْيِ كَثِيراً.", "Ich heiße Farid. Ich mag das Gehen als Sport sehr."),
+  ph("a2-4-t-2", "أَنَا أَمْشِي مِنَ الْمَنْزِلِ إِلَى الْحَدِيقَةِ كُلَّ يَوْمٍ السَّاعَةَ السَّادِسَةَ صَبَاحاً.", "Ich gehe jeden Tag um sechs Uhr morgens von zu Hause zum Park."),
   ph("a2-4-t-3", "الْحَدِيقَةُ أَمَامَنَا قَرِيبَةٌ مِنَّا فِي آخِرِ الشَّارِعِ.", "Der Park ist vor uns, nah bei uns, am Ende der Straße."),
-  ph("a2-4-t-4", "شَارِعُنَا لَيْسَ طَوِيلًا، حَوَالَيِ اثْنَيْنِ كِيلُومِتْر.", "Unsere Straße ist nicht lang, ungefähr zwei Kilometer."),
+  ph("a2-4-t-4", "شَارِعُنَا لَيْسَ طَوِيلاً، حَوَالَيِ اثْنَيْنِ كِيلُومِتْر.", "Unsere Straße ist nicht lang, ungefähr zwei Kilometer."),
   ph("a2-4-t-5", "إِجَازَتِي الْأُسْبُوعِيَّةُ يَوْمَا الْجُمُعَةِ وَالسَّبْتِ.", "Mein Wochenende sind Freitag und Samstag."),
   ph(
     "a2-4-t-6",
     "فِي يَوْمِ الْجُمُعَةِ مَشَيْتُ حَتَّى الْمَيْدَانِ الرَّئِيسِيِّ خَلْفَنَا، الْمَيْدَانُ بَعِيدٌ عَنَّا حَوَالَيْ أَرْبَعَةِ كِيلُومِتْرَاتٍ بَعْدَ نَاصِيَةِ سَاحَةِ الِانْتِظَارِ.",
     "Am Freitag bin ich bis zum Hauptplatz hinter uns gegangen; der Platz ist etwa vier Kilometer von uns entfernt, hinter der Ecke des Parkplatzes."
   ),
-  ph("a2-4-t-7", "أُحِبُّ الْمَشْيَ مَعَ كَلْبِي قَبْلَ السَّاعَةِ السَّابِعَةِ، وَهُوَ أَيْضًا يُحِبُّ الْمَشْيَ مَعِي فِي الصَّبَاحِ.", "Ich gehe gern vor sieben Uhr mit meinem Hund, und er geht auch gern morgens mit mir."),
+  ph("a2-4-t-7", "أُحِبُّ الْمَشْيَ مَعَ كَلْبِي قَبْلَ السَّاعَةِ السَّابِعَةِ، وَهُوَ أَيْضاً يُحِبُّ الْمَشْيَ مَعِي فِي الصَّبَاحِ.", "Ich gehe gern vor sieben Uhr mit meinem Hund, und er geht auch gern morgens mit mir."),
   ph(
     "a2-4-t-8",
-    "يَوْمَ السَّبْتِ ذَهَبْتُ إِلَى النَّادِي بِالسَّيَّارَةِ لِأَنَّ النَّادِيَ لَيْسَ قَرِيبًا مِنَّا، الطَّرِيقُ إِلَيْهِ طَوِيلٌ وَفِيهِ إِشَارَاتُ مُرُورٍ كَثِيرَةٌ.",
+    "يَوْمَ السَّبْتِ ذَهَبْتُ إِلَى النَّادِي بِالسَّيَّارَةِ لِأَنَّ النَّادِيَ لَيْسَ قَرِيباً مِنَّا، الطَّرِيقُ إِلَيْهِ طَوِيلٌ وَفِيهِ إِشَارَاتُ مُرُورٍ كَثِيرَةٌ.",
     "Am Samstag bin ich mit dem Auto zum Klub gefahren, weil der Klub nicht nah bei uns ist; der Weg dorthin ist lang und hat viele Ampeln."
   ),
   ph(
@@ -114,7 +114,7 @@ const FARID_TEXT: PhraseItem[] = [
 ];
 // p. 86 · "اقرأ النص وأجب على الأسئلة" (the book gives no key: the text decides)
 const FARID_QUESTIONS: QuizItem[] = [
-  { id: "fq1", arabic: "مَاذَا يُحِبُّ فَرِيد؟", german: "Was mag Farid?", note: "Im Text: أَنَا أُحِبُّ رِيَاضَةَ الْمَشْيِ كَثِيرًا.", questions: [mc("Antwort", "يُحِبُّ رِيَاضَةَ الْمَشْيِ", ["يُحِبُّ كُرَةَ الْقَدَمِ", "يُحِبُّ السَّفَرَ بِالسَّيَّارَةِ"])] },
+  { id: "fq1", arabic: "مَاذَا يُحِبُّ فَرِيد؟", german: "Was mag Farid?", note: "Im Text: أَنَا أُحِبُّ رِيَاضَةَ الْمَشْيِ كَثِيراً.", questions: [mc("Antwort", "يُحِبُّ رِيَاضَةَ الْمَشْيِ", ["يُحِبُّ كُرَةَ الْقَدَمِ", "يُحِبُّ السَّفَرَ بِالسَّيَّارَةِ"])] },
   { id: "fq2", arabic: "أَيْنَ الْحَدِيقَةُ؟", german: "Wo ist der Park?", note: "Im Text: الْحَدِيقَةُ أَمَامَنَا قَرِيبَةٌ مِنَّا فِي آخِرِ الشَّارِعِ.", questions: [mc("Antwort", "أَمَامَهُمْ فِي آخِرِ الشَّارِعِ", ["خَلْفَ الْمَيْدَانِ الرَّئِيسِيِّ", "بِجَانِبِ النَّادِي"])] },
   {
     id: "fq3",
@@ -125,7 +125,7 @@ const FARID_QUESTIONS: QuizItem[] = [
   },
   {
     id: "fq4",
-    arabic: "كَمْ كِيلُومِتْرًا يَمْشِي فَرِيد فِي وَسَطِ الْأُسْبُوعِ؟",
+    arabic: "كَمْ كِيلُومِتْراً يَمْشِي فَرِيد فِي وَسَطِ الْأُسْبُوعِ؟",
     german: "Wie viele Kilometer geht Farid unter der Woche?",
     note: "Unter der Woche geht er von zu Hause zum Park am Ende seiner Straße – und die Straße ist etwa zwei Kilometer lang. (Vier Kilometer ist der Weg zum Hauptplatz am Freitag.)",
     questions: [mc("Antwort", "حَوَالَيِ اثْنَيْنِ كِيلُومِتْر", ["حَوَالَيْ أَرْبَعَةِ كِيلُومِتْرَاتٍ", "حَوَالَيْ عَشَرَةِ كِيلُومِتْرَاتٍ"])],
@@ -144,7 +144,7 @@ const FARID_GAPS: ClozeItem[] = [
   one("fg2", "٢", ["الْمَيْدَانُ ", g(["بَعِيدٌ عَنَّا"], ["قَرِيبٌ مِنَّا", "أَمَامَنَا"]), " حَوَالَيْ أَرْبَعَةِ كِيلُومِتْرَاتٍ ", g(["بَعْدَ نَاصِيَةِ"], ["قَبْلَ نَاصِيَةِ", "أَمَامَ"]), " سَاحَةِ الِانْتِظَارِ."]),
   one("fg3", "٣", ["أُحِبُّ الْمَشْيَ ", g(["مَعَ"], ["عَنْ", "إِلَى"]), " كَلْبِي ", g(["قَبْلَ"], ["بَعْدَ", "حَوْلَ"]), " السَّاعَةِ السَّابِعَةِ."]),
   one("fg4", "٤", ["يَوْمَ السَّبْتِ ذَهَبْتُ ", g(["إِلَى"], ["مِنْ", "عَنْ"]), " النَّادِي ", g(["بِالسَّيَّارَةِ"], ["عَنِ السَّيَّارَةِ", "مَعَ السَّيَّارَةِ"]), "."]),
-  one("fg5", "٥", ["النَّادِي لَيْسَ ", g(["قَرِيبًا مِنَّا"], ["قَرِيبٌ مِنَّا", "قَرِيبًا عَنَّا"]), "."], "Nach لَيْسَ steht das Adjektiv im Akkusativ (ـًا)."),
+  one("fg5", "٥", ["النَّادِي لَيْسَ ", g(["قَرِيباً مِنَّا"], ["قَرِيبٌ مِنَّا", "قَرِيباً عَنَّا"]), "."], "Nach لَيْسَ steht das Adjektiv im Akkusativ (ـاً)."),
   one(
     "fg6",
     "٦",
@@ -167,7 +167,7 @@ const FARID_GAPS: ClozeItem[] = [
   ),
 ];
 
-// ------------------------------------------------------------------ p. 88 · لاحظ القواعد: أولًا – ثانيًا
+// ------------------------------------------------------------------ p. 88 · لاحظ القواعد: أولاً – ثانياً
 const PREP_COLUMNS = [
   { arabic: "حَرْفُ الْجَرِّ", german: "Präposition" },
   { arabic: "الْمِثَالُ", german: "Beispiel" },
@@ -175,7 +175,7 @@ const PREP_COLUMNS = [
 const RULE_JARR: TableBlock[] = [
   {
     id: "jarr-1",
-    titleArabic: "أَوَّلًا: حُرُوفُ الْجَرِّ – ١ – لِوَصْفِ الطَّرِيقِ وَالِاتِّجَاهَاتِ وَالْمَسَافَةِ",
+    titleArabic: "أَوَّلاً: حُرُوفُ الْجَرِّ – ١ – لِوَصْفِ الطَّرِيقِ وَالِاتِّجَاهَاتِ وَالْمَسَافَةِ",
     title: "Die Präpositionen – 1 – für den Weg, die Richtung und die Entfernung",
     columns: PREP_COLUMNS,
     rows: [
@@ -210,7 +210,7 @@ const RULE_JARR: TableBlock[] = [
   },
   {
     id: "jarr-4",
-    titleArabic: "ثَانِيًا: حَرْفُ الْجَرِّ + اسْمٌ مَجْرُورٌ بِالْكَسْرَةِ (أَوْ ضَمِيرٌ)",
+    titleArabic: "ثَانِياً: حَرْفُ الْجَرِّ + اسْمٌ مَجْرُورٌ بِالْكَسْرَةِ (أَوْ ضَمِيرٌ)",
     title: "Präposition + Nomen im Genitiv (oder ein Pronomen)",
     columns: [
       { arabic: "الْجَارُّ وَالْمَجْرُورُ", german: "Präposition mit Nomen" },
@@ -231,11 +231,11 @@ const Q_JARR: TableQuiz[] = [
   { id: "qa5", prompt: "Was bedeutet dasselbe wie أَمْشِي مِنْ بَيْتِي إِلَى النَّادِي?", options: ["أَمْشِي فِي بَيْتِي.", "أَمْشِي مِنْ بَيْتِي لِلنَّادِي.", "أَمْشِي مَعَ النَّادِي."], answer: 1 },
 ];
 
-// ------------------------------------------------------------------ p. 89 · ثالثًا – خامسًا, اتصال الضمير بحروف الجر
+// ------------------------------------------------------------------ p. 89 · ثالثاً – خامساً, اتصال الضمير بحروف الجر
 const RULE_SHIBH: TableBlock[] = [
   {
     id: "shibh-1",
-    titleArabic: "ثَالِثًا: النَّفْيُ – لَيْسَ + جَارٌّ وَمَجْرُورٌ + بَاقِي الْجُمْلَةِ",
+    titleArabic: "ثَالِثاً: النَّفْيُ – لَيْسَ + جَارٌّ وَمَجْرُورٌ + بَاقِي الْجُمْلَةِ",
     title: "Die Verneinung: لَيْسَ + Präposition mit Nomen + Rest des Satzes",
     columns: [
       { arabic: "الْمِثَالُ", german: "Beispiel" },
@@ -245,7 +245,7 @@ const RULE_SHIBH: TableBlock[] = [
   },
   {
     id: "shibh-2",
-    titleArabic: "رَابِعًا: الْجَارُّ وَالْمَجْرُورُ لَيْسَ جُمْلَةً كَامِلَةً وَلَكِنْ ← شِبْهُ جُمْلَةٍ",
+    titleArabic: "رَابِعاً: الْجَارُّ وَالْمَجْرُورُ لَيْسَ جُمْلَةً كَامِلَةً وَلَكِنْ ← شِبْهُ جُمْلَةٍ",
     title: "Präposition mit Nomen ist kein ganzer Satz, sondern eine شِبْهُ جُمْلَةٍ („Halbsatz“)",
     columns: [
       { arabic: "شِبْهُ الْجُمْلَةِ", german: "Halbsatz" },
@@ -258,7 +258,7 @@ const RULE_SHIBH: TableBlock[] = [
   },
   {
     id: "shibh-3",
-    titleArabic: "خَامِسًا: التَّرْكِيبُ الْإِضَافِيُّ: مُضَافٌ (نَكِرَةٌ) + مُضَافٌ إِلَيْهِ (نَكِرَةٌ أَوْ مَعْرِفَةٌ)",
+    titleArabic: "خَامِساً: التَّرْكِيبُ الْإِضَافِيُّ: مُضَافٌ (نَكِرَةٌ) + مُضَافٌ إِلَيْهِ (نَكِرَةٌ أَوْ مَعْرِفَةٌ)",
     title: "Die Idafa als Wortgruppe: Mudaf (ohne الـ) + Mudaf ilaihi (mit oder ohne الـ)",
     columns: [
       { arabic: "التَّرْكِيبُ الْإِضَافِيُّ", german: "Idafa" },
@@ -280,7 +280,7 @@ const RULE_SHIBH: TableBlock[] = [
       { arabic: "الضَّمِيرُ", german: "Pronomen" },
     ],
     rows: [
-      [cell("النَّادِي لَيْسَ قَرِيبًا مِنَّا.", "Der Klub ist nicht nah bei uns."), label("مِنْ + نَحْنُ = مِنَّا", "von + wir = von uns")],
+      [cell("النَّادِي لَيْسَ قَرِيباً مِنَّا.", "Der Klub ist nicht nah bei uns."), label("مِنْ + نَحْنُ = مِنَّا", "von + wir = von uns")],
       [cell("صَدِيقِي يَمْشِي مَعِي.", "Mein Freund geht mit mir."), label("مَعَ + أَنَا = مَعِي", "mit + ich = mit mir")],
     ],
   },
@@ -306,12 +306,12 @@ const RULE_SHIBH: TableBlock[] = [
 const Q_SHIBH: TableQuiz[] = [
   { id: "qb1", prompt: "„In der Tasche ist kein Stift.“", options: ["لَا فِي الْحَقِيبَةِ قَلَمٌ.", "لَيْسَ فِي الْحَقِيبَةِ قَلَمٌ.", "لَيْسَ فِي الْحَقِيبَةُ قَلَمٌ."], answer: 1 },
   { id: "qb2", prompt: "Welche Wortgruppe ist eine شِبْهُ جُمْلَةٍ?", options: ["الْحَقِيبَةُ كَبِيرَةٌ.", "أَمَامَ الْمَنْزِلِ", "أَمْشِي كُلَّ يَوْمٍ."], answer: 1 },
-  { id: "qb3", prompt: "„Der Klub ist nicht nah bei uns.“", options: ["النَّادِي لَيْسَ قَرِيبًا مِنَّا.", "النَّادِي لَيْسَ قَرِيبٌ مِنَّا.", "النَّادِي لَيْسَتْ قَرِيبًا مِنَّا."], answer: 0 },
+  { id: "qb3", prompt: "„Der Klub ist nicht nah bei uns.“", options: ["النَّادِي لَيْسَ قَرِيباً مِنَّا.", "النَّادِي لَيْسَ قَرِيبٌ مِنَّا.", "النَّادِي لَيْسَتْ قَرِيباً مِنَّا."], answer: 0 },
   { id: "qb4", prompt: "إِلَى + هِيَ =", options: ["إِلَيْكِ", "إِلَيْهَا", "إِلَيْهِ"], answer: 1 },
   { id: "qb5", prompt: "„Mein Freund geht mit mir.“", options: ["صَدِيقِي يَمْشِي مَعَكَ.", "صَدِيقِي يَمْشِي مَعَهُ.", "صَدِيقِي يَمْشِي مَعِي."], answer: 2 },
 ];
 
-// ------------------------------------------------------------------ p. 89–90 · ظرف المكان والاتجاهات, سادسًا: النفي
+// ------------------------------------------------------------------ p. 89–90 · ظرف المكان والاتجاهات, سادساً: النفي
 const RULE_ZARF: TableBlock[] = [
   {
     id: "zarf-1",
@@ -354,7 +354,7 @@ const RULE_ZARF: TableBlock[] = [
   },
   {
     id: "zarf-3",
-    titleArabic: "سَادِسًا: النَّفْيُ",
+    titleArabic: "سَادِساً: النَّفْيُ",
     title: "Die Verneinung",
     columns: [
       { arabic: "الْمِثَالُ", german: "Beispiel" },
@@ -429,10 +429,10 @@ const Q_ZARF_PRONOUNS: TableQuiz[] = [
 // ------------------------------------------------------------------ p. 91 · تدريب ١: "أكمل الجمل الآتية بحروف الجر"
 // (the book prints "حوالي عشرون" – after حَوَالَيْ the number is in the genitive: عِشْرِينَ)
 const PREPOSITIONS: ClozeItem[] = [
-  one("pr1", "١", ["الْمَسَافَةُ ", g(["مِنَ"], ["عَنِ", "فِي"]), " الْقَاهِرَةِ الْجَدِيدَةِ ", g(["إِلَى", "حَتَّى"], ["عَلَى"]), " وَسَطِ الْمَدِينَةِ حَوَالَيْ عِشْرِينَ كِيلُومِتْرًا."]),
-  one("pr2", "٢", ["سِعْرُ تَذْكَرَةِ الْقِطَارِ ", g(["مِنَ"], ["مَعَ", "عَلَى"]), " الْقَاهِرَةِ ", g(["إِلَى", "حَتَّى"], ["عَنِ"]), " الْإِسْكَنْدَرِيَّةِ حَوَالَيْ ٤٠ جُنَيْهًا."]),
+  one("pr1", "١", ["الْمَسَافَةُ ", g(["مِنَ"], ["عَنِ", "فِي"]), " الْقَاهِرَةِ الْجَدِيدَةِ ", g(["إِلَى", "حَتَّى"], ["عَلَى"]), " وَسَطِ الْمَدِينَةِ حَوَالَيْ عِشْرِينَ كِيلُومِتْراً."]),
+  one("pr2", "٢", ["سِعْرُ تَذْكَرَةِ الْقِطَارِ ", g(["مِنَ"], ["مَعَ", "عَلَى"]), " الْقَاهِرَةِ ", g(["إِلَى", "حَتَّى"], ["عَنِ"]), " الْإِسْكَنْدَرِيَّةِ حَوَالَيْ ٤٠ جُنَيْهاً."]),
   one("pr3", "٣", ["يَسْأَلُ أَبِي بَائِعَ الْجَرَائِدِ ", g(["عَنْ"], ["إِلَى", "مَعَ"]), " جَرِيدَةِ الْمِصْرِي الْيَوْم كُلَّ صَبَاحٍ."]),
-  one("pr4", "٤", ["أُسَافِرُ أَحْيَانًا إِلَى مَدِينَةِ شَرْمِ الشَّيْخِ ", g(["بِالطَّائِرَةِ"], ["مِنَ الطَّائِرَةِ", "عَنِ الطَّائِرَةِ"]), "."], "Wie reise ich? – mit بِـ."),
+  one("pr4", "٤", ["أُسَافِرُ أَحْيَاناً إِلَى مَدِينَةِ شَرْمِ الشَّيْخِ ", g(["بِالطَّائِرَةِ"], ["مِنَ الطَّائِرَةِ", "عَنِ الطَّائِرَةِ"]), "."], "Wie reise ich? – mit بِـ."),
   one("pr5", "٥", ["أَرْكَبُ ", g(["مَعَ"], ["عَنْ", "فِي"]), " زَمِيلِي سَيَّارَتَهُ ", g(["إِلَى", "حَتَّى"], ["عَنِ", "عَلَى"]), " الْعَمَلِ."]),
   one("pr6", "٦", ["الدَّبَّاسَةُ ", g(["عَلَى", "فِي"], ["إِلَى", "مَعَ"]), " الْمَكْتَبِ يَا أَحْمَد."]),
   one("pr7", "٧", ["مَحْفَظَةُ النُّقُودِ ", g(["فِي", "عَلَى"], ["إِلَى", "مَعَ"]), " الدُّولَابِ يَا زَيْنَب."]),
@@ -505,8 +505,8 @@ const PREP_OR_ADVERB: FreeGapItem[] = [
   { id: "pa4", number: "٤", parts: ["بَابُ السِّينِمَا", null, "إِشَارَةُ مُرُورٍ إِلِكْتْرُونِيَّةٌ."], gaps: [{ model: "أَمَامَهُ" }] },
   { id: "pa5", number: "٥", parts: ["الْمَكْتَبُ", null, "مَلَفَّاتٌ ضَخْمَةٌ وَلَكِنْ لِلْأَسَفِ لَيْسَ", null, "كُمْبْيُوتَرَاتٌ كَافِيَةٌ."], gaps: [{ model: "فِيهِ" }, { model: "فِيهِ" }] },
   { id: "pa6", number: "٦", parts: ["الْحَمْدُ لِلَّهِ، بَائِعُ الْجَرَائِدِ", null, "جَرِيدَتِي الْمُفَضَّلَةُ الْمِصْرِي الْيَوْم."], gaps: [{ model: "مَعَهُ" }] },
-  { id: "pa7", number: "٧", parts: ["ابْنِي يَجْلِسُ", null, "الْأُرْجُوحَةِ كَثِيرًا، هُوَ يُحِبُّ الْجُلُوسَ", null, "طُوَالَ الْيَوْمِ."], gaps: [{ model: "عَلَى" }, { model: "عَلَيْهَا" }] },
-  { id: "pa8", number: "٨", parts: ["يَا إِلَهِي! يَجْلِسُ", null, "فِي الْمَسْرَحِ رَجُلٌ مُزْعِجٌ وَصَوْتُهُ عَالٍ جِدًّا."], gaps: [{ model: "خَلْفِي" }] },
+  { id: "pa7", number: "٧", parts: ["ابْنِي يَجْلِسُ", null, "الْأُرْجُوحَةِ كَثِيراً، هُوَ يُحِبُّ الْجُلُوسَ", null, "طُوَالَ الْيَوْمِ."], gaps: [{ model: "عَلَى" }, { model: "عَلَيْهَا" }] },
+  { id: "pa8", number: "٨", parts: ["يَا إِلَهِي! يَجْلِسُ", null, "فِي الْمَسْرَحِ رَجُلٌ مُزْعِجٌ وَصَوْتُهُ عَالٍ جِدّاً."], gaps: [{ model: "خَلْفِي" }] },
   {
     id: "pa9",
     number: "٩",
@@ -518,7 +518,7 @@ const PREP_OR_ADVERB: FreeGapItem[] = [
   { id: "pa12", number: "١٢", parts: ["اِحْتَرِسْ يَا مَجْدِي!!", null, "سَيَّارَةٌ مُسْرِعَةٌ."], gaps: [{ model: "خَلْفَكَ" }] },
   { id: "pa13", number: "١٣", parts: ["عَمَّتِي تَسْكُنُ", null, "جَدَّتِي", null, "بَيْتٍ كَبِيرٍ وَمُضِيءٍ", null, "حُجُرَاتٌ كَثِيرَةٌ", null, "الرِّيفِ."], gaps: [{ model: "مَعَ" }, { model: "فِي" }, { model: "فِيهِ" }, { model: "فِي" }] },
   { id: "pa14", number: "١٤", parts: ["غُرْفَةُ نَوْمِ عَمَّتِي", null, "نَافِذَةٌ وَاسِعَةٌ", null, "شَجَرَةُ تُفَّاحٍ ضَخْمَةٌ. الْبَيْتُ", null, "سُورٌ وَأَشْجَارٌ جَمِيلَةٌ."], gaps: [{ model: "فِيهَا" }, { model: "أَمَامَهَا" }, { model: "حَوْلَهُ" }] },
-  { id: "pa15", number: "١٥", parts: ["حَدِيقَةُ الْبَيْتِ", null, "نَافُورَةٌ رَائِعَةٌ وَ", null, "زُهُورٌ مُلَوَّنَةٌ يَمِينًا وَشِمَالًا."], gaps: [{ model: "فِيهَا" }, { model: "حَوْلَهَا" }] },
+  { id: "pa15", number: "١٥", parts: ["حَدِيقَةُ الْبَيْتِ", null, "نَافُورَةٌ رَائِعَةٌ وَ", null, "زُهُورٌ مُلَوَّنَةٌ يَمِيناً وَشِمَالاً."], gaps: [{ model: "فِيهَا" }, { model: "حَوْلَهَا" }] },
 ];
 
 // ------------------------------------------------------------------ p. 94–95 · نص الاستماع لتدريب (٤) (CD 17)
@@ -555,11 +555,11 @@ const station: Dialogue = {
     dl(
       "a2-4-d1-10",
       "rajul",
-      "نَعَمْ. اِمْشِي فِي شَارِعِ عَبْدِ الْخَالِقِ ثَرْوَت يَسَارَكِ عِنْدَ التَّقَاطُعِ مَعَ شَارِعِ عَدْلِي، هُنَاكَ مَكْتَبَاتٌ كَثِيرَةٌ عَلَى يَمِينِكِ وَيَسَارِكِ وَعَلَى النَّاصِيَةِ أَيْضًا.",
+      "نَعَمْ. اِمْشِي فِي شَارِعِ عَبْدِ الْخَالِقِ ثَرْوَت يَسَارَكِ عِنْدَ التَّقَاطُعِ مَعَ شَارِعِ عَدْلِي، هُنَاكَ مَكْتَبَاتٌ كَثِيرَةٌ عَلَى يَمِينِكِ وَيَسَارِكِ وَعَلَى النَّاصِيَةِ أَيْضاً.",
       "Ja. Gehen Sie links in die Abdel-Khalek-Tharwat-Straße bis zur Kreuzung mit der Adli-Straße; dort sind viele Buchhandlungen rechts und links von Ihnen und auch an der Ecke."
     ),
     dl("a2-4-d1-11", "saiha", "وَكَيْفَ أَصِلُ هُنَاكَ؟", "Und wie komme ich dorthin?"),
-    dl("a2-4-d1-12", "rajul", "بِالتَّاكْسِي أَوِ امْشِي، الْمَسَافَةُ قَصِيرَةٌ جِدًّا.", "Mit dem Taxi – oder gehen Sie zu Fuß, es ist sehr nah."),
+    dl("a2-4-d1-12", "rajul", "بِالتَّاكْسِي أَوِ امْشِي، الْمَسَافَةُ قَصِيرَةٌ جِدّاً.", "Mit dem Taxi – oder gehen Sie zu Fuß, es ist sehr nah."),
   ],
 };
 // p. 93–94 · "اسمع الحوار ثم أجب" ١–٣ and "اسمع مرة أخرى وأجب" ٤–٦
@@ -567,14 +567,14 @@ const STATION_QUESTIONS: QuizItem[] = [
   {
     id: "sq1",
     section: { arabic: "اِسْمَعِ الْحِوَارَ ثُمَّ أَجِبْ عَلَى الْأَسْئِلَةِ:", german: "Hör den Dialog und beantworte die Fragen:" },
-    arabic: "تَسْأَلُ السَّائِحَةُ أَوَّلًا عَنْ … أَيْنَ هَذَا الْمَكَانُ؟",
+    arabic: "تَسْأَلُ السَّائِحَةُ أَوَّلاً عَنْ … أَيْنَ هَذَا الْمَكَانُ؟",
     german: "Wonach fragt die Touristin zuerst? Wo ist dieser Ort?",
     note: "Der Mann: … حَتَّى مَيْدَانِ رَمْسِيس، هُنَاكَ مَحَطَّةُ الْقِطَارِ عَلَى يَسَارِكِ.",
     questions: [mc("Wonach fragt sie zuerst?", "مَحَطَّةِ الْقِطَارِ", ["مِتْرُو الْأَنْفَاقِ", "الْمَكْتَبَاتِ"]), mc("Wo ist dieser Ort?", "فِي مَيْدَانِ رَمْسِيس، عَلَى يَسَارِهَا", ["فِي شَارِعِ مُحَمَّد مَحْمُود", "بِجَانِبِ مَحَطَّةِ السَّادَاتِ"])],
   },
   {
     id: "sq2",
-    arabic: "تَسْأَلُ السَّائِحَةُ ثَانِيًا عَنْ … الْمَشْهُورَةِ بِكُتُبِ …",
+    arabic: "تَسْأَلُ السَّائِحَةُ ثَانِياً عَنْ … الْمَشْهُورَةِ بِكُتُبِ …",
     german: "Wonach fragt die Touristin dann?",
     note: "Die Touristin: وَأَيْنَ الْمَكْتَبَاتُ الْمَشْهُورَةُ بِكُتُبِ اللُّغَةِ الْعَرَبِيَّةِ؟",
     questions: [mc("Antwort", "الْمَكْتَبَاتِ … اللُّغَةِ الْعَرَبِيَّةِ", ["الْمَحَطَّاتِ … اللُّغَةِ الْإِنْجِلِيزِيَّةِ", "الْمَكْتَبَاتِ … اللُّغَةِ الْإِنْجِلِيزِيَّةِ"])],
@@ -612,15 +612,15 @@ const STATION_QUESTIONS: QuizItem[] = [
 const WAY_WORDS = ["اِمْشِي", "إِلَى آخِرِ الشَّارِعِ", "حَتَّى", "ثُمَّ", "عَلَى يَسَارِكِ", "عَلَى يَمِينِكِ", "أَمَامَكِ", "بِجَانِبِكِ", "عَبْرَ الشَّارِعِ", "عَلَى النَّاصِيَةِ", "عِنْدَ التَّقَاطُعِ"];
 
 // ------------------------------------------------------------------ p. 95 · تدريب ٥: "املأ الفراغ بكلمة من الكلمات الجديدة في النص"
-// (sentence 1: after يُعْتَبَرُ the book prints "واحد" – the predicate is in the accusative: وَاحِدًا)
+// (sentence 1: after يُعْتَبَرُ the book prints "واحد" – the predicate is in the accusative: وَاحِداً)
 const NEW_WORDS: ClozeItem[] = [
-  one("nw1", "١", [g(["يُعْتَبَرُ"]), " مَيْدَانُ رَمْسِيس وَاحِدًا مِنَ الْمَيَادِينِ الرَّئِيسِيَّةِ فِي مَدِينَةِ الْقَاهِرَةِ."]),
+  one("nw1", "١", [g(["يُعْتَبَرُ"]), " مَيْدَانُ رَمْسِيس وَاحِداً مِنَ الْمَيَادِينِ الرَّئِيسِيَّةِ فِي مَدِينَةِ الْقَاهِرَةِ."]),
   one("nw2", "٢", ["مَبْنَى الْأُوبِرَا الْمِصْرِيَّةِ ", g(["عَبْرَ"]), " النِّيلِ وَبَعْدَ كُوبْرِي قَصْرِ النِّيلِ."]),
   one("nw3", "٣", ["اِسْتَخْدِمْ خَرِيطَةً لِوَسَطِ الْقَاهِرَةِ لِتَعْرِفَ ", g(["مَوَاقِعَ الْأَمَاكِنِ"]), " الْمُهِمَّةِ وَالرَّئِيسِيَّةِ بِالْمَدِينَةِ."]),
   one("nw4", "٤", [g(["مَقَرُّ"]), " الْبَيْتِ الْأَبْيَضِ فِي مَدِينَةِ وَاشِنْطُن، أَمَامَهُ حَدِيقَةٌ كَبِيرَةٌ."]),
   one("nw5", "٥", ["الْأُرْدُنُّ عُضْوٌ فِي ", g(["جَامِعَةِ الدُّوَلِ الْعَرَبِيَّةِ"]), "."]),
   one("nw6", "٦", ["إِذَا وَقَفْتَ أَمَامَ الْمَتْحَفِ الْمِصْرِيِّ يَكُونُ فُنْدُقُ النِّيلِ خَلْفَكَ ", g(["مُبَاشَرَةً"]), "."]),
-  one("nw7", "٧", ["عِنْدِي أَنْفْلُوَنْزَا شَدِيدَةٌ ", g(["لِأَنَّ"]), " بَيْتِي بَارِدٌ جِدًّا وَلَيْسَ عِنْدِي مِدْفَأَةٌ."]),
+  one("nw7", "٧", ["عِنْدِي أَنْفْلُوَنْزَا شَدِيدَةٌ ", g(["لِأَنَّ"]), " بَيْتِي بَارِدٌ جِدّاً وَلَيْسَ عِنْدِي مِدْفَأَةٌ."]),
   one("nw8", "٨", ["مَبْنَى مُجَمَّعِ التَّحْرِيرِ ", g(["أَحَدُ مَبَانِي"]), " الْحُكُومَةِ الْمِصْرِيَّةِ."]),
   one("nw9", "٩", ["مَبْنَى السِّفَارَةِ الْمِصْرِيَّةِ فِي سْتُوكْهُولْم عَاصِمَةِ السُّوَيْدِ هُوَ وَاحِدٌ مِنْ مَبَانِي ", g(["وَزَارَةِ الْخَارِجِيَّةِ"]), " فِي هَذِهِ الْعَاصِمَةِ."]),
   one("nw10", "١٠", ["مَيْدَانُ التَّحْرِيرِ ", g(["يَتَفَرَّعُ مِنْهُ"]), " شَوَارِعُ كَثِيرَةٌ مُهِمَّةٌ."]),
@@ -636,7 +636,7 @@ const TAHRIR: PhraseItem[] = [
   ),
   ph(
     "a2-4-m-3",
-    "عَلَى يَمِينِكَ مُجَمَّعُ التَّحْرِيرِ، وَمَقَرُّ جَامِعَةِ الدُّوَلِ الْعَرَبِيَّةِ خَلْفَهُ عَلَى النِّيلِ مُبَاشَرَةً، وَأَيْضًا أَحَدُ مَبَانِي وَزَارَةِ الْخَارِجِيَّةِ الْمِصْرِيَّةِ.",
+    "عَلَى يَمِينِكَ مُجَمَّعُ التَّحْرِيرِ، وَمَقَرُّ جَامِعَةِ الدُّوَلِ الْعَرَبِيَّةِ خَلْفَهُ عَلَى النِّيلِ مُبَاشَرَةً، وَأَيْضاً أَحَدُ مَبَانِي وَزَارَةِ الْخَارِجِيَّةِ الْمِصْرِيَّةِ.",
     "Rechts von dir ist der Mugamma at-Tahrir; dahinter, direkt am Nil, der Sitz der Arabischen Liga und auch eines der Gebäude des ägyptischen Außenministeriums."
   ),
   ph("a2-4-m-4", "يُعْتَبَرُ مَيْدَانُ التَّحْرِيرِ مِنَ الْمَيَادِينِ الْمُهِمَّةِ فِي وَسَطِ الْقَاهِرَةِ", "Der Tahrir-Platz gilt als einer der wichtigen Plätze in der Innenstadt von Kairo,"),
@@ -663,15 +663,15 @@ const tf = (id: string, arabic: string, german: string, ok: boolean, note: strin
 //  the app asks what the book means: the League is behind the Mugamma)
 const TAHRIR_TF: QuizItem[] = [
   tf("tt1", "الْمَيْدَانُ فِي مَدِينَةِ صَنْعَاءَ.", "Der Platz ist in Sanaa.", false, "Der Platz ist in Kairo – صَنْعَاءُ ist die Hauptstadt des Jemen."),
-  tf("tt2", "مَيْدَانُ التَّحْرِيرِ لَيْسَ كَبِيرًا.", "Der Tahrir-Platz ist nicht groß.", false, "Im Text: مِنْ أَكْبَرِ مَيَادِينِ الْقَاهِرَةِ."),
+  tf("tt2", "مَيْدَانُ التَّحْرِيرِ لَيْسَ كَبِيراً.", "Der Tahrir-Platz ist nicht groß.", false, "Im Text: مِنْ أَكْبَرِ مَيَادِينِ الْقَاهِرَةِ."),
   tf("tt3", "الْمَيْدَانُ بِهِ كَثِيرٌ مِنَ الْأَمَاكِنِ الشَّهِيرَةِ.", "An dem Platz liegen viele bekannte Orte.", true, "Im Text: بِهِ كَثِيرٌ مِنَ الْأَمَاكِنِ الشَّهِيرَةِ."),
   tf("tt4", "عَلَى يَمِينِكَ الْمَتْحَفُ الْمِصْرِيُّ.", "Rechts von dir ist das Ägyptische Museum.", false, "Im Text: عَلَى شِمَالِكَ الْمَتْحَفُ الْمِصْرِيُّ – links, nicht rechts."),
   tf("tt5", "مَقَرُّ جَامِعَةِ الدُّوَلِ الْعَرَبِيَّةِ خَلْفَ مُجَمَّعِ التَّحْرِيرِ.", "Der Sitz der Arabischen Liga ist hinter dem Mugamma at-Tahrir.", true, "Im Text: عَلَى يَمِينِكَ مُجَمَّعُ التَّحْرِيرِ، وَمَقَرُّ جَامِعَةِ الدُّوَلِ الْعَرَبِيَّةِ خَلْفَهُ."),
   tf("tt6", "فُنْدُقُ النِّيلِ هِيلْتُون أَمَامَهُ الْجَامِعَةُ الْأَمْرِيكِيَّةُ بِالْقَاهِرَةِ عَبْرَ الْمَيْدَانِ.", "Dem Nile Hilton gegenüber, auf der anderen Seite des Platzes, ist die Amerikanische Universität.", true, "Im Text: وَخَلْفَكَ فُنْدُقٌ وَأَمَامَهُ الْجَامِعَةُ الْأَمْرِيكِيَّةُ … عَبْرَ الْمَيْدَانِ – das Hotel ist das Nile Hilton."),
-  tf("tt7", "مَيْدَانُ التَّحْرِيرِ لَيْسَ مُهِمًّا.", "Der Tahrir-Platz ist nicht wichtig.", false, "Im Text: يُعْتَبَرُ مَيْدَانُ التَّحْرِيرِ مِنَ الْمَيَادِينِ الْمُهِمَّةِ."),
-  tf("tt8", "أَحَدُ مَبَانِي وَزَارَةِ الْخَارِجِيَّةِ الْمِصْرِيَّةِ عَلَى النِّيلِ مُبَاشَرَةً.", "Eines der Gebäude des ägyptischen Außenministeriums liegt direkt am Nil.", true, "Im Text: … عَلَى النِّيلِ مُبَاشَرَةً، وَأَيْضًا أَحَدُ مَبَانِي وَزَارَةِ الْخَارِجِيَّةِ الْمِصْرِيَّةِ."),
+  tf("tt7", "مَيْدَانُ التَّحْرِيرِ لَيْسَ مُهِمّاً.", "Der Tahrir-Platz ist nicht wichtig.", false, "Im Text: يُعْتَبَرُ مَيْدَانُ التَّحْرِيرِ مِنَ الْمَيَادِينِ الْمُهِمَّةِ."),
+  tf("tt8", "أَحَدُ مَبَانِي وَزَارَةِ الْخَارِجِيَّةِ الْمِصْرِيَّةِ عَلَى النِّيلِ مُبَاشَرَةً.", "Eines der Gebäude des ägyptischen Außenministeriums liegt direkt am Nil.", true, "Im Text: … عَلَى النِّيلِ مُبَاشَرَةً، وَأَيْضاً أَحَدُ مَبَانِي وَزَارَةِ الْخَارِجِيَّةِ الْمِصْرِيَّةِ."),
 ];
-// p. 97 · القراءة الثالثة ١: "ضع خطًّا تحت كل شبه جملة في النص" – asked word group by word group
+// p. 97 · القراءة الثالثة ١: "ضع خطّاً تحت كل شبه جملة في النص" – asked word group by word group
 const SHIBH = "شِبْهُ جُمْلَةٍ";
 const NOT_SHIBH = "عِبَارَةٌ أُخْرَى";
 const pickShibh = (id: string, arabic: string, german: string, yes: boolean, note: string, section?: QuizItem["section"]): QuizItem => ({
@@ -702,11 +702,11 @@ const TAHRIR_TALK = [
 // ------------------------------------------------------------------ p. 99–100 · تدريب ٧
 const SERVICE: ClozeItem[] = [
   one("sv1", "أ", ["مَحَطَّةُ الْقِطَارِ فِي بَلَدِي ضَخْمَةٌ وَوَاسِعَةٌ وَالْخِدْمَةُ فِيهَا ", g(["مُمْتَازَةٌ", "جَيِّدَةٌ"]), "."]),
-  one("sv2", "ب", ["سَاحَاتُ الِانْتِظَارِ أَمَامَ مَحَطَّاتِ مِتْرُو الْأَنْفَاقِ ضَيِّقَةٌ وَقَلِيلَةٌ وَ", g(["تَحْتَاجُ تَحْسِينًا", "سَيِّئَةٌ"]), "."]),
+  one("sv2", "ب", ["سَاحَاتُ الِانْتِظَارِ أَمَامَ مَحَطَّاتِ مِتْرُو الْأَنْفَاقِ ضَيِّقَةٌ وَقَلِيلَةٌ وَ", g(["تَحْتَاجُ تَحْسِيناً", "سَيِّئَةٌ"]), "."]),
   one("sv3", "ج", ["خِدْمَةُ التَّاكْسِي ", g(["سَيِّئَةٌ"]), " وَبَطِيئَةٌ."]),
   one("sv4", "د", ["مَطَارُ الْقَاهِرَةِ الْجَدِيدُ رَائِعٌ وَصَالَاتُ الْمُغَادِرِينَ وَالْقَادِمِينَ فَخْمَةٌ وَ", g(["مُمْتَازَةٌ", "جَيِّدَةٌ"]), "."]),
-  one("sv5", "هـ", ["فِي مَطَارِ بَلَدِي صَالَاتُ التِّرَانْزِيت وَالِانْتِظَارِ مُزْدَحِمَةٌ وَالْخِدْمَةُ ", g(["مُتَوَسِّطَةٌ", "مَقْبُولَةٌ", "تَحْتَاجُ تَحْسِينًا", "سَيِّئَةٌ"]), "."]),
-  one("sv6", "و", ["هَذَا الْمَرْكَزُ التِّجَارِيُّ فِي وَسَطِهِ سِلْسِلَةُ مَطَاعِمَ كَثِيرَةٍ مِنْ بَيْنِهَا مَطَاعِمُ وَجَبَاتٍ سَرِيعَةٍ، وَلَكِنْ خَلْفَهُ مَطَاعِمُ ", g(["مُمْتَازَةٌ", "جَيِّدَةٌ"]), " جِدًّا لِرِجَالِ الْأَعْمَالِ."]),
+  one("sv5", "هـ", ["فِي مَطَارِ بَلَدِي صَالَاتُ التِّرَانْزِيت وَالِانْتِظَارِ مُزْدَحِمَةٌ وَالْخِدْمَةُ ", g(["مُتَوَسِّطَةٌ", "مَقْبُولَةٌ", "تَحْتَاجُ تَحْسِيناً", "سَيِّئَةٌ"]), "."]),
+  one("sv6", "و", ["هَذَا الْمَرْكَزُ التِّجَارِيُّ فِي وَسَطِهِ سِلْسِلَةُ مَطَاعِمَ كَثِيرَةٍ مِنْ بَيْنِهَا مَطَاعِمُ وَجَبَاتٍ سَرِيعَةٍ، وَلَكِنْ خَلْفَهُ مَطَاعِمُ ", g(["مُمْتَازَةٌ", "جَيِّدَةٌ"]), " جِدّاً لِرِجَالِ الْأَعْمَالِ."]),
 ];
 const TRANSPORT_HALVES: MatchContent = {
   promptTitle: "(أ)",
@@ -714,14 +714,14 @@ const TRANSPORT_HALVES: MatchContent = {
   rtl: true,
   prompts: [
     { id: "th1", arabic: "الْمُوَاصَلَاتُ فِي بِلَادِي", answer: "tb2", result: { arabic: "الْمُوَاصَلَاتُ فِي بِلَادِي غَيْرُ مُنْتَظِمَةٍ وَالْخِدْمَةُ سَيِّئَةٌ.", german: "Die Verkehrsmittel in meinem Land fahren unregelmäßig, und der Service ist schlecht." } },
-    { id: "th2", arabic: "يُعْتَبَرُ مَطَارُ كِينِيدِي بِنِيُويُورْك", answer: "tb3", result: { arabic: "يُعْتَبَرُ مَطَارُ كِينِيدِي بِنِيُويُورْك مَطَارًا ضَخْمًا وَبِهِ مَبَانٍ كَثِيرَةٌ لِلْمُسَافِرِينَ.", german: "Der Kennedy-Flughafen in New York gilt als riesiger Flughafen mit vielen Gebäuden für die Reisenden." } },
+    { id: "th2", arabic: "يُعْتَبَرُ مَطَارُ كِينِيدِي بِنِيُويُورْك", answer: "tb3", result: { arabic: "يُعْتَبَرُ مَطَارُ كِينِيدِي بِنِيُويُورْك مَطَاراً ضَخْماً وَبِهِ مَبَانٍ كَثِيرَةٌ لِلْمُسَافِرِينَ.", german: "Der Kennedy-Flughafen in New York gilt als riesiger Flughafen mit vielen Gebäuden für die Reisenden." } },
     { id: "th3", arabic: "سَاحَاتُ الِانْتِظَارِ قَلِيلَةٌ فِي", answer: "tb4", result: { arabic: "سَاحَاتُ الِانْتِظَارِ قَلِيلَةٌ فِي مَدِينَتِي وَسِعْرُ سَاعَةِ الِانْتِظَارِ غَالٍ.", german: "In meiner Stadt gibt es wenige Parkplätze, und eine Stunde Parken ist teuer." } },
     { id: "th4", arabic: "الْقِطَارَاتُ فِي بِلَادِي حَدِيثَةٌ", answer: "tb1", result: { arabic: "الْقِطَارَاتُ فِي بِلَادِي حَدِيثَةٌ وَسِعْرُ التَّذْكَرَةِ مَقْبُولٌ وَالْمَوَاعِيدُ مُنْتَظِمَةٌ.", german: "Die Züge in meinem Land sind modern, die Fahrkarte kostet einen annehmbaren Preis, und sie fahren pünktlich." } },
   ],
   options: [
     { id: "tb1", label: "أ", arabic: "وَسِعْرُ التَّذْكَرَةِ مَقْبُولٌ وَالْمَوَاعِيدُ مُنْتَظِمَةٌ" },
     { id: "tb2", label: "ب", arabic: "غَيْرُ مُنْتَظِمَةٍ وَالْخِدْمَةُ سَيِّئَةٌ" },
-    { id: "tb3", label: "ج", arabic: "مَطَارًا ضَخْمًا وَبِهِ مَبَانٍ كَثِيرَةٌ لِلْمُسَافِرِينَ" },
+    { id: "tb3", label: "ج", arabic: "مَطَاراً ضَخْماً وَبِهِ مَبَانٍ كَثِيرَةٌ لِلْمُسَافِرِينَ" },
     { id: "tb4", label: "د", arabic: "مَدِينَتِي وَسِعْرُ سَاعَةِ الِانْتِظَارِ غَالٍ" },
   ],
 };
@@ -769,11 +769,11 @@ const TREE_QUESTIONS: QuizItem[] = [
 ];
 const FAMILY_QUESTIONS = ["مَا اسْمُ وَالِدِكَ؟", "مَا اسْمُ أَخِيكَ / أُخْتِكَ / عَمِّكَ … إِلَخْ؟", "صَحِّحْ لِزَمِيلِكَ الْمَعْلُومَاتِ عَنْ شَجَرَةِ عَائِلَتِكَ!"];
 
-// ------------------------------------------------------------------ p. 103 · تذكّر: أولًا – الإضافة
+// ------------------------------------------------------------------ p. 103 · تذكّر: أولاً – الإضافة
 const REVIEW_IDAFA: TableBlock[] = [
   {
     id: "ri-1",
-    titleArabic: "أَوَّلًا: الْإِضَافَةُ – ١ – مُضَافٌ نَكِرَةٌ + مُضَافٌ إِلَيْهِ نَكِرَةٌ / مَعْرِفَةٌ",
+    titleArabic: "أَوَّلاً: الْإِضَافَةُ – ١ – مُضَافٌ نَكِرَةٌ + مُضَافٌ إِلَيْهِ نَكِرَةٌ / مَعْرِفَةٌ",
     title: "Die Idafa – 1 – woraus sie besteht",
     columns: [
       { arabic: "الْمُضَافُ", german: "Mudaf" },
@@ -781,12 +781,12 @@ const REVIEW_IDAFA: TableBlock[] = [
     ],
     rows: [
       [cell("مُدَرِّسَةُ", "die Lehrerin"), cell("الْفَصْلِ", "der Klasse")],
-      [label("الْإِعْرَابُ حَسَبَ مَوْقِعِهِ", "der Fall je nach Stellung im Satz"), label("مَجْرُورٌ دَائِمًا", "immer im Genitiv")],
+      [label("الْإِعْرَابُ حَسَبَ مَوْقِعِهِ", "der Fall je nach Stellung im Satz"), label("مَجْرُورٌ دَائِماً", "immer im Genitiv")],
     ],
   },
   {
     id: "ri-2",
-    titleArabic: "٢ – الْمُضَافُ إِلَيْهِ مَعْرِفَةٌ، وَأَحْيَانًا نَكِرَةٌ لِلتَّخْصِيصِ",
+    titleArabic: "٢ – الْمُضَافُ إِلَيْهِ مَعْرِفَةٌ، وَأَحْيَاناً نَكِرَةٌ لِلتَّخْصِيصِ",
     title: "2 – Das Mudaf ilaihi: bestimmt, manchmal unbestimmt",
     columns: [
       { arabic: "إِضَافَةٌ لِلتَّعْرِيفِ", german: "bestimmt" },
@@ -835,11 +835,11 @@ const Q_REVIEW_IDAFA: TableQuiz[] = [
   { id: "qe4", prompt: "„das Buch eines Jungen“ (irgendeines)", options: ["كِتَابُ الْوَلَدِ", "كِتَابُ وَلَدٍ"], answer: 1 },
 ];
 
-// ------------------------------------------------------------------ p. 106 · تذكّر: ثالثًا – سادسًا
+// ------------------------------------------------------------------ p. 106 · تذكّر: ثالثاً – سادساً
 const REVIEW_JARR: TableBlock[] = [
   {
     id: "rj-1",
-    titleArabic: "ثَالِثًا: ١ – حُرُوفُ الْجَرِّ: فِي – حَتَّى – بِـ – عَنْ – عَلَى – مِنْ – إِلَى – مَعَ",
+    titleArabic: "ثَالِثاً: ١ – حُرُوفُ الْجَرِّ: فِي – حَتَّى – بِـ – عَنْ – عَلَى – مِنْ – إِلَى – مَعَ",
     title: "1 – Die Präpositionen",
     columns: [
       { arabic: "الْمِثَالُ", german: "Beispiel" },
@@ -873,7 +873,7 @@ const REVIEW_JARR: TableBlock[] = [
   },
   {
     id: "rj-4",
-    titleArabic: "رَابِعًا: إِضَافَةُ الضَّمِيرِ إِلَى ظَرْفِ الْمَكَانِ لِوَصْفِ الطَّرِيقِ وَالِاتِّجَاهَاتِ",
+    titleArabic: "رَابِعاً: إِضَافَةُ الضَّمِيرِ إِلَى ظَرْفِ الْمَكَانِ لِوَصْفِ الطَّرِيقِ وَالِاتِّجَاهَاتِ",
     title: "Ortsadverb + Pronomen: den Weg beschreiben",
     columns: [
       { arabic: "الْمِثَالُ", german: "Beispiel" },
@@ -893,7 +893,7 @@ const REVIEW_JARR: TableBlock[] = [
   },
   {
     id: "rj-5",
-    titleArabic: "النَّفْيُ: لَيْسَ + ظَرْفُ الْمَكَانِ مَنْصُوبًا + اسْمٌ مَجْرُورٌ (مُضَافٌ إِلَيْهِ)",
+    titleArabic: "النَّفْيُ: لَيْسَ + ظَرْفُ الْمَكَانِ مَنْصُوباً + اسْمٌ مَجْرُورٌ (مُضَافٌ إِلَيْهِ)",
     title: "Die Verneinung mit einem Ortsadverb",
     columns: [
       { arabic: "السُّؤَالُ", german: "Frage" },
@@ -903,7 +903,7 @@ const REVIEW_JARR: TableBlock[] = [
   },
   {
     id: "rj-6",
-    titleArabic: "خَامِسًا: شِبْهُ الْجُمْلَةِ – سَادِسًا: التَّرْكِيبُ الْإِضَافِيُّ",
+    titleArabic: "خَامِساً: شِبْهُ الْجُمْلَةِ – سَادِساً: التَّرْكِيبُ الْإِضَافِيُّ",
     title: "Halbsatz und Idafa – im Satz und allein",
     columns: [
       { arabic: "الْجُمْلَةُ", german: "Satz" },
@@ -958,7 +958,7 @@ export const a2Mashy: A1Lesson = {
       kind: "table",
       title: "Regel: die Präpositionen",
       navLabel: "Präpositionen",
-      instruction: rules("لَاحِظِ الْقَوَاعِدَ: أَوَّلًا: حُرُوفُ الْجَرِّ – وَظِيفَتُهَا. ثَانِيًا: حَرْفُ الْجَرِّ + اسْمٌ مَجْرُورٌ بِالْكَسْرَةِ.", "Beachte die Regeln: wofür die Präpositionen stehen (Weg, Richtung, Entfernung; „mit“; wie?) – und dass das Nomen danach im Genitiv steht."),
+      instruction: rules("لَاحِظِ الْقَوَاعِدَ: أَوَّلاً: حُرُوفُ الْجَرِّ – وَظِيفَتُهَا. ثَانِياً: حَرْفُ الْجَرِّ + اسْمٌ مَجْرُورٌ بِالْكَسْرَةِ.", "Beachte die Regeln: wofür die Präpositionen stehen (Weg, Richtung, Entfernung; „mit“; wie?) – und dass das Nomen danach im Genitiv steht."),
       tables: RULE_JARR,
       quiz: Q_JARR,
       animation: ANIM_JARR,
@@ -968,7 +968,7 @@ export const a2Mashy: A1Lesson = {
       kind: "table",
       title: "Regel: لَيْسَ, Halbsatz, Idafa, Pronomen",
       navLabel: "Halbsatz",
-      instruction: rules("ثَالِثًا: النَّفْيُ – رَابِعًا: شِبْهُ الْجُمْلَةِ – خَامِسًا: التَّرْكِيبُ الْإِضَافِيُّ – اتِّصَالُ الضَّمِيرِ بِحُرُوفِ الْجَرِّ", "Die Verneinung mit لَيْسَ, die شِبْهُ جُمْلَةٍ (Präposition oder Ortsadverb mit Nomen – kein ganzer Satz), die Idafa als Wortgruppe und die Präposition mit einem Pronomen."),
+      instruction: rules("ثَالِثاً: النَّفْيُ – رَابِعاً: شِبْهُ الْجُمْلَةِ – خَامِساً: التَّرْكِيبُ الْإِضَافِيُّ – اتِّصَالُ الضَّمِيرِ بِحُرُوفِ الْجَرِّ", "Die Verneinung mit لَيْسَ, die شِبْهُ جُمْلَةٍ (Präposition oder Ortsadverb mit Nomen – kein ganzer Satz), die Idafa als Wortgruppe und die Präposition mit einem Pronomen."),
       tables: RULE_SHIBH,
       quiz: Q_SHIBH,
       animation: ANIM_SHIBH,
@@ -978,7 +978,7 @@ export const a2Mashy: A1Lesson = {
       kind: "table",
       title: "Regel: Ortsadverbien",
       navLabel: "Ortsadverbien",
-      instruction: rules("ظَرْفُ الْمَكَانِ وَالِاتِّجَاهَاتُ – ظَرْفُ الْمَكَانِ + إِضَافَةُ ضَمِيرٍ – سَادِسًا: النَّفْيُ", "Die Ortsadverbien und Richtungen, ein Ortsadverb mit einem Pronomen – und wie man verneint: لَيْسَ / لَيْسَتْ vor das Ortsadverb."),
+      instruction: rules("ظَرْفُ الْمَكَانِ وَالِاتِّجَاهَاتُ – ظَرْفُ الْمَكَانِ + إِضَافَةُ ضَمِيرٍ – سَادِساً: النَّفْيُ", "Die Ortsadverbien und Richtungen, ein Ortsadverb mit einem Pronomen – und wie man verneint: لَيْسَ / لَيْسَتْ vor das Ortsadverb."),
       tables: RULE_ZARF,
       quiz: Q_ZARF,
       animation: ANIM_ZARF,
@@ -999,7 +999,7 @@ export const a2Mashy: A1Lesson = {
       title: "Übung ١: die passende Präposition",
       navLabel: "Übung ١",
       instruction: rules(
-        "تَدْرِيبَاتٌ عَلَى الْقَوَاعِدِ وَالْمُفْرَدَاتِ – تَدْرِيبٌ (١): كَلِمَاتٌ مُفِيدَةٌ: أَحْيَانًا – الْمَسَافَةُ. أَكْمِلِ الْجُمَلَ الْآتِيَةَ بِحُرُوفِ الْجَرِّ: (لِـ – فِي – حَتَّى – بِـ – عَنْ – عَلَى – مِنْ – إِلَى – مَعَ)",
+        "تَدْرِيبَاتٌ عَلَى الْقَوَاعِدِ وَالْمُفْرَدَاتِ – تَدْرِيبٌ (١): كَلِمَاتٌ مُفِيدَةٌ: أَحْيَاناً – الْمَسَافَةُ. أَكْمِلِ الْجُمَلَ الْآتِيَةَ بِحُرُوفِ الْجَرِّ: (لِـ – فِي – حَتَّى – بِـ – عَنْ – عَلَى – مِنْ – إِلَى – مَعَ)",
         "Übung 1: Ergänze die Sätze mit der passenden Präposition. Wo zwei passen (إِلَى / حَتَّى, عَلَى / فِي), zählen beide.",
         "Satz 1: Nach حَوَالَيْ steht die Zahl im Genitiv: عِشْرِينَ."
       ),
@@ -1065,7 +1065,7 @@ export const a2Mashy: A1Lesson = {
       instruction: rules(
         "تَدْرِيبَاتُ الْقِرَاءَةِ: قِرَاءَةٌ ١ – تَدْرِيبٌ (٥): كَلِمَاتٌ مُفِيدَةٌ: يُعْتَبَرُ – عَبْرَ – مَوَاقِعُ الْأَمَاكِنِ – مَقَرٌّ – جَامِعَةُ الدُّوَلِ الْعَرَبِيَّةِ – مُبَاشَرَةً – يَتَفَرَّعُ مِنْهُ – لِأَنَّ – أَحَدُ مَبَانِي – وَزَارَةُ الْخَارِجِيَّةِ. اِمْلَأِ الْفَرَاغَ بِكَلِمَةٍ مِنَ الْكَلِمَاتِ الْجَدِيدَةِ فِي النَّصِّ:",
         "Übung 5: Jedes neue Wort des Lesetextes passt in genau einen Satz. Wähle es aus dem Kasten.",
-        "Satz 1: Nach يُعْتَبَرُ steht وَاحِد im Akkusativ: وَاحِدًا."
+        "Satz 1: Nach يُعْتَبَرُ steht وَاحِد im Akkusativ: وَاحِداً."
       ),
       items: NEW_WORDS,
       bank: bankOf(NEW_WORDS),
@@ -1089,7 +1089,7 @@ export const a2Mashy: A1Lesson = {
           kind: "quiz",
           items: TAHRIR_TF,
         },
-        { heading: { arabic: "الْقِرَاءَةُ الثَّالِثَةُ: ١ – ضَعْ خَطًّا تَحْتَ كُلِّ شِبْهِ جُمْلَةٍ فِي النَّصِّ:", german: "Dritte Lektüre: Welche Wortgruppen aus dem Text sind eine شِبْهُ جُمْلَةٍ (Präposition oder Ortsadverb mit Nomen oder Pronomen)?" }, kind: "quiz", items: TAHRIR_SHIBH },
+        { heading: { arabic: "الْقِرَاءَةُ الثَّالِثَةُ: ١ – ضَعْ خَطّاً تَحْتَ كُلِّ شِبْهِ جُمْلَةٍ فِي النَّصِّ:", german: "Dritte Lektüre: Welche Wortgruppen aus dem Text sind eine شِبْهُ جُمْلَةٍ (Präposition oder Ortsadverb mit Nomen oder Pronomen)?" }, kind: "quiz", items: TAHRIR_SHIBH },
         {
           heading: { arabic: "٢ – اِسْأَلْ زَمِيلَكَ عَنْ وَصْفِ الشَّوَارِعِ الْمَذْكُورَةِ فِي النَّصِّ. اُكْتُبْ وَصْفَ الطَّرِيقِ لِوَاحِدٍ مِنْهَا.", german: "Frag deinen Partner nach den Straßen im Text und schreib den Weg zu einer von ihnen." },
           kind: "write",
@@ -1117,7 +1117,7 @@ export const a2Mashy: A1Lesson = {
           kind: "write",
           count: 1,
           rows: 4,
-          words: ["الْمُوَاصَلَاتُ", "مَوَاعِيدُ", "مُنْتَظِمَةٌ", "سَاحَاتُ الِانْتِظَارِ", "سِعْرُ التَّذْكَرَةِ", "مُمْتَازَةٌ", "جَيِّدَةٌ", "مَقْبُولَةٌ", "سَيِّئَةٌ", "تَحْتَاجُ تَحْسِينًا", "عِنْدَنَا", "لَيْسَ عِنْدَنَا"],
+          words: ["الْمُوَاصَلَاتُ", "مَوَاعِيدُ", "مُنْتَظِمَةٌ", "سَاحَاتُ الِانْتِظَارِ", "سِعْرُ التَّذْكَرَةِ", "مُمْتَازَةٌ", "جَيِّدَةٌ", "مَقْبُولَةٌ", "سَيِّئَةٌ", "تَحْتَاجُ تَحْسِيناً", "عِنْدَنَا", "لَيْسَ عِنْدَنَا"],
           example: TRANSPORT_EXAMPLE,
           noun: "Texte",
           minWords: 15,
@@ -1175,7 +1175,7 @@ export const a2Mashy: A1Lesson = {
       kind: "table",
       title: "Wiederholung: die Idafa",
       navLabel: "Idafa",
-      instruction: rules("تَذَكَّرْ – أَوَّلًا: الْإِضَافَةُ", "Wiederholung der Einheit: was eine Idafa ist, bestimmt oder unbestimmt, das gesprochene ة, die Verneinung und eine Idafa mit mehreren Gliedern."),
+      instruction: rules("تَذَكَّرْ – أَوَّلاً: الْإِضَافَةُ", "Wiederholung der Einheit: was eine Idafa ist, bestimmt oder unbestimmt, das gesprochene ة, die Verneinung und eine Idafa mit mehreren Gliedern."),
       tables: REVIEW_IDAFA,
       quiz: Q_REVIEW_IDAFA,
     },
@@ -1185,7 +1185,7 @@ export const a2Mashy: A1Lesson = {
       title: "Wiederholung: die Vergangenheit",
       navLabel: "Vergangenheit",
       instruction: rules(
-        "ثَانِيًا: الْفِعْلُ الْمَاضِي الصَّحِيحُ – كَلِمَاتٌ تُعَبِّرُ عَنِ الزَّمَنِ الْمَاضِي – ١ – تَصْرِيفُ الْفِعْلِ الْمَاضِي الصَّحِيحِ – ٢ – نَفْيُ الْفِعْلِ الْمَاضِي الصَّحِيحِ",
+        "ثَانِياً: الْفِعْلُ الْمَاضِي الصَّحِيحُ – كَلِمَاتٌ تُعَبِّرُ عَنِ الزَّمَنِ الْمَاضِي – ١ – تَصْرِيفُ الْفِعْلِ الْمَاضِي الصَّحِيحِ – ٢ – نَفْيُ الْفِعْلِ الْمَاضِي الصَّحِيحِ",
         "Wiederholung: die Wörter für die Vergangenheit, die Formen von لَبِسَ und die Verneinung mit لَمْ und مَا – dieselben Tabellen wie in Lektion 3."
       ),
       tables: [...RULE_PAST, ...RULE_PAST_NEG],
@@ -1197,7 +1197,7 @@ export const a2Mashy: A1Lesson = {
       kind: "table",
       title: "Wiederholung: Präpositionen und Ortsadverbien",
       navLabel: "Wiederholung",
-      instruction: rules("ثَالِثًا: حُرُوفُ الْجَرِّ – رَابِعًا: ظَرْفُ الْمَكَانِ – خَامِسًا: شِبْهُ الْجُمْلَةِ – سَادِسًا: التَّرْكِيبُ الْإِضَافِيُّ", "Wiederholung: die Präpositionen, mit Pronomen und verneint; die Ortsadverbien für den Weg; Halbsatz und Idafa – im Satz und allein."),
+      instruction: rules("ثَالِثاً: حُرُوفُ الْجَرِّ – رَابِعاً: ظَرْفُ الْمَكَانِ – خَامِساً: شِبْهُ الْجُمْلَةِ – سَادِساً: التَّرْكِيبُ الْإِضَافِيُّ", "Wiederholung: die Präpositionen, mit Pronomen und verneint; die Ortsadverbien für den Weg; Halbsatz und Idafa – im Satz und allein."),
       tables: REVIEW_JARR,
       quiz: Q_REVIEW_JARR,
     },

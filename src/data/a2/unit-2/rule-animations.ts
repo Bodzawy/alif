@@ -95,11 +95,11 @@ export const ANIM_RULE_3: RuleAnimation = {
         frame("Ausgangspunkt: ein Nominalsatz aus Subjekt + Prädikat.", row("Das ist ein Haus.", s("هَذَا", "subject"), s(" بَيْتٌ", "predicate"))),
         frame("Zum Verneinen setzt man لَيْسَ zwischen Subjekt und Prädikat.", row(undefined, s("هَذَا", "subject"), s(" لَيْسَ", "negation"), s(" بَيْتٌ", "predicate"))),
         frame(
-          "Achte auf die Endung: Nach لَيْسَ wird aus بَيْتٌ das Wort بَيْتًا.",
+          "Achte auf die Endung: Nach لَيْسَ wird aus بَيْتٌ das Wort بَيْتاً.",
           row("Das ist kein Haus.", s("هَذَا", "subject"), s(" لَيْسَ", "negation"), s(" بَيْتً", "predicate"), s("ا", "ending"))
         ),
         frame(
-          "Danach sagt man, was es ist: لَا، هَذَا لَيْسَ بَيْتًا. هَذَا مَطْعَمٌ.",
+          "Danach sagt man, was es ist: لَا، هَذَا لَيْسَ بَيْتاً. هَذَا مَطْعَمٌ.",
           row("Das ist kein Haus.", s("هَذَا", "subject"), s(" لَيْسَ", "negation"), s(" بَيْتً", "predicate"), s("ا", "ending")),
           row("Das ist ein Restaurant.", s("هَذَا", "subject"), s(" مَطْعَمٌ", "predicate"))
         ),
@@ -110,34 +110,34 @@ export const ANIM_RULE_3: RuleAnimation = {
       title: "لَيْسَ konjugieren",
       legend: { pronoun: "Pronomen", negation: "لَيْسَ / لَسْ", ending: "Endung", predicate: "Prädikat" },
       frames: [
-        frame("Mit „er“ steht لَيْسَ in seiner Grundform.", row("Er ist kein Ägypter.", s("هُوَ", "pronoun"), s(" لَيْسَ", "negation"), s(" مِصْرِيًّا", "predicate"))),
+        frame("Mit „er“ steht لَيْسَ in seiner Grundform.", row("Er ist kein Ägypter.", s("هُوَ", "pronoun"), s(" لَيْسَ", "negation"), s(" مِصْرِيّاً", "predicate"))),
         frame(
           "Mit „sie“ kommt die Endung ـتْ dazu, und das Prädikat wird weiblich.",
-          row("Er ist kein Ägypter.", s("هُوَ", "pronoun"), s(" لَيْسَ", "negation"), s(" مِصْرِيًّا", "predicate")),
+          row("Er ist kein Ägypter.", s("هُوَ", "pronoun"), s(" لَيْسَ", "negation"), s(" مِصْرِيّاً", "predicate")),
           row("Sie ist keine Ägypterin.", s("هِيَ", "pronoun"), s(" لَيْسَ", "negation"), s("تْ", "ending"), s(" مِصْرِيَّةً", "predicate"))
         ),
         frame(
           "Mit „ich“ wird aus لَيْسَ der Stamm لَسْ, dazu die Endung ـتُ: لَسْتُ.",
-          row("Er ist kein Ägypter.", s("هُوَ", "pronoun"), s(" لَيْسَ", "negation"), s(" مِصْرِيًّا", "predicate")),
+          row("Er ist kein Ägypter.", s("هُوَ", "pronoun"), s(" لَيْسَ", "negation"), s(" مِصْرِيّاً", "predicate")),
           row("Sie ist keine Ägypterin.", s("هِيَ", "pronoun"), s(" لَيْسَ", "negation"), s("تْ", "ending"), s(" مِصْرِيَّةً", "predicate")),
-          row("Ich bin kein Ägypter.", s("أَنَا", "pronoun"), s(" لَسْ", "negation"), s("تُ", "ending"), s(" مِصْرِيًّا", "predicate"))
+          row("Ich bin kein Ägypter.", s("أَنَا", "pronoun"), s(" لَسْ", "negation"), s("تُ", "ending"), s(" مِصْرِيّاً", "predicate"))
         ),
         frame(
           "Mit „wir“: لَسْ + ـنَا = لَسْنَا.",
           row("Sie ist keine Ägypterin.", s("هِيَ", "pronoun"), s(" لَيْسَ", "negation"), s("تْ", "ending"), s(" مِصْرِيَّةً", "predicate")),
-          row("Ich bin kein Ägypter.", s("أَنَا", "pronoun"), s(" لَسْ", "negation"), s("تُ", "ending"), s(" مِصْرِيًّا", "predicate")),
+          row("Ich bin kein Ägypter.", s("أَنَا", "pronoun"), s(" لَسْ", "negation"), s("تُ", "ending"), s(" مِصْرِيّاً", "predicate")),
           row("Wir sind keine Ägypter.", s("نَحْنُ", "pronoun"), s(" لَسْ", "negation"), s("نَا", "ending"), s(" مِصْرِيِّينَ", "predicate"))
         ),
         frame(
           "Mit „du“ (Mann): لَسْ + ـتَ = لَسْتَ.",
-          row("Ich bin kein Ägypter.", s("أَنَا", "pronoun"), s(" لَسْ", "negation"), s("تُ", "ending"), s(" مِصْرِيًّا", "predicate")),
+          row("Ich bin kein Ägypter.", s("أَنَا", "pronoun"), s(" لَسْ", "negation"), s("تُ", "ending"), s(" مِصْرِيّاً", "predicate")),
           row("Wir sind keine Ägypter.", s("نَحْنُ", "pronoun"), s(" لَسْ", "negation"), s("نَا", "ending"), s(" مِصْرِيِّينَ", "predicate")),
-          row("Du bist kein Ägypter.", s("أَنْتَ", "pronoun"), s(" لَسْ", "negation"), s("تَ", "ending"), s(" مِصْرِيًّا", "predicate"))
+          row("Du bist kein Ägypter.", s("أَنْتَ", "pronoun"), s(" لَسْ", "negation"), s("تَ", "ending"), s(" مِصْرِيّاً", "predicate"))
         ),
         frame(
           "Mit „du“ (Frau): لَسْ + ـتِ = لَسْتِ – nur der letzte Vokal ist anders. Alle Formen stehen in den Tabellen unten.",
           row("Wir sind keine Ägypter.", s("نَحْنُ", "pronoun"), s(" لَسْ", "negation"), s("نَا", "ending"), s(" مِصْرِيِّينَ", "predicate")),
-          row("Du bist kein Ägypter.", s("أَنْتَ", "pronoun"), s(" لَسْ", "negation"), s("تَ", "ending"), s(" مِصْرِيًّا", "predicate")),
+          row("Du bist kein Ägypter.", s("أَنْتَ", "pronoun"), s(" لَسْ", "negation"), s("تَ", "ending"), s(" مِصْرِيّاً", "predicate")),
           row("Du bist keine Ägypterin.", s("أَنْتِ", "pronoun"), s(" لَسْ", "negation"), s("تِ", "ending"), s(" مِصْرِيَّةً", "predicate"))
         ),
       ],

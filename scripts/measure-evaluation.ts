@@ -75,7 +75,7 @@ const TANWIN_END = /[ًٌٍ]ّ?[اى]?$/;
 export const hasTanwinEnd = (text: string) => !isSentence(text) && TANWIN_END.test(text.trim());
 const VOCALISED = process.argv.includes("--vocalised");
 
-/** The pausal word without its tanwin: قَدِيمٌ → قَدِيم, كِتَابًا → كِتَاب. */
+/** The pausal word without its tanwin: قَدِيمٌ → قَدِيم, كِتَاباً → كِتَاب. */
 export function withoutTanwin(text: string): string {
   return text.trim().replace(/([ًٌٍ])(ّ?)([اى]?)$/, (_m, _t, shadda: string, letter: string) => shadda + (letter === "ى" ? "ى" : ""));
 }

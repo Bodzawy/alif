@@ -12,7 +12,7 @@ import { getLessonProgress, markLessonCompleted, subscribeProgress } from "@/lib
 import { cn } from "@/lib/utils";
 import { T, useT } from "@/i18n/use-locale";
 
-// Step type "word-pick" – "ضع خطًّا تحت الكلمات …": tap whole words to underline
+// Step type "word-pick" – "ضع خطّاً تحت الكلمات …": tap whole words to underline
 // them. Which words count is computed from the vocalised text
 // (src/lib/arabic/madd.ts): words with a Dehnungsbuchstabe (ا و ي after its
 // short vowel) or words without one. Check, correct, check again – no limit.

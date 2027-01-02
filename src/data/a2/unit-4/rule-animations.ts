@@ -11,7 +11,7 @@ const frame = (caption: string, ...rows: RuleRow[]): RuleFrame => ({ caption, ro
 
 const JARR_LEGEND = { preposition: "Präposition · حَرْفُ الْجَرِّ", predicate: "Nomen im Genitiv · اسْمٌ مَجْرُورٌ" };
 
-// ------------------------------------------------------------------ p. 88 · أولًا: حروف الجر – ثانيًا: الجار والمجرور
+// ------------------------------------------------------------------ p. 88 · أولاً: حروف الجر – ثانياً: الجار والمجرور
 export const ANIM_JARR: RuleAnimation = {
   scenes: [
     {
@@ -67,7 +67,7 @@ export const ANIM_JARR: RuleAnimation = {
   ],
 };
 
-// ------------------------------------------------------------------ p. 89 · ثالثًا – خامسًا, اتصال الضمير بحروف الجر
+// ------------------------------------------------------------------ p. 89 · ثالثاً – خامساً, اتصال الضمير بحروف الجر
 export const ANIM_SHIBH: RuleAnimation = {
   scenes: [
     {
@@ -101,10 +101,10 @@ export const ANIM_SHIBH: RuleAnimation = {
       title: "Präposition + Pronomen",
       legend: { preposition: "Präposition · حَرْفُ الْجَرِّ", pronoun: "Pronomen · ضَمِيرٌ" },
       frames: [
-        frame("مِنْ + نَحْنُ: die zwei ن verschmelzen – مِنَّا (von uns).", row("Der Klub ist nicht nah bei uns.", s("النَّادِي لَيْسَ قَرِيبًا", "plain"), s(" مِ", "preposition"), s("نَّا", "pronoun"))),
+        frame("مِنْ + نَحْنُ: die zwei ن verschmelzen – مِنَّا (von uns).", row("Der Klub ist nicht nah bei uns.", s("النَّادِي لَيْسَ قَرِيباً", "plain"), s(" مِ", "preposition"), s("نَّا", "pronoun"))),
         frame(
           "مَعَ + أَنَا = مَعِي (mit mir).",
-          row("Der Klub ist nicht nah bei uns.", s("النَّادِي لَيْسَ قَرِيبًا", "plain"), s(" مِ", "preposition"), s("نَّا", "pronoun")),
+          row("Der Klub ist nicht nah bei uns.", s("النَّادِي لَيْسَ قَرِيباً", "plain"), s(" مِ", "preposition"), s("نَّا", "pronoun")),
           row("Mein Freund geht mit mir.", s("صَدِيقِي يَمْشِي", "plain"), s(" مَعِ", "preposition"), s("ي", "pronoun"))
         ),
         frame(
@@ -118,7 +118,7 @@ export const ANIM_SHIBH: RuleAnimation = {
   ],
 };
 
-// ------------------------------------------------------------------ p. 89–90 · ظرف المكان, سادسًا: النفي
+// ------------------------------------------------------------------ p. 89–90 · ظرف المكان, سادساً: النفي
 const ZARF_LEGEND = { preposition: "Ortsadverb · ظَرْفُ الْمَكَانِ", predicate: "Nomen im Genitiv · مُضَافٌ إِلَيْهِ", pronoun: "Pronomen · ضَمِيرٌ" };
 export const ANIM_ZARF: RuleAnimation = {
   scenes: [

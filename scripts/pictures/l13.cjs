@@ -94,7 +94,7 @@ function cheque(amountDigits, words) {
   b += `<path d="M560 380 q40 -50 80 -14 q40 36 80 -14" stroke="#1a237e" stroke-width="3" fill="none"/>` + C.arText(930, 384, 22, "التَّوْقِيع:", { anchor: "start", fill: "#3e5a46" });
   return b;
 }
-pic("cheque-example", "Ein Scheck mit dem Betrag 346 Pfund, ausgeschrieben: dreihundertsechsundvierzig Pfund, nur und nicht mehr.", () => cheque("346", "ثَلَاثُمِائَةٍ وَسِتَّةٌ وَأَرْبَعُونَ جُنَيْهًا فَقَطْ لَا غَيْرَ"), [1000, 460]);
+pic("cheque-example", "Ein Scheck mit dem Betrag 346 Pfund, ausgeschrieben: dreihundertsechsundvierzig Pfund, nur und nicht mehr.", () => cheque("346", "ثَلَاثُمِائَةٍ وَسِتَّةٌ وَأَرْبَعُونَ جُنَيْهاً فَقَطْ لَا غَيْرَ"), [1000, 460]);
 pic("cheque-blank", "Ein Scheck mit dem Betrag 394,40 Pfund; die Zeile für den Betrag in Worten ist leer.", () => cheque("394,40", ""), [1000, 460]);
 
 // ── build ──────────────────────────────────────────────────────────────────

@@ -45,7 +45,7 @@ export function bigNumberWord(n: number): string {
   if (thousands === 1) parts.push("أَلْف");
   else if (thousands === 2) parts.push("أَلْفَان");
   else if (thousands >= 3 && thousands <= 10) parts.push(`${numberWord(thousands)} آلَاف`);
-  else if (thousands > 10) parts.push(`${bigNumberWord(thousands)} أَلْفًا`);
+  else if (thousands > 10) parts.push(`${bigNumberWord(thousands)} أَلْفاً`);
   const h = Math.floor(rest / 100);
   const r = rest % 100;
   if (h) parts.push(HUNDREDS[h]!);
@@ -60,5 +60,5 @@ export function priceWords(price: string, unit = "جُنَيْه"): string {
   // A group of three digits after the comma is thousands (١٥,٠٣٠), two digits are piasters (١٥,٦٠).
   if (frac && frac.length === 3) return `${bigNumberWord(Number(whole + frac))} ${unit}`;
   const pounds = `${bigNumberWord(Number(whole))} ${unit}`;
-  return frac && Number(frac) ? `${pounds} وَ${bigNumberWord(Number(frac))} قِرْشًا` : pounds;
+  return frac && Number(frac) ? `${pounds} وَ${bigNumberWord(Number(frac))} قِرْشاً` : pounds;
 }

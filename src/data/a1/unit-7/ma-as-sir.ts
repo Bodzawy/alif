@@ -21,12 +21,12 @@ const phrase = (id: string, arabic: string, german: string, spoken = arabic): Ph
 
 const CURRENCY: Array<[arabic: string, german: string]> = [
   ["رُبْع جُنَيْه", "ein Viertelpfund"], ["نِصْف جُنَيْه", "ein halbes Pfund"], ["جُنَيْه", "ein Pfund"], ["جُنَيْهَان", "zwei Pfund"], ["ثَلَاثَة جُنَيْهَات", "drei Pfund"],
-  ["عَشَرَة جُنَيْهَات", "zehn Pfund"], ["أَحَدَ عَشَرَ جُنَيْهًا", "elf Pfund"],
+  ["عَشَرَة جُنَيْهَات", "zehn Pfund"], ["أَحَدَ عَشَرَ جُنَيْهاً", "elf Pfund"],
 ];
 const BIG: Array<[number, string]> = [[100, "hundert"], [101, "hunderteins"], [200, "zweihundert"], [300, "dreihundert"], [1000, "tausend"], [2000, "zweitausend"], [3000, "dreitausend"], [10000, "zehntausend"], [11000, "elftausend"], [12000, "zwölftausend"], [13000, "dreizehntausend"], [20000, "zwanzigtausend"]];
 // A number that is one word (مِائَةٌ, أَلْفٌ) takes its Tanwin on its own (2026-12-16); مِائَتَان / أَلْفَان stay.
 const oneWord = (w: string) => (/\s/.test(w) ? w : withTanwin(w));
-const bigWord = (n: number) => (n === 11000 ? "أَحَدَ عَشَرَ أَلْفًا" : n === 12000 ? "اثْنَا عَشَرَ أَلْفًا" : n === 13000 ? "ثَلَاثَةَ عَشَرَ أَلْفًا" : n === 20000 ? "عِشْرُونَ أَلْفًا" : n === 10000 ? "عَشَرَةُ آلَافٍ" : oneWord(bigNumberWord(n)));
+const bigWord = (n: number) => (n === 11000 ? "أَحَدَ عَشَرَ أَلْفاً" : n === 12000 ? "اثْنَا عَشَرَ أَلْفاً" : n === 13000 ? "ثَلَاثَةَ عَشَرَ أَلْفاً" : n === 20000 ? "عِشْرُونَ أَلْفاً" : n === 10000 ? "عَشَرَةُ آلَافٍ" : oneWord(bigNumberWord(n)));
 
 export const shopDialogue: Dialogue = {
   id: "shop-prices",
@@ -61,8 +61,8 @@ const PRICES: Array<[id: string, arabic: string, german: string, price: number, 
 const SUN = "تثدذرزسشصضطظلن";
 /** The word with the article: الْقَمِيص, but الطَّابِعَة (a sun letter takes the Shadda). */
 export const withArticle = (word: string) => (SUN.includes(word[0]!) ? `ال${word[0]}ّ${word.slice(1)}` : `الْ${word}`);
-const unitFor = (n: number) => (n === 1 ? "جُنَيْه" : n === 2 ? "جُنَيْهَان" : n <= 10 ? "جُنَيْهَات" : n <= 99 ? "جُنَيْهًا" : "جُنَيْه");
-/** The currency word shown after the digits: as spoken when it has Tanwin (٨٠ جُنَيْهًا), otherwise جُنَيْه. */
+const unitFor = (n: number) => (n === 1 ? "جُنَيْه" : n === 2 ? "جُنَيْهَان" : n <= 10 ? "جُنَيْهَات" : n <= 99 ? "جُنَيْهاً" : "جُنَيْه");
+/** The currency word shown after the digits: as spoken when it has Tanwin (٨٠ جُنَيْهاً), otherwise جُنَيْه. */
 const shownUnit = (n: number) => (/[\u064B-\u064D]/.test(priceSay(n).split(" ").at(-1)!) ? priceSay(n).split(" ").at(-1)! : "جُنَيْه");
 const priceSay = (n: number) => (n === 2 ? "جُنَيْهَان" : `${bigNumberWord(n)} ${unitFor(n % 100 === 0 ? 100 : n % 100 || 100)}`);
 const PRICE_WORDS: A1Word[] = PRICES.map(([id, arabic, german, price, src]) => ({
@@ -98,12 +98,12 @@ export const sellerDialogue: Dialogue = {
   lines: lines([
     ["u7-b-1", "baia", "أَنَا فِي الْخِدْمَةِ.", "أنا في الخدمة", "Ana fi l-khidma.", "Ich stehe zu Diensten."],
     ["u7-b-2", "mushtari", "مَا سِعْرُ هَذَا الْقَمِيصِ لَوْ سَمَحْتِ؟", "ما سعر هذا القميص لو سمحت", "Mā siʿru hādhā l-qamīṣi law samaḥti?", "Was kostet dieses Hemd, bitte?"],
-    ["u7-b-3", "baia", "سِعْرُ هَذَا الْقَمِيصِ مِائَةٌ وَعِشْرُونَ جُنَيْهًا.", "سعر هذا القميص مائة وعشرون جنيها", "Siʿru hādhā l-qamīṣi miʾatun wa-ʿishrūna junayhan.", "Dieses Hemd kostet 120 Pfund."],
+    ["u7-b-3", "baia", "سِعْرُ هَذَا الْقَمِيصِ مِائَةٌ وَعِشْرُونَ جُنَيْهاً.", "سعر هذا القميص مائة وعشرون جنيها", "Siʿru hādhā l-qamīṣi miʾatun wa-ʿishrūna junayhan.", "Dieses Hemd kostet 120 Pfund."],
     ["u7-b-4", "mushtari", "وَمَا سِعْرُ هَذَا الْجَوْرَبِ؟", "وما سعر هذا الجورب", "Wa-mā siʿru hādhā l-jawrab?", "Und was kosten diese Socken?"],
-    ["u7-b-5", "baia", "سِعْرُ الْجَوْرَبِ خَمْسَةَ عَشَرَ جُنَيْهًا وَسِتُّونَ قِرْشًا.", "سعر الجورب خمسة عشر جنيها وستون قرشا", "Siʿru l-jawrabi khamsata ʿashara junayhan wa-sittūna qirshan.", "Die Socken kosten 15,60 Pfund."],
+    ["u7-b-5", "baia", "سِعْرُ الْجَوْرَبِ خَمْسَةَ عَشَرَ جُنَيْهاً وَسِتُّونَ قِرْشاً.", "سعر الجورب خمسة عشر جنيها وستون قرشا", "Siʿru l-jawrabi khamsata ʿashara junayhan wa-sittūna qirshan.", "Die Socken kosten 15,60 Pfund."],
     ["u7-b-6", "mushtari", "أُرِيدُ ثَلَاثَةَ جَوَارِبَ مِنْ فَضْلِكِ.", "أريد ثلاثة جوارب من فضلك", "Urīdu thalāthata jawāriba min faḍliki.", "Ich möchte bitte drei Paar Socken."],
   ]),
-  question: { prompt: "مَا سِعْرُ الْقَمِيصِ؟", options: ["١٢٠ جُنَيْهًا", "١٥,٦٠ جُنَيْهًا", "٦٨٠ جُنَيْهًا"], answer: 0 },
+  question: { prompt: "مَا سِعْرُ الْقَمِيصِ؟", options: ["١٢٠ جُنَيْهاً", "١٥,٦٠ جُنَيْهاً", "٦٨٠ جُنَيْهاً"], answer: 0 },
 };
 
 /** The price list on the shop window (تدريب ٣). */
@@ -128,7 +128,7 @@ const AD_PRICES = AD.map((a) => a[2]);
 const AD_CODES = AD.map((a) => a[4]);
 
 /** المحادثة: what student (أ) is missing – the answers are in student (ب)'s table. */
-const CURRENCY_OF: Record<string, string> = { "السُّعُودِيَّة": "رِيَالًا", "دُبَي": "دِرْهَمًا", "مِصْر": "جُنَيْهًا", "الْيَابَان": "يِنًّا", "أَلْمَانْيَا": "يُورُو", "أَمْرِيكَا": "دُولَارًا", "الصِّين": "يُوَانًا", "فَرَنْسَا": "يُورُو" };
+const CURRENCY_OF: Record<string, string> = { "السُّعُودِيَّة": "رِيَالاً", "دُبَي": "دِرْهَماً", "مِصْر": "جُنَيْهاً", "الْيَابَان": "يِنّاً", "أَلْمَانْيَا": "يُورُو", "أَمْرِيكَا": "دُولَاراً", "الصِّين": "يُوَاناً", "فَرَنْسَا": "يُورُو" };
 const COUNTRY_GAP: Array<[item: string, country: string, price: number, wrong: number]> = [
   ["التِّلِفِزْيُون", "السُّعُودِيَّة", 796, 769], ["التِّلِفِزْيُون", "الْيَابَان", 1000, 100], ["التِّلِفِزْيُون", "الصِّين", 340, 430],
   ["الْكُمْبِيُوتَر", "السُّعُودِيَّة", 620, 260], ["الْكُمْبِيُوتَر", "دُبَي", 1200, 2100], ["الْكُمْبِيُوتَر", "مِصْر", 4500, 5400], ["الْكُمْبِيُوتَر", "أَلْمَانْيَا", 1200, 1020], ["الْكُمْبِيُوتَر", "فَرَنْسَا", 2020, 2200],
@@ -176,7 +176,7 @@ export const a1MaAsSir: A1Lesson = {
       slug: "step-6",
       title: "Grammatik: Pfund, Preis, Zählen",
       navLabel: "Grammatik",
-      instruction: { arabic: "لَاحِظِ الْقَوَاعِدَ: ١) الْعُمْلَةُ ٢) لِلسُّؤَالِ عَنِ السِّعْرِ ٣) لِلْعَدَدِ", german: "Achte auf die Regeln: 1 جُنَيْه, 2 جُنَيْهَان, 3–10 + Mehrzahl (جُنَيْهَات), 11–99 + Einzahl mit ‑an (جُنَيْهًا)." },
+      instruction: { arabic: "لَاحِظِ الْقَوَاعِدَ: ١) الْعُمْلَةُ ٢) لِلسُّؤَالِ عَنِ السِّعْرِ ٣) لِلْعَدَدِ", german: "Achte auf die Regeln: 1 جُنَيْه, 2 جُنَيْهَان, 3–10 + Mehrzahl (جُنَيْهَات), 11–99 + Einzahl mit ‑an (جُنَيْهاً)." },
       tables: [
         {
           id: "currency",
@@ -189,10 +189,10 @@ export const a1MaAsSir: A1Lesson = {
             [{ arabic: "٣", listen: false }, { arabic: "ثَلَاثَة جُنَيْهَات", german: "Mehrzahl" }, { arabic: "ثَلَاثَة رِيَالَات / دِينَارَات / دَرَاهِم / ثَلَاث لِيرَات" }],
             [{ arabic: "٤", listen: false }, { arabic: "أَرْبَعَة جُنَيْهَات" }, { arabic: "", listen: false }],
             [{ arabic: "١٠", listen: false }, { arabic: "عَشَرَة جُنَيْهَات" }, { arabic: "", listen: false }],
-            [{ arabic: "١١", listen: false }, { arabic: "أَحَدَ عَشَرَ جُنَيْهًا", german: "Einzahl" }, { arabic: "رِيَالًا / دِينَارًا / لِيرَةً" }],
-            [{ arabic: "١٢", listen: false }, { arabic: "اثْنَا عَشَرَ جُنَيْهًا" }, { arabic: "", listen: false }],
-            [{ arabic: "١٣", listen: false }, { arabic: "ثَلَاثَةَ عَشَرَ جُنَيْهًا" }, { arabic: "", listen: false }],
-            [{ arabic: "٢٠", listen: false }, { arabic: "عِشْرُونَ جُنَيْهًا" }, { arabic: "", listen: false }],
+            [{ arabic: "١١", listen: false }, { arabic: "أَحَدَ عَشَرَ جُنَيْهاً", german: "Einzahl" }, { arabic: "رِيَالاً / دِينَاراً / لِيرَةً" }],
+            [{ arabic: "١٢", listen: false }, { arabic: "اثْنَا عَشَرَ جُنَيْهاً" }, { arabic: "", listen: false }],
+            [{ arabic: "١٣", listen: false }, { arabic: "ثَلَاثَةَ عَشَرَ جُنَيْهاً" }, { arabic: "", listen: false }],
+            [{ arabic: "٢٠", listen: false }, { arabic: "عِشْرُونَ جُنَيْهاً" }, { arabic: "", listen: false }],
           ],
         },
         { id: "price", titleArabic: "٢) لِلسُّؤَالِ عَنِ السِّعْرِ:", title: "Nach dem Preis fragen", columns: [{ arabic: "السُّؤَالُ", german: "Frage" }, { arabic: "الْإِجَابَةُ", german: "Antwort" }], rows: [[{ arabic: "مَا سِعْرُ هَذِهِ اللُّعْبَةِ؟" }, { arabic: "سِعْرُ هَذِهِ اللُّعْبَةِ …", listen: false }], [{ arabic: "مَا سِعْرُ هَذَا الْكِتَابِ؟" }, { arabic: "سِعْرُ هَذَا الْكِتَابِ …", listen: false }]] },
@@ -202,15 +202,15 @@ export const a1MaAsSir: A1Lesson = {
           title: "Zählen",
           columns: [{ arabic: "مُفْرَد", german: "1" }, { arabic: "مُثَنًّى", german: "2" }, { arabic: "٣ – ١٠", german: "Mehrzahl" }, { arabic: "١١ – ٩٩", german: "Einzahl" }],
           rows: [
-            [{ arabic: "كِتَاب" }, { arabic: "كِتَابَان" }, { arabic: "ثَلَاثَةُ كُتُبٍ ← عَشَرَةُ كُتُبٍ" }, { arabic: "أَحَدَ عَشَرَ كِتَابًا ← تِسْعَةٌ وَتِسْعُونَ كِتَابًا" }],
-            [{ arabic: "جُنَيْه" }, { arabic: "جُنَيْهَان" }, { arabic: "ثَلَاثَةُ جُنَيْهَاتٍ ← عَشَرَةُ جُنَيْهَاتٍ" }, { arabic: "أَحَدَ عَشَرَ جُنَيْهًا ← تِسْعَةٌ وَتِسْعُونَ جُنَيْهًا" }],
+            [{ arabic: "كِتَاب" }, { arabic: "كِتَابَان" }, { arabic: "ثَلَاثَةُ كُتُبٍ ← عَشَرَةُ كُتُبٍ" }, { arabic: "أَحَدَ عَشَرَ كِتَاباً ← تِسْعَةٌ وَتِسْعُونَ كِتَاباً" }],
+            [{ arabic: "جُنَيْه" }, { arabic: "جُنَيْهَان" }, { arabic: "ثَلَاثَةُ جُنَيْهَاتٍ ← عَشَرَةُ جُنَيْهَاتٍ" }, { arabic: "أَحَدَ عَشَرَ جُنَيْهاً ← تِسْعَةٌ وَتِسْعُونَ جُنَيْهاً" }],
           ],
         },
       ],
       quiz: [
         { id: "two", prompt: "2 Pfund:", options: ["جُنَيْه", "جُنَيْهَان", "جُنَيْهَات"], answer: 1 },
-        { id: "five", prompt: "5 Pfund:", options: ["خَمْسَة جُنَيْهَات", "خَمْسَة جُنَيْهًا", "خَمْسَة جُنَيْه"], answer: 0 },
-        { id: "fifteen", prompt: "15 Bücher:", options: ["خَمْسَةَ عَشَرَ كُتُبًا", "خَمْسَةَ عَشَرَ كِتَابًا", "خَمْسَةَ عَشَرَ كِتَاب"], answer: 1 },
+        { id: "five", prompt: "5 Pfund:", options: ["خَمْسَة جُنَيْهَات", "خَمْسَة جُنَيْهاً", "خَمْسَة جُنَيْه"], answer: 0 },
+        { id: "fifteen", prompt: "15 Bücher:", options: ["خَمْسَةَ عَشَرَ كُتُباً", "خَمْسَةَ عَشَرَ كِتَاباً", "خَمْسَةَ عَشَرَ كِتَاب"], answer: 1 },
         { id: "riyal", prompt: "Die Währung Saudi-Arabiens:", options: ["رِيَال", "دِرْهَم", "جُنَيْه"], answer: 0 },
       ],
     },
@@ -220,7 +220,7 @@ export const a1MaAsSir: A1Lesson = {
       title: "Übung 1: Preise lesen",
       navLabel: "Übung 1",
       instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): ١) اُنْطُقْ هَذِهِ الْأَسْعَارَ – اِسْمَعِ النُّطْقَ الصَّحِيحَ.", german: "Übung 1: Sprich die Preise aus – dann hör die richtige Aussprache.", note: "Das Komma trennt hier die Tausender: ١٥,٠٣٠ = 15 030. Teil 2 (mit dem Partner abwechselnd lesen) braucht einen Partner." },
-      groups: [{ id: "read", title: "الْأَسْعَارُ", items: READ_PRICES.map((p, n) => phrase(`read-${n + 1}`, `${p} جُنَيْهًا`, `${p.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))} Pfund`, `${readPrice(p)} جُنَيْهًا`)) }],
+      groups: [{ id: "read", title: "الْأَسْعَارُ", items: READ_PRICES.map((p, n) => phrase(`read-${n + 1}`, `${p} جُنَيْهاً`, `${p.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))} Pfund`, `${readPrice(p)} جُنَيْهاً`)) }],
     },
     {
       kind: "quiz",
@@ -230,7 +230,7 @@ export const a1MaAsSir: A1Lesson = {
       instruction: { arabic: "تَدْرِيبٌ (٢): ١) اِسْتَمِعْ إِلَى أَسْعَارِ مَحَلٍّ (لِكُلِّ بَيْتٍ) وَضَعْ (✓) عَلَى السِّعْرِ الَّذِي تَسْمَعُهُ.", german: "Übung 2: Hör den Preis und wähle ihn." },
       items: LISTEN.map(([arabic, german, a, b, src], n) => {
         const options = [toArabicDigits(a), toArabicDigits(b)];
-        return { id: `l${n + 1}`, arabic, german, image: { src, alt: german }, spoken: `سِعْرُ ${withArticle(arabic)} ${bigNumberWord(a)} جُنَيْهًا`, questions: [{ prompt: "Der Preis:", options, answer: 0 }] };
+        return { id: `l${n + 1}`, arabic, german, image: { src, alt: german }, spoken: `سِعْرُ ${withArticle(arabic)} ${bigNumberWord(a)} جُنَيْهاً`, questions: [{ prompt: "Der Preis:", options, answer: 0 }] };
       }),
     },
     { kind: "dialogue", mode: "listen", slug: "step-9", title: "Übung 3: Im Kleidergeschäft", navLabel: "Übung 3 (hören)", instruction: { arabic: "تَدْرِيبٌ (٣): ١ – اِقْرَأْ هَذَا الْحِوَارَ وَكَرِّرْ مَعَ زَمِيلِكَ. ٢ – مَا سِعْرُ الْقَمِيصِ؟", german: "Übung 3: Lies und hör die Unterhaltung: Was kostet das Hemd?", note: "Nützliche Wörter: أُرِيدُ (ich möchte) – جَوْرَب / جَوَارِب – قَمِيص / قُمْصَان – بَدْلَة / بِدَل." }, dialogue: sellerDialogue },
@@ -255,7 +255,7 @@ export const a1MaAsSir: A1Lesson = {
       navLabel: "Übung 4",
       instruction: { arabic: "تَدْرِيبٌ (٤): اُنْظُرْ إِلَى لَائِحَةِ الْأَسْعَارِ فِي تَدْرِيبِ (٣) ثُمَّ اطْلُبْ مِنْ زَمِيلِكَ مَلَابِسَ أُخْرَى كَالْحِوَارِ فِي التَّدْرِيبِ السَّابِقِ.", german: "Übung 4: Frag nach anderen Kleidern aus der Liste und bestelle – die Preise stehen in der Liste.", note: "Welches Ding du wählst, ist frei; hier sind es drei der Liste." },
       items: (
-        [["الْحِذَاءِ", "١٧٠,٦٠", "حِذَاءً"], ["الْجَاكِتِ", "٦٥٠,٠٠", "جَاكِتًا"], ["الْحَقِيبَةِ", "١٢٠,٠٠", "حَقِيبَةً"]] as Array<[string, string, string]>
+        [["الْحِذَاءِ", "١٧٠,٦٠", "حِذَاءً"], ["الْجَاكِتِ", "٦٥٠,٠٠", "جَاكِتاً"], ["الْحَقِيبَةِ", "١٢٠,٠٠", "حَقِيبَةً"]] as Array<[string, string, string]>
       ).map(([item, price, obj], n) => ({
         id: `o${n + 1}`,
         image: WINDOW,
@@ -274,7 +274,7 @@ export const a1MaAsSir: A1Lesson = {
       instruction: { arabic: "تَدْرِيبٌ (٥): طَالِب (أ): اُطْلُبْ هَذِهِ الْمُشْتَرَيَاتِ – طَالِب (ب): اُحْسُبِ الثَّمَنَ.", german: "Übung 5: Bestellen und ausrechnen – mit den Preisen aus Übung 3 (Anzug 680, Hemd 120, Socken 15,60, Tasche 120).", note: "Der Besteller sagt: أُرِيدُ خَمْسَ بِدَلٍ وَأَرْبَعَةَ قُمْصَانٍ وَسِتَّةَ جَوَارِبَ." },
       items: [
         { id: "a", arabic: "أُرِيدُ ٥ بِدَلٍ، ٤ قُمْصَانٍ، ٦ جَوَارِب.", spoken: "أُرِيدُ خَمْسَ بِدَلٍ وَأَرْبَعَةَ قُمْصَانٍ وَسِتَّةَ جَوَارِبَ.", german: "5 Anzüge, 4 Hemden, 6 Paar Socken", questions: [{ prompt: "Der Preis:", options: ["٣٩٧٣,٦٠", "٣٨٨٠,٠٠", "١٣٧١,٦٠"], answer: 0 }] },
-        { id: "b", arabic: "أُرِيدُ ٦ حَقَائِب، ١١ جَوْرَبًا، ٤ قُمْصَان.", spoken: "أُرِيدُ سِتَّ حَقَائِبَ وَأَحَدَ عَشَرَ جَوْرَبًا وَأَرْبَعَةَ قُمْصَانٍ.", german: "6 Taschen, 11 Paar Socken, 4 Hemden", questions: [{ prompt: "Der Preis:", options: ["٣٩٧٣,٦٠", "١٣٧١,٦٠", "١٢٠٠,٠٠"], answer: 1 }] },
+        { id: "b", arabic: "أُرِيدُ ٦ حَقَائِب، ١١ جَوْرَباً، ٤ قُمْصَان.", spoken: "أُرِيدُ سِتَّ حَقَائِبَ وَأَحَدَ عَشَرَ جَوْرَباً وَأَرْبَعَةَ قُمْصَانٍ.", german: "6 Taschen, 11 Paar Socken, 4 Hemden", questions: [{ prompt: "Der Preis:", options: ["٣٩٧٣,٦٠", "١٣٧١,٦٠", "١٢٠٠,٠٠"], answer: 1 }] },
       ],
     },
     {
@@ -308,7 +308,7 @@ export const a1MaAsSir: A1Lesson = {
       items: [{
         id: "list",
         lines: [
-          { label: "طَالِب (أ)", parts: ["لَوْ سَمَحْتَ أُرِيدُ ٤ بَنْطَلُونَات (", gap(["أَرْبَعَة بَنْطَلُونَات"], ["أَرْبَعَة بَنْطَلُونَات", "أَرْبَعَة بَنْطَلُونًا", "أَرْبَع بَنْطَلُون"]), ") – رَقْمُ الْكُودِ ", gap(["٢٩٣١"], ["٢٩٣١", "٥٦٠٨", "٨٧٢٥"])] },
+          { label: "طَالِب (أ)", parts: ["لَوْ سَمَحْتَ أُرِيدُ ٤ بَنْطَلُونَات (", gap(["أَرْبَعَة بَنْطَلُونَات"], ["أَرْبَعَة بَنْطَلُونَات", "أَرْبَعَة بَنْطَلُوناً", "أَرْبَع بَنْطَلُون"]), ") – رَقْمُ الْكُودِ ", gap(["٢٩٣١"], ["٢٩٣١", "٥٦٠٨", "٨٧٢٥"])] },
           { label: "طَالِب (ب)", parts: ["السِّعْرُ: ", gap(["٣٩٤,٤٠"], ["٣٩٤,٤٠", "٩٨,٦٠", "٣٩٤,٦٠"])] },
         ],
       }],
@@ -318,10 +318,10 @@ export const a1MaAsSir: A1Lesson = {
       slug: "step-16",
       title: "Übung 8: ein Scheck",
       navLabel: "Übung 8",
-      instruction: { arabic: "تَدْرِيبٌ (٨): اُكْتُبْ شِيكًا بِثَمَنِ أَيِّ مُشْتَرَيَاتٍ اخْتَرْتَهَا مِنْ تَدْرِيبِ (٧). مِثَال: «ثَلَاثُمِائَةٍ وَسِتَّةٌ وَأَرْبَعُونَ جُنَيْهًا فَقَطْ لَا غَيْرَ»", german: "Übung 8: Auf einem Scheck steht der Betrag in Worten. Schreib den Betrag für die vier Hosen aus Übung 7 (394,40 Pfund).", note: "Beispiel: ٣٤٦ = ثَلَاثُمِائَةٍ وَسِتَّةٌ وَأَرْبَعُونَ جُنَيْهًا." },
+      instruction: { arabic: "تَدْرِيبٌ (٨): اُكْتُبْ شِيكاً بِثَمَنِ أَيِّ مُشْتَرَيَاتٍ اخْتَرْتَهَا مِنْ تَدْرِيبِ (٧). مِثَال: «ثَلَاثُمِائَةٍ وَسِتَّةٌ وَأَرْبَعُونَ جُنَيْهاً فَقَطْ لَا غَيْرَ»", german: "Übung 8: Auf einem Scheck steht der Betrag in Worten. Schreib den Betrag für die vier Hosen aus Übung 7 (394,40 Pfund).", note: "Beispiel: ٣٤٦ = ثَلَاثُمِائَةٍ وَسِتَّةٌ وَأَرْبَعُونَ جُنَيْهاً." },
       items: [
-        { id: "example", hint: "Beispiel: ٣٤٦", image: { ...pic("cheque-example", "Ein Scheck über 346 Pfund, in Worten ausgeschrieben."), wide: true }, lines: [{ label: "", parts: ["ثَلَاثُمِائَةٍ وَسِتَّةٌ وَأَرْبَعُونَ جُنَيْهًا فَقَطْ لَا غَيْرَ"] }] },
-        { id: "cheque", hint: "٣٩٤,٤٠", image: { ...pic("cheque-blank", "Ein Scheck über 394,40 Pfund; die Zeile für den Betrag in Worten ist leer."), wide: true }, lines: [{ label: "", parts: [gap(["ثَلَاثُمِائَةٍ وَأَرْبَعَةٌ وَتِسْعُونَ جُنَيْهًا وَأَرْبَعُونَ قِرْشًا"], ["ثَلَاثُمِائَةٍ وَأَرْبَعَةٌ وَتِسْعُونَ جُنَيْهًا وَأَرْبَعُونَ قِرْشًا", "ثَلَاثُمِائَةٍ وَتِسْعَةٌ وَأَرْبَعُونَ جُنَيْهًا وَأَرْبَعُونَ قِرْشًا", "أَرْبَعُمِائَةٍ وَأَرْبَعَةٌ وَتِسْعُونَ جُنَيْهًا"]), " فَقَطْ لَا غَيْرَ"] }] },
+        { id: "example", hint: "Beispiel: ٣٤٦", image: { ...pic("cheque-example", "Ein Scheck über 346 Pfund, in Worten ausgeschrieben."), wide: true }, lines: [{ label: "", parts: ["ثَلَاثُمِائَةٍ وَسِتَّةٌ وَأَرْبَعُونَ جُنَيْهاً فَقَطْ لَا غَيْرَ"] }] },
+        { id: "cheque", hint: "٣٩٤,٤٠", image: { ...pic("cheque-blank", "Ein Scheck über 394,40 Pfund; die Zeile für den Betrag in Worten ist leer."), wide: true }, lines: [{ label: "", parts: [gap(["ثَلَاثُمِائَةٍ وَأَرْبَعَةٌ وَتِسْعُونَ جُنَيْهاً وَأَرْبَعُونَ قِرْشاً"], ["ثَلَاثُمِائَةٍ وَأَرْبَعَةٌ وَتِسْعُونَ جُنَيْهاً وَأَرْبَعُونَ قِرْشاً", "ثَلَاثُمِائَةٍ وَتِسْعَةٌ وَأَرْبَعُونَ جُنَيْهاً وَأَرْبَعُونَ قِرْشاً", "أَرْبَعُمِائَةٍ وَأَرْبَعَةٌ وَتِسْعُونَ جُنَيْهاً"]), " فَقَطْ لَا غَيْرَ"] }] },
       ],
     },
     {
@@ -329,7 +329,7 @@ export const a1MaAsSir: A1Lesson = {
       slug: "step-17",
       title: "Gespräch: Preise in anderen Ländern",
       navLabel: "Gespräch",
-      instruction: { arabic: "الْمُحَادَثَةُ: اِسْأَلْ عَنْ أَسْعَارِ هَذِهِ الْأَشْيَاءِ فِي الْبِلَادِ الْمُخْتَلِفَةِ. مِثَال: طَالِب (أ): مَا سِعْرُ التِّلِفِزْيُونِ فِي السُّعُودِيَّةِ؟ طَالِب (ب): سِعْرُ التِّلِفِزْيُونِ ٧٩٦ رِيَالًا (سَبْعُمِائَةٍ وَسِتَّةٌ وَتِسْعُونَ رِيَالًا).", german: "Du bist Student (أ): In deiner Tabelle fehlen Preise. Frag nach ihnen und hör die Antwort aus der Tabelle von Student (ب).", note: "Die Währungen: السعودية = ريال، دبي = درهم، مصر = جنيه، اليابان = ين، فرنسا وألمانيا = يورو، أمريكا = دولار، الصين = يوان." },
+      instruction: { arabic: "الْمُحَادَثَةُ: اِسْأَلْ عَنْ أَسْعَارِ هَذِهِ الْأَشْيَاءِ فِي الْبِلَادِ الْمُخْتَلِفَةِ. مِثَال: طَالِب (أ): مَا سِعْرُ التِّلِفِزْيُونِ فِي السُّعُودِيَّةِ؟ طَالِب (ب): سِعْرُ التِّلِفِزْيُونِ ٧٩٦ رِيَالاً (سَبْعُمِائَةٍ وَسِتَّةٌ وَتِسْعُونَ رِيَالاً).", german: "Du bist Student (أ): In deiner Tabelle fehlen Preise. Frag nach ihnen und hör die Antwort aus der Tabelle von Student (ب).", note: "Die Währungen: السعودية = ريال، دبي = درهم، مصر = جنيه، اليابان = ين، فرنسا وألمانيا = يورو، أمريكا = دولار، الصين = يوان." },
       items: COUNTRY_GAP.map(([item, country, price, wrong], n) => {
         const options = sorted([toArabicDigits(price), toArabicDigits(wrong)]);
         return { id: `c${n + 1}`, arabic: `مَا سِعْرُ ${item} فِي ${country}؟`, spoken: `سِعْرُ ${item} فِي ${country} ${bigNumberWord(price)} ${CURRENCY_OF[country]}.`, show: true, questions: [{ prompt: "Der Preis:", options, answer: options.indexOf(toArabicDigits(price)) }] };

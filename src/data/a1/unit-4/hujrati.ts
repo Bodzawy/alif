@@ -127,8 +127,8 @@ export const spellingDialogue: Dialogue = {
     ["u4-sp-2", "muwazzafa", "هَذِهِ دَبَّاسَةٌ.", "هذه دباسة", "Hādhihi dabbāsa.", "Das ist ein Hefter."],
     ["u4-sp-3", "amil", "مَا الْهِجَاءُ؟", "ما الهجاء", "Ma l-hijāʾ?", "Wie schreibt man das?"],
     ["u4-sp-4", "muwazzafa", "دَال – بَاء – أَلِف – سِين – تَاء مَرْبُوطَة.", "دال باء ألف سين تاء مربوطة", "Dāl – bāʾ – alif – sīn – tāʾ marbūṭa.", "D – B – A – S – T (marbuta)."],
-    ["u4-sp-5", "amil", "شُكْرًا.", "شكرا", "Shukran.", "Danke."],
-    ["u4-sp-6", "muwazzafa", "عَفْوًا.", "عفوا", "ʿAfwan.", "Bitte."],
+    ["u4-sp-5", "amil", "شُكْراً.", "شكرا", "Shukran.", "Danke."],
+    ["u4-sp-6", "muwazzafa", "عَفْواً.", "عفوا", "ʿAfwan.", "Bitte."],
   ]),
   question: { prompt: "عَمَّ يَسْأَلُ الْعَمِيلُ؟ – Wonach fragt der Kunde?", options: ["Nach dem Namen und der Schreibung (dem „Hefter“).", "Nach dem Preis.", "Nach dem Land."], answer: 0 },
 };
@@ -380,7 +380,7 @@ export const a1Hujrati: A1Lesson = {
       slug: "step-17",
       title: "Übung 4: Was ist auf dem Schreibtisch?",
       navLabel: "Übung 4",
-      instruction: { arabic: "تَدْرِيبٌ (٤): ١ – اِسْمَعْ وَاكْتُبِ الِاسْمَ. ٢ – اِخْتَرْ بَلَدًا لِكُلِّ صُورَةٍ، اِسْأَلْ زَمِيلَكَ كَالْمِثَالِ: «مَا هَذَا؟» «هَذَا تِلِيفُونٌ مِنَ الْيَابَانِ. هَذَا تِلِيفُونٌ يَابَانِيٌّ.»", german: "Übung 4: Welches Ding zeigt jeder Buchstabe im Bild? Das erste (أ – صُورَة) ist das Beispiel.", note: "Übung 5 – die Dinge in deiner Klasse und ihr Herkunftsland – braucht deine Klasse." },
+      instruction: { arabic: "تَدْرِيبٌ (٤): ١ – اِسْمَعْ وَاكْتُبِ الِاسْمَ. ٢ – اِخْتَرْ بَلَداً لِكُلِّ صُورَةٍ، اِسْأَلْ زَمِيلَكَ كَالْمِثَالِ: «مَا هَذَا؟» «هَذَا تِلِيفُونٌ مِنَ الْيَابَانِ. هَذَا تِلِيفُونٌ يَابَانِيٌّ.»", german: "Übung 4: Welches Ding zeigt jeder Buchstabe im Bild? Das erste (أ – صُورَة) ist das Beispiel.", note: "Übung 5 – die Dinge in deiner Klasse und ihr Herkunftsland – braucht deine Klasse." },
       items: LABELS.map(([letter, arabic, german], n) => ({
         id: `label-${n + 1}`,
         hint: german,

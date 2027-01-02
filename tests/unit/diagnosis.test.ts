@@ -113,7 +113,7 @@ describe("A0 letter drill (letter_conditions.json checks only the first letter a
     }) as unknown as PronunciationResponse;
 
   it("names the letter itself, not a final hamza no rule asks for", () => {
-    expect(responseDiagnosis(letter("باء", 80, ["t", "aa"]), { letterName: true })).toBe("سمعنا «تَا» بدل «باء»: حرف ب سُمع «ت». لو نطقته صحيحًا فأعد المحاولة.");
+    expect(responseDiagnosis(letter("باء", 80, ["t", "aa"]), { letterName: true })).toBe("سمعنا «تَا» بدل «باء»: حرف ب سُمع «ت». لو نطقته صحيحاً فأعد المحاولة.");
   });
 
   it("the letter was heard: the low score is the reason; ألف has no letter check", () => {

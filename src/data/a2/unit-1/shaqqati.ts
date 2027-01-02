@@ -93,7 +93,7 @@ const ALAA_TEXT: PhraseItem[] = [
   ph("a2-1-t-8", "حُجْرَةُ النَّوْمِ لَيْسَ فِيهَا حَمَّامٌ.", "Im Schlafzimmer gibt es kein Bad."),
   ph("a2-1-t-9", "الْحَمَّامُ خَارِجَ الْغُرْفَةِ وَفِيهِ سَخَّانٌ كَبِيرٌ.", "Das Bad liegt außerhalb des Zimmers und hat einen großen Boiler."),
   ph("a2-1-t-10", "الْمَطْبَخُ فِيهِ دُولَابٌ بِهِ أَدَوَاتُ مَطْبَخٍ كَثِيرَةٌ.", "In der Küche steht ein Schrank mit vielen Küchengeräten."),
-  ph("a2-1-t-11", "الْمَطْبَخُ بِهِ ثَلَّاجَةٌ جَدِيدَةٌ أَيْضًا.", "Die Küche hat auch einen neuen Kühlschrank."),
+  ph("a2-1-t-11", "الْمَطْبَخُ بِهِ ثَلَّاجَةٌ جَدِيدَةٌ أَيْضاً.", "Die Küche hat auch einen neuen Kühlschrank."),
   ph("a2-1-t-12", "حُجْرَةُ الْمَعِيشَةِ ضَيِّقَةٌ وَلَيْسَ فِيهَا نَافِذَةٌ كَبِيرَةٌ، لَكِنَّهَا حُجْرَةٌ مُرِيحَةٌ وَفِيهَا كَنَبَتَانِ كَبِيرَتَانِ.", "Das Wohnzimmer ist eng und hat kein großes Fenster, aber es ist gemütlich und hat zwei große Sofas."),
 ];
 
@@ -153,7 +153,7 @@ const ALAA_GAPS: ClozeItem[] = [
 const RULE_4: TableBlock[] = [
   {
     id: "r4-meaning",
-    titleArabic: "أَوَّلًا: الْمَعْنَى",
+    titleArabic: "أَوَّلاً: الْمَعْنَى",
     title: "Erstens: die Bedeutung",
     columns: [
       { arabic: "بِهَا", german: "mit بِ" },
@@ -163,7 +163,7 @@ const RULE_4: TableBlock[] = [
   },
   {
     id: "r4-pronoun",
-    titleArabic: "ثَانِيًا: لَاحِظِ الضَّمِيرَ مَعَ الْمُذَكَّرِ أَوِ الْمُؤَنَّثِ أَوِ الْجَمْعِ مِنَ الْأَشْيَاءِ",
+    titleArabic: "ثَانِياً: لَاحِظِ الضَّمِيرَ مَعَ الْمُذَكَّرِ أَوِ الْمُؤَنَّثِ أَوِ الْجَمْعِ مِنَ الْأَشْيَاءِ",
     title: "Zweitens: das Pronomen bei maskulin, feminin und Plural (Dinge)",
     columns: [
       { arabic: "النَّوْعُ", german: "Art" },
@@ -181,11 +181,11 @@ const RULE_4: TableBlock[] = [
   },
 ];
 
-// p. 20 · ثالثًا: النفي ٥
+// p. 20 · ثالثاً: النفي ٥
 const RULE_5: TableBlock[] = [
   {
     id: "r5-negation",
-    titleArabic: "ثَالِثًا: النَّفْيُ",
+    titleArabic: "ثَالِثاً: النَّفْيُ",
     title: "Drittens: die Verneinung",
     columns: [
       { arabic: "النَّوْعُ", german: "Art" },
@@ -338,11 +338,11 @@ const RULE_NEG: TableBlock[] = [
     ],
     rows: [
       [cell("هَلْ هَذَا رَجُلٌ طَوِيلٌ؟", "Ist das ein großer Mann?"), cell("هَلْ هَذِهِ سَيِّدَةٌ طَوِيلَةٌ؟", "Ist das eine große Frau?")],
-      [cell("لَا. هَذَا لَيْسَ رَجُلًا طَوِيلًا.", "Nein. Das ist kein großer Mann."), cell("هَذِهِ لَيْسَتْ سَيِّدَةً طَوِيلَةً.", "Das ist keine große Frau.")],
+      [cell("لَا. هَذَا لَيْسَ رَجُلاً طَوِيلاً.", "Nein. Das ist kein großer Mann."), cell("هَذِهِ لَيْسَتْ سَيِّدَةً طَوِيلَةً.", "Das ist keine große Frau.")],
       [cell("هَلْ هَذَا كِتَابٌ كَبِيرٌ؟", "Ist das ein großes Buch?"), cell("هَلْ هَذِهِ نَافِذَةٌ كَبِيرَةٌ؟", "Ist das ein großes Fenster?")],
-      [cell("لَا. هَذَا لَيْسَ كِتَابًا كَبِيرًا.", "Nein. Das ist kein großes Buch."), cell("لَا. هَذِهِ لَيْسَتْ نَافِذَةً كَبِيرَةً.", "Nein. Das ist kein großes Fenster.")],
+      [cell("لَا. هَذَا لَيْسَ كِتَاباً كَبِيراً.", "Nein. Das ist kein großes Buch."), cell("لَا. هَذِهِ لَيْسَتْ نَافِذَةً كَبِيرَةً.", "Nein. Das ist kein großes Fenster.")],
     ],
-    note: "لَيْسَ + ـًا  ·  لَيْسَ + اسْمٌ مَنْصُوبٌ + صِفَةٌ مَنْصُوبَةٌ  (nach لَيْسَ stehen das Nomen und das Adjektiv im Akkusativ.)",
+    note: "لَيْسَ + ـاً  ·  لَيْسَ + اسْمٌ مَنْصُوبٌ + صِفَةٌ مَنْصُوبَةٌ  (nach لَيْسَ stehen das Nomen und das Adjektiv im Akkusativ.)",
   },
 ];
 
@@ -388,14 +388,14 @@ const oppositeWords = (section: (typeof OPPOSITES)[number]): WordGroup => ({
 // "اختر كلمة مناسبة من الصفات التالية وأكمل الجملة مع التشكيل" – the book gives no key: every adjective that fits
 // the sentence (and agrees with its noun) is accepted.
 const ADJECTIVE_ITEMS: ClozeItem[] = [
-  { id: "ad1", hint: "Das Beispiel.", lines: [{ label: "١", parts: ["حُجْرَةُ الْمَعِيشَةِ فِي بَيْتِي ", { accept: ["مُضِيئَةٌ", "وَاسِعَةٌ", "نَظِيفَةٌ"], options: ["مُضِيئَةٌ", "وَاسِعَةٌ", "نَظِيفَةٌ", "مُضِيءٌ", "وَاسِعَانِ"].sort((x, y) => x.localeCompare(y, "ar")) }, " وَأَيْضًا ", { accept: ["مُضِيئَةٌ", "وَاسِعَةٌ", "نَظِيفَةٌ"], options: ["مُضِيئَةٌ", "وَاسِعَةٌ", "نَظِيفَةٌ", "مُضِيءٌ", "وَاسِعَانِ"].sort((x, y) => x.localeCompare(y, "ar")) }, "."] }] },
+  { id: "ad1", hint: "Das Beispiel.", lines: [{ label: "١", parts: ["حُجْرَةُ الْمَعِيشَةِ فِي بَيْتِي ", { accept: ["مُضِيئَةٌ", "وَاسِعَةٌ", "نَظِيفَةٌ"], options: ["مُضِيئَةٌ", "وَاسِعَةٌ", "نَظِيفَةٌ", "مُضِيءٌ", "وَاسِعَانِ"].sort((x, y) => x.localeCompare(y, "ar")) }, " وَأَيْضاً ", { accept: ["مُضِيئَةٌ", "وَاسِعَةٌ", "نَظِيفَةٌ"], options: ["مُضِيئَةٌ", "وَاسِعَةٌ", "نَظِيفَةٌ", "مُضِيءٌ", "وَاسِعَانِ"].sort((x, y) => x.localeCompare(y, "ar")) }, "."] }] },
   { id: "ad2", lines: [{ label: "٢", parts: ["ابْنِي طِفْلٌ ", g(["نَشِيطٌ", "لَطِيفٌ", "كَسْلَانُ"], ["نَشِيطَةٌ", "لَطِيفَانِ"]), " وَ", g(["نَشِيطٌ", "لَطِيفٌ", "كَسْلَانُ"], ["نَشِيطَةٌ", "لَطِيفَانِ"]), "."] }] },
   { id: "ad3", lines: [{ label: "٣", parts: ["الْمَتْحَفُ بِهِ بَابَانِ ", g(["عَالِيَانِ", "عَرِيضَانِ", "طَوِيلَانِ"], ["عَالٍ", "عَرِيضٌ"]), " وَ", g(["عَالِيَانِ", "عَرِيضَانِ", "طَوِيلَانِ"], ["عَالٍ", "عَرِيضٌ"]), "."] }] },
-  { id: "ad4", lines: [{ label: "٤", parts: ["صَدِيقِي ", g(["لَطِيفٌ", "نَشِيطٌ", "كَسْلَانُ"], ["لَطِيفَةٌ", "لَطِيفُونَ"]), " جِدًّا."] }] },
+  { id: "ad4", lines: [{ label: "٤", parts: ["صَدِيقِي ", g(["لَطِيفٌ", "نَشِيطٌ", "كَسْلَانُ"], ["لَطِيفَةٌ", "لَطِيفُونَ"]), " جِدّاً."] }] },
   { id: "ad5", lines: [{ label: "٥", parts: ["لَا أُحِبُّ هَذَا الْفُسْتَانَ. هَذَانِ الْفُسْتَانَانِ ", g(["ضَيِّقَانِ", "قَصِيرَانِ", "طَوِيلَانِ", "عَرِيضَانِ"], ["ضَيِّقٌ", "قَصِيرَةٌ"]), " وَ", g(["ضَيِّقَانِ", "قَصِيرَانِ", "طَوِيلَانِ", "عَرِيضَانِ"], ["ضَيِّقٌ", "قَصِيرَةٌ"]), "."] }] },
-  { id: "ad6", lines: [{ label: "٦", parts: ["مَكْتَبُ الْمُدِيرِ دَائِمًا ", g(["نَظِيفٌ", "مُرِيحٌ", "مُضِيءٌ", "وَاسِعٌ"], ["نَظِيفَةٌ", "مُرِيحَانِ"]), " وَ", g(["نَظِيفٌ", "مُرِيحٌ", "مُضِيءٌ", "وَاسِعٌ"], ["نَظِيفَةٌ", "مُرِيحَانِ"]), "."] }] },
+  { id: "ad6", lines: [{ label: "٦", parts: ["مَكْتَبُ الْمُدِيرِ دَائِماً ", g(["نَظِيفٌ", "مُرِيحٌ", "مُضِيءٌ", "وَاسِعٌ"], ["نَظِيفَةٌ", "مُرِيحَانِ"]), " وَ", g(["نَظِيفٌ", "مُرِيحٌ", "مُضِيءٌ", "وَاسِعٌ"], ["نَظِيفَةٌ", "مُرِيحَانِ"]), "."] }] },
   { id: "ad7", lines: [{ label: "٧", parts: ["هَذَا الْفِيلْمُ ", g(["مُمِلٌّ", "لَطِيفٌ", "مُتْعِبٌ"], ["مُمِلَّةٌ", "مُمِلُّونَ"]), "."] }] },
-  { id: "ad8", hint: "Nach لَيْسَ steht der Akkusativ.", lines: [{ label: "٨", parts: ["مُصْطَفَى أَخِي ", g(["نَشِيطٌ"], ["نَشِيطَةٌ", "نَشِيطًا"]), " جِدًّا وَلَيْسَ ", g(["كَسْلَانَ"], ["كَسْلَانُ", "كَسْلَانَةً"]), " هُوَ يَلْعَبُ الرِّيَاضَةَ كُلَّ يَوْمٍ."] }] },
+  { id: "ad8", hint: "Nach لَيْسَ steht der Akkusativ.", lines: [{ label: "٨", parts: ["مُصْطَفَى أَخِي ", g(["نَشِيطٌ"], ["نَشِيطَةٌ", "نَشِيطاً"]), " جِدّاً وَلَيْسَ ", g(["كَسْلَانَ"], ["كَسْلَانُ", "كَسْلَانَةً"]), " هُوَ يَلْعَبُ الرِّيَاضَةَ كُلَّ يَوْمٍ."] }] },
   { id: "ad10", lines: [{ label: "١٠", parts: ["أُمِّي لَا تُحِبُّ الشَّارِعَ بِجَانِبِ السُّوقِ لِأَنَّهُ ", g(["قَذِرٌ", "مُتْعِبٌ", "مُمِلٌّ", "ضَيِّقٌ"], ["قَذِرَةٌ", "مُتْعِبَانِ"]), " وَ", g(["قَذِرٌ", "مُتْعِبٌ", "مُمِلٌّ", "ضَيِّقٌ"], ["قَذِرَةٌ", "مُتْعِبَانِ"]), "."] }] },
   { id: "ad11", lines: [{ label: "١١", parts: ["أُحِبُّ الْجُلُوسَ أَمَامَ التِّلِيفِزْيُونِ عَلَى كُرْسِيِّ أَبِي لِأَنَّهُ ", g(["مُرِيحٌ", "نَظِيفٌ"], ["مُرِيحَةٌ", "مُتْعِبَانِ"]), "."] }] },
   { id: "ad12", lines: [{ label: "١٢", parts: ["هَاتَانِ الْبُلُوزَتَانِ ", g(["غَالِيَتَانِ", "ضَيِّقَتَانِ", "قَصِيرَتَانِ", "طَوِيلَتَانِ"], ["غَالِيَةٌ", "غَالِيَانِ"]), "."] }] },
@@ -412,9 +412,9 @@ const neg = (id: string, arabic: string, right: string, wrong: [string, string])
 };
 const NEGATION_ITEMS: QuizItem[] = [
   neg("ng1", "هَذِهِ سَيِّدَةٌ لَطِيفَةٌ.", "هَذِهِ لَيْسَتْ سَيِّدَةً لَطِيفَةً.", ["هَذِهِ لَيْسَ سَيِّدَةً لَطِيفَةً.", "هَذِهِ لَيْسَتْ سَيِّدَةٌ لَطِيفَةٌ."]),
-  neg("ng2", "هَذِهِ الْحُجْرَةُ نَظِيفَةٌ جِدًّا.", "هَذِهِ الْحُجْرَةُ لَيْسَتْ نَظِيفَةً جِدًّا.", ["هَذِهِ الْحُجْرَةُ لَيْسَ نَظِيفَةً جِدًّا.", "هَذِهِ الْحُجْرَةُ لَيْسَتْ نَظِيفَةٌ جِدًّا."]),
+  neg("ng2", "هَذِهِ الْحُجْرَةُ نَظِيفَةٌ جِدّاً.", "هَذِهِ الْحُجْرَةُ لَيْسَتْ نَظِيفَةً جِدّاً.", ["هَذِهِ الْحُجْرَةُ لَيْسَ نَظِيفَةً جِدّاً.", "هَذِهِ الْحُجْرَةُ لَيْسَتْ نَظِيفَةٌ جِدّاً."]),
   neg("ng3", "الْمَكْتَبَانِ بِهِمَا مُكَيِّفَانِ جَدِيدَانِ.", "الْمَكْتَبَانِ لَيْسَ بِهِمَا مُكَيِّفَانِ جَدِيدَانِ.", ["الْمَكْتَبَانِ لَيْسَا بِهِمَا مُكَيِّفَانِ جَدِيدَانِ.", "الْمَكْتَبَانِ لَيْسَ بِهِمَا مُكَيِّفَانِ جَدِيدَيْنِ."]),
-  neg("ng4", "الرَّادْيُو صَوْتُهُ مُنْخَفِضٌ.", "الرَّادْيُو لَيْسَ صَوْتُهُ مُنْخَفِضًا.", ["الرَّادْيُو لَيْسَتْ صَوْتُهُ مُنْخَفِضًا.", "الرَّادْيُو لَيْسَ صَوْتُهُ مُنْخَفِضٌ."]),
+  neg("ng4", "الرَّادْيُو صَوْتُهُ مُنْخَفِضٌ.", "الرَّادْيُو لَيْسَ صَوْتُهُ مُنْخَفِضاً.", ["الرَّادْيُو لَيْسَتْ صَوْتُهُ مُنْخَفِضاً.", "الرَّادْيُو لَيْسَ صَوْتُهُ مُنْخَفِضٌ."]),
   neg("ng5", "حَدِيقَةُ الْمَنْزِلِ وَاسِعَةٌ.", "حَدِيقَةُ الْمَنْزِلِ لَيْسَتْ وَاسِعَةً.", ["حَدِيقَةُ الْمَنْزِلِ لَيْسَ وَاسِعَةً.", "حَدِيقَةُ الْمَنْزِلِ لَيْسَتْ وَاسِعَةٌ."]),
   neg("ng6", "الْمَكْتَبَةُ بِهَا كُتُبٌ غَالِيَةٌ وَقَدِيمَةٌ.", "الْمَكْتَبَةُ لَيْسَ بِهَا كُتُبٌ غَالِيَةٌ وَقَدِيمَةٌ.", ["الْمَكْتَبَةُ لَيْسَتْ بِهَا كُتُبٌ غَالِيَةٌ وَقَدِيمَةٌ.", "الْمَكْتَبَةُ لَيْسَ بِهَا كُتُبٌ غَالِيَةً وَقَدِيمَةً."]),
 ];
@@ -424,10 +424,10 @@ const COMPLETE_ITEMS: ClozeItem[] = [
   { id: "cp1", lines: [{ label: "١", parts: ["هَذَانِ الرَّجُلَانِ ", g(["طَوِيلَانِ", "قَصِيرَانِ", "نَشِيطَانِ", "لَطِيفَانِ"], ["طَوِيلٌ", "طَوِيلَةٌ"]), "."] }] },
   { id: "cp2", lines: [{ label: "٢", parts: ["حُجْرَتِي بِهَا ", g(["نَافِذَتَانِ مُضِيئَتَانِ", "سَرِيرَانِ نَظِيفَانِ", "دُولَابٌ مُرْتَفِعٌ", "كُرْسِيٌّ مُرِيحٌ", "بَابٌ طَوِيلٌ"], ["نَافِذَتَانِ مُضِيءٌ", "سَرِيرَانِ نَظِيفٌ"]), "."] }] },
   { id: "cp3", lines: [{ label: "٣", parts: ["الْمَكْتَبَةُ فِيهَا ", g(["كُتُبٌ قَدِيمَةٌ", "صُوَرٌ كَثِيرَةٌ", "كُرْسِيٌّ مُرِيحٌ"], ["كُتُبٌ قَدِيمُونَ", "كُتُبٌ قَدِيمٌ"]), "."] }] },
-  { id: "cp4", hint: "Nach لَيْسَ steht der Akkusativ.", lines: [{ label: "٤", parts: ["مَحْمُودٌ لَيْسَ ", g(["كَسْلَانَ", "نَشِيطًا", "طَوِيلًا", "قَصِيرًا", "لَطِيفًا"], ["كَسْلَانُ", "نَشِيطٌ"]), "."] }] },
-  { id: "cp5", hint: "Nach لَيْسَتْ steht der Akkusativ.", lines: [{ label: "٥", parts: ["أُسْرَتِي لَيْسَتْ ", g(["كَبِيرَةً", "صَغِيرَةً", "نَشِيطَةً"], ["كَبِيرَةٌ", "كَبِيرًا"]), "."] }] },
+  { id: "cp4", hint: "Nach لَيْسَ steht der Akkusativ.", lines: [{ label: "٤", parts: ["مَحْمُودٌ لَيْسَ ", g(["كَسْلَانَ", "نَشِيطاً", "طَوِيلاً", "قَصِيراً", "لَطِيفاً"], ["كَسْلَانُ", "نَشِيطٌ"]), "."] }] },
+  { id: "cp5", hint: "Nach لَيْسَتْ steht der Akkusativ.", lines: [{ label: "٥", parts: ["أُسْرَتِي لَيْسَتْ ", g(["كَبِيرَةً", "صَغِيرَةً", "نَشِيطَةً"], ["كَبِيرَةٌ", "كَبِيراً"]), "."] }] },
   { id: "cp6", lines: [{ label: "٦", parts: ["حَدِيقَةُ الْمَنْزِلِ بِهَا ", g(["أَشْجَارٌ عَالِيَةٌ", "أَشْجَارٌ كَثِيرَةٌ", "زُهُورٌ مُلَوَّنَةٌ"], ["أَشْجَارٌ عَالٍ", "زُهُورٌ مُلَوَّنُونَ"]), "."] }] },
-  { id: "cp7", hint: "Nach لَيْسَتْ steht der Akkusativ.", lines: [{ label: "٧", parts: ["لَيْلَى لَيْسَتْ ", g(["طَوِيلَةً", "قَصِيرَةً", "نَشِيطَةً", "كَسْلَانَةً", "لَطِيفَةً"], ["طَوِيلَةٌ", "طَوِيلًا"]), "."] }] },
+  { id: "cp7", hint: "Nach لَيْسَتْ steht der Akkusativ.", lines: [{ label: "٧", parts: ["لَيْلَى لَيْسَتْ ", g(["طَوِيلَةً", "قَصِيرَةً", "نَشِيطَةً", "كَسْلَانَةً", "لَطِيفَةً"], ["طَوِيلَةٌ", "طَوِيلاً"]), "."] }] },
   { id: "cp8", lines: [{ label: "٨", parts: ["الشَّارِعَانِ فِيهِمَا ", g(["سَيَّارَاتٌ كَثِيرَةٌ", "سَيَّارَاتٌ قَدِيمَةٌ وَحَدِيثَةٌ"], ["سَيَّارَاتٌ كَثِيرُونَ", "سَيَّارَةٌ كَثِيرَةٌ"]), "."] }] },
 ];
 
@@ -437,9 +437,9 @@ const SUITABLE_ITEMS: ClozeItem[] = [
   { id: "su2", lines: [{ label: "٢", parts: ["هُوَيْدَا صَدِيقَتِي مِنْ سُورِيَا، هِيَ ", g(["سُورِيَّةٌ"], ["سُورِيٌّ", "سُورِيُّونَ"]), "."] }] },
   { id: "su3", lines: [{ label: "٣", parts: ["نِيُويُورْك مَدِينَةٌ ", g(["كَبِيرَةٌ", "ضَخْمَةٌ", "مُزْدَحِمَةٌ"], ["كَبِيرٌ", "كَبِيرَانِ"]), "."] }] },
   { id: "su4", lines: [{ label: "٤", parts: ["عَبْدُ اللَّهِ وَأَحْمَدُ أُسْتَاذَانِ فِي اللُّغَةِ ", g(["مُجْتَهِدَانِ", "مَشْهُورَانِ", "مُتَخَصِّصَانِ"], ["مُجْتَهِدٌ", "مُجْتَهِدُونَ"]), " فِي جَامِعَةِ تُونُسَ."] }] },
-  { id: "su5", lines: [{ label: "٥", parts: ["فِي النُّرْوِيجِ الطَّقْسُ فِي الشِّتَاءِ طَقْسٌ ", g(["بَارِدٌ"], ["بَارِدَةٌ", "بَارِدُونَ"]), " جِدًّا."] }] },
+  { id: "su5", lines: [{ label: "٥", parts: ["فِي النُّرْوِيجِ الطَّقْسُ فِي الشِّتَاءِ طَقْسٌ ", g(["بَارِدٌ"], ["بَارِدَةٌ", "بَارِدُونَ"]), " جِدّاً."] }] },
   { id: "su6", lines: [{ label: "٦", parts: ["الدُّكْتُورُ أَحْمَد زُوَيْل عَالِمٌ ", g(["مِصْرِيٌّ", "مَشْهُورٌ", "كَبِيرٌ"], ["مِصْرِيَّةٌ", "مِصْرِيُّونَ"]), " مُتَخَصِّصٌ فِي عُلُومِ اللِّيزَر."] }] },
-  { id: "su7", lines: [{ label: "٧", parts: ["الْأَهْرَامَاتُ آثَارٌ ", g(["قَدِيمَةٌ", "رَائِعَةٌ", "كَبِيرَةٌ", "ضَخْمَةٌ", "جَمِيلَةٌ", "عَالِيَةٌ"], ["قَدِيمٌ", "رَائِعُونَ"]), " وَ", g(["قَدِيمَةٌ", "رَائِعَةٌ", "كَبِيرَةٌ", "ضَخْمَةٌ", "جَمِيلَةٌ", "عَالِيَةٌ"], ["قَدِيمٌ", "رَائِعُونَ"]), " جِدًّا."] }] },
+  { id: "su7", lines: [{ label: "٧", parts: ["الْأَهْرَامَاتُ آثَارٌ ", g(["قَدِيمَةٌ", "رَائِعَةٌ", "كَبِيرَةٌ", "ضَخْمَةٌ", "جَمِيلَةٌ", "عَالِيَةٌ"], ["قَدِيمٌ", "رَائِعُونَ"]), " وَ", g(["قَدِيمَةٌ", "رَائِعَةٌ", "كَبِيرَةٌ", "ضَخْمَةٌ", "جَمِيلَةٌ", "عَالِيَةٌ"], ["قَدِيمٌ", "رَائِعُونَ"]), " جِدّاً."] }] },
 ];
 
 // ------------------------------------------------------------------ p. 27 · تدريب ٨ أ and p. 29 · نص الحوار
@@ -452,7 +452,7 @@ export const samiraSalwa: Dialogue = {
     dl("a2-1-d1-2", "salwa", "لَا، هِيَ لَيْسَتْ كَبِيرَةً، هِيَ طِفْلَةٌ صَغِيرَةٌ عُمْرُهَا سَبْعُ سَنَوَاتٍ.", "Nein, sie ist nicht groß, sie ist ein kleines Kind, sieben Jahre alt."),
     dl("a2-1-d1-3", "samira", "إِمْ، وَمَا شَكْلُهَا؟", "Hm … und wie sieht sie aus?"),
     dl("a2-1-d1-4", "salwa", "هِيَ قَصِيرَةٌ، سَمِينَةٌ، وَشَعْرُهَا طَوِيلٌ. وَمَا شَكْلُ صَدِيقَتِكِ رِيهَام؟", "Sie ist klein und dick, und ihr Haar ist lang. Und wie sieht deine Freundin Riham aus?"),
-    dl("a2-1-d1-5", "samira", "صَدِيقَتِي رِيهَام رَفِيعَةٌ، قَصِيرَةٌ أَيْضًا، شَعْرُهَا طَوِيلٌ، عُمْرُهَا حَوَالَيْ عِشْرِينَ سَنَةً.", "Meine Freundin Riham ist schlank, auch klein, ihr Haar ist lang, sie ist etwa zwanzig Jahre alt."),
+    dl("a2-1-d1-5", "samira", "صَدِيقَتِي رِيهَام رَفِيعَةٌ، قَصِيرَةٌ أَيْضاً، شَعْرُهَا طَوِيلٌ، عُمْرُهَا حَوَالَيْ عِشْرِينَ سَنَةً.", "Meine Freundin Riham ist schlank, auch klein, ihr Haar ist lang, sie ist etwa zwanzig Jahre alt."),
   ],
   // Book p. 27: two pictures (a small plump girl, a slim girl) – the learner decides from the description which one is Riham.
   question: {
@@ -477,13 +477,13 @@ export const safaaNawal: Dialogue = {
     dl("a2-1-d2-3", "safaa", "هَلْ تَسْكُنُ فِي شَقَّةٍ صَغِيرَةٍ؟", "Wohnt sie in einer kleinen Wohnung?"),
     dl("a2-1-d2-4", "nawal", "لَا، هِيَ لَا تَسْكُنُ فِي شَقَّةٍ صَغِيرَةٍ. هِيَ غَنِيَّةٌ وَتَسْكُنُ فِي بَيْتٍ غَالٍ كَبِيرٍ وَاسِعٍ وَلَهَا أُخْتَانِ صَغِيرَتَانِ.", "Nein, sie wohnt nicht in einer kleinen Wohnung. Sie ist reich, wohnt in einem teuren, großen, geräumigen Haus und hat zwei kleine Schwestern."),
     dl("a2-1-d2-5", "safaa", "وَمَا شَكْلُهَا؟ طَوِيلَةٌ؟ قَصِيرَةٌ؟", "Und wie sieht sie aus? Groß? Klein?"),
-    dl("a2-1-d2-6", "nawal", "هَنَاء جَمِيلَةٌ، شَعْرُهَا طَوِيلٌ وَهِيَ أَيْضًا رَفِيعَةٌ وَعَيْنَاهَا سَوْدَاوَانِ.", "Hanaa ist schön, ihr Haar ist lang, sie ist auch schlank, und ihre Augen sind schwarz."),
+    dl("a2-1-d2-6", "nawal", "هَنَاء جَمِيلَةٌ، شَعْرُهَا طَوِيلٌ وَهِيَ أَيْضاً رَفِيعَةٌ وَعَيْنَاهَا سَوْدَاوَانِ.", "Hanaa ist schön, ihr Haar ist lang, sie ist auch schlank, und ihre Augen sind schwarz."),
     dl("a2-1-d2-7", "safaa", "وَهَلْ هِيَ نَشِيطَةٌ؟", "Und ist sie aktiv?"),
-    dl("a2-1-d2-8", "nawal", "نَعَمْ، هِيَ نَشِيطَةٌ جِدًّا، هِيَ تَجْرِي كِيلُومِتْرَيْنِ كُلَّ يَوْمٍ، وَلَكِنَّ نَادِيَةَ أُخْتَ هَنَاء كَسْلَانَةٌ.", "Ja, sie ist sehr aktiv, sie läuft jeden Tag zwei Kilometer, aber Nadia, Hanaas Schwester, ist faul."),
+    dl("a2-1-d2-8", "nawal", "نَعَمْ، هِيَ نَشِيطَةٌ جِدّاً، هِيَ تَجْرِي كِيلُومِتْرَيْنِ كُلَّ يَوْمٍ، وَلَكِنَّ نَادِيَةَ أُخْتَ هَنَاء كَسْلَانَةٌ.", "Ja, sie ist sehr aktiv, sie läuft jeden Tag zwei Kilometer, aber Nadia, Hanaas Schwester, ist faul."),
     dl("a2-1-d2-9", "safaa", "وَمَا شَكْلُ نَادِيَةَ أُخْتِ هَنَاء؟", "Und wie sieht Nadia, Hanaas Schwester, aus?"),
-    dl("a2-1-d2-10", "nawal", "نَادِيَةُ صَغِيرَةٌ، قَصِيرَةٌ وَبَدِينَةٌ أَيْضًا.", "Nadia ist klein, kurz und auch ein bisschen rundlich."),
+    dl("a2-1-d2-10", "nawal", "نَادِيَةُ صَغِيرَةٌ، قَصِيرَةٌ وَبَدِينَةٌ أَيْضاً.", "Nadia ist klein, kurz und auch ein bisschen rundlich."),
     dl("a2-1-d2-11", "safaa", "وَمَا شَكْلُ بَيْتِ هَنَاء؟", "Und wie sieht Hanaas Haus aus?"),
-    dl("a2-1-d2-12", "nawal", "بَيْتُهَا بِهِ حَدِيقَةٌ صَغِيرَةٌ وَضَيِّقَةٌ، لَيْسَتْ كَبِيرَةً. الْحَدِيقَةُ بِهَا أَشْجَارُ فَاكِهَةٍ، وَفِيهَا زُهُورٌ مُلَوَّنَةٌ أَيْضًا، وَحَوْلَ الْبَيْتِ سُورٌ عَالٍ وَعَرِيضٌ.", "Ihr Haus hat einen kleinen, schmalen Garten, nicht groß. Im Garten gibt es Obstbäume und auch bunte Blumen, und rund um das Haus steht eine hohe, breite Mauer."),
+    dl("a2-1-d2-12", "nawal", "بَيْتُهَا بِهِ حَدِيقَةٌ صَغِيرَةٌ وَضَيِّقَةٌ، لَيْسَتْ كَبِيرَةً. الْحَدِيقَةُ بِهَا أَشْجَارُ فَاكِهَةٍ، وَفِيهَا زُهُورٌ مُلَوَّنَةٌ أَيْضاً، وَحَوْلَ الْبَيْتِ سُورٌ عَالٍ وَعَرِيضٌ.", "Ihr Haus hat einen kleinen, schmalen Garten, nicht groß. Im Garten gibt es Obstbäume und auch bunte Blumen, und rund um das Haus steht eine hohe, breite Mauer."),
   ],
 };
 
@@ -495,15 +495,15 @@ const HANAA_QUESTIONS: QuizItem[] = [
     section: { arabic: "أَجِبْ عَلَى الْأَسْئِلَةِ:", german: "Beantworte die Fragen:" },
     arabic: "هَلْ هَنَاء كَسْلَانَةٌ؟",
     german: "Ist Hanaa faul?",
-    questions: [{ prompt: "Antwort", options: ["لَا، هِيَ نَشِيطَةٌ جِدًّا", "نَعَمْ، هِيَ كَسْلَانَةٌ"], answer: 0 }],
+    questions: [{ prompt: "Antwort", options: ["لَا، هِيَ نَشِيطَةٌ جِدّاً", "نَعَمْ، هِيَ كَسْلَانَةٌ"], answer: 0 }],
   },
   { id: "hq1", section: { arabic: "اِسْمَعْ مَرَّةً أُخْرَى ثُمَّ أَجِبْ:", german: "Hör noch einmal zu und antworte:" }, arabic: "صِفْ هَنَاء.", german: "Beschreibe Hanaa.", questions: [{ prompt: "Antwort", options: ["هَنَاء جَمِيلَةٌ وَرَفِيعَةٌ، شَعْرُهَا طَوِيلٌ", "هَنَاء قَصِيرَةٌ وَبَدِينَةٌ", "هَنَاء كَسْلَانَةٌ وَصَغِيرَةٌ"], answer: 0 }] },
-  { id: "hq2", arabic: "صِفْ نَادِيَةَ أُخْتَ هَنَاء.", german: "Beschreibe Nadia, Hanaas Schwester.", questions: [{ prompt: "Antwort", options: ["نَادِيَةُ صَغِيرَةٌ، قَصِيرَةٌ وَبَدِينَةٌ", "نَادِيَةُ جَمِيلَةٌ وَرَفِيعَةٌ", "نَادِيَةُ نَشِيطَةٌ جِدًّا"], answer: 0 }] },
+  { id: "hq2", arabic: "صِفْ نَادِيَةَ أُخْتَ هَنَاء.", german: "Beschreibe Nadia, Hanaas Schwester.", questions: [{ prompt: "Antwort", options: ["نَادِيَةُ صَغِيرَةٌ، قَصِيرَةٌ وَبَدِينَةٌ", "نَادِيَةُ جَمِيلَةٌ وَرَفِيعَةٌ", "نَادِيَةُ نَشِيطَةٌ جِدّاً"], answer: 0 }] },
   {
     id: "hq3",
     arabic: "هَلْ مَاجِدَةُ نَشِيطَةٌ؟",
     german: "Ist Magida aktiv? (Im Dialog heißt sie Hanaa.)",
-    questions: [{ prompt: "Antwort", options: ["نَعَمْ، هِيَ نَشِيطَةٌ جِدًّا", "لَا، هِيَ كَسْلَانَةٌ"], answer: 0 }],
+    questions: [{ prompt: "Antwort", options: ["نَعَمْ، هِيَ نَشِيطَةٌ جِدّاً", "لَا، هِيَ كَسْلَانَةٌ"], answer: 0 }],
   },
   {
     id: "hq4",
@@ -618,7 +618,7 @@ const NAME_ADJECTIVE: MatchContent = {
 const SORT: Array<{ n: string; words: string[]; solutions: number[][] }> = [
   { n: "١", words: ["صَغِيرَةٌ", "حَقِيبَةٌ", "هَلْ هَذِهِ؟"], solutions: [[2, 1, 0]] },
   { n: "٢", words: ["الْحَمْدُ لِلَّهِ", "مُنْخَفِضٌ", "الرَّادْيُو صَوْتُهُ"], solutions: [[0, 2, 1], [2, 1, 0]] },
-  { n: "٣", words: ["مَادُونَّا", "جِدًّا", "جَمِيلَةٌ", "مُغَنِّيَةٌ"], solutions: [[0, 3, 2, 1]] },
+  { n: "٣", words: ["مَادُونَّا", "جِدّاً", "جَمِيلَةٌ", "مُغَنِّيَةٌ"], solutions: [[0, 3, 2, 1]] },
   { n: "٥", words: ["بَارِيس", "فِي", "طَوِيلٌ", "الشَّانْزِلِيزِيه", "شَارِعٌ"], solutions: [[3, 4, 2, 1, 0]] },
   { n: "٦", words: ["جِبَالُ الْأَلْبِ", "بَيْضَاءُ", "جِبَالٌ", "جَمِيلَةٌ", "وَعَالِيَةٌ"], solutions: [[0, 2, 1, 3, 4], [0, 2, 3, 4, 1]] },
   { n: "٧", words: ["بَلَدٌ", "الصُّومَالُ", "أَفْرِيقِيٌّ", "فَقِيرٌ"], solutions: [[1, 0, 2, 3]] },
@@ -690,7 +690,7 @@ export const a2Shaqqati: A1Lesson = {
       kind: "table",
       title: "Regel ٥: die Verneinung",
       navLabel: "Regel ٥",
-      instruction: rules("ثَالِثًا: النَّفْيُ ٥", "Drittens: die Verneinung."),
+      instruction: rules("ثَالِثاً: النَّفْيُ ٥", "Drittens: die Verneinung."),
       tables: RULE_5,
       quiz: [],
     },
@@ -707,7 +707,7 @@ export const a2Shaqqati: A1Lesson = {
       kind: "table",
       title: "Regel ٦: das Adjektiv (Zahl, bestimmt)",
       navLabel: "Regel ٦",
-      instruction: rules("رَابِعًا: الصِّفَاتُ ٦ – الصِّفَةُ تَتْبَعُ الْمَوْصُوفَ فِي التَّعْرِيفِ وَالتَّنْكِيرِ وَالْعَدَدِ وَالتَّذْكِيرِ وَالتَّأْنِيثِ وَالْإِعْرَابِ.", "Das Adjektiv richtet sich nach dem Nomen: bestimmt/unbestimmt, Zahl, Geschlecht und Fall."),
+      instruction: rules("رَابِعاً: الصِّفَاتُ ٦ – الصِّفَةُ تَتْبَعُ الْمَوْصُوفَ فِي التَّعْرِيفِ وَالتَّنْكِيرِ وَالْعَدَدِ وَالتَّذْكِيرِ وَالتَّأْنِيثِ وَالْإِعْرَابِ.", "Das Adjektiv richtet sich nach dem Nomen: bestimmt/unbestimmt, Zahl, Geschlecht und Fall."),
       tables: RULE_6,
       quiz: [],
     },
@@ -759,7 +759,7 @@ export const a2Shaqqati: A1Lesson = {
       kind: "cloze",
       title: "Übung ٢: das passende Adjektiv",
       navLabel: "Übung ٢ · 3",
-      instruction: rules("اخْتَرْ كَلِمَةً مُنَاسِبَةً مِنَ الصِّفَاتِ التَّالِيَةِ وَأَكْمِلِ الْجُمْلَةَ مَعَ التَّشْكِيلِ. مِثَالٌ: حُجْرَةُ الْمَعِيشَةِ فِي بَيْتِي مُضِيئَةٌ وَأَيْضًا وَاسِعَةٌ.", "Wähle ein passendes Adjektiv in der richtigen Form. Jedes passende Adjektiv zählt."),
+      instruction: rules("اخْتَرْ كَلِمَةً مُنَاسِبَةً مِنَ الصِّفَاتِ التَّالِيَةِ وَأَكْمِلِ الْجُمْلَةَ مَعَ التَّشْكِيلِ. مِثَالٌ: حُجْرَةُ الْمَعِيشَةِ فِي بَيْتِي مُضِيئَةٌ وَأَيْضاً وَاسِعَةٌ.", "Wähle ein passendes Adjektiv in der richtigen Form. Jedes passende Adjektiv zählt."),
       items: ADJECTIVE_ITEMS,
       bank: bankOf(ADJECTIVE_ITEMS),
     },
@@ -835,7 +835,7 @@ export const a2Shaqqati: A1Lesson = {
       kind: "sentences",
       title: "Übung ١١: Wörter ordnen",
       navLabel: "Wörter ordnen",
-      instruction: rules("تَدْرِيبٌ (١١): رَتِّبِ الْكَلِمَاتِ لِتُكَوِّنَ جُمَلًا مَعَ التَّشْكِيلِ.", "Übung 11: Bring die Wörter in die richtige Reihenfolge, sodass Sätze entstehen."),
+      instruction: rules("تَدْرِيبٌ (١١): رَتِّبِ الْكَلِمَاتِ لِتُكَوِّنَ جُمَلاً مَعَ التَّشْكِيلِ.", "Übung 11: Bring die Wörter in die richtige Reihenfolge, sodass Sätze entstehen."),
       items: SORT.map(({ n, words, solutions }) => ({ id: `s${n}`, number: n, words, solutions })),
     },
     {
@@ -860,7 +860,7 @@ export const a2Shaqqati: A1Lesson = {
             { lines: [AD_HOUSE], image: { src: `${IMG}/scenes/ad-house.webp`, alt: "Ein Haus mit Balkon und Garten" } },
           ],
         },
-        { heading: { arabic: "١ – ضَعْ خَطًّا تَحْتَ الصِّفَاتِ فِي كُلِّ إِعْلَانٍ.", german: "Unterstreiche in jeder Anzeige die Adjektive: tippe sie an." }, kind: "mark", lines: [AD_FLAT, AD_HOUSE], words: AD_ADJECTIVES, label: "Adjektive" },
+        { heading: { arabic: "١ – ضَعْ خَطّاً تَحْتَ الصِّفَاتِ فِي كُلِّ إِعْلَانٍ.", german: "Unterstreiche in jeder Anzeige die Adjektive: tippe sie an." }, kind: "mark", lines: [AD_FLAT, AD_HOUSE], words: AD_ADJECTIVES, label: "Adjektive" },
         {
           heading: { arabic: "٢ – اُذْكُرْ عَنْ كُلِّ إِعْلَانٍ كَالْمِثَالِ: الشَّقَّةُ بِهَا … وَفِيهَا …", german: "Sag zu jeder Anzeige, was die Wohnung / das Haus hat, wie im Beispiel." },
           kind: "free-gaps",
@@ -870,7 +870,7 @@ export const a2Shaqqati: A1Lesson = {
           ],
         },
         { heading: { arabic: "٣ – اُذْكُرِ الْجَمْعَ أَوِ الْمُفْرَدَ لِلْأَسْمَاءِ الَّتِي فِي الْإِعْلَانِ.", german: "Tippe ein Nomen der Anzeigen an und wähle Einzahl oder Mehrzahl." }, kind: "number", lines: [AD_FLAT, AD_HOUSE], words: AD_NUMBERS },
-        { heading: { arabic: "٤ – اُكْتُبْ إِعْلَانًا عَنْ شَقَّتِكَ وَاكْتُبْ وَصْفَ الشَّقَّةِ.", german: "Schreib eine Anzeige über deine Wohnung und beschreibe sie." }, kind: "write", count: 1, rows: 5, words: [], noun: "Anzeigen", minWords: 3, model: "شَقَّةٌ جَدِيدَةٌ، ثَلَاثُ حُجُرَاتٍ وَصَالَةٌ، مَطْبَخٌ نَظِيفٌ، السِّعْرُ مُنَاسِبٌ." },
+        { heading: { arabic: "٤ – اُكْتُبْ إِعْلَاناً عَنْ شَقَّتِكَ وَاكْتُبْ وَصْفَ الشَّقَّةِ.", german: "Schreib eine Anzeige über deine Wohnung und beschreibe sie." }, kind: "write", count: 1, rows: 5, words: [], noun: "Anzeigen", minWords: 3, model: "شَقَّةٌ جَدِيدَةٌ، ثَلَاثُ حُجُرَاتٍ وَصَالَةٌ، مَطْبَخٌ نَظِيفٌ، السِّعْرُ مُنَاسِبٌ." },
         { heading: { arabic: "٥ – اُكْتُبْ عَنْ مَدِينَةٍ فِي بَلَدِكَ، صِفْ أَهَمَّ الْأَمَاكِنِ.", german: "Schreib über eine Stadt in deinem Land und beschreibe die wichtigsten Orte." }, kind: "write", count: 1, rows: 5, words: [], noun: "Texten", minWords: 3, model: "الْقَاهِرَةُ مَدِينَةٌ كَبِيرَةٌ، فِيهَا آثَارٌ فِرْعَوْنِيَّةٌ وَنَهْرٌ طَوِيلٌ." },
       ],
     },

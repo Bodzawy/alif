@@ -98,8 +98,9 @@ describe("A1: what is heard is what is written", () => {
       .filter((item) => /[\u064E-\u0652]/.test(item.arabic));
     expect(items.length).toBeGreaterThan(0);
     for (const item of items) {
-      // On the last letter (شَذًا keeps its book spelling: the Tanwin is on the ذ, the gap is the Alif).
-      expect(TANWIN.test(splitTiles(item.arabic).at(-1)!), item.arabic).toBe(false);
+      // Except the Alif of a Tanwin -an (شَذاً): it carries the Tanwin as the book spelling of the word.
+      const last = splitTiles(item.arabic).at(-1)!;
+      expect(last !== "ا\u064B" && TANWIN.test(last), item.arabic).toBe(false);
       expect(item.spoken ?? item.arabic, item.arabic).toBe(item.arabic);
     }
     const ab = items.find((item) => item.arabic.startsWith("أَبْ"));

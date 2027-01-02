@@ -215,7 +215,7 @@ export function unit3Letter(spec: Unit3LetterSpec): A1Lesson {
       kind: "phrases",
       title: "Lesen und richtig aussprechen",
       navLabel: "Aussprechen",
-      instruction: { arabic: "تَدْرِيبٌ (٨): (ب) أَعِدْ قِرَاءَةَ الْكَلِمَةِ وَانْطِقْهَا نُطْقًا صَحِيحًا.", german: "Übung 8 (b): Lies die Wörter aus dem Diktat noch einmal und sprich sie richtig aus." },
+      instruction: { arabic: "تَدْرِيبٌ (٨): (ب) أَعِدْ قِرَاءَةَ الْكَلِمَةِ وَانْطِقْهَا نُطْقاً صَحِيحاً.", german: "Übung 8 (b): Lies die Wörter aus dem Diktat noch einmal und sprich sie richtig aus." },
       groups: [
         {
           id: `${letter.id}-read`,

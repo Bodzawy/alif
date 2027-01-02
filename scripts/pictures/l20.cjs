@@ -474,7 +474,7 @@ pic("thermometer", "Ein Thermometer von –15 bis 45 Grad: 0 sehr kalt, 10 kalt,
   b += `<path d="M${X(30)} 186 l-10 -12 h20 Z" fill="#e53935"/>`;
   // the zones
   b += "<!--zones-->";
-  const Z = [[-15, 5, "بَارِد جِدًّا", "#2e86c1"], [5, 15, "بَارِد", "#5dade2"], [15, 25, "مُعْتَدِل", "#27ae60"], [25, 35, "دَافِئ", "#f39c12"], [35, 45, "حَارّ", "#e74c3c"]];
+  const Z = [[-15, 5, "بَارِد جِدّاً", "#2e86c1"], [5, 15, "بَارِد", "#5dade2"], [15, 25, "مُعْتَدِل", "#27ae60"], [25, 35, "دَافِئ", "#f39c12"], [35, 45, "حَارّ", "#e74c3c"]];
   for (const [t0, t1, word, c] of Z) b += `<rect x="${X(t0) + 4}" y="256" width="${X(t1) - X(t0) - 8}" height="54" rx="27" fill="${c}"/>` + C.arText((X(t0) + X(t1)) / 2, 293, 32, word, { weight: "bold", fill: "#ffffff" });
   // the examples: a dashed line from the scale (behind the zones) to a badge and the words
   const ex = (t, badge, word, c) => `<path d="M${X(t)} 238 V318" stroke="${c}" stroke-width="2.4" stroke-dasharray="5 4"/>`;

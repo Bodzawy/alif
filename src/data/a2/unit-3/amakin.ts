@@ -103,8 +103,8 @@ const taxiStand: Dialogue = {
     dl("a2-3-d1-6", "rajul", "لَا، لَا، مَحَطَّةُ الْقِطَارِ بَعِيدَةٌ مِنْ هُنَا. مَحَطَّةُ الْقِطَارِ فِي شَارِعِ رَمْسِيس.", "Nein, nein, der Bahnhof ist weit von hier. Der Bahnhof ist in der Ramses-Straße."),
     dl("a2-3-d1-7", "sayyida", "آه .. الْجَوُّ مُمْطِرٌ وَبَارِدٌ .. وَحَقِيبَتِي ثَقِيلَةٌ .. أَيْنَ مِتْرُو الْأَنْفَاقِ؟", "Ach … es regnet und ist kalt … und meine Tasche ist schwer … Wo ist die U-Bahn?"),
     dl("a2-3-d1-8", "rajul", "مِتْرُو الْأَنْفَاقِ أَمَامَ إِشَارَةِ الْمُرُورِ.", "Die U-Bahn ist vor der Verkehrsampel."),
-    dl("a2-3-d1-9", "sayyida", "أَمَامَ إِشَارَةِ الْمُرُورِ .. شُكْرًا جَزِيلًا.", "Vor der Ampel … vielen Dank."),
-    dl("a2-3-d1-10", "rajul", "عَفْوًا.", "Gern geschehen."),
+    dl("a2-3-d1-9", "sayyida", "أَمَامَ إِشَارَةِ الْمُرُورِ .. شُكْراً جَزِيلاً.", "Vor der Ampel … vielen Dank."),
+    dl("a2-3-d1-10", "rajul", "عَفْواً.", "Gern geschehen."),
   ],
 };
 
@@ -139,7 +139,7 @@ const RULE_IDAFA: TableBlock[] = [
     rows: [
       [cell("بَابُ", "Tür, Eingang"), cell("بَنْكٍ / الْبَنْكِ", "einer Bank / der Bank")],
       [label("نَكِرَةٌ", "ohne الـ und ohne Tanwin"), label("نَكِرَةٌ / مَعْرِفَةٌ", "mit oder ohne الـ")],
-      [label("الْإِعْرَابُ حَسَبَ مَوْقِعِهِ", "der Fall je nach Stellung im Satz"), label("مَجْرُورٌ بِالْكَسْرَةِ دَائِمًا", "immer im Genitiv (Kasra)")],
+      [label("الْإِعْرَابُ حَسَبَ مَوْقِعِهِ", "der Fall je nach Stellung im Satz"), label("مَجْرُورٌ بِالْكَسْرَةِ دَائِماً", "immer im Genitiv (Kasra)")],
     ],
   },
   {
@@ -185,7 +185,7 @@ const Q_IDAFA: TableQuiz[] = [
 const RULE_IDAFA_2: TableBlock[] = [
   {
     id: "idafa-4",
-    titleArabic: "٤ – الْمُضَافُ إِلَيْهِ مَعْرِفَةٌ وَأَحْيَانًا نَكِرَةٌ لِلتَّخْصِيصِ",
+    titleArabic: "٤ – الْمُضَافُ إِلَيْهِ مَعْرِفَةٌ وَأَحْيَاناً نَكِرَةٌ لِلتَّخْصِيصِ",
     title: "4 – Das Mudaf ilaihi: bestimmt, manchmal unbestimmt",
     columns: [
       { arabic: "إِضَافَةٌ لِلتَّعْرِيفِ", german: "bestimmt" },
@@ -355,7 +355,7 @@ const PICTURE_GAPS: FreeGapItem[] = [
   { id: "pg4", number: "٤", parts: [null, "سُعَاد ضَيِّقٌ."], gaps: [{ model: "فُسْتَانُ" }] },
   { id: "pg6", number: "٦", parts: [null, "الشَّايِ سَاخِنٌ."], gaps: [{ model: "إِبْرِيقُ" }] },
 ];
-const PICTURE_WORDS = ["الْكَلْبُ", "الْبَيْتُ", "الْفُسْتَانُ", "الْبَدْلَةُ", "الْجَوْرَبُ", "إِبْرِيقُ الشَّايِ", "الرَّجُلُ", "الْبَابُ", "سِعْرُ", "لَوْنُ", "مَشْهُورٌ", "سَاخِنٌ", "جُنَيْهًا"];
+const PICTURE_WORDS = ["الْكَلْبُ", "الْبَيْتُ", "الْفُسْتَانُ", "الْبَدْلَةُ", "الْجَوْرَبُ", "إِبْرِيقُ الشَّايِ", "الرَّجُلُ", "الْبَابُ", "سِعْرُ", "لَوْنُ", "مَشْهُورٌ", "سَاخِنٌ", "جُنَيْهاً"];
 
 // ------------------------------------------------------------------ p. 64 · تقديم (١ب): the verbs of the pictures (in the order of the text)
 const VERBS: WordGroup = {
@@ -364,13 +364,13 @@ const VERBS: WordGroup = {
   titleArabic: "اُدْرُسْ هَذِهِ الْأَفْعَالَ",
   words: [
     word("a2-3-v1", "اسْتَيْقَظَتْ", "sie ist aufgewacht", pic("v1-wake", "Wafaa wacht auf und streckt sich")),
-    word("a2-3-v2", "أَخَذَتْ دُشًّا", "sie hat geduscht", pic("v2-shower", "Wafaa duscht")),
+    word("a2-3-v2", "أَخَذَتْ دُشّاً", "sie hat geduscht", pic("v2-shower", "Wafaa duscht")),
     word("a2-3-v3", "حَضَّرَتِ الْإِفْطَارَ", "sie hat das Frühstück gemacht", pic("v3-breakfast", "Wafaa macht das Frühstück")),
     word("a2-3-v4", "اشْتَرَتْ", "sie hat eingekauft", pic("v4-shop", "Wafaa kauft ein")),
     word("a2-3-v5", "طَبَخَتْ", "sie hat gekocht", pic("v5-cook", "Wafaa kocht")),
     word("a2-3-v6", "نَظَّفَتْ", "sie hat geputzt", pic("v6-clean", "Wafaa putzt mit dem Staubsauger")),
     word("a2-3-v7", "أَكَلَتِ الْغَدَاءَ", "sie hat zu Mittag gegessen", pic("v7-lunch", "Wafaa isst zu Mittag")),
-    word("a2-3-v8", "شَاهَدُوا فِيلْمًا", "sie haben einen Film gesehen", pic("v8-film", "Die Familie sieht einen Film")),
+    word("a2-3-v8", "شَاهَدُوا فِيلْماً", "sie haben einen Film gesehen", pic("v8-film", "Die Familie sieht einen Film")),
     word("a2-3-v9", "غَسَلَتِ الْأَطْبَاقَ", "sie hat das Geschirr gespült", pic("v9-dishes", "Wafaa spült das Geschirr")),
     word("a2-3-v10", "ذَاكَرَتْ", "sie hat gelernt", pic("v10-study", "Wafaa lernt")),
     word("a2-3-v11", "رَقَصَ", "er hat getanzt", pic("v11-dance", "Ein junger Mann tanzt")),
@@ -392,29 +392,29 @@ const PAST_WORDS: WordGroup = {
 
 // ------------------------------------------------------------------ p. 65 · النص: ماذا فعلت وفاء أمس؟ (CD 5)
 const WAFAA_TEXT: PhraseItem[] = [
-  ph("a2-3-w-1", "فِي الصَّبَاحِ اسْتَيْقَظَتْ وَفَاء مُبَكِّرًا، ثُمَّ أَخَذَتْ دُشًّا وَلَبِسَتْ مَلَابِسَهَا.", "Am Morgen ist Wafaa früh aufgewacht, dann hat sie geduscht und sich angezogen."),
+  ph("a2-3-w-1", "فِي الصَّبَاحِ اسْتَيْقَظَتْ وَفَاء مُبَكِّراً، ثُمَّ أَخَذَتْ دُشّاً وَلَبِسَتْ مَلَابِسَهَا.", "Am Morgen ist Wafaa früh aufgewacht, dann hat sie geduscht und sich angezogen."),
   ph("a2-3-w-2", "حَضَّرَتْ وَفَاء طَعَامَ الْإِفْطَارِ لِأُسْرَتِهَا.", "Wafaa hat das Frühstück für ihre Familie gemacht."),
   ph("a2-3-w-3", "لَبِسَ الْأَوْلَادُ مَلَابِسَ الْمَدْرَسَةِ ثُمَّ جَلَسُوا فِي الْمَطْبَخِ وَتَنَاوَلُوا إِفْطَارَهُمْ بِسُرْعَةٍ.", "Die Kinder haben ihre Schulkleidung angezogen, dann haben sie sich in die Küche gesetzt und schnell gefrühstückt."),
   ph("a2-3-w-4", "ذَهَبَتْ وَفَاء إِلَى السُّوبَرْ مَارْكِت وَاشْتَرَتْ طَلَبَاتِ الْمَنْزِلِ وَالطَّعَامَ مِثْلَ الْخُضَارِ وَالْفَاكِهَةِ وَالْخُبْزِ.", "Wafaa ist in den Supermarkt gegangen und hat eingekauft, was das Haus braucht, und Essen wie Gemüse, Obst und Brot."),
   ph("a2-3-w-5", "رَجَعَتْ إِلَى الْبَيْتِ بِسُرْعَةٍ وَطَبَخَتْ طَعَامَ الْغَدَاءِ وَنَظَّفَتِ الْمَنْزِلَ.", "Sie ist schnell nach Hause zurückgekehrt, hat das Mittagessen gekocht und die Wohnung geputzt."),
   ph("a2-3-w-6", "بَعْدَ الظُّهْرِ فِي السَّاعَةِ السَّادِسَةِ رَجَعَ سَمِير زَوْجُهَا مِنَ الْعَمَلِ.", "Am Nachmittag um sechs Uhr ist Samir, ihr Mann, von der Arbeit zurückgekommen."),
-  ph("a2-3-w-7", "أَكَلَتْ وَفَاء وَزَوْجُهَا طَعَامَ الْغَدَاءِ ثُمَّ جَلَسَ سَمِير أَمَامَ التِّلِيفِزْيُون مَعَ أَوْلَادِهِ وَشَاهَدُوا فِيلْمًا لِمُدَّةِ نِصْفِ سَاعَةٍ، وَغَسَلَتْ وَفَاء الْأَطْبَاقَ.", "Wafaa und ihr Mann haben zu Mittag gegessen; dann hat sich Samir mit seinen Kindern vor den Fernseher gesetzt, sie haben eine halbe Stunde lang einen Film gesehen, und Wafaa hat das Geschirr gespült."),
+  ph("a2-3-w-7", "أَكَلَتْ وَفَاء وَزَوْجُهَا طَعَامَ الْغَدَاءِ ثُمَّ جَلَسَ سَمِير أَمَامَ التِّلِيفِزْيُون مَعَ أَوْلَادِهِ وَشَاهَدُوا فِيلْماً لِمُدَّةِ نِصْفِ سَاعَةٍ، وَغَسَلَتْ وَفَاء الْأَطْبَاقَ.", "Wafaa und ihr Mann haben zu Mittag gegessen; dann hat sich Samir mit seinen Kindern vor den Fernseher gesetzt, sie haben eine halbe Stunde lang einen Film gesehen, und Wafaa hat das Geschirr gespült."),
   ph("a2-3-w-8", "فِي الْمَسَاءِ فِي السَّاعَةِ السَّابِعَةِ بَدَأَتْ نَادِيَة ابْنَةُ وَفَاء الْمُذَاكَرَةَ وَذَاكَرَتِ اللُّغَةَ الْعَرَبِيَّةَ وَدَرَسَتْ وَفَاء مَعَهَا اللُّغَةَ الْإِنْجِلِيزِيَّةَ.", "Am Abend um sieben Uhr hat Nadia, Wafaas Tochter, mit dem Lernen angefangen; sie hat Arabisch gelernt, und Wafaa hat mit ihr Englisch gelernt."),
-  ph("a2-3-w-9", "وَلَكِنَّ مَحْمُود ابْنَ وَفَاء الْكَبِيرَ ذَهَبَ إِلَى حَفْلَةِ عِيدِ مِيلَادٍ وَلَعِبَ وَرَقَصَ كَثِيرًا.", "Aber Mahmud, Wafaas älterer Sohn, ist zu einer Geburtstagsfeier gegangen und hat viel gespielt und getanzt."),
-  ph("a2-3-w-10", "السَّاعَةَ الْعَاشِرَةَ تَعِبَتْ وَفَاء وَلَمْ تَفْعَلْ شَيْئًا آخَرَ وَدَخَلَتْ سَرِيرَهَا وَنَامَتْ.", "Um zehn Uhr war Wafaa müde, hat nichts mehr gemacht, ist ins Bett gegangen und eingeschlafen."),
+  ph("a2-3-w-9", "وَلَكِنَّ مَحْمُود ابْنَ وَفَاء الْكَبِيرَ ذَهَبَ إِلَى حَفْلَةِ عِيدِ مِيلَادٍ وَلَعِبَ وَرَقَصَ كَثِيراً.", "Aber Mahmud, Wafaas älterer Sohn, ist zu einer Geburtstagsfeier gegangen und hat viel gespielt und getanzt."),
+  ph("a2-3-w-10", "السَّاعَةَ الْعَاشِرَةَ تَعِبَتْ وَفَاء وَلَمْ تَفْعَلْ شَيْئاً آخَرَ وَدَخَلَتْ سَرِيرَهَا وَنَامَتْ.", "Um zehn Uhr war Wafaa müde, hat nichts mehr gemacht, ist ins Bett gegangen und eingeschlafen."),
 ];
 const WAFAA_QUESTIONS: QuizItem[] = [
-  { id: "wq1", arabic: "مَاذَا فَعَلَتْ وَفَاء أَوَّلًا؟", german: "Was hat Wafaa zuerst gemacht?", note: "Im Text: فِي الصَّبَاحِ اسْتَيْقَظَتْ وَفَاء مُبَكِّرًا.", questions: [mc("Antwort", "اسْتَيْقَظَتْ مُبَكِّرًا", ["طَبَخَتْ طَعَامَ الْغَدَاءِ", "غَسَلَتِ الْأَطْبَاقَ"])] },
-  { id: "wq2", arabic: "مَاذَا فَعَلَتْ بَعْدَ السُّوبَرْ مَارْكِت؟", german: "Was hat sie nach dem Supermarkt gemacht?", note: "Im Text: رَجَعَتْ إِلَى الْبَيْتِ بِسُرْعَةٍ وَطَبَخَتْ طَعَامَ الْغَدَاءِ.", questions: [mc("Antwort", "رَجَعَتْ إِلَى الْبَيْتِ وَطَبَخَتْ طَعَامَ الْغَدَاءِ", ["أَخَذَتْ دُشًّا وَلَبِسَتْ مَلَابِسَهَا", "ذَهَبَتْ إِلَى حَفْلَةِ عِيدِ مِيلَادٍ"])] },
-  { id: "wq3", arabic: "مَاذَا فَعَلَ سَمِير بَعْدَ الْغَدَاءِ؟", german: "Was hat Samir nach dem Mittagessen gemacht?", note: "Im Text: جَلَسَ سَمِير أَمَامَ التِّلِيفِزْيُون مَعَ أَوْلَادِهِ وَشَاهَدُوا فِيلْمًا.", questions: [mc("Antwort", "جَلَسَ أَمَامَ التِّلِيفِزْيُون مَعَ أَوْلَادِهِ", ["غَسَلَ الْأَطْبَاقَ", "ذَاكَرَ اللُّغَةَ الْعَرَبِيَّةَ"])] },
-  { id: "wq4", arabic: "مَاذَا فَعَلَ مَحْمُود فِي الْمَسَاءِ؟", german: "Was hat Mahmud am Abend gemacht?", note: "Im Text: مَحْمُود … ذَهَبَ إِلَى حَفْلَةِ عِيدِ مِيلَادٍ وَلَعِبَ وَرَقَصَ كَثِيرًا.", questions: [mc("Antwort", "ذَهَبَ إِلَى حَفْلَةِ عِيدِ مِيلَادٍ", ["ذَاكَرَ اللُّغَةَ الْإِنْجِلِيزِيَّةَ", "نَامَ مُبَكِّرًا"])] },
+  { id: "wq1", arabic: "مَاذَا فَعَلَتْ وَفَاء أَوَّلاً؟", german: "Was hat Wafaa zuerst gemacht?", note: "Im Text: فِي الصَّبَاحِ اسْتَيْقَظَتْ وَفَاء مُبَكِّراً.", questions: [mc("Antwort", "اسْتَيْقَظَتْ مُبَكِّراً", ["طَبَخَتْ طَعَامَ الْغَدَاءِ", "غَسَلَتِ الْأَطْبَاقَ"])] },
+  { id: "wq2", arabic: "مَاذَا فَعَلَتْ بَعْدَ السُّوبَرْ مَارْكِت؟", german: "Was hat sie nach dem Supermarkt gemacht?", note: "Im Text: رَجَعَتْ إِلَى الْبَيْتِ بِسُرْعَةٍ وَطَبَخَتْ طَعَامَ الْغَدَاءِ.", questions: [mc("Antwort", "رَجَعَتْ إِلَى الْبَيْتِ وَطَبَخَتْ طَعَامَ الْغَدَاءِ", ["أَخَذَتْ دُشّاً وَلَبِسَتْ مَلَابِسَهَا", "ذَهَبَتْ إِلَى حَفْلَةِ عِيدِ مِيلَادٍ"])] },
+  { id: "wq3", arabic: "مَاذَا فَعَلَ سَمِير بَعْدَ الْغَدَاءِ؟", german: "Was hat Samir nach dem Mittagessen gemacht?", note: "Im Text: جَلَسَ سَمِير أَمَامَ التِّلِيفِزْيُون مَعَ أَوْلَادِهِ وَشَاهَدُوا فِيلْماً.", questions: [mc("Antwort", "جَلَسَ أَمَامَ التِّلِيفِزْيُون مَعَ أَوْلَادِهِ", ["غَسَلَ الْأَطْبَاقَ", "ذَاكَرَ اللُّغَةَ الْعَرَبِيَّةَ"])] },
+  { id: "wq4", arabic: "مَاذَا فَعَلَ مَحْمُود فِي الْمَسَاءِ؟", german: "Was hat Mahmud am Abend gemacht?", note: "Im Text: مَحْمُود … ذَهَبَ إِلَى حَفْلَةِ عِيدِ مِيلَادٍ وَلَعِبَ وَرَقَصَ كَثِيراً.", questions: [mc("Antwort", "ذَهَبَ إِلَى حَفْلَةِ عِيدِ مِيلَادٍ", ["ذَاكَرَ اللُّغَةَ الْإِنْجِلِيزِيَّةَ", "نَامَ مُبَكِّراً"])] },
   {
     id: "wq5",
-    section: { arabic: "٣ – هَلْ عَمِلَتْ وَفَاء شَيْئًا آخَرَ فِي الْمَسَاءِ بَعْدَ السَّاعَةِ الْعَاشِرَةِ؟", german: "Hat Wafaa am Abend nach zehn Uhr noch etwas gemacht?" },
-    arabic: "هَلْ عَمِلَتْ وَفَاء شَيْئًا آخَرَ بَعْدَ السَّاعَةِ الْعَاشِرَةِ؟",
+    section: { arabic: "٣ – هَلْ عَمِلَتْ وَفَاء شَيْئاً آخَرَ فِي الْمَسَاءِ بَعْدَ السَّاعَةِ الْعَاشِرَةِ؟", german: "Hat Wafaa am Abend nach zehn Uhr noch etwas gemacht?" },
+    arabic: "هَلْ عَمِلَتْ وَفَاء شَيْئاً آخَرَ بَعْدَ السَّاعَةِ الْعَاشِرَةِ؟",
     german: "Hat Wafaa nach zehn Uhr noch etwas gemacht?",
-    note: "Im Text: السَّاعَةَ الْعَاشِرَةَ تَعِبَتْ وَفَاء وَلَمْ تَفْعَلْ شَيْئًا آخَرَ.",
-    questions: [mc("Antwort", "لَا، تَعِبَتْ وَلَمْ تَفْعَلْ شَيْئًا آخَرَ وَنَامَتْ", ["نَعَمْ، ذَاكَرَتِ اللُّغَةَ الْإِنْجِلِيزِيَّةَ", "نَعَمْ، ذَهَبَتْ إِلَى حَفْلَةٍ"])],
+    note: "Im Text: السَّاعَةَ الْعَاشِرَةَ تَعِبَتْ وَفَاء وَلَمْ تَفْعَلْ شَيْئاً آخَرَ.",
+    questions: [mc("Antwort", "لَا، تَعِبَتْ وَلَمْ تَفْعَلْ شَيْئاً آخَرَ وَنَامَتْ", ["نَعَمْ، ذَاكَرَتِ اللُّغَةَ الْإِنْجِلِيزِيَّةَ", "نَعَمْ، ذَهَبَتْ إِلَى حَفْلَةٍ"])],
   },
 ];
 
@@ -534,8 +534,8 @@ const HALVES: MatchContent = {
   rtl: true,
   prompts: [
     { id: "h1", arabic: "أَمْسِ اسْتَيْقَظَتْ سُعَاد مُتَأَخِّرَةً", answer: "y4", result: { arabic: "أَمْسِ اسْتَيْقَظَتْ سُعَاد مُتَأَخِّرَةً فَرَكِبَتِ التَّاكْسِي بِسُرْعَةٍ إِلَى الْعَمَلِ.", german: "Gestern ist Suad spät aufgewacht, also hat sie schnell ein Taxi zur Arbeit genommen." } },
-    { id: "h2", arabic: "أَخَذَ مُصْطَفَى دُشًّا مُنْذُ سَاعَةٍ", answer: "y6", result: { arabic: "أَخَذَ مُصْطَفَى دُشًّا مُنْذُ سَاعَةٍ وَلَكِنْ لَمْ يَأْكُلْ طَعَامَ الْإِفْطَارِ أَوْ يَذْهَبْ إِلَى الْعَمَلِ بَعْدُ.", german: "Mustafa hat vor einer Stunde geduscht, aber noch nicht gefrühstückt und ist noch nicht zur Arbeit gegangen." } },
-    { id: "h3", arabic: "دَرَسَتْ إِلْهَام كَثِيرًا الْيَوْمَ", answer: "y2", result: { arabic: "دَرَسَتْ إِلْهَام كَثِيرًا الْيَوْمَ وَلَكِنْ لَمْ تَعْمَلِ الْوَاجِبَ الْمَطْلُوبَ مِنَ الْمَدْرَسَةِ.", german: "Ilham hat heute viel gelernt, aber die Hausaufgabe der Schule nicht gemacht." } },
+    { id: "h2", arabic: "أَخَذَ مُصْطَفَى دُشّاً مُنْذُ سَاعَةٍ", answer: "y6", result: { arabic: "أَخَذَ مُصْطَفَى دُشّاً مُنْذُ سَاعَةٍ وَلَكِنْ لَمْ يَأْكُلْ طَعَامَ الْإِفْطَارِ أَوْ يَذْهَبْ إِلَى الْعَمَلِ بَعْدُ.", german: "Mustafa hat vor einer Stunde geduscht, aber noch nicht gefrühstückt und ist noch nicht zur Arbeit gegangen." } },
+    { id: "h3", arabic: "دَرَسَتْ إِلْهَام كَثِيراً الْيَوْمَ", answer: "y2", result: { arabic: "دَرَسَتْ إِلْهَام كَثِيراً الْيَوْمَ وَلَكِنْ لَمْ تَعْمَلِ الْوَاجِبَ الْمَطْلُوبَ مِنَ الْمَدْرَسَةِ.", german: "Ilham hat heute viel gelernt, aber die Hausaufgabe der Schule nicht gemacht." } },
     { id: "h4", arabic: "نَظَّفَتْ سَلْوَى الْبَيْتَ وَطَبَخَتْ طَعَامَ الْعَشَاءِ", answer: "y1", result: { arabic: "نَظَّفَتْ سَلْوَى الْبَيْتَ وَطَبَخَتْ طَعَامَ الْعَشَاءِ وَلَمْ يَحْضُرِ الضُّيُوفُ حَفْلَ الْعَشَاءِ.", german: "Salwa hat das Haus geputzt und das Abendessen gekocht – und die Gäste sind nicht zum Abendessen gekommen." } },
     { id: "h5", arabic: "سَمِيرَة وَبَنَاتُهَا ذَهَبْنَ إِلَى السُّوقِ وَاشْتَرَيْنَ كُلَّ الطَّلَبَاتِ", answer: "y3", result: { arabic: "سَمِيرَة وَبَنَاتُهَا ذَهَبْنَ إِلَى السُّوقِ وَاشْتَرَيْنَ كُلَّ الطَّلَبَاتِ وَقَابَلْنَ أَصْدِقَاءَهُنَّ فِي السُّوبَرْ مَارْكِت.", german: "Samira und ihre Töchter sind auf den Markt gegangen, haben alles eingekauft und ihre Freundinnen im Supermarkt getroffen." } },
     { id: "h6", arabic: "شَاهَدُوا أَخْبَارَ السَّاعَةِ التَّاسِعَةِ", answer: "y5", result: { arabic: "شَاهَدُوا أَخْبَارَ السَّاعَةِ التَّاسِعَةِ اللَّيْلَةَ الْمَاضِيَةَ ثُمَّ دَخَلُوا سَرِيرَهُمْ وَنَامُوا بِسُرْعَةٍ.", german: "Sie haben gestern Abend die Neun-Uhr-Nachrichten gesehen, dann sind sie ins Bett gegangen und schnell eingeschlafen." } },
@@ -562,8 +562,8 @@ const PAST_FORMS: FreeGapItem[] = [
   past("pf2", "٢", "هَلْ", "تَسْمَعِينَ", "الْأَخْبَارَ هَذَا الصَّبَاحَ قَبْلَ مَوْعِدِ الْعَمَلِ؟", ["سَمِعْتِ"], "تَسْمَعِينَ = du (Frau) hörst – in der Vergangenheit: سَمِعْ + ـتِ."),
   past("pf3", "٣", "مَنْ", "يَكْتُبُ", "مَقَالَةَ الْجَرِيدَةِ الْأُسْبُوعَ الْمَاضِيَ؟", ["كَتَبَ"], "يَكْتُبُ = er schreibt – in der Vergangenheit die Grundform: كَتَبَ."),
   past("pf4", "٤", "هَلْ", "تَأْكُلُونَ", "طَعَامَ الْغَدَاءِ فِي الرِّحْلَةِ السَّابِقَةِ؟", ["أَكَلْتُمْ"], "تَأْكُلُونَ = ihr esst – in der Vergangenheit: أَكَلْ + ـتُمْ."),
-  past("pf5", "٥", "الْعَامِلَاتُ", "يُنَظِّفْنَ", "الْمَكْتَبَ مُنْذُ السَّاعَةِ السَّادِسَةِ صَبَاحًا.", ["نَظَّفْنَ"], "يُنَظِّفْنَ = sie (Frauen) putzen – in der Vergangenheit: نَظَّفْ + ـنَ."),
-  past("pf6", "٦", "أَنَا", "أُشَاهِدُ", "فِيلْمًا جَمِيلًا الْأُسْبُوعَ الْمَاضِيَ.", ["شَاهَدْتُ"], "أُشَاهِدُ = ich sehe – in der Vergangenheit: شَاهَدْ + ـتُ."),
+  past("pf5", "٥", "الْعَامِلَاتُ", "يُنَظِّفْنَ", "الْمَكْتَبَ مُنْذُ السَّاعَةِ السَّادِسَةِ صَبَاحاً.", ["نَظَّفْنَ"], "يُنَظِّفْنَ = sie (Frauen) putzen – in der Vergangenheit: نَظَّفْ + ـنَ."),
+  past("pf6", "٦", "أَنَا", "أُشَاهِدُ", "فِيلْماً جَمِيلاً الْأُسْبُوعَ الْمَاضِيَ.", ["شَاهَدْتُ"], "أُشَاهِدُ = ich sehe – in der Vergangenheit: شَاهَدْ + ـتُ."),
   past("pf7", "٧", "هِيَ", "تُسَافِرُ", "إِلَى رُومَا السَّنَةَ الْمَاضِيَةَ.", ["سَافَرَتْ"], "تُسَافِرُ = sie reist – in der Vergangenheit: سَافَرَ + ـتْ."),
   past("pf8", "٨", "هَلْ", "تَدْرُسْنَ", "فِي جَامِعَةِ كَمْبْرِيدْج اللُّغَةَ الْإِنْجِلِيزِيَّةَ؟", ["دَرَسْتُنَّ"], "تَدْرُسْنَ = ihr (Frauen) lernt – in der Vergangenheit: دَرَسْ + ـتُنَّ."),
 ];
@@ -574,7 +574,7 @@ const VERB_GAPS: FreeGapItem[] = [
   {
     id: "vg1",
     number: "١",
-    parts: ["الْأُسْبُوعَ الْمَاضِيَ، الْأَصْدِقَاءُ", null, "مَطْعَمًا قَرِيبًا وَ", null, "قَهْوَةً وَ", null, "طَعَامَ الْغَدَاءِ مَعًا."],
+    parts: ["الْأُسْبُوعَ الْمَاضِيَ، الْأَصْدِقَاءُ", null, "مَطْعَماً قَرِيباً وَ", null, "قَهْوَةً وَ", null, "طَعَامَ الْغَدَاءِ مَعاً."],
     gaps: [
       { model: "دَخَلُوا", accept: ["دَخَلُوا"], hint: "Die Freunde (sie, m): يَدْخُلُ → دَخَلُوا." },
       { model: "شَرِبُوا", accept: ["شَرِبُوا"], hint: "Kaffee: يَشْرَبُ → شَرِبُوا." },
@@ -603,7 +603,7 @@ const VERB_GAPS: FreeGapItem[] = [
   {
     id: "vg5",
     number: "٥",
-    parts: ["طَالِبَاتُ كُلِّيَّةِ الْفُنُونِ الْجَمِيلَةِ", null, "فِي الْحَدِيقَةِ وَ", null, "صُوَرًا طَبِيعِيَّةً جَيِّدَةً جِدًّا."],
+    parts: ["طَالِبَاتُ كُلِّيَّةِ الْفُنُونِ الْجَمِيلَةِ", null, "فِي الْحَدِيقَةِ وَ", null, "صُوَراً طَبِيعِيَّةً جَيِّدَةً جِدّاً."],
     gaps: [
       { model: "جَلَسْنَ", accept: ["جَلَسْنَ"], hint: "Die Studentinnen (sie, f): يَجْلِسُ → جَلَسْنَ." },
       { model: "رَسَمْنَ", accept: ["رَسَمْنَ"], hint: "Bilder malen: يَرْسُمُ → رَسَمْنَ." },
@@ -664,22 +664,22 @@ const DATES: MatchContent = {
 // ------------------------------------------------------------------ p. 72 · تدريب ٦: Wahid's letter, choose the right verb (where both forms fit, both count)
 const LETTER: ClozeItem[] = [
   one("lt1", "", ["عَزِيزِي وَجْدِي: آسِفٌ لَمْ ",g(["أَكْتُبْ"], ["تَكْتُبْ"]), " لَكَ مِنْ قَبْلُ وَلَكِنْ أَنَا وَزُمَلَائِي ", g(["رَجَعْنَا"], ["رَجَعُوا"]), " مِنْ رِحْلَةِ الْوَاحَاتِ لَيْلَةَ أَمْسِ."], "Wahid spricht von sich: ich – und „ich und meine Kollegen“ = wir."),
-  one("lt2", "", ["الْمَكَانُ هُنَاكَ جَمِيلٌ جِدًّا، ", g(["أَخَذْنَا"], ["أَخَذْتُنَّ"]), " مَعَنَا خَيْمَةً كَبِيرَةً."], "مَعَنَا = mit uns: also wir."),
+  one("lt2", "", ["الْمَكَانُ هُنَاكَ جَمِيلٌ جِدّاً، ", g(["أَخَذْنَا"], ["أَخَذْتُنَّ"]), " مَعَنَا خَيْمَةً كَبِيرَةً."], "مَعَنَا = mit uns: also wir."),
   one("lt3", "", [g(["رَكِبْنَا", "رَكِبْتُ"], []), " سَيَّارَةً كَبِيرَةً وَ", g(["أَحْضَرْنَا", "أَحْضَرْتُ"], []), " مُشْتَرَيَاتٍ كَثِيرَةً مِثْلَ الْأَطْعِمَةِ وَالْمَاءِ وَالْخُبْزِ وَالْفَاكِهَةِ."], "Hier passen beide Formen: ich oder wir."),
-  one("lt4", "", ["إِيهَاب صَدِيقِي ", g(["طَبَخَ"], ["طَبَخُوا"]), " لَنَا طَعَامًا لَذِيذًا. وَ", g(["شَرِبْنَا", "شَرِبْتُ"], []), " مَاءً كَثِيرًا مِنَ الْحَرِّ."], "Ihab ist eine Person: er."),
+  one("lt4", "", ["إِيهَاب صَدِيقِي ", g(["طَبَخَ"], ["طَبَخُوا"]), " لَنَا طَعَاماً لَذِيذاً. وَ", g(["شَرِبْنَا", "شَرِبْتُ"], []), " مَاءً كَثِيراً مِنَ الْحَرِّ."], "Ihab ist eine Person: er."),
   one("lt5", "", [g(["جَلَسْتُ"], ["جَلَسْتُنَّ"]), " فِي الصَّحْرَاءِ وَ", g(["شَاهَدْتُ"], ["شَاهَدُوا"]), " الْقَمَرَ فِي اللَّيْلِ."], "Wahid erzählt: ich."),
-  one("lt6", "", [g(["سَبَحْتُ"], ["سَبَحْنَ"]), " كَثِيرًا فِي الصَّبَاحِ وَ", g(["قَرَأْتُ"], ["قَرَأْتُمْ"]), " كُتُبًا كَثِيرَةً."], "Wahid erzählt: ich."),
-  one("lt7", "", ["فِي الْمَسَاءِ كُلُّنَا ", g(["غَنَّيْنَا"], ["غَنَّيْتُ"]), " وَ", g(["رَقَصْنَا"], ["رَقَصْنَ"]), " وَ", g(["لَعِبْنَا"], ["لَعِبْتُ"]), " أَلْعَابًا مُخْتَلِفَةً. الرِّحْلَةُ كَانَتْ جَمِيلَةً جِدًّا."], "كُلُّنَا = wir alle."),
+  one("lt6", "", [g(["سَبَحْتُ"], ["سَبَحْنَ"]), " كَثِيراً فِي الصَّبَاحِ وَ", g(["قَرَأْتُ"], ["قَرَأْتُمْ"]), " كُتُباً كَثِيرَةً."], "Wahid erzählt: ich."),
+  one("lt7", "", ["فِي الْمَسَاءِ كُلُّنَا ", g(["غَنَّيْنَا"], ["غَنَّيْتُ"]), " وَ", g(["رَقَصْنَا"], ["رَقَصْنَ"]), " وَ", g(["لَعِبْنَا"], ["لَعِبْتُ"]), " أَلْعَاباً مُخْتَلِفَةً. الرِّحْلَةُ كَانَتْ جَمِيلَةً جِدّاً."], "كُلُّنَا = wir alle."),
 ];
 
 // ------------------------------------------------------------------ p. 72 · تدريب ٧: "رتّب لتكوّن جملة"
 const ORDER_7: SentenceItem[] = [
-  { id: "o1", number: "١", words: ["فِيلْمًا جَمِيلًا", "أَمْسِ", "شَاهَدَتْ"], solutions: [[2, 0, 1], [1, 2, 0]] },
+  { id: "o1", number: "١", words: ["فِيلْماً جَمِيلاً", "أَمْسِ", "شَاهَدَتْ"], solutions: [[2, 0, 1], [1, 2, 0]] },
   { id: "o2", number: "٢", words: ["سِنٍّ صَغِيرَةٍ", "لَمْ نَعْرِفْ", "وَنَحْنُ فِي", "الْكُمْبْيُوتَرَ"], solutions: [[1, 3, 2, 0]] },
   { id: "o3", number: "٣", words: ["فِي غُرْفَةٍ وَاحِدَةٍ", "سَكَنْتُ", "أَيَّامَ الدِّرَاسَةِ", "مَعَ زَمِيلَتِي وَصَدِيقَتِي"], solutions: [[1, 3, 0, 2], [1, 0, 3, 2], [1, 3, 2, 0], [1, 2, 3, 0], [2, 1, 3, 0], [2, 1, 0, 3]] },
   { id: "o4", number: "٤", words: ["لَعِبُوا كُرَةَ الْقَدَمِ", "مُنْذُ أَيَّامِ الْجَامِعَةِ", "كُلُّ زُمَلَائِي"], solutions: [[2, 0, 1]] },
   { id: "o5", number: "٥", words: ["هَذِهِ الْحَادِثَةِ", "لَمْ أَقْرَأْ عَنْ", "فِي جَرِيدَةِ الْيَوْمِ"], solutions: [[1, 0, 2]] },
-  { id: "o6", number: "٦", words: ["كْلُود مُونِيه الرَّسَّامُ الْفَرَنْسِيُّ", "فِي مَتْحَفِ اللُّوفْر", "رَسَمَ صُوَرًا جَمِيلَةً"], solutions: [[0, 2, 1]] },
+  { id: "o6", number: "٦", words: ["كْلُود مُونِيه الرَّسَّامُ الْفَرَنْسِيُّ", "فِي مَتْحَفِ اللُّوفْر", "رَسَمَ صُوَراً جَمِيلَةً"], solutions: [[0, 2, 1]] },
   { id: "o7", number: "٧", words: ["وَذَهَبْتُ إِلَيْهِ يَوْمَ الِاثْنَيْنِ", "الْحَادِثَةُ حَصَلَتْ يَوْمَ الْأَحَدِ", "فِي الْمُسْتَشْفَى"], solutions: [[1, 0, 2]] },
 ];
 
@@ -694,22 +694,22 @@ const amHassan: Dialogue = {
     dl("a2-3-d2-2", "fuad", "هَؤُلَاءِ هُمْ عَائِلَةُ عَمِّ حَسَن الْبَوَّابِ.", "Das ist die Familie von Am Hassan, dem Hausmeister."),
     dl("a2-3-d2-3", "basil", "وَمَنْ هُمَا الطِّفْلَانِ؟", "Und wer sind die beiden Kinder?"),
     dl("a2-3-d2-4", "fuad", "الطِّفْلَانِ هُمَا دُعَاء وَهَيْثَم وَلَدَاهُمَا.", "Die beiden Kinder sind Duaa und Haitham, ihre Kinder."),
-    dl("a2-3-d2-5", "basil", "شَكْلُهُمْ لَيْسُوا أَغْنِيَاءَ .. شَكْلُهُمْ فُقَرَاءُ جِدًّا.", "Sie sehen nicht reich aus … sie sehen sehr arm aus."),
+    dl("a2-3-d2-5", "basil", "شَكْلُهُمْ لَيْسُوا أَغْنِيَاءَ .. شَكْلُهُمْ فُقَرَاءُ جِدّاً.", "Sie sehen nicht reich aus … sie sehen sehr arm aus."),
     dl("a2-3-d2-6", "fuad", "نَعَمْ. هُمْ فُقَرَاءُ، حَسَن هُوَ بَوَّابُ الْمَبْنَى وَزَوْجَتُهُ حَارِسَةُ الْجَرَاجِ. هُمْ لَيْسَ عِنْدَهُمْ بَيْتٌ وَاسِعٌ، وَلَكِنْ عِنْدَهُمْ حُجْرَةٌ صَغِيرَةٌ ضَيِّقَةٌ تَحْتَ السُّلَّمِ.", "Ja. Sie sind arm. Hassan ist der Hausmeister des Gebäudes und seine Frau die Wächterin der Garage. Sie haben kein geräumiges Haus, sondern ein kleines, enges Zimmer unter der Treppe."),
-    dl("a2-3-d2-7", "basil", "إِمْ .. حِذَاءُ الْوَلَدِ قَدِيمٌ جِدًّا وَيَأْكُلُ قِطْعَةَ خُبْزٍ صَغِيرَةً، وَأُخْتُهُ لَيْسَ عِنْدَهَا خُبْزٌ. وَهَلْ وَالِدَتُكَ تُسَاعِدُ الْأُسْرَةَ؟", "Hm … der Schuh des Jungen ist sehr alt, er isst ein kleines Stück Brot, und seine Schwester hat kein Brot. Hilft deine Mutter der Familie?"),
-    dl("a2-3-d2-8", "fuad", "نَعَمْ، وَالِدَتِي تُسَاعِدُ أُمَّ الْأَوْلَادِ كَثِيرًا.", "Ja, meine Mutter hilft der Mutter der Kinder viel."),
+    dl("a2-3-d2-7", "basil", "إِمْ .. حِذَاءُ الْوَلَدِ قَدِيمٌ جِدّاً وَيَأْكُلُ قِطْعَةَ خُبْزٍ صَغِيرَةً، وَأُخْتُهُ لَيْسَ عِنْدَهَا خُبْزٌ. وَهَلْ وَالِدَتُكَ تُسَاعِدُ الْأُسْرَةَ؟", "Hm … der Schuh des Jungen ist sehr alt, er isst ein kleines Stück Brot, und seine Schwester hat kein Brot. Hilft deine Mutter der Familie?"),
+    dl("a2-3-d2-8", "fuad", "نَعَمْ، وَالِدَتِي تُسَاعِدُ أُمَّ الْأَوْلَادِ كَثِيراً.", "Ja, meine Mutter hilft der Mutter der Kinder viel."),
     dl("a2-3-d2-9", "basil", "هَذَا عَظِيمٌ. تَفَضَّلْ يَا فُؤَاد، هَذِهِ نُقُودٌ لِأُسْرَةِ عَمِّ حَسَن.", "Das ist großartig. Bitte, Fuad, das ist Geld für die Familie von Am Hassan."),
-    dl("a2-3-d2-10", "fuad", "شُكْرًا يَا بَاسِل. هَذِهِ نُقُودٌ كَثِيرَةٌ .. وَكَافِيَةٌ لِمُسَاعَدَةِ عَمِّ حَسَن شَهْرَ أُكْتُوبَر وَنُوفَمْبِر.", "Danke, Basil. Das ist viel Geld … und es reicht, um Am Hassan im Oktober und November zu helfen."),
+    dl("a2-3-d2-10", "fuad", "شُكْراً يَا بَاسِل. هَذِهِ نُقُودٌ كَثِيرَةٌ .. وَكَافِيَةٌ لِمُسَاعَدَةِ عَمِّ حَسَن شَهْرَ أُكْتُوبَر وَنُوفَمْبِر.", "Danke, Basil. Das ist viel Geld … und es reicht, um Am Hassan im Oktober und November zu helfen."),
   ],
 };
 // p. 73–74 · ١ "اسمع الحوار وأجب" and ٢ "اسمع مرة أخرى وأكمل مستخدما الإضافة" (ج is not in the dialogue and is left out)
 const HASSAN_QUESTIONS: QuizItem[] = [
   { id: "hq1", section: { arabic: "١ – اِسْمَعِ الْحِوَارَ وَأَجِبْ:", german: "Hör den Dialog und antworte:" }, arabic: "مَنْ هَذِهِ الْعَائِلَةُ؟", german: "Wer ist diese Familie?", note: "Fuad: هَؤُلَاءِ هُمْ عَائِلَةُ عَمِّ حَسَن الْبَوَّابِ.", questions: [mc("Antwort", "عَائِلَةُ عَمِّ حَسَن الْبَوَّابِ", ["عَائِلَةُ فُؤَاد", "عَائِلَةُ بَاسِل"])] },
   { id: "hq2", arabic: "مَنْ هُمَا الطِّفْلَانِ؟ هُمَا وَلَدَا … وَاسْمَاهُمَا …", german: "Wer sind die beiden Kinder?", note: "Fuad: الطِّفْلَانِ هُمَا دُعَاء وَهَيْثَم وَلَدَاهُمَا.", questions: [mc("Antwort", "وَلَدَا عَمِّ حَسَن، وَاسْمَاهُمَا دُعَاء وَهَيْثَم", ["وَلَدَا فُؤَاد، وَاسْمَاهُمَا دُعَاء وَهَيْثَم", "وَلَدَا عَمِّ حَسَن، وَاسْمَاهُمَا بَاسِل وَفُؤَاد"])] },
-  { id: "hq3", section: { arabic: "٢ – اِسْمَعْ مَرَّةً أُخْرَى وَأَكْمِلْ مُسْتَخْدِمًا الْإِضَافَةَ:", german: "Hör noch einmal und ergänze – mit einer Idafa:" }, arabic: "عَائِلَةُ عَمِّ حَسَن … وَلَيْسُوا …", german: "Die Familie von Am Hassan ist … und nicht …", note: "Basil: شَكْلُهُمْ لَيْسُوا أَغْنِيَاءَ .. شَكْلُهُمْ فُقَرَاءُ جِدًّا.", questions: [mc("Antwort", "فُقَرَاءُ … أَغْنِيَاءَ", ["أَغْنِيَاءُ … فُقَرَاءَ", "سُعَدَاءُ … فُقَرَاءَ"])] },
+  { id: "hq3", section: { arabic: "٢ – اِسْمَعْ مَرَّةً أُخْرَى وَأَكْمِلْ مُسْتَخْدِماً الْإِضَافَةَ:", german: "Hör noch einmal und ergänze – mit einer Idafa:" }, arabic: "عَائِلَةُ عَمِّ حَسَن … وَلَيْسُوا …", german: "Die Familie von Am Hassan ist … und nicht …", note: "Basil: شَكْلُهُمْ لَيْسُوا أَغْنِيَاءَ .. شَكْلُهُمْ فُقَرَاءُ جِدّاً.", questions: [mc("Antwort", "فُقَرَاءُ … أَغْنِيَاءَ", ["أَغْنِيَاءُ … فُقَرَاءَ", "سُعَدَاءُ … فُقَرَاءَ"])] },
   { id: "hq4", arabic: "عَمُّ حَسَن هُوَ …", german: "Am Hassan ist …", note: "Fuad: حَسَن هُوَ بَوَّابُ الْمَبْنَى.", questions: [mc("Antwort", "بَوَّابُ الْمَبْنَى", ["حَارِسُ الْجَرَاجِ", "صَاحِبُ الْمَبْنَى"])] },
   { id: "hq5", arabic: "زَوْجَةُ عَمِّ حَسَن … الْجَرَاجِ.", german: "Die Frau von Am Hassan ist die … der Garage.", note: "Fuad: وَزَوْجَتُهُ حَارِسَةُ الْجَرَاجِ.", questions: [mc("Antwort", "حَارِسَةُ", ["بَوَّابَةُ", "صَاحِبَةُ"])] },
-  { id: "hq6", arabic: "… قَدِيمٌ جِدًّا.", german: "… ist sehr alt.", note: "Basil: حِذَاءُ الْوَلَدِ قَدِيمٌ جِدًّا.", questions: [mc("Antwort", "حِذَاءُ الْوَلَدِ", ["بَيْتُ الْعَائِلَةِ", "خُبْزُ الْبِنْتِ"])] },
+  { id: "hq6", arabic: "… قَدِيمٌ جِدّاً.", german: "… ist sehr alt.", note: "Basil: حِذَاءُ الْوَلَدِ قَدِيمٌ جِدّاً.", questions: [mc("Antwort", "حِذَاءُ الْوَلَدِ", ["بَيْتُ الْعَائِلَةِ", "خُبْزُ الْبِنْتِ"])] },
   { id: "hq7", arabic: "هَذِهِ نُقُودٌ كَافِيَةٌ لِمُسَاعَدَةِ عَمِّ حَسَن …", german: "Das Geld reicht, um Am Hassan … zu helfen.", note: "Fuad: … وَكَافِيَةٌ لِمُسَاعَدَةِ عَمِّ حَسَن شَهْرَ أُكْتُوبَر وَنُوفَمْبِر.", questions: [mc("Antwort", "شَهْرَ أُكْتُوبَر وَنُوفَمْبِر", ["شَهْرَ يَنَايِر وَفِبْرَايِر", "سَنَةً كَامِلَةً"])] },
 ];
 
@@ -725,7 +725,7 @@ const FAMILY_WORDS: ClozeItem[] = [
   one("fw8", "٨", [g(["الْعَمَّةُ"], ["الْخَالَةُ", "الْعَمُّ"]), " هِيَ أُخْتُ أَبِي."]),
   one("fw9", "٩", ["أَنَا أَدْرُسُ ", g(["عِلْمَ النَّفْسِ الِاجْتِمَاعِيَّ"], ["الْبَيْتَ الْكَبِيرَ", "الْأُسْرَةَ الرَّئِيسِيَّةَ"]), " فِي جَامِعَةِ إِدِنْبُرَة."]),
   one("fw10", "١٠", ["الْعَائِلَةُ الْعَرَبِيَّةُ ", g(["تَتَكَوَّنُ"], ["يَسْكُنُ", "تُعَلِّمُ"]), " مِنَ الْعَائِلَةِ الْكَبِيرَةِ وَالْأُسْرَةِ الْأَسَاسِيَّةِ."]),
-  one("fw11", "١١", ["فِي رَمَضَانَ يَزُورُ ابْنُ عَمِّي وَكُلُّ ", g(["الْعَائِلَةِ"], ["الْخَالُ", "عَالِمُ"]), " جَدِّي وَجَدَّتِي فِي الْبَيْتِ الْكَبِيرِ كَثِيرًا."]),
+  one("fw11", "١١", ["فِي رَمَضَانَ يَزُورُ ابْنُ عَمِّي وَكُلُّ ", g(["الْعَائِلَةِ"], ["الْخَالُ", "عَالِمُ"]), " جَدِّي وَجَدَّتِي فِي الْبَيْتِ الْكَبِيرِ كَثِيراً."]),
   one("fw12", "١٢", [g(["حَصَلَ"], ["وُلِدَ", "يَسْكُنُ"]), " مَاجِد عَلَى شَهَادَةِ الْمَاجِسْتِير فِي عِلْمِ الِاجْتِمَاعِ مِنْ جَامِعَةِ أُكْسْفُورْد."]),
   one("fw13", "١٣", [g(["وُلِدَ"], ["تُوُفِّيَ", "حَصَلَ"]), " خَالِي عَامَ ١٩١٧ وَ", g(["تُوُفِّيَ"], ["وُلِدَ", "يَسْكُنُ"]), " مِنْ سَنَتَيْنِ."]),
 ];
@@ -781,11 +781,11 @@ const BARAKAT_TF: QuizItem[] = [
 // ------------------------------------------------------------------ p. 80 · تدريب ١١-١: "رتب الكلمات لتكون جملا"
 const ORDER_11: SentenceItem[] = [
   { id: "r1", number: "أ", words: ["جَامِعَةِ الدُّوَلِ الْعَرَبِيَّةِ", "عُضْوٌ مُؤَسِّسٌ", "جُمْهُورِيَّةُ مِصْرَ", "فِي"], solutions: [[2, 1, 3, 0]] },
-  { id: "r2", number: "ب", words: ["شَمَالًا", "يَحُدُّ دَوْلَةَ السُّودَانِ", "دَوْلَةُ مِصْرَ"], solutions: [[1, 0, 2], [1, 2, 0]] },
+  { id: "r2", number: "ب", words: ["شَمَالاً", "يَحُدُّ دَوْلَةَ السُّودَانِ", "دَوْلَةُ مِصْرَ"], solutions: [[1, 0, 2], [1, 2, 0]] },
   { id: "r3", number: "ج", words: ["بَدْلَةُ أَحْمَد", "الْحَفَلَاتِ الرَّسْمِيَّةِ", "فِي", "لَوْنُهَا أَسْوَدُ"], solutions: [[0, 2, 1, 3]] },
   { id: "r4", number: "د", words: ["عِلْمِ النَّفْسِ الِاجْتِمَاعِيِّ", "فِي جَامِعَةِ عَيْنِ شَمْسٍ", "خَالِي أُسْتَاذٌ فِي"], solutions: [[2, 0, 1]] },
   { id: "r5", number: "هـ", words: ["عُضْوٌ", "الرِّوَائِيَّاتِ الْعَرَبِيَّاتِ", "عَمَّتِي", "فِي اتِّحَادِ"], solutions: [[2, 0, 3, 1]] },
-  { id: "r6", number: "و", words: ["وَزَوْجَتُهُ تُسَاعِدُهُ", "لَيْسَ كَافِيًا", "رَاتِبُ مُصْطَفَى"], solutions: [[2, 1, 0]] },
+  { id: "r6", number: "و", words: ["وَزَوْجَتُهُ تُسَاعِدُهُ", "لَيْسَ كَافِياً", "رَاتِبُ مُصْطَفَى"], solutions: [[2, 1, 0]] },
 ];
 
 // ------------------------------------------------------------------ p. 81 · تدريب ١١-٢: "صل العبارة أ مع ب لتكون جملة"
@@ -797,14 +797,14 @@ const PLACES: MatchContent = {
     { id: "pl1", arabic: "مَحَطَّةُ الْأُوتُوبِيسِ", answer: "pb6", result: { arabic: "مَحَطَّةُ الْأُوتُوبِيسِ بِجَانِبِ كُشْكِ الْجَرَائِدِ.", german: "Die Bushaltestelle ist neben dem Zeitungskiosk." } },
     { id: "pl2", arabic: "ابْنَةُ بَائِعَةِ الْفَاكِهَةِ", answer: "pb5", result: { arabic: "ابْنَةُ بَائِعَةِ الْفَاكِهَةِ فَقِيرَةٌ وَجِلْبَابُهَا مُقَطَّعٌ.", german: "Die Tochter der Obstverkäuferin ist arm, und ihr Kleid ist zerrissen." } },
     { id: "pl3", arabic: "سِعْرُ السَّاعَةِ فِي سَاحَةِ الِانْتِظَارِ", answer: "pb4", result: { arabic: "سِعْرُ السَّاعَةِ فِي سَاحَةِ الِانْتِظَارِ ثَلَاثَةُ جُنَيْهَاتٍ.", german: "Eine Stunde auf dem Parkplatz kostet drei Pfund." } },
-    { id: "pl4", arabic: "مَوْعِدُ الْبَنْكِ الْأَهْلِيِّ الْمِصْرِيِّ", answer: "pb3", result: { arabic: "مَوْعِدُ الْبَنْكِ الْأَهْلِيِّ الْمِصْرِيِّ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى الثَّانِيَةِ ظُهْرًا.", german: "Die National Bank of Egypt hat von neun Uhr morgens bis zwei Uhr mittags geöffnet." } },
+    { id: "pl4", arabic: "مَوْعِدُ الْبَنْكِ الْأَهْلِيِّ الْمِصْرِيِّ", answer: "pb3", result: { arabic: "مَوْعِدُ الْبَنْكِ الْأَهْلِيِّ الْمِصْرِيِّ مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحاً إِلَى الثَّانِيَةِ ظُهْراً.", german: "Die National Bank of Egypt hat von neun Uhr morgens bis zwei Uhr mittags geöffnet." } },
     { id: "pl5", arabic: "مَوْقِفُ التَّاكْسِي خَلْفَ مَحَطَّةِ مِتْرُو الْأَنْفَاقِ", answer: "pb2", result: { arabic: "مَوْقِفُ التَّاكْسِي خَلْفَ مَحَطَّةِ مِتْرُو الْأَنْفَاقِ وَبَعْدَ إِشَارَةِ الْمُرُورِ.", german: "Der Taxistand ist hinter der U-Bahn-Station und nach der Ampel." } },
     { id: "pl6", arabic: "جُمْهُورِيَّةُ سُورِيَا عُضْوٌ", answer: "pb1", result: { arabic: "جُمْهُورِيَّةُ سُورِيَا عُضْوٌ فِي الْأُمَمِ الْمُتَّحِدَةِ مُنْذُ اسْتِقْلَالِهَا.", german: "Die Republik Syrien ist seit ihrer Unabhängigkeit Mitglied der Vereinten Nationen." } },
   ],
   options: [
     { id: "pb1", label: "أ", arabic: "فِي الْأُمَمِ الْمُتَّحِدَةِ مُنْذُ اسْتِقْلَالِهَا" },
     { id: "pb2", label: "ب", arabic: "وَبَعْدَ إِشَارَةِ الْمُرُورِ" },
-    { id: "pb3", label: "ج", arabic: "مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى الثَّانِيَةِ ظُهْرًا" },
+    { id: "pb3", label: "ج", arabic: "مِنَ السَّاعَةِ التَّاسِعَةِ صَبَاحاً إِلَى الثَّانِيَةِ ظُهْراً" },
     { id: "pb4", label: "د", arabic: "ثَلَاثَةُ جُنَيْهَاتٍ" },
     { id: "pb5", label: "هـ", arabic: "فَقِيرَةٌ وَجِلْبَابُهَا مُقَطَّعٌ" },
     { id: "pb6", label: "و", arabic: "بِجَانِبِ كُشْكِ الْجَرَائِدِ" },
@@ -812,7 +812,7 @@ const PLACES: MatchContent = {
 };
 // p. 82 · ٤ "اسأل زميلك هذه الأسئلة وضع (×) عند نفي الفعل"
 const PARTNER = [
-  "فِي هَذَا الصَّبَاحِ هَلْ: أَخَذْتَ دُشًّا؟ شَرِبْتَ قَهْوَةً؟ ذَهَبْتَ لِلْمَدْرَسَةِ بِتَاكْسِي؟",
+  "فِي هَذَا الصَّبَاحِ هَلْ: أَخَذْتَ دُشّاً؟ شَرِبْتَ قَهْوَةً؟ ذَهَبْتَ لِلْمَدْرَسَةِ بِتَاكْسِي؟",
   "اللَّيْلَةَ الْمَاضِيَةَ هَلْ: شَاهَدْتَ التِّلِيفِزْيُون؟ دَخَلْتَ السَّرِيرَ قَبْلَ السَّاعَةِ ١١ مَسَاءً؟ ذَاكَرْتَ؟",
   "الْأُسْبُوعَ الْمَاضِيَ هَلْ: سَاعَدْتَ وَالِدَتَكَ فِي الْبَيْتِ؟ ذَهَبْتَ لِلسِّينِمَا؟ لَعِبْتَ رِيَاضَةً؟",
   "أَمْسِ هَلْ: أَكَلْتَ آيِس كْرِيم؟ سَمِعْتَ مُوسِيقَى كْلَاسِيك؟ كَتَبْتَ وَاجِبَ اللُّغَةِ الْعَرَبِيَّةِ؟",
@@ -866,11 +866,11 @@ const airport: Dialogue = {
   lines: [
     dl("a2-3-d3-1", "ihsan", "أَيْنَ بَنْكُ الْمَطَارِ مِنْ فَضْلِكَ؟", "Wo ist bitte die Bank des Flughafens?"),
     dl("a2-3-d3-2", "muwazzaf", "بَنْكُ الْمَطَارِ فِي الطَّابِقِ الْأَوَّلِ أَمَامَ السُّوقِ الْحُرَّةِ.", "Die Bank des Flughafens ist im ersten Stock, vor dem Duty-free-Shop."),
-    dl("a2-3-d3-3", "ihsan", "آه .. شُكْرًا. وَأَيْنَ مَحَطَّةُ أُوتُوبِيسِ وَسَطِ الْمَدِينَةِ؟", "Ah … danke. Und wo ist die Haltestelle des Busses in die Innenstadt?"),
+    dl("a2-3-d3-3", "ihsan", "آه .. شُكْراً. وَأَيْنَ مَحَطَّةُ أُوتُوبِيسِ وَسَطِ الْمَدِينَةِ؟", "Ah … danke. Und wo ist die Haltestelle des Busses in die Innenstadt?"),
     dl("a2-3-d3-4", "muwazzaf", "فِي الطَّابِقِ الْأَرْضِيِّ كُلُّ أَنْوَاعِ الْمُوَاصَلَاتِ.", "Im Erdgeschoss sind alle Verkehrsmittel."),
-    dl("a2-3-d3-5", "ihsan", "شُكْرًا. وَأَيْنَ حَمَّامُ السَّيِّدَاتِ مِنْ فَضْلِكَ؟", "Danke. Und wo ist bitte die Damentoilette?"),
+    dl("a2-3-d3-5", "ihsan", "شُكْراً. وَأَيْنَ حَمَّامُ السَّيِّدَاتِ مِنْ فَضْلِكَ؟", "Danke. Und wo ist bitte die Damentoilette?"),
     dl("a2-3-d3-6", "muwazzaf", "خَلْفَ هَذَا الْمَطْعَمِ يَا سَيِّدَتِي.", "Hinter diesem Restaurant, meine Dame."),
-    dl("a2-3-d3-7", "ihsan", "شُكْرًا يَا سَيِّدِي.", "Danke, mein Herr."),
+    dl("a2-3-d3-7", "ihsan", "شُكْراً يَا سَيِّدِي.", "Danke, mein Herr."),
   ],
 };
 
@@ -915,7 +915,7 @@ export const a2Amakin: A1Lesson = {
       kind: "table",
       title: "Regel ٤–٦: bestimmt, verneint, Satz oder nicht",
       navLabel: "Regel ٤–٦",
-      instruction: rules("٤ – الْمُضَافُ إِلَيْهِ مَعْرِفَةٌ وَأَحْيَانًا نَكِرَةٌ لِلتَّخْصِيصِ ٥ – النَّفْيُ ٦ – جُمْلَةٌ أَمْ تَرْكِيبٌ إِضَافِيٌّ", "4 – Das zweite Wort ist meist bestimmt, manchmal unbestimmt. 5 – Die Verneinung mit لَيْسَ / لَيْسَتْ. 6 – Eine Idafa allein ist noch kein Satz."),
+      instruction: rules("٤ – الْمُضَافُ إِلَيْهِ مَعْرِفَةٌ وَأَحْيَاناً نَكِرَةٌ لِلتَّخْصِيصِ ٥ – النَّفْيُ ٦ – جُمْلَةٌ أَمْ تَرْكِيبٌ إِضَافِيٌّ", "4 – Das zweite Wort ist meist bestimmt, manchmal unbestimmt. 5 – Die Verneinung mit لَيْسَ / لَيْسَتْ. 6 – Eine Idafa allein ist noch kein Satz."),
       tables: RULE_IDAFA_2,
       quiz: Q_IDAFA_2,
       animation: ANIM_IDAFA_2,
@@ -968,7 +968,7 @@ export const a2Amakin: A1Lesson = {
       kind: "worksheet",
       title: "Übung ٦ ٧: Sätze zu den Bildern",
       navLabel: "Übung ٦ ٧",
-      instruction: rules("تَدْرِيبٌ (٦): كَلِمَاتٌ مُفِيدَةٌ: مَشْهُورٌ – سَاخِنٌ. اِخْتَرْ صُورَةً وَاكْتُبْ جُمْلَةً كَالْمِثَالِ: سِعْرُ الْجَوْرَبِ سِتَّةَ عَشَرَ جُنَيْهًا.", `Übung 6: Schreib zu jedem Bild einen Satz mit einer Idafa, wie im Beispiel „Die Socken kosten sechzehn Pfund“. ${PICTURES}`),
+      instruction: rules("تَدْرِيبٌ (٦): كَلِمَاتٌ مُفِيدَةٌ: مَشْهُورٌ – سَاخِنٌ. اِخْتَرْ صُورَةً وَاكْتُبْ جُمْلَةً كَالْمِثَالِ: سِعْرُ الْجَوْرَبِ سِتَّةَ عَشَرَ جُنَيْهاً.", `Übung 6: Schreib zu jedem Bild einen Satz mit einer Idafa, wie im Beispiel „Die Socken kosten sechzehn Pfund“. ${PICTURES}`),
       parts: [
         { heading: { arabic: "الصُّوَرُ", german: PICTURES }, kind: "text", blocks: [
           { lines: ["١"], image: pic("p63-dog", "Ein Hund") },
@@ -981,8 +981,8 @@ export const a2Amakin: A1Lesson = {
           { lines: ["٨"], image: pic("p63-door", "Eine Tür") },
         ] },
         { kind: "free-gaps", items: PICTURE_GAPS },
-        { heading: { arabic: "٣، ٥، ٧، ٨ – اُكْتُبْ جُمْلَةً عَنْ صُورَةٍ:", german: "Schreib zu vier weiteren Bildern je einen Satz mit einer Idafa." }, kind: "write", count: 4, rows: 1, words: PICTURE_WORDS, noun: "Sätze", minWords: 3, example: "سِعْرُ الْجَوْرَبِ سِتَّةَ عَشَرَ جُنَيْهًا.", model: "لَوْنُ الْكَلْبِ أَسْوَدُ." },
-        { heading: { arabic: "تَدْرِيبٌ (٧): كَوِّنْ أَسْئِلَةً عَنِ الصُّوَرِ السَّابِقَةِ مُسْتَخْدِمًا الْإِضَافَةَ وَاسْأَلْ زَمِيلَكَ كَالْمِثَالِ:", german: "Übung 7: Stell deinem Partner Fragen zu den Bildern – mit einer Idafa. Hier schreibst du Frage und Antwort." }, kind: "text", blocks: [{ lines: ["طَالِبٌ أ: مَا لَوْنُ هَذَا الْكَلْبِ؟", "طَالِبٌ ب: لَوْنُ الْكَلْبِ أَسْوَدُ."] }] },
+        { heading: { arabic: "٣، ٥، ٧، ٨ – اُكْتُبْ جُمْلَةً عَنْ صُورَةٍ:", german: "Schreib zu vier weiteren Bildern je einen Satz mit einer Idafa." }, kind: "write", count: 4, rows: 1, words: PICTURE_WORDS, noun: "Sätze", minWords: 3, example: "سِعْرُ الْجَوْرَبِ سِتَّةَ عَشَرَ جُنَيْهاً.", model: "لَوْنُ الْكَلْبِ أَسْوَدُ." },
+        { heading: { arabic: "تَدْرِيبٌ (٧): كَوِّنْ أَسْئِلَةً عَنِ الصُّوَرِ السَّابِقَةِ مُسْتَخْدِماً الْإِضَافَةَ وَاسْأَلْ زَمِيلَكَ كَالْمِثَالِ:", german: "Übung 7: Stell deinem Partner Fragen zu den Bildern – mit einer Idafa. Hier schreibst du Frage und Antwort." }, kind: "text", blocks: [{ lines: ["طَالِبٌ أ: مَا لَوْنُ هَذَا الْكَلْبِ؟", "طَالِبٌ ب: لَوْنُ الْكَلْبِ أَسْوَدُ."] }] },
         { kind: "write", count: 3, rows: 2, words: PICTURE_WORDS, noun: "Fragen und Antworten", minWords: 4, model: "مَا سِعْرُ هَذَا الْفُسْتَانِ؟ سِعْرُ الْفُسْتَانِ مِائَةُ جُنَيْهٍ." },
       ],
     },
@@ -999,7 +999,7 @@ export const a2Amakin: A1Lesson = {
       kind: "phrases",
       title: "Lesen: Was hat Wafaa gestern gemacht?",
       navLabel: "Text",
-      instruction: rules("١ – اِقْرَأِ النَّصَّ. ٢ – اُكْتُبِ الرَّقْمَ أَمَامَ الصُّورَةِ حَسَبَ تَسَلْسُلِ الْأَحْدَاثِ مِنَ النَّصِّ. ٣ – هَلْ عَمِلَتْ وَفَاء شَيْئًا آخَرَ فِي الْمَسَاءِ بَعْدَ السَّاعَةِ الْعَاشِرَةِ؟", "Lies den Text über Wafaas Tag. Dann: Was geschah wann? Beantworte die Fragen und fülle die Tabelle."),
+      instruction: rules("١ – اِقْرَأِ النَّصَّ. ٢ – اُكْتُبِ الرَّقْمَ أَمَامَ الصُّورَةِ حَسَبَ تَسَلْسُلِ الْأَحْدَاثِ مِنَ النَّصِّ. ٣ – هَلْ عَمِلَتْ وَفَاء شَيْئاً آخَرَ فِي الْمَسَاءِ بَعْدَ السَّاعَةِ الْعَاشِرَةِ؟", "Lies den Text über Wafaas Tag. Dann: Was geschah wann? Beantworte die Fragen und fülle die Tabelle."),
       groups: [{ id: "wafaa-text", title: "Was hat Wafaa gestern gemacht?", titleArabic: "النَّصُّ", flow: true, items: WAFAA_TEXT }],
       reading: [
         { heading: { arabic: "٢ – تَسَلْسُلُ الْأَحْدَاثِ", german: "Was geschah nacheinander?" }, kind: "quiz", items: WAFAA_QUESTIONS },
@@ -1010,7 +1010,7 @@ export const a2Amakin: A1Lesson = {
           columns: ["مَاذَا فَعَلَتْ وَفَاء أَوْ عَائِلَتُهَا؟"],
           rows: 4,
           rowLabels: ["فِي الصَّبَاحِ", "فِي الصَّبَاحِ", "بَعْدَ الظُّهْرِ", "فِي الْمَسَاءِ"],
-          example: ["وَفَاء اسْتَيْقَظَتْ / أَخَذَتْ دُشًّا"],
+          example: ["وَفَاء اسْتَيْقَظَتْ / أَخَذَتْ دُشّاً"],
         },
       ],
     },
@@ -1159,7 +1159,7 @@ export const a2Amakin: A1Lesson = {
       kind: "sentences",
       title: "Übung ١١: Wörter ordnen",
       navLabel: "Übung ١١",
-      instruction: rules("تَدْرِيبَاتُ الْكِتَابَةِ – تَدْرِيبٌ (١١): ١ – رَتِّبِ الْكَلِمَاتِ لِتُكَوِّنَ جُمَلًا:", "Übung 11: Bring die Teile in die richtige Reihenfolge. Neue Wörter: جُمْهُورِيَّةٌ (Republik), عُضْوٌ مُؤَسِّسٌ (Gründungsmitglied), يَحُدُّ (grenzt an), اتِّحَادٌ (Verband), رَاتِبٌ (Gehalt)."),
+      instruction: rules("تَدْرِيبَاتُ الْكِتَابَةِ – تَدْرِيبٌ (١١): ١ – رَتِّبِ الْكَلِمَاتِ لِتُكَوِّنَ جُمَلاً:", "Übung 11: Bring die Teile in die richtige Reihenfolge. Neue Wörter: جُمْهُورِيَّةٌ (Republik), عُضْوٌ مُؤَسِّسٌ (Gründungsmitglied), يَحُدُّ (grenzt an), اتِّحَادٌ (Verband), رَاتِبٌ (Gehalt)."),
       items: ORDER_11,
     },
     {
@@ -1167,7 +1167,7 @@ export const a2Amakin: A1Lesson = {
       kind: "worksheet",
       title: "Übung ١١: verbinden, beschreiben, fragen",
       navLabel: "Schreiben",
-      instruction: rules("٢ – صِلِ الْعِبَارَةَ أ مَعَ ب لِتُكَوِّنَ جُمْلَةً. ٣ – اُكْتُبْ عَنْ كُلِّ صُورَةٍ ٣ سُطُورٍ مُسْتَخْدِمًا الْإِضَافَةَ فِي الْوَصْفِ. ٤ – اِسْأَلْ زَمِيلَكَ.", "Verbinde die Satzteile, beschreibe die zwei Frauen der Bilder mit Idafa-Wortgruppen und frag deinen Partner, was er gemacht hat."),
+      instruction: rules("٢ – صِلِ الْعِبَارَةَ أ مَعَ ب لِتُكَوِّنَ جُمْلَةً. ٣ – اُكْتُبْ عَنْ كُلِّ صُورَةٍ ٣ سُطُورٍ مُسْتَخْدِماً الْإِضَافَةَ فِي الْوَصْفِ. ٤ – اِسْأَلْ زَمِيلَكَ.", "Verbinde die Satzteile, beschreibe die zwei Frauen der Bilder mit Idafa-Wortgruppen und frag deinen Partner, was er gemacht hat."),
       parts: [
         { kind: "match", match: PLACES },
         { kind: "text", blocks: [
@@ -1175,7 +1175,7 @@ export const a2Amakin: A1Lesson = {
           { lines: ["صُورَةٌ ٢"], image: pic("poor-girl", "Ein armes Mädchen in einem zerrissenen Rock mit einer alten, geflickten Tasche.") },
         ] },
         {
-          heading: { arabic: "٣ – اُكْتُبْ عَنْ كُلِّ صُورَةٍ ٣ سُطُورٍ مُسْتَخْدِمًا الْإِضَافَةَ:", german: "Die zwei Bilder: eine reiche, elegante Dame mit Pelz, Perlenkette, einem Cabrio und einem kleinen Hund – und ein armes Mädchen mit langem Haar, zerrissenem Rock und einer alten Tasche. Schreib über jede drei Zeilen." },
+          heading: { arabic: "٣ – اُكْتُبْ عَنْ كُلِّ صُورَةٍ ٣ سُطُورٍ مُسْتَخْدِماً الْإِضَافَةَ:", german: "Die zwei Bilder: eine reiche, elegante Dame mit Pelz, Perlenkette, einem Cabrio und einem kleinen Hund – und ein armes Mädchen mit langem Haar, zerrissenem Rock und einer alten Tasche. Schreib über jede drei Zeilen." },
           kind: "write",
           count: 2,
           rows: 3,
@@ -1186,7 +1186,7 @@ export const a2Amakin: A1Lesson = {
           model: "هَذِهِ سَيِّدَةٌ غَنِيَّةٌ وَأَنِيقَةٌ. سَيَّارَةُ السَّيِّدَةِ جَدِيدَةٌ وَجَمِيلَةٌ. كَلْبُ السَّيِّدَةِ صَغِيرٌ وَأَبْيَضُ.",
         },
         { heading: { arabic: "٤ – اِسْأَلْ زَمِيلَكَ هَذِهِ الْأَسْئِلَةَ وَضَعْ (×) عِنْدَ نَفْيِ الْفِعْلِ:", german: "Frag deinen Partner. Dann schreib: Was hast du gemacht, was hat er gemacht?" }, kind: "text", blocks: [{ lines: PARTNER }] },
-        { heading: { arabic: "الْآنَ اكْتُبْ عَنْ مَاذَا فَعَلْتَ؟ وَمَاذَا فَعَلَ زَمِيلُكَ فِي الْأَوْقَاتِ السَّابِقَةِ.", german: "Schreib, was du und dein Partner gemacht habt – und was nicht (mit لَمْ)." }, kind: "write", count: 1, rows: 5, words: ["أَخَذْتُ", "شَرِبْتُ", "ذَهَبْتُ", "شَاهَدْتُ", "ذَاكَرْتُ", "لَمْ", "زَمِيلِي"], noun: "Texte", minWords: 15, model: "فِي هَذَا الصَّبَاحِ أَخَذْتُ دُشًّا وَشَرِبْتُ قَهْوَةً. زَمِيلِي لَمْ يَأْخُذْ دُشًّا وَلَمْ يَشْرَبْ قَهْوَةً." },
+        { heading: { arabic: "الْآنَ اكْتُبْ عَنْ مَاذَا فَعَلْتَ؟ وَمَاذَا فَعَلَ زَمِيلُكَ فِي الْأَوْقَاتِ السَّابِقَةِ.", german: "Schreib, was du und dein Partner gemacht habt – und was nicht (mit لَمْ)." }, kind: "write", count: 1, rows: 5, words: ["أَخَذْتُ", "شَرِبْتُ", "ذَهَبْتُ", "شَاهَدْتُ", "ذَاكَرْتُ", "لَمْ", "زَمِيلِي"], noun: "Texte", minWords: 15, model: "فِي هَذَا الصَّبَاحِ أَخَذْتُ دُشّاً وَشَرِبْتُ قَهْوَةً. زَمِيلِي لَمْ يَأْخُذْ دُشّاً وَلَمْ يَشْرَبْ قَهْوَةً." },
       ],
     },
     {

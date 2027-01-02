@@ -106,6 +106,8 @@ const LONG = ["ا", "و", "ي"];
 export function dictationChoices(answer: string): string[] {
   const letter = baseLetter(answer);
   const marks = Array.from(answer).filter((char) => char !== letter).join("");
+  // The Alif of a Tanwin -an (شَذاً): offered with its Tanwin beside و and ي.
+  if (answer === "ا\u064B") return LONG.map((l) => (l === "ا" ? answer : l));
   if (marks === "") return LONG.includes(letter) ? LONG : [...new Set([letter, ...LONG])];
   if (letter === "أ" || letter === "إ") return ["أَ", "إِ", "أُ", "أْ"].includes(answer) ? ["أَ", "إِ", "أُ", "أْ"] : ["أَ", "إِ", "أُ", "أْ", answer];
   const family = LOOK_ALIKE.find((group) => group.includes(letter)) ?? [letter];
