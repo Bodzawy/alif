@@ -144,7 +144,7 @@ const ZAID: Array<[arabic: string, german: string]> = [
   ["هَذَا مَكْتَبُ صَدِيقِي زَيْد. هَذَا مَكْتَبُهُ.", "Das ist der Schreibtisch meines Freundes Zaid. Das ist sein Schreibtisch."],
   ["هُوَ زَمِيلِي فِي جَامِعَةِ الْقَاهِرَةِ.", "Er ist mein Kommilitone an der Universität Kairo."],
   ["هُوَ صَدِيقُ عَلَاء وَطَلَال وَشَيْمَاء وَسَمَر.", "Er ist der Freund von Alaa, Talal, Schaimaa und Samar."],
-  ["هُوَ زَمِيلُهُمْ أَيْضًا.", "Er ist auch ihr Kommilitone."],
+  ["هُوَ زَمِيلُهُمْ أَيْضاً.", "Er ist auch ihr Kommilitone."],
 ];
 const ZAID_MATCH: MatchContent = {
   promptTitle: "(أ)",
@@ -164,7 +164,7 @@ const ZAID_MATCH: MatchContent = {
     { id: "maktabuhu", label: "مَكْتَبُهُ", arabic: "مَكْتَبُهُ" },
     { id: "cairo", label: "فِي جَامِعَةِ الْقَاهِرَةِ", arabic: "فِي جَامِعَةِ الْقَاهِرَةِ" },
     { id: "zaid", label: "زَيْد", arabic: "زَيْد" },
-    { id: "also", label: "زَمِيلُهُمْ أَيْضًا", arabic: "زَمِيلُهُمْ أَيْضًا" },
+    { id: "also", label: "زَمِيلُهُمْ أَيْضاً", arabic: "زَمِيلُهُمْ أَيْضاً" },
   ],
 };
 const ZAID_CLOZE: ClozeItem[] = [
@@ -282,13 +282,13 @@ export const a1KitabMan: A1Lesson = {
     { kind: "match", slug: "step-4", title: "Übung 1 (1): Frage und Antwort", navLabel: "Übung 1 (أ–ب)", instruction: { arabic: "تَدْرِيبٌ (١): ١ – صِلْ أ، ب، ج لِتُكَوِّنَ جُمْلَةً صَحِيحَةً.", german: "Übung 1: Verbinde zuerst jede Frage (أ) mit der passenden Antwort (ب).", note: "Nützliche Wörter: خِطَابَات (Briefe) – كُتُب (Bücher)." }, match: T1_AB },
     { kind: "match", slug: "step-5", title: "Übung 1 (2): Antwort und Kurzantwort", navLabel: "Übung 1 (ب–ج)", instruction: { arabic: "… ب، ج … ٢) اِقْرَأِ الْجُمَلَ بِالتَّبَادُلِ مَعَ زَمِيلِكَ وَصَحِّحْ.", german: "Übung 1: Verbinde jetzt jede Antwort (ب) mit der kurzen Antwort (ج)." }, match: T1_BC },
     { kind: "cloze", slug: "step-6", title: "Übung 2: Schule und Klasse", navLabel: "Übung 2", instruction: { arabic: "تَدْرِيبٌ (٢): ١ – أَجِبْ عَنِ السُّؤَالِ ثُمَّ اكْتُبْ جُمْلَةً أَمَامَ كُلِّ ضَمِيرٍ.", german: "Übung 2: Was ist das? Dann: Schule und Klasse für jede Person – هَذِهِ مَدْرَسَتُهُ، هَذَا فَصْلُهُ." }, items: T2 },
-    { kind: "cloze", slug: "step-7", title: "Übung 3: Frage und Antwort zum Bild", navLabel: "Übung 3", instruction: { arabic: "تَدْرِيبٌ (٣): اُكْتُبْ سُؤَالًا وَإِجَابَةً لِكُلِّ صُورَةٍ كَالْمِثَالِ: هَذَا حِذَاءُ مَنْ؟ (أَنَا) هَذَا حِذَائِي.", german: "Übung 3: Frage und Antwort zu jedem Bild – die Person steht darunter." }, items: T3_ITEMS },
+    { kind: "cloze", slug: "step-7", title: "Übung 3: Frage und Antwort zum Bild", navLabel: "Übung 3", instruction: { arabic: "تَدْرِيبٌ (٣): اُكْتُبْ سُؤَالاً وَإِجَابَةً لِكُلِّ صُورَةٍ كَالْمِثَالِ: هَذَا حِذَاءُ مَنْ؟ (أَنَا) هَذَا حِذَائِي.", german: "Übung 3: Frage und Antwort zu jedem Bild – die Person steht darunter." }, items: T3_ITEMS },
     {
       kind: "phrases",
       slug: "step-8",
       title: "Übung 4: Text „صَدِيقِي زَيْد“",
       navLabel: "Text lesen",
-      instruction: { arabic: "تَدْرِيبٌ (٤): صَدِيقِي زَيْد · اُنْظُرْ إِلَى الصُّورَةِ وَاقْرَأِ النَّصَّ ثُمَّ أَجِبْ: مَنِ الْكَاتِبُ؟", german: "Übung 4: Lies den Text Satz für Satz, hör ihn an und lies laut. Wer schreibt den Text? (Khalid)", note: "Nützliche Wörter: زَمِيل (Kommilitone) – صَدِيق (Freund) – جَامِعَة (Universität) – أَيْضًا (auch)." },
+      instruction: { arabic: "تَدْرِيبٌ (٤): صَدِيقِي زَيْد · اُنْظُرْ إِلَى الصُّورَةِ وَاقْرَأِ النَّصَّ ثُمَّ أَجِبْ: مَنِ الْكَاتِبُ؟", german: "Übung 4: Lies den Text Satz für Satz, hör ihn an und lies laut. Wer schreibt den Text? (Khalid)", note: "Nützliche Wörter: زَمِيل (Kommilitone) – صَدِيق (Freund) – جَامِعَة (Universität) – أَيْضاً (auch)." },
       groups: [{ id: "zaid", title: "صَدِيقِي زَيْد", image: ZAID_ROOM, items: ZAID.map(([a, g], n) => phrase(`zaid-${n + 1}`, a, g)) }],
     },
     { kind: "cloze", slug: "step-9", title: "Übung 4: Fragen zum Text", navLabel: "Übung 4 (1–5)", instruction: { arabic: "١ – اِقْرَأْ مَرَّةً أُخْرَى وَأَجِبْ: بَيْتُ مَنْ هَذَا؟ ٢ – أَكْمِلْ … ٥ – مِنْ أَيْنَ زَيْد؟", german: "Übung 4, Fragen 1–5: Antworte mit dem Text." }, items: ZAID_CLOZE },
@@ -315,13 +315,13 @@ export const a1KitabMan: A1Lesson = {
         { id: "d", lines: [{ label: "د", parts: ["هَذِهِ ", gap(["كَامِيرَا سَمَر."], ["كَامِيرَا سَمَر.", "كَامِيرَا زَيْد.", "كَامِيرَا طَلَال."]), " هَذِهِ ", gap(["كَامِيرَتُهَا."], ["كَامِيرَتُهَا.", "كَامِيرَتُهُ.", "كَامِيرَتُهُمَا."])] }] },
       ],
     },
-    { kind: "dialogue", mode: "roleplay", slug: "step-14", title: "Rollenspiel: Khalid und Schaimaa", navLabel: "Rollenspiel", instruction: { arabic: "الْمُحَادَثَةُ · تَدْرِيبٌ (٣): اِسْتَخْدِمِ الْجُمَلَ … لِتَعْمَلَ حِوَارًا مَعَ زَمِيلِكَ.", german: "Spiel die Unterhaltung: du fragst als Khalid oder antwortest als Schaimaa." }, dialogue: khalidShaimaa },
+    { kind: "dialogue", mode: "roleplay", slug: "step-14", title: "Rollenspiel: Khalid und Schaimaa", navLabel: "Rollenspiel", instruction: { arabic: "الْمُحَادَثَةُ · تَدْرِيبٌ (٣): اِسْتَخْدِمِ الْجُمَلَ … لِتَعْمَلَ حِوَاراً مَعَ زَمِيلِكَ.", german: "Spiel die Unterhaltung: du fragst als Khalid oder antwortest als Schaimaa." }, dialogue: khalidShaimaa },
     {
       kind: "cloze",
       slug: "step-15",
       title: "Übung 6: die anderen Dinge im Bild",
       navLabel: "Übung 6",
-      instruction: { arabic: "تَدْرِيبٌ (٦): اُكْتُبْ سُؤَالًا وَإِجَابَةً كَالتَّدْرِيبِ السَّابِقِ لِبَاقِي الْأَشْيَاءِ فِي صُورَةِ تَدْرِيبِ (٤) وَاخْتَرْ صَاحِبَهَا: س: طَبَقُ مَنْ هَذَا؟ ج: هَذَا طَبَقُ زَيْد. هَذَا طَبَقُهُ.", german: "Übung 6: Frag nach den anderen Dingen im Bild – der Besitzer steht beim Bild." },
+      instruction: { arabic: "تَدْرِيبٌ (٦): اُكْتُبْ سُؤَالاً وَإِجَابَةً كَالتَّدْرِيبِ السَّابِقِ لِبَاقِي الْأَشْيَاءِ فِي صُورَةِ تَدْرِيبِ (٤) وَاخْتَرْ صَاحِبَهَا: س: طَبَقُ مَنْ هَذَا؟ ج: هَذَا طَبَقُ زَيْد. هَذَا طَبَقُهُ.", german: "Übung 6: Frag nach den anderen Dingen im Bild – der Besitzer steht beim Bild." },
       items: T6_ITEMS,
     },
   ],

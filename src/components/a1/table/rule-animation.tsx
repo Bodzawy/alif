@@ -134,7 +134,7 @@ export function RuleAnimationPanel({ animation, stepId }: { animation: RuleAnima
                   n === sceneIndex ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-muted"
                 )}
               >
-                <MixedText text={s.title} />
+                <MixedText text={t(s.title)} />
               </button>
             ))}
           </div>
@@ -145,7 +145,7 @@ export function RuleAnimationPanel({ animation, stepId }: { animation: RuleAnima
         <ul className="mt-3 flex flex-wrap gap-2" aria-label="Farben" data-testid="rule-legend">
           {legend.map((role) => (
             <li key={role} className={cn("rounded-full border px-2.5 py-0.5 text-xs font-semibold", LEGEND_CHIP[role])}>
-              <MixedText text={scene.legend[role]!} />
+              <MixedText text={t(scene.legend[role]!)} />
             </li>
           ))}
         </ul>
@@ -194,7 +194,7 @@ export function RuleAnimationPanel({ animation, stepId }: { animation: RuleAnima
       </div>
 
       <p dir="ltr" className="mt-3 min-h-[3.5rem] text-base leading-relaxed" aria-live="polite" data-testid="rule-caption">
-        <MixedText text={frame.caption} />
+        <MixedText text={t(frame.caption)} />
       </p>
 
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">

@@ -155,16 +155,17 @@ describe.each(["dal", "dhal", "waw", "ya"])("the letter %s", (slug) => {
   const lesson = entry(slug);
 
   it("has the eight steps in book order, each with the book's instruction", () => {
-    expect(lesson.steps.map((s) => [s.slug, s.navLabel])).toEqual(LETTER_STEPS.map((label, i) => [`step-${i + 1}`, label]));
-    lesson.steps.forEach((step, i) => {
+    const book = lesson.steps.filter((s) => s.kind !== "picture-test");
+    expect(book.map((s) => [s.slug, s.navLabel])).toEqual(LETTER_STEPS.map((label, i) => [`step-${i + 1}`, label]));
+    book.forEach((step, i) => {
       expect(step.instruction?.german, step.slug).toBeTruthy();
       // The Dal's "Hören" has its own wording instead of the book's line.
       if (BOOK_EXERCISE[i]) expect(step.instruction?.arabic, step.slug).toContain(slug === "dal" && i === 4 ? "التمرين 3" : `تَدْرِيبٌ ${BOOK_EXERCISE[i]}`);
     });
-    expect(lesson.steps[0]!.instruction?.arabic).toContain("(١) النُّطْقُ");
-    expect(lesson.steps[1]!.instruction?.arabic).toContain("(٢) كِتَابَةُ");
+    expect(book[0]!.instruction?.arabic).toContain("(١) النُّطْقُ");
+    expect(book[1]!.instruction?.arabic).toContain("(٢) كِتَابَةُ");
     // تدريب ٥–٧ ("go to the website") have no content in the book; the site does not mention the book (2026-12-24).
-    expect(lesson.steps[5]!.instruction?.note ?? "").not.toMatch(/Buch/);
+    expect(book[5]!.instruction?.note ?? "").not.toMatch(/Buch/);
   });
 
   it("(١) النطق: the sound with Fatha, Kasra, Damma, then exactly the book's words – Arabic, German, transliteration, the right picture", () => {

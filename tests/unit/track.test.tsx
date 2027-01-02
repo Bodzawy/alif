@@ -61,7 +61,7 @@ describe("the programme dialog", () => {
     act(() => chooseLocale("en"));
     await act(async () => undefined);
     expect(dialog()).toHaveAttribute("open");
-    expect(dialog()).toHaveTextContent("Welcome to Alif! Choose your programme");
+    expect(dialog()).toHaveTextContent("Welcome to Arabisan! Choose your programme");
     expect(dialog()).toHaveTextContent("Speak Arabic clearly.");
   });
 
@@ -75,9 +75,9 @@ describe("the programme dialog", () => {
     );
     await act(async () => undefined);
     expect(dialog()).toHaveAttribute("open");
-    expect(dialog()).toHaveTextContent("ALIF Speaking – Beginner");
+    expect(dialog()).toHaveTextContent("ARABISAN Speaking – Beginner");
     expect(dialog()).toHaveTextContent("التحدّث باللغة العربية – مستوى مبتدئ");
-    expect(dialog()).toHaveTextContent("ALIF Pronunciation – Advanced");
+    expect(dialog()).toHaveTextContent("ARABISAN Pronunciation – Advanced");
     expect(dialog()).toHaveTextContent("النطق الفصيح للعربية القرآنية – مستوى متقدم");
     expect(screen.queryByTestId("track-close")).toBeNull();
     const esc = new Event("cancel", { cancelable: true });

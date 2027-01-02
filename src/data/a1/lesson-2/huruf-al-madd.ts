@@ -128,7 +128,7 @@ export const a1HurufAlMadd: A1Lesson = {
       slug: "step-1",
       title: "Langes ā: بَا · بَ",
       navLabel: "Langes ā",
-      instruction: { arabic: "أَوَّلًا: الْمَدُّ بِالْأَلِفِ", german: "Lange Vokale (حُرُوفُ الْمَدّ): ein langes ā wird mit Alif geschrieben – ein kurzes a nur mit der Fatha." },
+      instruction: { arabic: "أَوَّلاً: الْمَدُّ بِالْأَلِفِ", german: "Lange Vokale (حُرُوفُ الْمَدّ): ein langes ā wird mit Alif geschrieben – ein kurzes a nur mit der Fatha." },
       sections: [
         {
           id: "alif-pairs",
@@ -170,7 +170,7 @@ export const a1HurufAlMadd: A1Lesson = {
       slug: "step-2",
       title: "Langes ū: بُو · بُ",
       navLabel: "Langes ū",
-      instruction: { arabic: "ثَانِيًا: الْمَدُّ بِالْوَاوِ", german: "Ein langes ū wird mit Waw geschrieben – ein kurzes u nur mit der Damma." },
+      instruction: { arabic: "ثَانِياً: الْمَدُّ بِالْوَاوِ", german: "Ein langes ū wird mit Waw geschrieben – ein kurzes u nur mit der Damma." },
       sections: [
         {
           id: "waw-pairs",
@@ -195,7 +195,7 @@ export const a1HurufAlMadd: A1Lesson = {
       slug: "step-3",
       title: "Langes ī: بِي · بِ",
       navLabel: "Langes ī",
-      instruction: { arabic: "ثَالِثًا: الْمَدُّ بِالْيَاءِ", german: "Ein langes ī wird mit Ya geschrieben – ein kurzes i nur mit der Kasra." },
+      instruction: { arabic: "ثَالِثاً: الْمَدُّ بِالْيَاءِ", german: "Ein langes ī wird mit Ya geschrieben – ein kurzes i nur mit der Kasra." },
       sections: [
         {
           id: "ya-pairs",
@@ -344,7 +344,7 @@ export const a1HurufAlMadd: A1Lesson = {
       title: "Übung 7: Lesen und unterstreichen",
       navLabel: "Übung 7",
       instruction: {
-        arabic: "تَدْرِيبٌ (٧): ١) اِقْرَأْ هَذِهِ الْكَلِمَاتِ. ٢) ضَعْ خَطًّا تَحْتَ الْكَلِمَاتِ الَّتِي لَيْسَتْ بِهَا حُرُوفُ مَدٍّ.",
+        arabic: "تَدْرِيبٌ (٧): ١) اِقْرَأْ هَذِهِ الْكَلِمَاتِ. ٢) ضَعْ خَطّاً تَحْتَ الْكَلِمَاتِ الَّتِي لَيْسَتْ بِهَا حُرُوفُ مَدٍّ.",
         german: "Übung 7: Lies die Wörter (tippe auf 🔊 zum Anhören). Dann unterstreiche die Wörter OHNE Dehnungsbuchstaben.",
       },
       pick: { find: "no-madd", goal: "Unterstreiche die Wörter ohne Dehnungsbuchstaben (ohne langes ā, ū, ī).", words: READ_WORDS.map((arabic, n) => ({ id: `w${n + 1}`, arabic })) },
@@ -365,7 +365,7 @@ export const a1HurufAlMadd: A1Lesson = {
       instruction: {
         arabic: "تَدْرِيبٌ (٩): اُكْتُبْ مَا يُمْلَى عَلَيْكَ.",
         german: "Übung 9: Diktat – hör zu und schreib das ganze Wort.",
-        note: "Alif diktiert zehn Wörter aus Übung 7 (nur Buchstaben, die du schon kennst).",
+        note: "Arabisan diktiert zehn Wörter aus Übung 7 (nur Buchstaben, die du schon kennst).",
       },
       gaps: gaps2(
         "listen",

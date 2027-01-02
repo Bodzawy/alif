@@ -95,7 +95,7 @@ export function QuizList({ items, progressKey }: { items: QuizItem[]; progressKe
                                 picked ? (ok ? "border-success bg-success-soft text-success" : "border-destructive bg-destructive/10 text-destructive") : "bg-background hover:border-primary/50 hover:bg-primary-soft/50"
                               )}
                             >
-                              {option.startsWith("/images/") ? <Image src={option} alt={`Bild ${o + 1}`} width={96} height={72} unoptimized /> : <span lang="ar">{option}</span>}
+                              {option.startsWith("/images/") ? <Image src={option} alt={`Bild ${o + 1}`} width={96} height={72} unoptimized /> : <span lang="ar" dir="auto">{t(option)}</span>}
                               {picked && (ok ? <Check className="h-5 w-5 shrink-0" aria-label={t("richtig")} /> : <X className="h-5 w-5 shrink-0" aria-label={t("falsch – wähle neu")} />)}
                             </button>
                           );
@@ -106,7 +106,7 @@ export function QuizList({ items, progressKey }: { items: QuizItem[]; progressKe
                 })}
                 {itemRight && item.note && (
                   <p dir="ltr" role="status" className="mt-3 rounded-xl bg-success-soft px-3 py-2 text-sm text-success" data-testid={`quiz-note-${item.id}`}>
-                    {item.note}
+                    {t(item.note)}
                   </p>
                 )}
               </SheetRow>

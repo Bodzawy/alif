@@ -24,8 +24,8 @@ export function roundScore(results: readonly LetterResult[]): number {
 export type ScoreRating = { arabic: string; german: string };
 
 export function scoreRating(score: number): ScoreRating {
-  if (score >= 100) return { arabic: "ممتاز جدًا", german: "Hervorragend – alles beim ersten Versuch!" };
+  if (score >= 100) return { arabic: "ممتاز جداً", german: "Hervorragend – alles beim ersten Versuch!" };
   if (score >= 90) return { arabic: "ممتاز", german: "Sehr gut" };
-  if (score >= 80) return { arabic: "جيد جدًا", german: "Gut" };
+  if (score >= 80) return { arabic: "جيد جداً", german: "Gut" };
   return { arabic: "يحتاج إلى مزيد من التدريب", german: "Übe diese Runde noch einmal" };
 }

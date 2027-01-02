@@ -1,9 +1,9 @@
-// The «أَيْضًا» trick for the tanwin (Dec 2026, after docs/evaluation-exam.md). IQRA learned from
+// The «أَيْضاً» trick for the tanwin (Dec 2026, after docs/evaluation-exam.md). IQRA learned from
 // reciters, who stop on a word WITHOUT its tanwin, so it rarely writes the tanwin n at the END of a
 // recording (76 % of our correct word clips, 0 of 6 of a real learner's «جديد»). In the middle of a
 // phrase it writes it almost always (15 of 16 in our sentence clips, before a letter that is not
-// و ر م ل ي ن). So: glue a recorded «أَيْضًا» right after the learner's word, send that to IQRA, and
-// look for the n before أيضًا. Only measures; no app behaviour changes.
+// و ر م ل ي ن). So: glue a recorded «أَيْضاً» right after the learner's word, send that to IQRA, and
+// look for the n before أيضاً. Only measures; no app behaviour changes.
 //
 // Clips (the ones of measure-evaluation.ts, results/eval-measure.jsonl; nothing new is synthesised):
 //   recorded – correct word clips spoken with tanwin (they have it: no left-out version exists);
@@ -13,7 +13,7 @@
 //
 // usage (repo root; ffmpeg on the PATH; .env.local as for measure-evaluation.ts):
 //   node --env-file=.env.local node_modules/vite-node/vite-node.mjs -c vitest.config.mts scripts/measure-tanwin-splice.ts --
-//     --carrier=<audio of أَيْضًا> [--name=reham] [--gap=0] [--concurrency=3] [--limit=N] [--only=probe|recorded] [--analyse]
+//     --carrier=<audio of أَيْضاً> [--name=reham] [--gap=0] [--concurrency=3] [--limit=N] [--only=probe|recorded] [--analyse]
 //     --nun=<recording> --part=1|2|3   (a real voice: does IQRA hear a final ن / the tanwin? see NUN_PARTS)
 import "./measure-as-library";
 
@@ -117,19 +117,19 @@ const SHORT = /^(a|A|i|I|u|U)$/;
 const N = /^nn?$/;
 
 /**
- * IQRA's tokens of word + أيضًا → the word's tokens alone: the carrier begins at the LAST y followed by
- * a D-like sound (أيضًا = < a y D A …). The a before that y and the sound before it (IQRA writes the
- * hamza of أيضًا as <, or hears it as b, g …) belong to the carrier too, unless that sound is an n:
+ * IQRA's tokens of word + أيضاً → the word's tokens alone: the carrier begins at the LAST y followed by
+ * a D-like sound (أيضاً = < a y D A …). The a before that y and the sound before it (IQRA writes the
+ * hamza of أيضاً as <, or hears it as b, g …) belong to the carrier too, unless that sound is an n:
  * an n there is the word's own (the tanwin). null: the carrier was not found.
  */
 export function wordPart(tokens: string[]): string[] | null {
   for (let k = tokens.length - 2; k >= 0; k--) {
     if (!/^yy?$/.test(tokens[k]!) || !/^(DD?|dd?|ZZ?|zz?|TT?|tt?|\*\*?)$/.test(tokens[k + 1]!)) continue;
     let j = k - 1;
-    // IQRA sometimes hears أيضًا as «< a r y D …».
+    // IQRA sometimes hears أيضاً as «< a r y D …».
     if (j >= 1 && /^(r|l)$/.test(tokens[j]!) && VOWEL.test(tokens[j - 1]!)) j--;
     if (j >= 0 && VOWEL.test(tokens[j]!)) j--;
-    // The hamza of أيضًا: written < (or E), or heard as another sound right after the tanwin n («u n b a y»).
+    // The hamza of أيضاً: written < (or E), or heard as another sound right after the tanwin n («u n b a y»).
     // Another sound after anything else is the word's own last letter (أَرْنَب: «n aa b a y»).
     if (j >= 0 && (/^(<<?|EE?)$/.test(tokens[j]!) || (j >= 1 && !VOWEL.test(tokens[j]!) && !N.test(tokens[j]!) && N.test(tokens[j - 1]!)))) j--;
     return tokens.slice(0, j + 1);
@@ -193,7 +193,7 @@ function analyse() {
   const results = [...readResults().values()];
   console.log(`\n${path.basename(JSONL)}: ${results.length} clips\n`);
   const groups = [...new Set(results.map((r) => r.group))];
-  console.log(`${"".padEnd(32)} ${"n heard, word alone".padEnd(22)} ${"n heard, + أيضًا".padEnd(20)} carrier not found`);
+  console.log(`${"".padEnd(32)} ${"n heard, word alone".padEnd(22)} ${"n heard, + أيضاً".padEnd(20)} carrier not found`);
   for (const g of groups) {
     const rs = results.filter((r) => r.group === g);
     const before = rs.filter((r) => tanwinHeard(r.baseline, r.text)).length;
@@ -203,13 +203,13 @@ function analyse() {
     console.log(`${g.padEnd(32)} ${`${pct(before, rs.length)} (${before}/${rs.length})`.padEnd(22)} ${`${pct(after, rs.length)} (${after}/${rs.length})`.padEnd(20)} ${missing}`);
   }
   // The whole Advanced decision (the app's own rules and Azure answer), today vs. IQRA's tokens of
-  // word + أيضًا (the carrier cut off): does the trick also keep the other letters right?
+  // word + أيضاً (the carrier cut off): does the trick also keep the other letters right?
   const rows = new Map(readRows().map((r) => [`${r.source}|${r.target}|${r.text}|${r.voice}`, r]));
-  // No tanwin check at all (the doc's proposal 1), on the word alone and on the word part of word + أيضًا
-  // (the second shows whether gluing أيضًا changes how IQRA hears the OTHER letters).
+  // No tanwin check at all (the doc's proposal 1), on the word alone and on the word part of word + أيضاً
+  // (the second shows whether gluing أيضاً changes how IQRA hears the OTHER letters).
   const noCheck = (row: Row) => (usable(row.azure) ? advancedWith(changed(CONDITION_RULES, row.target, noTanwinCheck), row, row.azure).passed : false);
   const spliced = (r: Result): Row => ({ ...rows.get(r.key)!, iqra: (r.spliced && wordPart(r.spliced)) ?? r.baseline });
-  console.log(`\nAdvanced (ALIF Pronunciation) accepts:${"".padEnd(4)} today   no tanwin check   with أيضًا   letters only, with أيضًا`);
+  console.log(`\nAdvanced (ALIF Pronunciation) accepts:${"".padEnd(4)} today   no tanwin check   with أيضاً   letters only, with أيضاً`);
   for (const g of groups) {
     const rs = results.filter((r) => r.group === g && rows.has(r.key));
     const count = (f: (r: Result) => boolean) => pct(rs.filter(f).length, rs.length);
@@ -221,18 +221,18 @@ function analyse() {
       const v = judge({ ...rows.get(r.key)!, iqra: (r.spliced && wordPart(r.spliced)) ?? r.baseline }, "pronunciation");
       if (!v.passed) reasons.set(v.rule, (reasons.get(v.rule) ?? 0) + 1);
     }
-    console.log(`    rejected with أيضًا because: ${[...reasons].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(", ") || "–"}`);
+    console.log(`    rejected with أيضاً because: ${[...reasons].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(", ") || "–"}`);
   }
   if (process.argv.includes("--misses")) for (const g of groups) {
     const wrong = results.filter((r) => r.group === g && tanwinHeard(r.spliced && wordPart(r.spliced), r.text) === g.includes("LEFT OUT"));
-    console.log(`\n${g} – ${g.includes("LEFT OUT") ? "n invented" : "n missed"} with أيضًا (${wrong.length}):`);
-    for (const r of wrong) console.log(`  ${r.text.padEnd(14)} ${r.voice.padEnd(9)} alone: ${r.baseline.join(" ").padEnd(26)} + أيضًا: ${r.spliced?.join(" ") ?? "–"}`);
+    console.log(`\n${g} – ${g.includes("LEFT OUT") ? "n invented" : "n missed"} with أيضاً (${wrong.length}):`);
+    for (const r of wrong) console.log(`  ${r.text.padEnd(14)} ${r.voice.padEnd(9)} alone: ${r.baseline.join(" ").padEnd(26)} + أيضاً: ${r.spliced?.join(" ") ?? "–"}`);
   }
   for (const g of groups) {
     console.log(`\n${g} – examples:`);
     for (const r of results.filter((x) => x.group === g).slice(0, 12)) {
       const part = r.spliced ? wordPart(r.spliced) : null;
-      console.log(`  ${r.text.padEnd(14)} ${r.voice.padEnd(9)} alone: ${r.baseline.join(" ").padEnd(26)} + أيضًا: ${r.spliced?.join(" ") ?? "–"}  → ${tanwinHeard(part, r.text) ? "n" : "no n"}`);
+      console.log(`  ${r.text.padEnd(14)} ${r.voice.padEnd(9)} alone: ${r.baseline.join(" ").padEnd(26)} + أيضاً: ${r.spliced?.join(" ") ?? "–"}  → ${tanwinHeard(part, r.text) ? "n" : "no n"}`);
     }
   }
 }
@@ -284,7 +284,7 @@ async function voice(file: string, carrier: { samples: Float32Array; level: numb
     out.push({ ...job, seconds: [a, b], alone, glued, part, azure: primary?.accuracy ?? null, nAlone: tanwinHeard(alone, job.text), nGlued: tanwinHeard(part, job.text), today, trick });
     console.log(
       `${job.text.padEnd(10)} azure ${String(primary?.accuracy ?? "–").padEnd(4)} alone: ${(alone ?? []).join(" ").padEnd(24)} ${tanwinHeard(alone, job.text) ? "n " : "– "} ${today.passed ? "PASS" : "fail"} ${today.passed ? "" : today.rule.padEnd(20)}` +
-        ` | + أيضًا: ${(glued ?? []).join(" ").padEnd(34)} ${tanwinHeard(part, job.text) ? "n " : "– "} ${trick.passed ? "PASS" : "fail"} ${trick.passed ? "" : trick.rule}`
+        ` | + أيضاً: ${(glued ?? []).join(" ").padEnd(34)} ${tanwinHeard(part, job.text) ? "n " : "– "} ${trick.passed ? "PASS" : "fail"} ${trick.passed ? "" : trick.rule}`
     );
   }
   const json = path.join(path.dirname(file), `${path.basename(file).replace(/\.[^.]+$/, "")}-results.json`);
@@ -293,16 +293,16 @@ async function voice(file: string, carrier: { samples: Float32Array; level: numb
     const rs = out.filter((r) => r.variant === variant);
     const count = (f: (r: Record<string, unknown>) => boolean) => rs.filter(f).length;
     console.log(
-      `${variant.padEnd(16)} n heard alone ${count((r) => !!r.nAlone)}/${rs.length}, with أيضًا ${count((r) => !!r.nGlued)}/${rs.length} · Advanced accepts today ${count((r) => (r.today as { passed: boolean }).passed)}/${rs.length}, with أيضًا ${count((r) => (r.trick as { passed: boolean }).passed)}/${rs.length}`
+      `${variant.padEnd(16)} n heard alone ${count((r) => !!r.nAlone)}/${rs.length}, with أيضاً ${count((r) => !!r.nGlued)}/${rs.length} · Advanced accepts today ${count((r) => (r.today as { passed: boolean }).passed)}/${rs.length}, with أيضاً ${count((r) => (r.trick as { passed: boolean }).passed)}/${rs.length}`
     );
   }
   console.log(`→ ${path.relative(ROOT, json)}`);
 }
 
 /**
- * --phrases=<recording>: the speaker SAYS «قَدِيمٌ أَيْضًا» in one breath (real wasl), the ten words with
- * their tanwin, a long pause, then the same ten without it (قَدِيمْ أَيْضًا). Each phrase is cut out,
- * trimmed as the browser does, and sent to IQRA; the n is looked for before the spoken أيضًا.
+ * --phrases=<recording>: the speaker SAYS «قَدِيمٌ أَيْضاً» in one breath (real wasl), the ten words with
+ * their tanwin, a long pause, then the same ten without it (قَدِيمْ أَيْضاً). Each phrase is cut out,
+ * trimmed as the browser does, and sent to IQRA; the n is looked for before the spoken أيضاً.
  */
 async function phrases(file: string) {
   const { probeWords, withoutTanwin } = await import("./measure-evaluation");
@@ -320,13 +320,13 @@ async function phrases(file: string) {
     const part = heard ? wordPart(heard) : null;
     const n = tanwinHeard(part, job.text);
     out.push({ ...job, seconds: [a, b], heard, part, n });
-    console.log(`${`${job.text} أَيْضًا`.padEnd(18)} ${(heard ?? []).join(" ").padEnd(40)} ${part ? (n ? "n" : "–") : "أيضًا not found"}`);
+    console.log(`${`${job.text} أَيْضاً`.padEnd(18)} ${(heard ?? []).join(" ").padEnd(40)} ${part ? (n ? "n" : "–") : "أيضاً not found"}`);
   }
   const json = path.join(path.dirname(file), `${path.basename(file).replace(/\.[^.]+$/, "")}-phrases.json`);
   writeFileSync(json, JSON.stringify(out, null, 1));
   for (const variant of ["correct", "tanwin left out"]) {
     const rs = out.filter((r) => r.variant === variant);
-    console.log(`${variant.padEnd(16)} n heard before أيضًا: ${rs.filter((r) => r.n).length}/${rs.length}`);
+    console.log(`${variant.padEnd(16)} n heard before أيضاً: ${rs.filter((r) => r.n).length}/${rs.length}`);
   }
   console.log(`→ ${path.relative(ROOT, json)}`);
 }
@@ -375,7 +375,7 @@ async function nun(file: string, part: string) {
 
 // ---------------------------------------------------------------------------
 // --glue=<recording> (the --voice recording: ten words with tanwin, then the same ten without):
-// Reham's idea (2026-12-13): instead of أَيْضًا, glue a meaningless syllable from another place in the
+// Reham's idea (2026-12-13): instead of أَيْضاً, glue a meaningless syllable from another place in the
 // mouth (خَا، عَ …, the app's own recordings) right after the word, no pause; IQRA only (no Azure).
 // The word's part is everything before the LAST sound that stands for the syllable's first letter.
 
@@ -436,10 +436,10 @@ async function main() {
   if (arg("nun")) return nun(arg("nun")!, arg("part") ?? "1");
   if (arg("phrases")) return phrases(arg("phrases")!);
   if (arg("voice")) {
-    if (!carrierFile || !existsSync(carrierFile)) throw new Error("--carrier=<audio file of أَيْضًا> is required");
+    if (!carrierFile || !existsSync(carrierFile)) throw new Error("--carrier=<audio file of أَيْضاً> is required");
     return voice(arg("voice")!, loadCarrier(carrierFile));
   }
-  if (!carrierFile || !existsSync(carrierFile)) throw new Error("--carrier=<audio file of أَيْضًا> is required");
+  if (!carrierFile || !existsSync(carrierFile)) throw new Error("--carrier=<audio file of أَيْضاً> is required");
   const carrier = loadCarrier(carrierFile);
   const alone = await iqra(await toWavBuffer(concat([silence(350), carrier.samples, silence(350)])));
   console.log(`carrier ${path.basename(carrierFile)}: ${(carrier.samples.length / SR).toFixed(2)} s, IQRA alone: ${alone?.join(" ") ?? "–"}`);

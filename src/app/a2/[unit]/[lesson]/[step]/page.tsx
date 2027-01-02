@@ -202,9 +202,9 @@ export default async function A2StepPage({ params }: { params: Promise<Params> }
         <ReadingStep parts={step.parts} {...writing} progressKey={progressKey} />
       ) : step.kind === "sentences" ? (
         <SentencesStep items={step.items} progressKey={progressKey} image={step.image} />
-      ) : (
+      ) : step.kind === "gaps" ? (
         <GapsStep gaps={step.gaps} availableAudio={availableAudio(step.gaps.audioBase)} progressKey={progressKey} />
-      )}
+      ) : null}
 
       {(
         <div className="mt-10 flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">

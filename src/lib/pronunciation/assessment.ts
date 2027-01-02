@@ -1,13 +1,14 @@
 import type { Track } from "@/lib/track";
 
+import { ACCEPTED_SOUND, saidWithAcceptedSound } from "./accepted-sounds";
 import { ACCEPTED_BY_AZURE, BEGINNER_AZURE_ACCEPTS, BEGINNER_WORD_BY_AZURE } from "./beginner-azure";
-import { containsShare, evaluateLetterConditions, normalizedText } from "./condition-engine";
+import { containsShare, evaluateLetterConditions, matchesCondition, normalizedText } from "./condition-engine";
 import { MIM_NUN_MIN_ACCURACY, MIM_NUN_SECOND_JUDGE, mimNunReadings } from "./mim-nun";
 import { ARABIC_LETTERS } from "./letters";
 import { evaluateNearest } from "./nearest-letters";
 import { BEGINNER_RULES, VOCABULARY_RULES } from "./rules";
 import { evaluateSound, judgesSound } from "./sound-models";
-import { phonemesForRules } from "./tanwin-model";
+import { phonemesForRules, tanwinSaid } from "./tanwin-model";
 import { NO_MATCHING_RULE } from "./types";
 import type { AzureAssessment, FailureReason, IqraResult, PronunciationResponse, TanwinResult } from "./types";
 
@@ -199,10 +200,28 @@ export function buildAssessment({ target, primary, iqra, track = "pronunciation"
     feedback = { ...beginnerExcellent(target), conditions: [ACCEPTED_BY_AZURE] };
   }
 
+  // ر said as غ, ج said as ش: IQRA heard the rest of the word, Azure has no say (accepted-sounds.ts).
+  let acceptedSound = false;
+  if (!singleSound && !isSentence(target) && feedback?.rule !== "excellent" && saidWithAcceptedSound(target, iqraPhonemes)) {
+    const rules = VOCABULARY_RULES[target];
+    // The word's own checks of the Hamza, the first vowel and the Tanwin (Advanced), without Azure's minimum.
+    const context = { azureAccuracy: 100, azureRecognized: target, iqraPhonemes };
+    const wrong = (rule: string) => !!rules?.[rule] && rules[rule]!.conditions.every((condition) => matchesCondition(condition, context));
+    const refused =
+      track !== "speaking" &&
+      (wrong("said_without_hamza") || wrong("said_wrong_vowel") || (!!rules?.said_without_tanwin && !tanwinSaid(target, iqraPhonemes, tanwin)));
+    const excellent = (track === "speaking" ? BEGINNER_RULES : VOCABULARY_RULES)[target]?.excellent;
+    if (!refused && excellent) {
+      feedback = { rule: "excellent", message: excellent.message, conditions: [ACCEPTED_SOUND] };
+      acceptedSound = true;
+      failureReason = null;
+    }
+  }
+
   if (feedback) {
     // The conditions file, not the legacy score alone, decides whether this
     // attempt passes, but Azure's minimum score checks remain mandatory.
-    passed = feedback.rule === "excellent" && (singleSound || azurePassed);
+    passed = feedback.rule === "excellent" && (singleSound || acceptedSound || azurePassed);
     if (!passed && failureReason === null) {
       failureReason = "rule_not_matched";
     }

@@ -22,6 +22,8 @@ import { SentencesStep } from "@/components/a1/sentences/sentences-step";
 import { QuizStep } from "@/components/a1/quiz/quiz-step";
 import { SpellStep } from "@/components/a1/spell/spell-step";
 import { MatchStep } from "@/components/a1/match/match-step";
+import { AfterTest, TestGate } from "@/components/a1/picture-test/test-gate";
+import { PictureTestStep } from "@/components/a1/picture-test/picture-test-step";
 import { PositionsStep } from "@/components/a1/positions/positions-step";
 import { hasWideTable } from "@/components/a1/table/layout";
 import { TableStep } from "@/components/a1/table/table-step";
@@ -80,6 +82,12 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
   const progressKey = a1StepKey(unit, lesson, step.slug);
   const previous = lesson.steps[index - 1];
   const next = lesson.steps[index + 1];
+  /** The words the picture test asks about. */
+  const wordsStep = lesson.steps.find((item) => item.kind === "sound-words");
+  /** The steps after the picture test open only once it is passed. */
+  const testAt = lesson.steps.findIndex((item) => item.kind === "picture-test");
+  const test = testAt >= 0 ? { at: testAt, key: a1StepKey(unit, lesson, lesson.steps[testAt]!.slug), href: a1StepHref(unit, lesson, lesson.steps[testAt]!.slug) } : undefined;
+  const gated = test && index > test.at;
   /** For the celebration when the whole lesson is done: every exercise of every part, and the next lesson. */
   const lessonParts = unit.lessons.map((part) => part.steps.map((item) => a1StepKey(unit, part, item.slug)));
   const nextUnit = A1_LEVEL.units[A1_LEVEL.units.findIndex((u) => u.slug === unit.slug) + 1];
@@ -91,6 +99,7 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
       <StepSidebar
         current={index}
+        gate={test && { testKey: test.key, after: test.at }}
         items={lesson.steps.map((item) => ({ slug: item.slug, title: item.title, href: a1StepHref(unit, lesson, item.slug), progressKey: a1StepKey(unit, lesson, item.slug) }))}
       />
       <div className="min-w-0 flex-1">
@@ -132,7 +141,7 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
       <div
         className={cn(
           "mx-auto",
-        step.kind === "dialogue" || step.kind === "letter-find" || step.kind === "word-pick" || step.kind === "spell"
+        step.kind === "dialogue" || step.kind === "picture-test" || step.kind === "letter-find" || step.kind === "word-pick" || step.kind === "spell"
             ? "max-w-3xl"
             : step.kind === "table" && hasWideTable(step.tables)
               ? "max-w-5xl"
@@ -154,7 +163,7 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
               </div>
             </BookLine>
           )}
-          <InstructionTranslation german={step.instruction.german} arabic={step.instruction.arabic} />
+          <InstructionTranslation german={step.instruction.german} arabic={step.instruction.arabic} listen={step.kind === "table"} />
           {step.instruction.note && (
             <p className="mt-1 whitespace-pre-line text-sm text-muted-foreground" data-testid="step-instruction-note">
               <TMixed text={step.instruction.note} />
@@ -163,7 +172,8 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
         </div>
       )}
 
-      {step.kind === "sound-words" || step.kind === "words" ? (
+      {(() => {
+        const exercise = step.kind === "sound-words" || step.kind === "words" ? (
         <GuidedSoundWords groups={step.groups} progressKey={progressKey} />
       ) : step.kind === "forms" ? (
         <FormsStep forms={step.forms} availableAudio={availableAudio(step.forms.audioBase)} progressKey={progressKey} />
@@ -193,6 +203,8 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
         <SpellStep words={step.words} progressKey={progressKey} />
       ) : step.kind === "quiz" ? (
         <QuizStep items={step.items} progressKey={progressKey} />
+      ) : step.kind === "picture-test" ? (
+        <PictureTestStep items={step.items} progressKey={progressKey} wordsKey={a1StepKey(unit, lesson, wordsStep!.slug)} wordsHref={a1StepHref(unit, lesson, wordsStep!.slug)} />
       ) : step.kind === "cloze" ? (
         <ClozeStep items={step.items} bank={step.bank} progressKey={progressKey} />
       ) : step.kind === "order" ? (
@@ -203,7 +215,9 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
         <SentencesStep items={step.items} progressKey={progressKey} image={step.image} />
       ) : (
         <GapsStep gaps={step.gaps} availableAudio={availableAudio(step.gaps.audioBase)} progressKey={progressKey} />
-      )}
+      );
+        return gated ? <TestGate testKey={test.key} testHref={test.href}>{exercise}</TestGate> : exercise;
+      })()}
 
       </div>
       </div>
@@ -218,9 +232,17 @@ export default async function A1StepPage({ params }: { params: Promise<Params> }
             <span />
           )}
           {next ? (
-            <Link href={a1StepHref(unit, lesson, next.slug)} className={buttonClasses({ size: "lg" })} data-testid="step-next">
+            test && index === test.at ? (
+              <AfterTest testKey={test.key}>
+                <Link href={a1StepHref(unit, lesson, next.slug)} className={buttonClasses({ size: "lg" })} data-testid="step-next">
               <T>Weiter:</T> <T>{navLabel(next)}</T> <ArrowRight className="h-5 w-5" aria-hidden />
             </Link>
+              </AfterTest>
+            ) : (
+              <Link href={a1StepHref(unit, lesson, next.slug)} className={buttonClasses({ size: "lg" })} data-testid="step-next">
+              <T>Weiter:</T> <T>{navLabel(next)}</T> <ArrowRight className="h-5 w-5" aria-hidden />
+            </Link>
+            )
           ) : (
             // The last step: back to the lesson's contents, or on to its next entry.
             <div className="flex flex-col-reverse gap-3 sm:flex-row">

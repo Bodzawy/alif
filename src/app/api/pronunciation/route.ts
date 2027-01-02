@@ -1,4 +1,5 @@
 import { MAX_UPLOAD_BYTES, MIN_AUDIO_MS, readWavHeader } from "@/lib/audio/wav-header";
+import { mayUseAcceptedSound } from "@/lib/pronunciation/accepted-sounds";
 import { buildAssessment, hasUsableAzureScores, speakingAzurePassed, speakingNeedsIqra } from "@/lib/pronunciation/assessment";
 import { ACCEPTED_BY_AZURE } from "@/lib/pronunciation/beginner-azure";
 import { ruleDecidedWithoutIqra } from "@/lib/pronunciation/condition-engine";
@@ -109,7 +110,8 @@ export async function POST(request: Request) {
     // failure); Azure is required. Each one is timed for the log.
     const timings: Timings = { azureMs: null, iqraMs: null };
     const singleSound = judgesSound(target);
-    const askIqra = singleSound || track !== "speaking" || speakingNeedsIqra(target);
+    const acceptedSound = mayUseAcceptedSound(target);
+    const askIqra = singleSound || track !== "speaking" || speakingNeedsIqra(target) || acceptedSound;
     const askTanwin = !singleSound && track !== "speaking" && checksTanwin(target);
     if (askTanwin || singleSound) timings.tanwinMs = null;
     const tanwinPending = askTanwin || singleSound ? timed(assessTanwin(audioBuffer, target, iqraCancel.signal), (ms) => (timings.tanwinMs = ms)) : Promise.resolve(undefined);
@@ -147,7 +149,7 @@ export async function POST(request: Request) {
     // every passing rule needs), IQRA cannot change the answer: answer now
     // instead of waiting for it. The result is the same; only details.iqra is
     // null and conditionEvaluation.iqraPhonemes empty.
-    const decidedWithoutIqra = singleSound
+    const decidedWithoutIqra = singleSound || acceptedSound
       ? false
       : track === "speaking"
         ? !askIqra || !speakingAzurePassed(primary, target)

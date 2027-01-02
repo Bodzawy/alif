@@ -14,7 +14,7 @@ export async function sendMail({ to, subject, text, html }: { to: string; subjec
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.MAIL_FROM ?? "Alif <onboarding@resend.dev>", to: [to], subject, text, html }),
+      body: JSON.stringify({ from: process.env.MAIL_FROM ?? "Arabisan <onboarding@resend.dev>", to: [to], subject, text, html }),
     });
     if (!response.ok) console.error(`[mail] Resend answered ${response.status}: ${await response.text()}`);
     return response.ok;
@@ -34,11 +34,11 @@ function layout(title: string, body: string, buttonLabel: string, url: string) {
 }
 
 export function sendVerificationMail(to: string, name: string, url: string) {
-  const body = `Hallo ${name}, bitte bestätige deine E-Mail-Adresse für Alif.`;
-  return sendMail({ to, subject: "Alif – E-Mail-Adresse bestätigen", text: `${body}\n${url}`, html: layout("E-Mail bestätigen", body, "E-Mail bestätigen", url) });
+  const body = `Hallo ${name}, bitte bestätige deine E-Mail-Adresse für Arabisan.`;
+  return sendMail({ to, subject: "Arabisan – E-Mail-Adresse bestätigen", text: `${body}\n${url}`, html: layout("E-Mail bestätigen", body, "E-Mail bestätigen", url) });
 }
 
 export function sendResetMail(to: string, name: string, url: string) {
-  const body = `Hallo ${name}, über diesen Link kannst du ein neues Passwort für Alif festlegen. Er gilt eine Stunde. Wenn du das nicht angefordert hast, ignoriere diese Mail.`;
-  return sendMail({ to, subject: "Alif – Passwort zurücksetzen", text: `${body}\n${url}`, html: layout("Passwort zurücksetzen", body, "Neues Passwort festlegen", url) });
+  const body = `Hallo ${name}, über diesen Link kannst du ein neues Passwort für Arabisan festlegen. Er gilt eine Stunde. Wenn du das nicht angefordert hast, ignoriere diese Mail.`;
+  return sendMail({ to, subject: "Arabisan – Passwort zurücksetzen", text: `${body}\n${url}`, html: layout("Passwort zurücksetzen", body, "Neues Passwort festlegen", url) });
 }

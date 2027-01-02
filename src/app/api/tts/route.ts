@@ -78,7 +78,7 @@ export async function POST(request: Request) {
           "Ocp-Apim-Subscription-Key": azure.key,
           "Content-Type": "application/ssml+xml",
           "X-Microsoft-OutputFormat": TTS_OUTPUT_FORMAT,
-          "User-Agent": "Alif",
+          "User-Agent": "Arabisan",
         },
         body: plainSsml,
         signal: AbortSignal.timeout(TTS_TIMEOUT_MS),

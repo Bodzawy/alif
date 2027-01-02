@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import type { SpellWord } from "@/data/types";
 import { spellChoices, spellLetters } from "@/lib/arabic/spell";
 import { getLessonProgress, markExercisePassed, markLessonCompleted, subscribeProgress } from "@/lib/progress";
+import { asWritten } from "@/lib/arabic/written-meaning";
 import { cn } from "@/lib/utils";
 import { T, useT } from "@/i18n/use-locale";
 
@@ -66,7 +67,7 @@ export function SpellStep({ words, progressKey }: { words: SpellWord[]; progress
         <p lang="ar" dir="rtl" className="font-arabic text-6xl font-bold leading-[1.8]" data-testid="spell-word">
           {word.arabic}
         </p>
-        <p dir="auto" className="font-semibold">{t(word.german)}</p>
+        <p dir="auto" className="font-semibold">{asWritten(t(word.german), word.arabic)}</p>
         <ListenButton text={word.arabic} label={`${t("Anhören")}: ${t(word.german)}`} className="mt-2" testId="spell-listen" />
 
         <p className="mt-5 text-sm text-muted-foreground"><T>Schreib die Buchstaben getrennt – von rechts nach links.</T></p>

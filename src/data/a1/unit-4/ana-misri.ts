@@ -92,7 +92,7 @@ const SENTENCES_DE = [
 /** تدريب ٥: (أ) and (ب) as printed – first the Hamza, then which lines belong together. */
 const DIALOGUE_A = [
   S(H("مَسَاءُ", "مَسَاوُ", "مَسَائُ"), " الْخَيْرِ يَا ", H("رَائِف", "رَايِف", "رَاءِف"), "."),
-  S(H("أَهْلًا", "اهْلًا", "إِهْلًا"), " وَسَهْلًا بِكِ يَا ", H("أُمَيْمَة", "امَيْمَة", "إِمَيْمَة"), "."),
+  S(H("أَهْلاً", "اهْلاً", "إِهْلاً"), " وَسَهْلاً بِكِ يَا ", H("أُمَيْمَة", "امَيْمَة", "إِمَيْمَة"), "."),
   S("هَلْ ", H("أَنْتَ", "انْتَ", "إِنْتَ"), " ", H("الْأُسْتَاذ", "الاسْتَاذ", "الْإِسْتَاذ"), " ", H("وَائِل", "وَايِل", "وَاءِل"), "؟"),
   S("هَلْ ", H("أَنْتُمَا", "انْتُمَا", "إِنْتُمَا"), " مِنْ ", H("زَائِير", "زَايِير", "زَاءِير"), "؟"),
   S(H("أَبِي", "ابِي", "إِبِي"), " مِنْ ", H("أَسْيُوط", "اسْيُوط", "إِسْيُوط"), "."),
@@ -101,7 +101,7 @@ const DIALOGUE_B = [
   S("لَا. ", H("أَنَا", "انَا", "إِنَا"), " ", H("الْأُسْتَاذ", "الاسْتَاذ", "الْإِسْتَاذ"), " ", H("فُؤَاد", "فُوَاد", "فُئَاد"), "."),
   S("لَا. نَحْنُ مِنَ ", H("الْجَزَائِر", "الْجَزَاير", "الْجَزَاءِر"), "."),
   S("وَ", H("أُمِّي", "امِّي", "إِمِّي"), " مِنْ ", H("أَسْوَان", "اسْوَان", "إِسْوَان"), "."),
-  S(H("أَهْلًا", "اهْلًا", "إِهْلًا"), " بِكَ يَا ", H("مُؤْمِنَة", "مُومِنَة", "مُئْمِنَة"), "."),
+  S(H("أَهْلاً", "اهْلاً", "إِهْلاً"), " بِكَ يَا ", H("مُؤْمِنَة", "مُومِنَة", "مُئْمِنَة"), "."),
   S(H("مَسَاءُ", "مَسَاوُ", "مَسَائُ"), " النُّورِ يَا ", H("رَؤُوف", "رَوُوف", "رَئُوف"), "."),
 ];
 const plain = (parts: ClozePart[]) => parts.map((p) => (typeof p === "string" ? p : p.accept[0])).join("");
@@ -238,7 +238,7 @@ export const a1Hamza: A1Lesson = {
       slug: "step-8",
       title: "Übung 5 (2): Was gehört zusammen?",
       navLabel: "Übung 5 (verbinden)",
-      instruction: { arabic: "٢ – صِلْ (أ) مَعَ (ب) لِتُكَوِّنَ حِوَارًا. اِسْمَعْ وَصَحِّحْ.", german: "Übung 5, Teil 2: Verbinde jede Zeile aus (أ) mit der passenden Antwort aus (ب)." },
+      instruction: { arabic: "٢ – صِلْ (أ) مَعَ (ب) لِتُكَوِّنَ حِوَاراً. اِسْمَعْ وَصَحِّحْ.", german: "Übung 5, Teil 2: Verbinde jede Zeile aus (أ) mit der passenden Antwort aus (ب)." },
       match: DIALOGUE_MATCH,
     },
   ],
@@ -266,7 +266,7 @@ const familyItem = (letters: string[]) => ([pattern, arabic, german]: [string, s
 
 /** تدريب ٣: the book prints no solution – Alif speaks the first option of each row (see the note). */
 const UNDERLINE: QuizItem[] = [
-  { id: "u1", arabic: "أَهْلًا", german: "willkommen", show: false, questions: [{ prompt: "Welches Wort hörst du?", options: ["سَهْلًا", "أَهْلًا", "فِعْلًا"], answer: 1 }] },
+  { id: "u1", arabic: "أَهْلاً", german: "willkommen", show: false, questions: [{ prompt: "Welches Wort hörst du?", options: ["سَهْلاً", "أَهْلاً", "فِعْلاً"], answer: 1 }] },
   { id: "u2", arabic: "كَيْفَ حَالُكَ؟", german: "Wie geht es dir? (zu einem Mann)", show: false, questions: [{ prompt: "Welche Frage hörst du?", options: ["كَيْفَ حَالُكِ؟", "كَيْفَ ذَلِكَ؟", "كَيْفَ حَالُكَ؟"], answer: 2 }] },
   { id: "u3", arabic: "مَسَاءُ النُّورِ", german: "Guten Abend (Antwort)", show: false, questions: [{ prompt: "Was hörst du?", options: ["صَبَاحُ النُّورِ", "مَسَاءُ النُّورِ", "صَادِقُ نُور"], answer: 1 }] },
 ];
@@ -305,7 +305,7 @@ export const a1Drills4: A1Lesson = {
       slug: "step-3",
       title: "Übung 3: Welches Wort hörst du?",
       navLabel: "Übung 3",
-      instruction: { arabic: "تَدْرِيبٌ (٣): اِسْمَعْ وَضَعْ خَطًّا تَحْتَ الْكَلِمَةِ الصَّحِيحَةِ.", german: "Übung 3: Hör zu und wähle das Wort, das du hörst." },
+      instruction: { arabic: "تَدْرِيبٌ (٣): اِسْمَعْ وَضَعْ خَطّاً تَحْتَ الْكَلِمَةِ الصَّحِيحَةِ.", german: "Übung 3: Hör zu und wähle das Wort, das du hörst." },
       items: UNDERLINE,
     },
     {
@@ -313,7 +313,7 @@ export const a1Drills4: A1Lesson = {
       slug: "step-4",
       title: "Übung 4: Wie heißen die Studenten?",
       navLabel: "Übung 4",
-      instruction: { arabic: "تَدْرِيبٌ (٤): اِسْأَلْ زَمِيلَكَ عَنِ الْأَسْمَاءِ النَّاقِصَةِ فِي الصُّوَرِ. مِثَال: مَا اسْمُ طَالِبِ أ، مَا اسْمُهُ؟", german: "Übung 4: In Bild 1 fehlen andere Namen als in Bild 2. Frag nach den fehlenden Namen – hier gibt dir Alif die Antwort aus dem Bild deines Partners." },
+      instruction: { arabic: "تَدْرِيبٌ (٤): اِسْأَلْ زَمِيلَكَ عَنِ الْأَسْمَاءِ النَّاقِصَةِ فِي الصُّوَرِ. مِثَال: مَا اسْمُ طَالِبِ أ، مَا اسْمُهُ؟", german: "Übung 4: In Bild 1 fehlen andere Namen als in Bild 2. Frag nach den fehlenden Namen – hier gibt dir Arabisan die Antwort aus dem Bild deines Partners." },
       items: STUDENTS.map(([letter, name, female, asks]) => ({
         id: `student-${asks}-${letter === "هـ" ? "h" : letter.charCodeAt(0)}`,
         arabic: female ? `مَا اسْمُ طَالِبَةِ ${letter}؟ مَا اسْمُهَا؟` : `مَا اسْمُ طَالِبِ ${letter}؟ مَا اسْمُهُ؟`,
@@ -336,15 +336,15 @@ export const mustafaYamahu: Dialogue = {
   scene: { src: `${IMG}/airport-scene.svg`, alt: "In der Ankunftshalle: Mustafa ist mit Yamahu zusammengestoßen und entschuldigt sich; hinten hängen Länderschilder." },
   speakers: [sp("mustafa", "Mustafa", "male-1", "Mustafa, ein Mann mit Schnurrbart und Krawatte"), sp("yamahu", "Yamahu", "male-2", "Yamahu, ein Mann mit Brille und Koffer")],
   lines: lines([
-    ["u4-my-1", "mustafa", "آه، عَفْوًا … أَنَا آسِفٌ جِدًّا.", "آه عفوا أنا آسف جدا", "Āh, ʿafwan … ana āsifun jiddan.", "Oh, Entschuldigung … es tut mir sehr leid."],
+    ["u4-my-1", "mustafa", "آه، عَفْواً … أَنَا آسِفٌ جِدّاً.", "آه عفوا أنا آسف جدا", "Āh, ʿafwan … ana āsifun jiddan.", "Oh, Entschuldigung … es tut mir sehr leid."],
     ["u4-my-2", "yamahu", "لَا مُشْكِلَةَ. هَلْ أَنْتَ مِنْ مِصْرَ؟", "لا مشكلة هل أنت من مصر", "Lā mushkilata. Hal anta min Miṣra?", "Kein Problem. Kommst du aus Ägypten?"],
     ["u4-my-3", "mustafa", "نَعَمْ، أَنَا مِنْ مِصْرَ. أَنَا مِصْرِيٌّ. وَأَنْتَ؟ مِنْ أَيْنَ أَنْتَ؟", "نعم أنا من مصر أنا مصري وأنت من أين أنت", "Naʿam, ana min Miṣra. Ana miṣriyyun. Wa-anta? Min ayna anta?", "Ja, ich komme aus Ägypten. Ich bin Ägypter. Und du? Woher kommst du?"],
     ["u4-my-4", "yamahu", "أَنَا مِنَ الْيَابَانِ. أَنَا يَابَانِيٌّ.", "أنا من اليابان أنا ياباني", "Ana mina l-Yābān. Ana yābāniyyun.", "Ich komme aus Japan. Ich bin Japaner."],
-    ["u4-my-5", "mustafa", "أَهْلًا، تَشَرَّفْنَا، وَأَهْلًا بِكَ فِي مِصْرَ.", "أهلا تشرفنا وأهلا بك في مصر", "Ahlan, tasharrafnā, wa-ahlan bika fī Miṣra.", "Hallo, freut mich – und willkommen in Ägypten."],
-    ["u4-my-6", "yamahu", "شُكْرًا. مَعَ السَّلَامَةِ.", "شكرا مع السلامة", "Shukran. Maʿa s-salāma.", "Danke. Auf Wiedersehen."],
+    ["u4-my-5", "mustafa", "أَهْلاً، تَشَرَّفْنَا، وَأَهْلاً بِكَ فِي مِصْرَ.", "أهلا تشرفنا وأهلا بك في مصر", "Ahlan, tasharrafnā, wa-ahlan bika fī Miṣra.", "Hallo, freut mich – und willkommen in Ägypten."],
+    ["u4-my-6", "yamahu", "شُكْراً. مَعَ السَّلَامَةِ.", "شكرا مع السلامة", "Shukran. Maʿa s-salāma.", "Danke. Auf Wiedersehen."],
     ["u4-my-7", "mustafa", "مَعَ السَّلَامَةِ.", "مع السلامة", "Maʿa s-salāma.", "Auf Wiedersehen."],
   ]),
-  question: { prompt: "كَيْفَ اعْتَذَرَ مُصْطَفَى؟ مَا هُوَ الرَّدُّ عَلَى الِاعْتِذَارِ؟ – Wie entschuldigt sich Mustafa, und was ist die Antwort?", options: ["أَنَا آسِفٌ جِدًّا – لَا مُشْكِلَةَ.", "شُكْرًا – مَعَ السَّلَامَةِ.", "أَهْلًا – تَشَرَّفْنَا."], answer: 0 },
+  question: { prompt: "كَيْفَ اعْتَذَرَ مُصْطَفَى؟ مَا هُوَ الرَّدُّ عَلَى الِاعْتِذَارِ؟ – Wie entschuldigt sich Mustafa, und was ist die Antwort?", options: ["أَنَا آسِفٌ جِدّاً – لَا مُشْكِلَةَ.", "شُكْراً – مَعَ السَّلَامَةِ.", "أَهْلاً – تَشَرَّفْنَا."], answer: 0 },
 };
 
 export const planeDialogue: Dialogue = {
@@ -379,10 +379,10 @@ export const nisbaOf = (country: string, form: "ms" | "mp" | "fs" | "fp") => {
 
 /** تدريب ٣: short dialogues under the book's four pictures (first words printed). */
 const PICTURE_DIALOGUES: ClozeItem[] = [
-  { id: "welcome", image: { src: `${IMG}/ex3-welcome.svg`, alt: "Zwei Männer geben sich in einer Hotelhalle die Hand" }, hint: "Begrüßung (Ankunft)", lines: [{ label: "١", parts: ["أَهْلًا وَ", gap(["سَهْلًا."], ["سَهْلًا.", "السَّلَامَة.", "مُشْكِلَة."])] }, { label: "٢", parts: [gap(["أَهْلًا بِكَ."], ["أَهْلًا بِكَ.", "مَعَ السَّلَامَةِ.", "لَا مُشْكِلَةَ."])] }] },
-  { id: "sorry", image: { src: `${IMG}/ex3-sorry.svg`, alt: "Ein Kellner hat einem Gast Essen auf die Kleidung geschüttet" }, hint: "Entschuldigung", lines: [{ label: "١", parts: ["آسِف ", gap(["جِدًّا."], ["جِدًّا.", "بِكَ.", "وَسَهْلًا."])] }, { label: "٢", parts: [gap(["لَا مُشْكِلَةَ."], ["لَا مُشْكِلَةَ.", "أَهْلًا بِكَ.", "شُكْرًا جِدًّا."])] }] },
+  { id: "welcome", image: { src: `${IMG}/ex3-welcome.svg`, alt: "Zwei Männer geben sich in einer Hotelhalle die Hand" }, hint: "Begrüßung (Ankunft)", lines: [{ label: "١", parts: ["أَهْلاً وَ", gap(["سَهْلاً."], ["سَهْلاً.", "السَّلَامَة.", "مُشْكِلَة."])] }, { label: "٢", parts: [gap(["أَهْلاً بِكَ."], ["أَهْلاً بِكَ.", "مَعَ السَّلَامَةِ.", "لَا مُشْكِلَةَ."])] }] },
+  { id: "sorry", image: { src: `${IMG}/ex3-sorry.svg`, alt: "Ein Kellner hat einem Gast Essen auf die Kleidung geschüttet" }, hint: "Entschuldigung", lines: [{ label: "١", parts: ["آسِف ", gap(["جِدّاً."], ["جِدّاً.", "بِكَ.", "وَسَهْلاً."])] }, { label: "٢", parts: [gap(["لَا مُشْكِلَةَ."], ["لَا مُشْكِلَةَ.", "أَهْلاً بِكَ.", "شُكْراً جِدّاً."])] }] },
   { id: "goodbye", image: { src: `${IMG}/ex3-goodbye.svg`, alt: "Am Flughafen: Leute verabschieden sich vor dem Flugzeug" }, hint: "Abschied", lines: [{ label: "١", parts: ["مَعَ ", gap(["السَّلَامَةِ."], ["السَّلَامَةِ.", "النُّورِ.", "الْخَيْرِ."])] }, { label: "٢", parts: [gap(["مَعَ السَّلَامَةِ."], ["مَعَ السَّلَامَةِ.", "صَبَاحُ النُّورِ.", "لَا مُشْكِلَةَ."])] }] },
-  { id: "bump", image: { src: `${IMG}/ex3-bump.svg`, alt: "Im Park: ein Mann stößt einen anderen an, der hinfällt" }, hint: "Entschuldigung", lines: [{ label: "١", parts: [gap(["آسِف جِدًّا.", "عَفْوًا، أَنَا آسِف."], ["آسِف جِدًّا.", "أَهْلًا وَسَهْلًا.", "عَفْوًا، أَنَا آسِف."])] }, { label: "٢", parts: [gap(["لَا مُشْكِلَةَ."], ["لَا مُشْكِلَةَ.", "مَعَ السَّلَامَةِ.", "أَهْلًا بِكَ."])] }] },
+  { id: "bump", image: { src: `${IMG}/ex3-bump.svg`, alt: "Im Park: ein Mann stößt einen anderen an, der hinfällt" }, hint: "Entschuldigung", lines: [{ label: "١", parts: [gap(["آسِف جِدّاً.", "عَفْواً، أَنَا آسِف."], ["آسِف جِدّاً.", "أَهْلاً وَسَهْلاً.", "عَفْواً، أَنَا آسِف."])] }, { label: "٢", parts: [gap(["لَا مُشْكِلَةَ."], ["لَا مُشْكِلَةَ.", "مَعَ السَّلَامَةِ.", "أَهْلاً بِكَ."])] }] },
 ];
 
 /** تدريب ٥: a sentence pair under each flag – who holds it (one / several, man / woman); the four forms of the Nisba. */
@@ -437,7 +437,7 @@ const TALAL: ClozeItem[] = [
   { id: "t1", lines: [{ label: "طَلَال", parts: ["أَنَا طَلَال. أَنَا كُوَيْتِيّ. وَأَنْتِ مَا اسْمُكِ؟"] }, { label: "عَالِيَة", parts: [gap(["أَنَا عَالِيَة.", "اسْمِي عَالِيَة."], ["أَنَا عَالِيَة.", "اسْمِي عَالِيَة.", "أَنَا طَلَال.", "اسْمُكِ عَالِيَة."])] }] },
   { id: "t2", lines: [{ label: "طَلَال", parts: ["مِنْ أَيْنَ أَنْتِ يَا عَالِيَة؟"] }, { label: "عَالِيَة", parts: ["أَنَا مِنْ ", gap(["مِصْر.", "الْأُرْدُنّ.", "سُورِيَا.", "الْمَغْرِب."], ["مِصْر.", "الْأُرْدُنّ.", "سُورِيَا.", "الْمَغْرِب."])] }] },
   { id: "t3", lines: [{ label: "طَلَال", parts: ["هَلْ أَنْتِ فِي إِجَازَةٍ أَوْ دِرَاسَةٍ؟"] }, { label: "عَالِيَة", parts: ["أَنَا فِي ", gap(["إِجَازَةٍ.", "دِرَاسَةٍ."], ["إِجَازَةٍ.", "دِرَاسَةٍ.", "مِصْر."])] }] },
-  { id: "t4", lines: [{ label: "طَلَال", parts: ["أَهْلًا وَسَهْلًا. تَشَرَّفْنَا."] }, { label: "عَالِيَة", parts: [gap(["أَهْلًا بِكَ."], ["أَهْلًا بِكَ.", "أَهْلًا بِكِ.", "صَبَاحُ الْخَيْرِ."])] }] },
+  { id: "t4", lines: [{ label: "طَلَال", parts: ["أَهْلاً وَسَهْلاً. تَشَرَّفْنَا."] }, { label: "عَالِيَة", parts: [gap(["أَهْلاً بِكَ."], ["أَهْلاً بِكَ.", "أَهْلاً بِكِ.", "صَبَاحُ الْخَيْرِ."])] }] },
 ];
 
 const NISBA_COLS = [
@@ -491,11 +491,11 @@ export const a1AnaMisri: A1Lesson = {
             { arabic: "الرَّدُّ", german: "Antwort" },
           ],
           rows: [
-            [{ arabic: "مُذَكَّرٌ", listen: false }, { arabic: "مَعَ السَّلَامَةِ" }, { arabic: "مَعَ السَّلَامَةِ" }, { arabic: "أَهْلًا وَسَهْلًا" }, { arabic: "أَهْلًا بِكَ", gender: "m" }],
-            [{ arabic: "مُؤَنَّثٌ", listen: false }, { arabic: "مَعَ السَّلَامَةِ" }, { arabic: "مَعَ السَّلَامَةِ" }, { arabic: "أَهْلًا وَسَهْلًا" }, { arabic: "أَهْلًا بِكِ", gender: "f" }],
-            [{ arabic: "جَمْعٌ", listen: false }, { arabic: "مَعَ السَّلَامَةِ" }, { arabic: "مَعَ السَّلَامَةِ" }, { arabic: "أَهْلًا وَسَهْلًا" }, { arabic: "أَهْلًا بِكُمْ" }],
+            [{ arabic: "مُذَكَّرٌ", listen: false }, { arabic: "مَعَ السَّلَامَةِ" }, { arabic: "مَعَ السَّلَامَةِ" }, { arabic: "أَهْلاً وَسَهْلاً" }, { arabic: "أَهْلاً بِكَ", gender: "m" }],
+            [{ arabic: "مُؤَنَّثٌ", listen: false }, { arabic: "مَعَ السَّلَامَةِ" }, { arabic: "مَعَ السَّلَامَةِ" }, { arabic: "أَهْلاً وَسَهْلاً" }, { arabic: "أَهْلاً بِكِ", gender: "f" }],
+            [{ arabic: "جَمْعٌ", listen: false }, { arabic: "مَعَ السَّلَامَةِ" }, { arabic: "مَعَ السَّلَامَةِ" }, { arabic: "أَهْلاً وَسَهْلاً" }, { arabic: "أَهْلاً بِكُمْ" }],
           ],
-          note: "Die Endung von أَهْلًا بِك richtet sich nach der Person (Lektion 6). Zum Kennenlernen: أَنَا اسْمِي أَحْمَد / مَا اسْمُكَ؟ – Antwort: تَشَرَّفْنَا وَأَنَا اسْمِي …",
+          note: "Die Endung von أَهْلاً بِك richtet sich nach der Person (Lektion 6). Zum Kennenlernen: أَنَا اسْمِي أَحْمَد / مَا اسْمُكَ؟ – Antwort: تَشَرَّفْنَا وَأَنَا اسْمِي …",
         },
         {
           id: "sorry",
@@ -522,7 +522,7 @@ export const a1AnaMisri: A1Lesson = {
       slug: "step-4",
       title: "Rollenspiel: Übung 1",
       navLabel: "Rollenspiel 1",
-      instruction: { arabic: "تَدْرِيبٌ (١): كَرِّرْ حِوَارَ الْمُحَادَثَةِ فِي التَّقْدِيمِ السَّابِقِ مَعَ تَغْيِيرِ أَسْمَاءِ الْبِلَادِ وَالشَّخْصِيَّاتِ مَعَ زَمِيلِكَ.", german: "Übung 1: Wiederhole die Unterhaltung – du sprichst eine Rolle, Alif die andere." },
+      instruction: { arabic: "تَدْرِيبٌ (١): كَرِّرْ حِوَارَ الْمُحَادَثَةِ فِي التَّقْدِيمِ السَّابِقِ مَعَ تَغْيِيرِ أَسْمَاءِ الْبِلَادِ وَالشَّخْصِيَّاتِ مَعَ زَمِيلِكَ.", german: "Übung 1: Wiederhole die Unterhaltung – du sprichst eine Rolle, Arabisan die andere." },
       dialogue: mustafaYamahu,
     },
     { kind: "dialogue", mode: "listen", slug: "step-5", title: "Anhören 2: Im Flugzeug", navLabel: "Anhören 2", instruction: { arabic: "تَدْرِيبٌ (٢): اِقْرَأْ هَذَا الْحِوَارَ.", german: "Übung 2: Lies und hör die Unterhaltung.", note: "Nützliches Wort: فِي إِجَازَةٍ – im Urlaub." }, dialogue: planeDialogue },
@@ -533,7 +533,7 @@ export const a1AnaMisri: A1Lesson = {
       slug: "step-7",
       title: "Rollenspiel 2: Im Flugzeug",
       navLabel: "Rollenspiel 2",
-      instruction: { arabic: "كَرِّرِ الْحِوَارَ مَرَّةً أُخْرَى مُسْتَخْدِمًا بِلَادًا وَأَسْمَاءً مُخْتَلِفَةً.", german: "Spiel eine Rolle – Alif spricht die andere.", note: "Mit anderen Ländern und Namen: dafür ist Übung 5 und 6 da." },
+      instruction: { arabic: "كَرِّرِ الْحِوَارَ مَرَّةً أُخْرَى مُسْتَخْدِماً بِلَاداً وَأَسْمَاءً مُخْتَلِفَةً.", german: "Spiel eine Rolle – Arabisan spricht die andere.", note: "Mit anderen Ländern und Namen: dafür ist Übung 5 und 6 da." },
       dialogue: planeDialogue,
     },
     {
@@ -541,7 +541,7 @@ export const a1AnaMisri: A1Lesson = {
       slug: "step-8",
       title: "Übung 3: kurze Dialoge zu den Bildern",
       navLabel: "Übung 3",
-      instruction: { arabic: "تَدْرِيبٌ (٣): ١ – اُكْتُبْ حِوَارًا قَصِيرًا تَحْتَ كُلِّ صُورَةٍ. ٢ – اِقْرَأِ الْحِوَارَ وَكَرِّرْهُ مَعَ زَمِيلِكَ.", german: "Übung 3: Schreib zu jedem Bild einen kurzen Dialog – der Anfang ist schon da.", note: "Wo mehrere Antworten passen, ist jede richtig. Hör dir jede richtige Zeile an." },
+      instruction: { arabic: "تَدْرِيبٌ (٣): ١ – اُكْتُبْ حِوَاراً قَصِيراً تَحْتَ كُلِّ صُورَةٍ. ٢ – اِقْرَأِ الْحِوَارَ وَكَرِّرْهُ مَعَ زَمِيلِكَ.", german: "Übung 3: Schreib zu jedem Bild einen kurzen Dialog – der Anfang ist schon da.", note: "Wo mehrere Antworten passen, ist jede richtig. Hör dir jede richtige Zeile an." },
       items: PICTURE_DIALOGUES,
     },
     {
@@ -549,7 +549,7 @@ export const a1AnaMisri: A1Lesson = {
       slug: "step-9",
       title: "Übung 5: Sätze unter den Fahnen",
       navLabel: "Übung 5",
-      instruction: { arabic: "تَدْرِيبٌ (٥): ١ – اُكْتُبْ تَحْتَ عَلَمِ كُلِّ دَوْلَةٍ جُمَلًا مِثْلَ الْمِثَالِ: أَنَا مِنْ مِصْرَ. أَنَا مِصْرِيٌّ.", german: "Übung 5: Schreib zu jeder Fahne zwei Sätze wie im Beispiel – achte darauf, wer die Fahne hält (ein Mann, eine Frau, mehrere).", note: "Für zwei Personen kennst du noch keine eigene Form: nimm die Mehrzahl. Teil 2 (frag deinen Partner: مِنْ أَيْنَ هُوَ / هِيَ؟) braucht einen Partner." },
+      instruction: { arabic: "تَدْرِيبٌ (٥): ١ – اُكْتُبْ تَحْتَ عَلَمِ كُلِّ دَوْلَةٍ جُمَلاً مِثْلَ الْمِثَالِ: أَنَا مِنْ مِصْرَ. أَنَا مِصْرِيٌّ.", german: "Übung 5: Schreib zu jeder Fahne zwei Sätze wie im Beispiel – achte darauf, wer die Fahne hält (ein Mann, eine Frau, mehrere).", note: "Für zwei Personen kennst du noch keine eigene Form: nimm die Mehrzahl. Teil 2 (frag deinen Partner: مِنْ أَيْنَ هُوَ / هِيَ؟) braucht einen Partner." },
       items: FLAG_ITEMS,
     },
     {
@@ -557,7 +557,7 @@ export const a1AnaMisri: A1Lesson = {
       slug: "step-10",
       title: "Übung 6: Wähle das Land",
       navLabel: "Übung 6",
-      instruction: { arabic: "تَدْرِيبٌ (٦): أ – اِخْتَرْ بَلَدًا مِنْ بَيْنِ الْقَوْسَيْنِ وَأَجِبْ عَنِ الْأَسْئِلَةِ. ب – صَحِّحْ وَكَرِّرْ مَعَ زَمِيلِكَ.", german: "Übung 6: Wähle eins der beiden Länder und antworte mit dem Land und der Nationalität.", note: "Alif nimmt jeweils das Land, zu dem der Name passt; die Nationalität muss zur Person passen." },
+      instruction: { arabic: "تَدْرِيبٌ (٦): أ – اِخْتَرْ بَلَداً مِنْ بَيْنِ الْقَوْسَيْنِ وَأَجِبْ عَنِ الْأَسْئِلَةِ. ب – صَحِّحْ وَكَرِّرْ مَعَ زَمِيلِكَ.", german: "Übung 6: Wähle eins der beiden Länder und antworte mit dem Land und der Nationalität.", note: "Arabisan nimmt jeweils das Land, zu dem der Name passt; die Nationalität muss zur Person passen." },
       items: CHOOSE_ITEMS,
     },
     {

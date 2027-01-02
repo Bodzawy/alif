@@ -40,7 +40,7 @@ export function Hero({ startHref, video }: { startHref: string; video: { src: st
             {/* Its own line (a block, not <br> + inline-block): in Arabic a line that starts with a box and
                 no letter was laid out left to right and «مع ألف.» stood at the wrong side. */}
             <span className="relative block w-fit text-brand-emerald">
-              <T>mit Alif.</T>
+              <T>mit Arabisan.</T>
               {/* A gold brush stroke under the name. */}
               <svg aria-hidden viewBox="0 0 300 20" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full text-brand-gold sm:-bottom-3 sm:h-4">
                 <path d="M4 14 C 70 4, 150 2, 296 9" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />

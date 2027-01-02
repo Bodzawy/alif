@@ -15,11 +15,11 @@ import { LanguageDialog } from "@/components/locale/language-switch";
 import { TrackDialog } from "@/components/track/track-switch";
 
 export const metadata: Metadata = {
-  title: { default: "Alif – Arabisch lernen", template: "%s · Alif" },
+  title: { default: "Arabisan – Arabisch lernen", template: "%s · Arabisan" },
   description:
-    "Alif bringt Deutschsprachigen Arabisch bei: Buchstaben, erste Wörter und Aussprachetraining mit direktem Feedback.",
-  applicationName: "Alif",
-  openGraph: { title: "Alif – Arabisch lernen", locale: "de_DE", type: "website" },
+    "Arabisan bringt Deutschsprachigen Arabisch bei: Buchstaben, erste Wörter und Aussprachetraining mit direktem Feedback.",
+  applicationName: "Arabisan",
+  openGraph: { title: "Arabisan – Arabisch lernen", locale: "de_DE", type: "website" },
 };
 
 export const viewport: Viewport = {

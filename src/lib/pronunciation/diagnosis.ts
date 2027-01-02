@@ -43,14 +43,14 @@ export const DIAGNOSIS = {
   nothingHeard: "لم نسمع أي صوت خلال 5 ثوانٍ بعد الكلمة. تكلّم بعد سماعها مباشرة، وتأكد أن الميكروفون يعمل وأنه الميكروفون الصحيح.",
   /** A0 letter drill: 3 s of listening without speech (the microphone keeps listening). */
   drillNothingHeard: "لم نسمع صوتك بعد، والميكروفون ما زال يستمع. قل اسم الحرف الآن بصوت واضح، وتأكد أن الميكروفون يعمل وأنه الميكروفون الصحيح.",
-  quiet: "صوتك منخفض جدًا أو بعيد عن الميكروفون. اقترب من الميكروفون وتكلّم بصوت أعلى.",
+  quiet: "صوتك منخفض جداً أو بعيد عن الميكروفون. اقترب من الميكروفون وتكلّم بصوت أعلى.",
   noise: "حولك ضوضاء عالية، فلم نستطع تمييز صوتك. جرّب في مكان أهدأ أو بسماعة.",
   notUnderstood: "لم نفهم الكلمة. قلها كاملة وبوضوح بعد سماعها مباشرة.",
   servicesDown: "لم نستطع فحص الحروف هذه المرة (خدمة الحروف لم تردّ)، والمشكلة ليست في نطقك. أعد المحاولة.",
   noLetters: "فهمنا الكلمة، لكن لم نسمع حروفها بوضوح. قلها مرة أخرى بصوت واضح.",
-  tooShort: "التسجيل قصير جدًا. قل الكلمة كاملة.",
+  tooShort: "التسجيل قصير جداً. قل الكلمة كاملة.",
   freeLimit: "وصلت إلى الحد المجاني من التقييمات، فلم تُقيَّم هذه المحاولة.",
-  dailyLimit: "وصلت إلى حد التقييمات اليومي، فلم تُقيَّم هذه المحاولة. حاول غدًا.",
+  dailyLimit: "وصلت إلى حد التقييمات اليومي، فلم تُقيَّم هذه المحاولة. حاول غداً.",
   loginRequired: "انتهى تسجيل الدخول، فلم تُقيَّم هذه المحاولة. سجّل الدخول من جديد.",
   tooMany: "محاولات كثيرة في وقت قصير. انتظر دقيقة ثم أعد المحاولة.",
   notReached: "لم تصل المحاولة إلى التقييم (مشكلة في الاتصال أو الخدمة مشغولة)، والمشكلة ليست في نطقك. أعد المحاولة.",
@@ -114,9 +114,9 @@ function letterMessage(target: string, tokens: readonly string[]): string {
   const { missing, extra } = lettersNotHeard(target, tokens);
   const start = `سمعنا «${heard}» بدل «${target}»`;
   if (missing.length === 0) return `${start}. لو نطقتها صحيحة فأعد المحاولة.`;
-  if (missing.length === 1 && extra.length === 1) return `${start}: حرف ${missing[0]} سُمع «${extra[0]}». لو نطقته صحيحًا فأعد المحاولة.`;
-  if (missing.length === 1) return `${start}: حرف ${missing[0]} لم يُسمع. لو نطقته صحيحًا فأعد المحاولة.`;
-  return `${start}: الحروف ${missing.join("، ")} لم تُسمع جيدًا. لو نطقتها صحيحة فأعد المحاولة.`;
+  if (missing.length === 1 && extra.length === 1) return `${start}: حرف ${missing[0]} سُمع «${extra[0]}». لو نطقته صحيحاً فأعد المحاولة.`;
+  if (missing.length === 1) return `${start}: حرف ${missing[0]} لم يُسمع. لو نطقته صحيحاً فأعد المحاولة.`;
+  return `${start}: الحروف ${missing.join("، ")} لم تُسمع جيداً. لو نطقتها صحيحة فأعد المحاولة.`;
 }
 
 /** A0 letter drill: only what letter_conditions.json checks – the name's first letter (not for ألف) and Azure's score. */
@@ -129,33 +129,30 @@ function letterNameMessage(target: string, tokens: readonly string[], accuracy: 
   if (letterMissing) parts.push(`حرف ${letter} ${got[0] ? `سُمع «${got[0]}»` : "لم يُسمع"}`);
   if (accuracy !== null && accuracy < 70) parts.push(`درجة النطق ${accuracy} من 100، وهي منخفضة`);
   const why = parts.length > 0 ? `: ${parts.join("، و")}` : "";
-  const next = letterMissing ? "لو نطقته صحيحًا فأعد المحاولة." : "قل اسم الحرف مرة أخرى بوضوح كما في المثال.";
+  const next = letterMissing ? "لو نطقته صحيحاً فأعد المحاولة." : "قل اسم الحرف مرة أخرى بوضوح كما في المثال.";
   return `سمعنا «${heard}» بدل «${target}»${why}. ${next}`;
 }
 
-/** A single sound (sound-models.ts): what IQRA and the Tanwin model heard, and whether the letter or the vowel was missing. */
+/** A single sound (sound-models.ts): whether the letter or the vowel was missing (not what each model heard). */
 function soundMessage(target: string, tokens: readonly string[], phones: readonly string[] | null, rule: string, context: DiagnosisContext): string {
   if (rule === NO_MATCHING_RULE) return DIAGNOSIS.servicesDown;
   const hint = soundProblem(context);
   if (tokens.length === 0 && (phones?.length ?? 0) === 0) {
-    return hint ?? "لم يسمع إقرأ ولا النموذج الثاني أي صوت. قل الصوت بوضوح بعد سماعه مباشرة.";
+    return hint ?? "لم نسمع أي صوت. قل الصوت بوضوح بعد سماعه مباشرة.";
   }
-  const iqra = tokens.length > 0 ? `«${iqraToArabic(tokens)}»` : "لا شيء";
-  const model = phones === null ? "لم يردّ" : phones.length > 0 ? `سمع «${iqraToArabic(modelTokens(phones))}»` : "لم يسمع شيئًا";
-  const heard = `سمع إقرأ ${iqra}، والنموذج الثاني ${model}`;
   const letter = plain(target);
   const want = VOWEL_NAMES[soundVowel(target)];
   const said = decidingVowel(target, tokens, phones ?? []).vowel;
   const vowelPart = `الحركة المطلوبة ${want}، ${said === null ? "ولم تُسمع حركة" : VOWEL_NAMES[said] === want ? "وسُمعت معها حركة أخرى" : `وسُمعت ${VOWEL_NAMES[said]}`}`;
   const why =
     rule === "said_wrong_letter"
-      ? `: حرف ${letter} لم يُسمع`
+      ? `حرف ${letter} لم يُسمع. `
       : rule === "said_wrong_vowel"
-        ? `: ${vowelPart}`
+        ? `${vowelPart}. `
         : rule === "needs_improvement" && phones !== null
-          ? `: حرف ${letter} لم يُسمع، و${vowelPart}`
+          ? `حرف ${letter} لم يُسمع، و${vowelPart}. `
           : "";
-  const message = `${heard}${why}. لو نطقته صحيحًا فأعد المحاولة.`;
+  const message = `${why}لو نطقته صحيحاً فأعد المحاولة.`;
   return hint ? `${message} ${hint}` : message;
 }
 

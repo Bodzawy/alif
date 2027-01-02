@@ -9,13 +9,13 @@ export type Track = "speaking" | "pronunciation";
 
 export const TRACKS: Record<Track, { name: string; level: string; arabic: string; german: string }> = {
   speaking: {
-    name: "ALIF Speaking",
+    name: "ARABISAN Speaking",
     level: "Beginner",
     arabic: "التحدّث باللغة العربية – مستوى مبتدئ",
     german: "Verständlich Arabisch sprechen. Bewertet wird, ob dein Wort gut zu verstehen ist.",
   },
   pronunciation: {
-    name: "ALIF Pronunciation",
+    name: "ARABISAN Pronunciation",
     level: "Advanced",
     arabic: "النطق الفصيح للعربية القرآنية – مستوى متقدم",
     german: "Fusha-Aussprache des Korans. Jeder Laut und jeder Vokal wird genau geprüft.",

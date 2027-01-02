@@ -91,7 +91,7 @@ export function TrackDialog() {
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 id="track-title" className="text-xl font-bold tracking-tight sm:text-2xl">
-              {track ? t("Programm wechseln") : t("Willkommen bei Alif! Wähle dein Programm")}
+              {track ? t("Programm wechseln") : t("Willkommen bei Arabisan! Wähle dein Programm")}
             </h2>
             <p lang="ar" dir="rtl" className="mt-1 font-arabic text-lg text-muted-foreground">
               اختر مستواك

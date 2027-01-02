@@ -87,7 +87,7 @@ const T1: MatchContent = {
   ],
   // The book's column (ب), top to bottom.
   options: [
-    { id: "a", label: "أ – مَطْبَخًا أَحْمَرَ.", arabic: "مَطْبَخًا أَحْمَرَ." },
+    { id: "a", label: "أ – مَطْبَخاً أَحْمَرَ.", arabic: "مَطْبَخاً أَحْمَرَ." },
     { id: "b", label: "ب – طَاوِلَةً صَفْرَاءَ.", arabic: "طَاوِلَةً صَفْرَاءَ." },
     { id: "j", label: "ج – لَوْنُهُ أَسْوَدُ.", arabic: "لَوْنُهُ أَسْوَدُ." },
     { id: "d", label: "د – لَوْنُهَا أَخْضَرُ.", arabic: "لَوْنُهَا أَخْضَرُ." },
@@ -138,7 +138,7 @@ const SENTENCE_ITEMS: ClozeItem[] = SENTENCES.map(([noun, m, colour], n) => {
 const T4: Array<[q: string, yes: string, no: string, wrong: string]> = [
   ["هَلْ هَذِهِ أَرِيكَةٌ (كَنَبَةٌ) خَضْرَاءُ؟", "نَعَمْ، هَذِهِ أَرِيكَةٌ خَضْرَاءُ.", "لَا، هَذِهِ لَيْسَتْ أَرِيكَةً خَضْرَاءَ.", "نَعَمْ، هَذِهِ أَرِيكَةٌ أَخْضَرُ."],
   ["مَا لَوْنُ هَذَا الْحَمَّامِ؟", "هَذَا الْحَمَّامُ لَوْنُهُ أَبْيَضُ.", "هَذَا الْحَمَّامُ لَوْنُهُ أَزْرَقُ.", "هَذَا الْحَمَّامُ لَوْنُهَا بَيْضَاءُ."],
-  ["هَلْ هَذَا مَوْقِدٌ (بُوتَاجَازٌ) فِضِّيٌّ؟", "نَعَمْ، هَذَا مَوْقِدٌ فِضِّيٌّ.", "لَا، هَذَا لَيْسَ مَوْقِدًا فِضِّيًّا.", "لَا، هَذِهِ لَيْسَتْ مَوْقِدًا فِضِّيَّةً."],
+  ["هَلْ هَذَا مَوْقِدٌ (بُوتَاجَازٌ) فِضِّيٌّ؟", "نَعَمْ، هَذَا مَوْقِدٌ فِضِّيٌّ.", "لَا، هَذَا لَيْسَ مَوْقِداً فِضِّيّاً.", "لَا، هَذِهِ لَيْسَتْ مَوْقِداً فِضِّيَّةً."],
   ["مَا لَوْنُ هَذِهِ الثَّلَّاجَةِ؟", "هَذِهِ الثَّلَّاجَةُ لَوْنُهَا أَبْيَضُ.", "هَذِهِ الثَّلَّاجَةُ لَوْنُهَا فِضِّيٌّ.", "هَذِهِ الثَّلَّاجَةُ لَوْنُهُ أَبْيَضُ."],
   ["هَلْ هَذِهِ سَجَّادَةٌ سَوْدَاءُ؟", "نَعَمْ، هَذِهِ سَجَّادَةٌ سَوْدَاءُ.", "لَا، هَذِهِ لَيْسَتْ سَجَّادَةً سَوْدَاءَ.", "نَعَمْ، هَذِهِ سَجَّادَةٌ أَسْوَدُ."],
 ];
@@ -156,7 +156,7 @@ const HOSSAM: Array<[string, string]> = [
   ["شَقَّتِي جَمِيلَةٌ وَوَاسِعَةٌ.", "Meine Wohnung ist schön und geräumig."],
   ["شَقَّتِي بِهَا ٣ حُجُرَاتٍ – حُجْرَةُ النَّوْمِ وَحُجْرَةُ السُّفْرَةِ وَحُجْرَةُ مَعِيشَةٍ وَاسِعَةٌ.", "Meine Wohnung hat drei Zimmer – das Schlafzimmer, das Esszimmer und ein geräumiges Wohnzimmer."],
   ["الْحَمَّامُ لَوْنُهُ أَخْضَرُ، وَلَكِنِ الْمَطْبَخُ لَوْنُهُ أَبْيَضُ.", "Das Bad ist grün, aber die Küche ist weiß."],
-  ["حُجْرَةُ نَوْمِي لَوْنُهَا أَبْيَضُ أَيْضًا، وَلَكِنْ حُجْرَةُ السُّفْرَةِ لَوْنُهَا أَخْضَرُ.", "Mein Schlafzimmer ist auch weiß, aber das Esszimmer ist grün."],
+  ["حُجْرَةُ نَوْمِي لَوْنُهَا أَبْيَضُ أَيْضاً، وَلَكِنْ حُجْرَةُ السُّفْرَةِ لَوْنُهَا أَخْضَرُ.", "Mein Schlafzimmer ist auch weiß, aber das Esszimmer ist grün."],
   ["وَحُجْرَةُ الْمَعِيشَةِ لَوْنُهَا أَحْمَرُ جَمِيلٌ.", "Und das Wohnzimmer hat ein schönes Rot."],
 ];
 const HOSSAM_MATCH: MatchContent = {
@@ -219,7 +219,7 @@ export const a1MaLawn: A1Lesson = {
           ["هَذِهِ الْحَقِيبَةُ سَوْدَاءُ.", "Diese Tasche ist schwarz."],
           ["مَا لَوْنُ هَذِهِ الْحَقِيبَةِ؟ هَذِهِ الْحَقِيبَةُ لَوْنُهَا أَسْوَدُ.", "Welche Farbe hat diese Tasche? Sie ist schwarz."],
           ["هَلْ هَذِهِ حَقِيبَةٌ سَوْدَاءُ؟ لَا، هَذِهِ لَيْسَتْ حَقِيبَةً سَوْدَاءَ، هَذِهِ حَقِيبَةٌ زَرْقَاءُ.", "Ist das eine schwarze Tasche? Nein, sie ist blau."],
-          ["هَلْ هَذَا قَلَمٌ أَسْوَدُ؟ لَا، هَذَا لَيْسَ قَلَمًا أَسْوَدَ، هَذَا قَلَمٌ أَزْرَقُ.", "Ist das ein schwarzer Stift? Nein, er ist blau."],
+          ["هَلْ هَذَا قَلَمٌ أَسْوَدُ؟ لَا، هَذَا لَيْسَ قَلَماً أَسْوَدَ، هَذَا قَلَمٌ أَزْرَقُ.", "Ist das ein schwarzer Stift? Nein, er ist blau."],
         ].map(([a, g], n) => phrase(`pres-${n + 1}`, a!, g!)),
       }],
     },
@@ -270,20 +270,20 @@ export const a1MaLawn: A1Lesson = {
           rows: [
             [{ arabic: "مَا لَوْنُ هَذَا الْقَمِيصِ؟" }, { arabic: "لَوْنُ هَذَا الْقَمِيصِ أَحْمَرُ. لَوْنُهُ أَحْمَرُ." }],
             [{ arabic: "مَا لَوْنُ هَذِهِ الْحَقِيبَةِ؟" }, { arabic: "لَوْنُ هَذِهِ الْحَقِيبَةِ أَحْمَرُ. لَوْنُهَا أَحْمَرُ." }],
-            [{ arabic: "هَلْ هَذَا قَمِيصٌ أَحْمَرُ؟" }, { arabic: "نَعَمْ، هَذَا قَمِيصٌ أَحْمَرُ. / لَا، هَذَا لَيْسَ قَمِيصًا أَحْمَرَ. هَذَا قَمِيصٌ أَبْيَضُ." }],
+            [{ arabic: "هَلْ هَذَا قَمِيصٌ أَحْمَرُ؟" }, { arabic: "نَعَمْ، هَذَا قَمِيصٌ أَحْمَرُ. / لَا، هَذَا لَيْسَ قَمِيصاً أَحْمَرَ. هَذَا قَمِيصٌ أَبْيَضُ." }],
             [{ arabic: "هَلْ هَذِهِ حَقِيبَةٌ سَوْدَاءُ؟" }, { arabic: "نَعَمْ، هَذِهِ حَقِيبَةٌ سَوْدَاءُ. / لَا، هَذِهِ لَيْسَتْ حَقِيبَةً سَوْدَاءَ." }],
           ],
         },
         { id: "gender", titleArabic: "٢) تَأْنِيثُ وَتَذْكِيرُ الْأَلْوَانِ: هَذَا كِتَابٌ أَحْمَرُ – هَذِهِ سَيَّارَةٌ حَمْرَاءُ.", title: "Männlich und weiblich", columns: [{ arabic: "مُذَكَّر", german: "männlich" }, { arabic: "مُؤَنَّث", german: "weiblich" }], rows: COLOURS.map(([, m, f, de]) => [{ arabic: m, german: de }, { arabic: f }]) },
         {
           id: "follow",
-          titleArabic: "٣) الْأَلْوَانُ صِفَاتٌ تَتْبَعُ الْمَوْصُوفَ · ٤) النَّفْيُ: لَيْسَ + سَرِيرًا + أَخْضَرَ",
+          titleArabic: "٣) الْأَلْوَانُ صِفَاتٌ تَتْبَعُ الْمَوْصُوفَ · ٤) النَّفْيُ: لَيْسَ + سَرِيراً + أَخْضَرَ",
           title: "Mit Verneinung",
           columns: [{ arabic: "الْإِيجَابُ", german: "Ja" }, { arabic: "النَّفْيُ", german: "Nein" }],
           rows: [
-            [{ arabic: "هَذَا قَمِيصٌ أَحْمَرُ." }, { arabic: "هَذَا لَيْسَ قَمِيصًا أَحْمَرَ." }],
+            [{ arabic: "هَذَا قَمِيصٌ أَحْمَرُ." }, { arabic: "هَذَا لَيْسَ قَمِيصاً أَحْمَرَ." }],
             [{ arabic: "هَذِهِ حَقِيبَةٌ حَمْرَاءُ." }, { arabic: "هَذِهِ لَيْسَتْ حَقِيبَةً حَمْرَاءَ." }],
-            [{ arabic: "نَعَمْ، هَذَا سَرِيرٌ أَخْضَرُ." }, { arabic: "لَا، هَذَا لَيْسَ سَرِيرًا أَخْضَرَ." }],
+            [{ arabic: "نَعَمْ، هَذَا سَرِيرٌ أَخْضَرُ." }, { arabic: "لَا، هَذَا لَيْسَ سَرِيراً أَخْضَرَ." }],
           ],
         },
       ],
@@ -291,12 +291,12 @@ export const a1MaLawn: A1Lesson = {
         { id: "car", prompt: "Ein rotes Auto:", options: ["سَيَّارَةٌ أَحْمَرُ", "سَيَّارَةٌ حَمْرَاءُ"], answer: 1 },
         { id: "book", prompt: "Ein grünes Buch:", options: ["كِتَابٌ أَخْضَرُ", "كِتَابٌ خَضْرَاءُ"], answer: 0 },
         { id: "q", prompt: "„Welche Farbe hat diese Tasche?“", options: ["مَا لَوْنُ هَذِهِ الْحَقِيبَةِ؟", "مَا لَوْنُ هَذَا الْحَقِيبَةِ؟", "مَا سِعْرُ هَذِهِ الْحَقِيبَةِ؟"], answer: 0 },
-        { id: "neg", prompt: "„Das ist kein weißes Hemd.“", options: ["هَذَا لَيْسَ قَمِيصٌ أَبْيَضُ.", "هَذَا لَيْسَ قَمِيصًا أَبْيَضَ.", "هَذِهِ لَيْسَتْ قَمِيصًا بَيْضَاءَ."], answer: 1 },
+        { id: "neg", prompt: "„Das ist kein weißes Hemd.“", options: ["هَذَا لَيْسَ قَمِيصٌ أَبْيَضُ.", "هَذَا لَيْسَ قَمِيصاً أَبْيَضَ.", "هَذِهِ لَيْسَتْ قَمِيصاً بَيْضَاءَ."], answer: 1 },
       ],
     },
     { kind: "match", slug: "step-14", title: "Übung 1: Sätze verbinden", navLabel: "Übung 1", instruction: { arabic: "التَّدْرِيبَاتُ · تَدْرِيبٌ (١): صِلْ لِتُكَوِّنَ جُمْلَةً.", german: "Übung 1: Verbinde (أ) und (ب) zu einem Satz. Achte auf männlich / weiblich.", note: "Wo mehrere Enden grammatisch passen, ist jedes richtig." }, match: T1 },
     { kind: "gaps", slug: "step-15", title: "Übung 3 (1): die Wörter", navLabel: "Übung 3 (Wörter)", instruction: { arabic: "تَدْرِيبٌ (٣): اُكْتُبِ الِاسْمَ (هَذَا … / هَذِهِ …) ثُمَّ اكْتُبِ الْجُمَلَ كَالْمِثَالِ.", german: "Übung 3: Ordne die Buchstaben zum Wort – von rechts nach links." }, gaps: gaps2("picture", ["م"], ARRANGE.map(arrangeItem), { clip: "shared/arrange_intro", text: "Ordne die Buchstaben: Leg sie von rechts nach links in die Felder, so dass das Wort zum Bild entsteht." }) },
-    { kind: "cloze", slug: "step-16", title: "Übung 3 (2): die Sätze", navLabel: "Übung 3 (Sätze)", instruction: { arabic: "… ثُمَّ اكْتُبِ الْجُمَلَ كَالْمِثَالِ: هَذَا مَطْبَخٌ. هَلْ هَذَا مَطْبَخٌ لَوْنُهُ أَخْضَرُ؟ لَا، هَذَا لَيْسَ مَطْبَخًا أَخْضَرَ. هَذَا مَطْبَخٌ أَحْمَرُ.", german: "Schreib den letzten Satz – mit der vorgegebenen Farbe, männlich oder weiblich." }, items: SENTENCE_ITEMS },
+    { kind: "cloze", slug: "step-16", title: "Übung 3 (2): die Sätze", navLabel: "Übung 3 (Sätze)", instruction: { arabic: "… ثُمَّ اكْتُبِ الْجُمَلَ كَالْمِثَالِ: هَذَا مَطْبَخٌ. هَلْ هَذَا مَطْبَخٌ لَوْنُهُ أَخْضَرُ؟ لَا، هَذَا لَيْسَ مَطْبَخاً أَخْضَرَ. هَذَا مَطْبَخٌ أَحْمَرُ.", german: "Schreib den letzten Satz – mit der vorgegebenen Farbe, männlich oder weiblich." }, items: SENTENCE_ITEMS },
     {
       kind: "cloze",
       slug: "step-17",
@@ -323,7 +323,7 @@ export const a1MaLawn: A1Lesson = {
       ],
     },
     { kind: "match", slug: "step-21", title: "Übung 6: Sätze verbinden", navLabel: "Übung 6 (verbinden)", instruction: { arabic: "اِقْرَأْ مَرَّةً أُخْرَى وَصِلِ الْجُمَلَ لِتُكَوِّنَ جُمْلَةً صَحِيحَةً.", german: "Lies noch einmal und verbinde zu richtigen Sätzen.", note: "Übung 7 – deine eigene Wohnung beschreiben – schreibst du frei." }, match: HOSSAM_MATCH },
-    { kind: "quiz", slug: "step-22", title: "Gespräch: Wohnungsanzeigen", navLabel: "Anzeigen", instruction: { arabic: "الْمُحَادَثَةُ: اِقْرَأْ هَذِهِ الْإِعْلَانَاتِ عَنِ الشُّقَقِ: اِخْتَرْ إِعْلَانًا لِشَقَّتِكَ ثُمَّ تَبَادَلِ الْمَعْلُومَاتِ مَعَ زَمِيلِكَ. ١ – كَمْ حُجْرَةً فِي شَقَّتِكَ؟ ٢ – مَا هِيَ؟ ٣ – مَا لَوْنُ الْحَمَّامِ؟ ٤ – مَا سِعْرُ شَقَّتِكَ؟", german: "Lies die drei Wohnungsanzeigen und beantworte die Fragen des Beispiel-Dialogs für jede Anzeige.", note: "Nützliche Wörter: غُرْفَة / غُرَف (Zimmer) – رَخِيص / رَخِيصَة (billig) – صَالَة (Diele) – لِلْإِيجَارِ (zu vermieten)." }, items: ADS_QUIZ },
+    { kind: "quiz", slug: "step-22", title: "Gespräch: Wohnungsanzeigen", navLabel: "Anzeigen", instruction: { arabic: "الْمُحَادَثَةُ: اِقْرَأْ هَذِهِ الْإِعْلَانَاتِ عَنِ الشُّقَقِ: اِخْتَرْ إِعْلَاناً لِشَقَّتِكَ ثُمَّ تَبَادَلِ الْمَعْلُومَاتِ مَعَ زَمِيلِكَ. ١ – كَمْ حُجْرَةً فِي شَقَّتِكَ؟ ٢ – مَا هِيَ؟ ٣ – مَا لَوْنُ الْحَمَّامِ؟ ٤ – مَا سِعْرُ شَقَّتِكَ؟", german: "Lies die drei Wohnungsanzeigen und beantworte die Fragen des Beispiel-Dialogs für jede Anzeige.", note: "Nützliche Wörter: غُرْفَة / غُرَف (Zimmer) – رَخِيص / رَخِيصَة (billig) – صَالَة (Diele) – لِلْإِيجَارِ (zu vermieten)." }, items: ADS_QUIZ },
     {
       kind: "table",
       slug: "step-23",
@@ -331,7 +331,7 @@ export const a1MaLawn: A1Lesson = {
       navLabel: "Merke",
       instruction: { arabic: "تَذَكَّرْ", german: "Merke: das Wichtigste von Unit 7 auf einen Blick." },
       tables: [
-        { id: "count", titleArabic: "١) لِلْعَدَدِ:", title: "Zählen", columns: [{ arabic: "", german: "" }, { arabic: "", german: "" }], rows: [[{ arabic: "١ = جُنَيْه" }, { arabic: "كَلِمَةٌ مُفْرَدَةٌ", listen: false }], [{ arabic: "٢ = جُنَيْهَان" }, { arabic: "كَلِمَةٌ مُثَنًّى", listen: false }], [{ arabic: "٣ – ١٠ = جُنَيْهَات" }, { arabic: "كَلِمَةُ جَمْعٍ", listen: false }], [{ arabic: "١١ – ٩٩ = جُنَيْهًا" }, { arabic: "كَلِمَةٌ مُفْرَدَةٌ", listen: false }]] },
+        { id: "count", titleArabic: "١) لِلْعَدَدِ:", title: "Zählen", columns: [{ arabic: "", german: "" }, { arabic: "", german: "" }], rows: [[{ arabic: "١ = جُنَيْه" }, { arabic: "كَلِمَةٌ مُفْرَدَةٌ", listen: false }], [{ arabic: "٢ = جُنَيْهَان" }, { arabic: "كَلِمَةٌ مُثَنًّى", listen: false }], [{ arabic: "٣ – ١٠ = جُنَيْهَات" }, { arabic: "كَلِمَةُ جَمْعٍ", listen: false }], [{ arabic: "١١ – ٩٩ = جُنَيْهاً" }, { arabic: "كَلِمَةٌ مُفْرَدَةٌ", listen: false }]] },
         { id: "price", titleArabic: "٢) لِلسُّؤَالِ عَنِ السِّعْرِ: مَا سِعْرُ هَذَا / هَذِهِ …؟", title: "Nach dem Preis fragen", columns: [{ arabic: "", german: "" }], rows: [[{ arabic: "مَا سِعْرُ هَذَا الْقَمِيصِ؟" }], [{ arabic: "مَا سِعْرُ هَذِهِ الْحَقِيبَةِ؟" }]] },
         {
           id: "colour",
@@ -347,7 +347,7 @@ export const a1MaLawn: A1Lesson = {
         },
       ],
       quiz: [
-        { id: "eleven", prompt: "11 Pfund:", options: ["أَحَدَ عَشَرَ جُنَيْهَات", "أَحَدَ عَشَرَ جُنَيْهًا"], answer: 1 },
+        { id: "eleven", prompt: "11 Pfund:", options: ["أَحَدَ عَشَرَ جُنَيْهَات", "أَحَدَ عَشَرَ جُنَيْهاً"], answer: 1 },
         { id: "shoe", prompt: "„Dieser Schuh ist …“", options: ["هَذَا الْحِذَاءُ لَوْنُهُ", "هَذَا الْحِذَاءُ لَوْنُهَا"], answer: 0 },
         { id: "black", prompt: "Ein schwarzes Regal (مَكْتَبَة):", options: ["مَكْتَبَةٌ أَسْوَدُ", "مَكْتَبَةٌ سَوْدَاءُ"], answer: 1 },
       ],

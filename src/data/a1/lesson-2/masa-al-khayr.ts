@@ -72,7 +72,7 @@ const REPEAT_AND_ANSWER = { arabic: "اِسْتَمِعْ وَرَدِّدْ ث�
 const EXERCISE_1 = {
   arabic: "١- كَرِّرِ الْمُحَادَثَةَ مَعَ زَمِيلِكَ / زَمِيلَتِكَ.",
   german: "Übung 1: Spiele die Unterhaltung mit deinem Lernpartner oder deiner Lernpartnerin nach.",
-  note: "Hier spricht Alif die andere Rolle. Wähle, wer du bist – erst nach deiner richtig gesprochenen Zeile antwortet die andere Person.",
+  note: "Hier spricht Arabisan die andere Rolle. Wähle, wer du bist – erst nach deiner richtig gesprochenen Zeile antwortet die andere Person.",
 };
 
 export const a1MasaAlKhayr: A1Lesson = {
@@ -127,7 +127,7 @@ export const a1MasaAlKhayr: A1Lesson = {
       slug: "step-8",
       title: "Übung 2: Finde د / ذ",
       navLabel: "Übung 2",
-      instruction: { arabic: "٢- ضَعْ خَطًّا تَحْتَ حَرْفِ (د / ذ) فِي الْحِوَارِ السَّابِقِ.", german: "Übung 2: Unterstreiche jedes د und ذ in den beiden Unterhaltungen." },
+      instruction: { arabic: "٢- ضَعْ خَطّاً تَحْتَ حَرْفِ (د / ذ) فِي الْحِوَارِ السَّابِقِ.", german: "Übung 2: Unterstreiche jedes د und ذ in den beiden Unterhaltungen." },
       find: { letter: "د / ذ", name: "Dal und Dhal", accepts: ["د", "ذ"], dialogue: adnanKhalidDialogue, more: [nazikDinaDialogue] },
     },
     {
@@ -136,7 +136,7 @@ export const a1MasaAlKhayr: A1Lesson = {
       title: "Übung 3: Finde و / ي",
       navLabel: "Übung 3",
       instruction: {
-        arabic: "٣- ضَعْ خَطًّا تَحْتَ حَرْفِ الْوَاوِ وَالْيَاءِ. يُكَرِّرُ التَّمْرِينَ عَلَى بَاقِي الْحُرُوفِ.",
+        arabic: "٣- ضَعْ خَطّاً تَحْتَ حَرْفِ الْوَاوِ وَالْيَاءِ. يُكَرِّرُ التَّمْرِينَ عَلَى بَاقِي الْحُرُوفِ.",
         german: "Übung 3: Unterstreiche jedes و und ي. Danach kannst du die Übung mit den anderen Buchstaben wiederholen.",
       },
       find: {

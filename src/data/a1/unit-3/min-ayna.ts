@@ -77,7 +77,7 @@ export const a1Shadda: A1Lesson = {
       tables: [
         {
           id: "shadda",
-          titleArabic: "١) الشَّدَّةُ: هِيَ عَلَامَةٌ تُكْتَبُ فَوْقَ حَرْفٍ نَنْطِقُهُ كَمَا لَوْ كَانَ مُتَكَرِّرًا عَلَى التَّوَالِي فِي نَفْسِ الْكَلِمَةِ.",
+          titleArabic: "١) الشَّدَّةُ: هِيَ عَلَامَةٌ تُكْتَبُ فَوْقَ حَرْفٍ نَنْطِقُهُ كَمَا لَوْ كَانَ مُتَكَرِّراً عَلَى التَّوَالِي فِي نَفْسِ الْكَلِمَةِ.",
           title: "Die Schadda (ـّ) steht über einem Buchstaben, den man so spricht, als stünde er zweimal hintereinander.",
           columns: [{ arabic: "الْكَلِمَةُ", german: "Wort" }, { arabic: "الْحُرُوفُ", german: "Buchstaben" }],
           rows: [
@@ -190,8 +190,8 @@ export const ahmadAbdullah: Dialogue = {
     ["u3-ah-2", "abdullah", "صَبَاحُ النُّور. أَنَا اسْمِي عَبْدُ اللهِ.", "صباح النور أنا اسمي عبد الله", "Ṣabāḥu n-nūr. Ana -smī ʿAbdu llāh.", "Guten Morgen. Ich heiße Abdullah."],
     ["u3-ah-3", "ahmad", "مِنْ أَيْنَ أَنْتَ يَا عَبْدَ اللهِ؟", "من أين أنت يا عبد الله", "Min ayna anta yā ʿAbda llāh?", "Woher kommst du, Abdullah?"],
     ["u3-ah-4", "abdullah", "أَنَا مِنَ السُّعُودِيَّةِ.", "أنا من السعودية", "Ana mina s-Saʿūdiyya.", "Ich komme aus Saudi-Arabien."],
-    ["u3-ah-5", "ahmad", "وَأَنَا مِنْ مِصْر. أَهْلًا وَسَهْلًا بِكَ فِي مِصْر.", "وأنا من مصر أهلا وسهلا بك في مصر", "Wa-ana min Miṣr. Ahlan wa-sahlan bika fī Miṣr.", "Und ich komme aus Ägypten. Herzlich willkommen in Ägypten."],
-    ["u3-ah-6", "abdullah", "أَهْلًا بِكَ.", "أهلا بك", "Ahlan bika.", "Danke, willkommen (auch dir)."],
+    ["u3-ah-5", "ahmad", "وَأَنَا مِنْ مِصْر. أَهْلاً وَسَهْلاً بِكَ فِي مِصْر.", "وأنا من مصر أهلا وسهلا بك في مصر", "Wa-ana min Miṣr. Ahlan wa-sahlan bika fī Miṣr.", "Und ich komme aus Ägypten. Herzlich willkommen in Ägypten."],
+    ["u3-ah-6", "abdullah", "أَهْلاً بِكَ.", "أهلا بك", "Ahlan bika.", "Danke, willkommen (auch dir)."],
   ]),
   question: { prompt: "مِنْ أَيْنَ عَبْدُ اللهِ؟ – Woher kommt Abdullah?", options: ["Aus Ägypten.", "Aus Saudi-Arabien.", "Aus Marokko."], answer: 1 },
 };
@@ -206,8 +206,8 @@ export const faridaHana: Dialogue = {
     ["u3-fh-2", "hana", "مَسَاءُ النُّور. أَنَا اسْمِي هَنَا.", "مساء النور أنا اسمي هنا", "Masāʾu n-nūr. Ana -smī Hanā.", "Guten Abend. Ich heiße Hana."],
     ["u3-fh-3", "farida", "مِنْ أَيْنَ أَنْتِ يَا هَنَا؟", "من أين أنت يا هنا", "Min ayna anti yā Hanā?", "Woher kommst du, Hana?"],
     ["u3-fh-4", "hana", "أَنَا مِنَ الْمَغْرِبِ.", "أنا من المغرب", "Ana mina l-Maghrib.", "Ich komme aus Marokko."],
-    ["u3-fh-5", "farida", "وَأَنَا مِنَ الْجَزَائِرِ. أَهْلًا وَسَهْلًا.", "وأنا من الجزائر أهلا وسهلا", "Wa-ana mina l-Jazāʾir. Ahlan wa-sahlan.", "Und ich komme aus Algerien. Herzlich willkommen."],
-    ["u3-fh-6", "hana", "أَهْلًا بِكِ.", "أهلا بك", "Ahlan biki.", "Danke, willkommen (auch dir)."],
+    ["u3-fh-5", "farida", "وَأَنَا مِنَ الْجَزَائِرِ. أَهْلاً وَسَهْلاً.", "وأنا من الجزائر أهلا وسهلا", "Wa-ana mina l-Jazāʾir. Ahlan wa-sahlan.", "Und ich komme aus Algerien. Herzlich willkommen."],
+    ["u3-fh-6", "hana", "أَهْلاً بِكِ.", "أهلا بك", "Ahlan biki.", "Danke, willkommen (auch dir)."],
   ]),
   question: { prompt: "مِنْ أَيْنَ هَنَا؟ – Woher kommt Hana?", options: ["Aus Algerien.", "Aus Ägypten.", "Aus Marokko."], answer: 2 },
 };
@@ -298,8 +298,8 @@ const COMPLETE_A: ClozeItem = {
     { label: "٢", parts: ["صَبَاحُ ", gap(["النُّور."], ["الْخَيْر.", "النُّور."]), " أَنَا ", gap(["اسْمِي"], ["اسْمِي", "اسْمُكَ", "اسْمُهُ"]), " مُصْطَفَى."] },
     { label: "٣", parts: ["مِنْ ", gap(["أَيْنَ"], ["أَيْنَ", "هَلْ", "مَا"]), " أَنْتَ يَا مُصْطَفَى؟"] },
     { label: "٤", parts: ["أَنَا ", gap(COUNTRIES.slice(1), COUNTRIES.slice(0, 5))] },
-    { label: "٥", parts: ["وَأَنَا ", gap(["مِنْ مِصْر."], COUNTRIES.slice(0, 4)), " أَهْلًا وَ", gap(["سَهْلًا"], ["سَهْلًا", "النُّور"]), " ", gap(["بِكَ"], BI.slice(0, 2)), " فِي مِصْر."] },
-    { label: "٧", parts: ["أَهْلًا ", gap(["بِكَ."], ["بِكَ.", "بِكِ.", "بِكُمْ."])] },
+    { label: "٥", parts: ["وَأَنَا ", gap(["مِنْ مِصْر."], COUNTRIES.slice(0, 4)), " أَهْلاً وَ", gap(["سَهْلاً"], ["سَهْلاً", "النُّور"]), " ", gap(["بِكَ"], BI.slice(0, 2)), " فِي مِصْر."] },
+    { label: "٧", parts: ["أَهْلاً ", gap(["بِكَ."], ["بِكَ.", "بِكِ.", "بِكُمْ."])] },
   ],
 };
 /** تدريب ٥ (ب): with a female partner – the names are free. */
@@ -311,8 +311,8 @@ const COMPLETE_B: ClozeItem = {
     { label: "٢", parts: ["مَسَاءُ ", gap(["النُّور."], ["الْخَيْر.", "النُّور."]), " أَنَا ", gap(WOMEN.map((n) => `اسْمِي ${n}.`), [`اسْمِي ${WOMEN[1]}.`, `اسْمِي ${WOMEN[3]}.`, `اسْمِي ${MEN[1]}.`])] },
     { label: "٣", parts: ["مِنْ ", gap(["أَيْنَ"], ["أَيْنَ", "هَلْ", "مَا"]), " أَنْتِ يَا ", gap(WOMEN.map((n) => `${n}؟`), [`${WOMEN[1]}؟`, `${WOMEN[3]}؟`, `${MEN[1]}؟`])] },
     { label: "٤", parts: ["أَنَا ", gap(COUNTRIES.slice(1), COUNTRIES.slice(0, 5))] },
-    { label: "٥", parts: ["وَأَنَا ", gap(["مِنْ مِصْر."], COUNTRIES.slice(0, 4)), " أَهْلًا وَ", gap(["سَهْلًا"], ["سَهْلًا", "النُّور"]), " ", gap(["بِكِ"], BI.slice(0, 2)), " فِي مِصْر."] },
-    { label: "٦", parts: ["أَهْلًا ", gap(["بِكِ."], ["بِكَ.", "بِكِ.", "بِكُنَّ."])] },
+    { label: "٥", parts: ["وَأَنَا ", gap(["مِنْ مِصْر."], COUNTRIES.slice(0, 4)), " أَهْلاً وَ", gap(["سَهْلاً"], ["سَهْلاً", "النُّور"]), " ", gap(["بِكِ"], BI.slice(0, 2)), " فِي مِصْر."] },
+    { label: "٦", parts: ["أَهْلاً ", gap(["بِكِ."], ["بِكَ.", "بِكِ.", "بِكُنَّ."])] },
   ],
 };
 /** تدريب ٦ (أ): name and country are free. */
@@ -342,10 +342,10 @@ export const a1MinAyna: A1Lesson = {
   steps: [
     { kind: "dialogue", mode: "listen", slug: "step-1", title: "Anhören 1: Ahmad und Abdullah", navLabel: "Anhören 1", instruction: { arabic: "الْمُحَادَثَةُ: مِنْ أَيْنَ أَنْتَ؟ · حِوَارُ صُورَةِ (١): أ) اِقْرَأِ الْمُحَادَثَةَ ثُمَّ أَجِبْ: مِنْ أَيْنَ أَحْمَد؟ مِنْ أَيْنَ عَبْدُ اللهِ؟", german: "Hör die Unterhaltung und antworte: Woher kommt Ahmad? Woher kommt Abdullah?" }, dialogue: ahmadAbdullah },
     { kind: "dialogue", mode: "repeat", slug: "step-2", title: "Nachsprechen 1", navLabel: "Nachsprechen 1", instruction: { arabic: "حِوَارُ صُورَةِ (١)", german: "Sprich jede Zeile nach – so oft du willst, bis sie richtig ist." }, dialogue: ahmadAbdullah },
-    { kind: "dialogue", mode: "roleplay", slug: "step-3", title: "Rollenspiel 1: Ahmad und Abdullah", navLabel: "Rollenspiel 1", instruction: { arabic: "ب) كَرِّرِ الْمُحَادَثَةَ مَعَ زَمِيلِكَ.", german: "Wiederhole die Unterhaltung mit deinem Lernpartner – hier spricht Alif die andere Rolle." }, dialogue: ahmadAbdullah },
+    { kind: "dialogue", mode: "roleplay", slug: "step-3", title: "Rollenspiel 1: Ahmad und Abdullah", navLabel: "Rollenspiel 1", instruction: { arabic: "ب) كَرِّرِ الْمُحَادَثَةَ مَعَ زَمِيلِكَ.", german: "Wiederhole die Unterhaltung mit deinem Lernpartner – hier spricht Arabisan die andere Rolle." }, dialogue: ahmadAbdullah },
     { kind: "dialogue", mode: "listen", slug: "step-4", title: "Anhören 2: Farida und Hana", navLabel: "Anhören 2", instruction: { arabic: "حِوَارُ صُورَةِ (٢): أ) اِقْرَأِ الْمُحَادَثَةَ ثُمَّ أَجِبْ: مِنْ أَيْنَ فَرِيدَة؟ مِنْ أَيْنَ هَنَا؟", german: "Hör die Unterhaltung und antworte: Woher kommt Farida? Woher kommt Hana?" }, dialogue: faridaHana },
     { kind: "dialogue", mode: "repeat", slug: "step-5", title: "Nachsprechen 2", navLabel: "Nachsprechen 2", instruction: { arabic: "حِوَارُ صُورَةِ (٢)", german: "Sprich jede Zeile nach – so oft du willst, bis sie richtig ist." }, dialogue: faridaHana },
-    { kind: "dialogue", mode: "roleplay", slug: "step-6", title: "Rollenspiel 2: Farida und Hana", navLabel: "Rollenspiel 2", instruction: { arabic: "ب) كَرِّرِ الْمُحَادَثَةَ مَعَ زَمِيلِكَ.", german: "Wiederhole die Unterhaltung – Alif spricht die andere Rolle." }, dialogue: faridaHana },
+    { kind: "dialogue", mode: "roleplay", slug: "step-6", title: "Rollenspiel 2: Farida und Hana", navLabel: "Rollenspiel 2", instruction: { arabic: "ب) كَرِّرِ الْمُحَادَثَةَ مَعَ زَمِيلِكَ.", german: "Wiederhole die Unterhaltung – Arabisan spricht die andere Rolle." }, dialogue: faridaHana },
     {
       kind: "table",
       slug: "step-7",
@@ -359,8 +359,8 @@ export const a1MinAyna: A1Lesson = {
           title: "Willkommen heißen – und antworten",
           columns: [{ arabic: "", german: "" }, ...NUMBER_COLS],
           rows: [
-            [{ arabic: "التَّحِيَّةُ: أَهْلًا وَسَهْلًا", german: "Begrüßung", listen: false }, ...BI.map((b, i) => ({ arabic: `أَهْلًا وَسَهْلًا ${b}`, german: `Willkommen (${BI_DE[i]})`, gender: g(i) }))],
-            [{ arabic: "الرَّدُّ: أَهْلًا", german: "Antwort", listen: false }, ...BI.map((b, i) => ({ arabic: `أَهْلًا ${b}`, german: `Danke, willkommen (${BI_DE[i]})`, gender: g(i) }))],
+            [{ arabic: "التَّحِيَّةُ: أَهْلاً وَسَهْلاً", german: "Begrüßung", listen: false }, ...BI.map((b, i) => ({ arabic: `أَهْلاً وَسَهْلاً ${b}`, german: `Willkommen (${BI_DE[i]})`, gender: g(i) }))],
+            [{ arabic: "الرَّدُّ: أَهْلاً", german: "Antwort", listen: false }, ...BI.map((b, i) => ({ arabic: `أَهْلاً ${b}`, german: `Danke, willkommen (${BI_DE[i]})`, gender: g(i) }))],
           ],
         },
         {
@@ -380,8 +380,8 @@ export const a1MinAyna: A1Lesson = {
         },
       ],
       quiz: [
-        { id: "bika", prompt: "Du heißt eine Frau willkommen:", options: ["أَهْلًا وَسَهْلًا بِكَ", "أَهْلًا وَسَهْلًا بِكِ", "أَهْلًا وَسَهْلًا بِكُمْ"], answer: 1 },
-        { id: "reply", prompt: "Die Antwort auf أَهْلًا وَسَهْلًا بِكُمَا:", options: ["أَهْلًا بِكُمَا", "أَهْلًا بِكَ", "صَبَاحُ النُّور"], answer: 0 },
+        { id: "bika", prompt: "Du heißt eine Frau willkommen:", options: ["أَهْلاً وَسَهْلاً بِكَ", "أَهْلاً وَسَهْلاً بِكِ", "أَهْلاً وَسَهْلاً بِكُمْ"], answer: 1 },
+        { id: "reply", prompt: "Die Antwort auf أَهْلاً وَسَهْلاً بِكُمَا:", options: ["أَهْلاً بِكُمَا", "أَهْلاً بِكَ", "صَبَاحُ النُّور"], answer: 0 },
         { id: "sun", prompt: "In welchem Wort hört man das ل nicht?", options: ["الْقَاهِرَة", "الرِّيَاض", "الْكُوَيْت"], answer: 1 },
         { id: "moon", prompt: "In welchem Wort spricht man das ل?", options: ["السُّودَان", "النِّمْسَا", "الْيَمَن"], answer: 2 },
       ],
@@ -426,7 +426,7 @@ export const a1MinAyna: A1Lesson = {
       slug: "step-12",
       title: "Übung 6: Name und Land",
       navLabel: "Übung 6",
-      instruction: { arabic: "تَدْرِيبٌ (٦): أ – أَكْمِلِ الْحِوَارَ وَكَرِّرْهُ مَعَ زَمِيلِكَ. ب – اِخْتَرْ بَلَدًا آخَرَ وَكَرِّرِ الْحِوَارَ مَعَ زُمَلَاءَ آخَرِينَ.", german: "Übung 6: Ergänze die Unterhaltung – mit einem Namen und einem Land deiner Wahl. Dann wähle ein anderes Land und mach es noch einmal.", note: "Teil (b) – mit anderen Lernpartnern – braucht eine Klasse; hier kannst du die Übung mit anderen Wörtern wiederholen." },
+      instruction: { arabic: "تَدْرِيبٌ (٦): أ – أَكْمِلِ الْحِوَارَ وَكَرِّرْهُ مَعَ زَمِيلِكَ. ب – اِخْتَرْ بَلَداً آخَرَ وَكَرِّرِ الْحِوَارَ مَعَ زُمَلَاءَ آخَرِينَ.", german: "Übung 6: Ergänze die Unterhaltung – mit einem Namen und einem Land deiner Wahl. Dann wähle ein anderes Land und mach es noch einmal.", note: "Teil (b) – mit anderen Lernpartnern – braucht eine Klasse; hier kannst du die Übung mit anderen Wörtern wiederholen." },
       items: [COMPLETE_C],
     },
     {
@@ -438,7 +438,7 @@ export const a1MinAyna: A1Lesson = {
       tables: [
         { id: "third", titleArabic: "١ – لِلسُّؤَالِ عَنِ الشَّخْصِ الثَّالِثِ أَوِ الْغَائِبِ: (أَدَاةُ الِاسْتِفْهَامِ: مَنْ)", title: "Nach der 3. Person fragen: مَنْ", columns: NUMBER_COLS, rows: [RE_THIRD] },
         { id: "name", titleArabic: "٢ – لِلسُّؤَالِ عَنِ الِاسْمِ + ضَمِيرِ الْمِلْكِيَّةِ: (أَدَاةُ الِاسْتِفْهَامِ: مَا)", title: "Nach dem Namen fragen: مَا + Endung", columns: NUMBER_COLS, rows: [RE_NAME] },
-        { id: "greeting", titleArabic: "٣ – لِلتَّحِيَّةِ: أَهْلًا وَسَهْلًا · الرَّدُّ:", title: "Begrüßen und antworten", columns: NUMBER_COLS, rows: [BI.map((b, i) => ({ arabic: `أَهْلًا ${b}`, german: BI_DE[i], gender: g(i) }))] },
+        { id: "greeting", titleArabic: "٣ – لِلتَّحِيَّةِ: أَهْلاً وَسَهْلاً · الرَّدُّ:", title: "Begrüßen und antworten", columns: NUMBER_COLS, rows: [BI.map((b, i) => ({ arabic: `أَهْلاً ${b}`, german: BI_DE[i], gender: g(i) }))] },
         {
           id: "polite",
           titleArabic: "٤ – لِمُخَاطَبَةِ شَخْصٍ لَا نَعْرِفُهُ:",

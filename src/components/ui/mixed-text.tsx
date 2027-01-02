@@ -6,7 +6,8 @@ const ARABIC_RUN = /([؀-ۿ][؀-ۿً-ٰٟ\s،؟]*[؀-ۿً-ٰٟ؟]|[؀-ۿ])/g;
 export function MixedText({ text, arabicClassName = "font-arabic text-[1.35em] leading-none" }: { text: string; arabicClassName?: string }) {
   // In a text that is all Arabic (the Arabic interface) the runs stay ordinary text: as separate boxes
   // they would hide the line's direction, and it would run left to right ("ملحوظة:" at the end).
-  const german = /[A-Za-z]/.test(text);
+  // A few Latin letters in it ("أَنْتَ (anta) لمخاطبة الرجل") do not make it German: counted are the letters.
+  const german = (text.match(/[A-Za-zÀ-ɏḀ-ỿ]/g)?.length ?? 0) > (text.match(/[ء-ي]/g)?.length ?? 0);
   return (
     <>
       {text.split(ARABIC_RUN).map((part, i) =>

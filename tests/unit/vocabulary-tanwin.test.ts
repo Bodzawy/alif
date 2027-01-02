@@ -74,8 +74,8 @@ describe("vocabulary words with Tanwin", () => {
     let checked = 0;
     raw.forEach((unit, u) =>
       unit.lessons.forEach((lesson, l) =>
-        lesson.steps.forEach((step, s) => {
-          const shown = A1_LEVEL.units[u]!.lessons[l]!.steps[s]!;
+        lesson.steps.forEach((step) => {
+          const shown = A1_LEVEL.units[u]!.lessons[l]!.steps.find((x) => x.slug === step.slug)!;
           // From Lektion 2 on, Ergänzen, Buchstabieren, Quiz, tables, Wörter finden, the expressions and a cloze's one-word lines get the Tanwin too.
           const later = unit.number >= 2 && ["gaps", "spell", "quiz", "table", "word-pick", "phrases", "cloze"].includes(step.kind);
           if (!["words", "sound-words", "match", "positions", "forms"].includes(step.kind) && !later) {

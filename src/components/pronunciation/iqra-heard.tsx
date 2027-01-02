@@ -42,7 +42,7 @@ export function IqraHeard({
         </p>
       ) : (
         <p className="text-muted-foreground">
-          {tokens ? "إقرأ لم يسمع أي حرف." : feedback.analysisUnavailable ? "إقرأ لم يردّ هذه المرة." : "لم يُسأل إقرأ: Azure رفض التسجيل أولًا."}
+          {tokens ? "إقرأ لم يسمع أي حرف." : feedback.analysisUnavailable ? "إقرأ لم يردّ هذه المرة." : "لم يُسأل إقرأ: Azure رفض التسجيل أولاً."}
         </p>
       )}
       {feedback.tanwinModel !== undefined && (

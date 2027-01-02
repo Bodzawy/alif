@@ -65,7 +65,7 @@ export function expectedPhonemes(text: string): string[] {
     // Madd letters: ا / ى after a, ي after i, و after u (no own vowel) lengthen the vowel before.
     const isMadd = !u.marks && prev && ((u.base === "ا" || u.base === "ى") ? true : (u.base === "ي" && vowelOf(prev) === "i") || (u.base === "و" && vowelOf(prev) === "u"));
     if (isMadd || u.base === "ا" || u.base === "ى") {
-      if (prev && Array.from(prev.marks).some((m) => TANWIN[m])) return; // ـًا / ـًى: the letter after the tanwin is silent
+      if (prev && Array.from(prev.marks).some((m) => TANWIN[m])) return; // ـاً / ـًى: the letter after the tanwin is silent
       const last = out.at(-1);
       if (last && /^[aiu]$/.test(last)) out[out.length - 1] = last + last;
       else if (u.base !== "ا" || i > 0) out.push("aa");

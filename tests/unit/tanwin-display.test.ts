@@ -73,8 +73,8 @@ const HARAKAT = /[ً-ْٰـ]/g;
 const TANWIN = /[ً-ٍ]/;
 const PUNCT = /[.،؟?!:«»"()\-–—,؛=]/g;
 const words = (t: string) => t.split(/\s+/).map((w) => w.replace(PUNCT, "")).filter((w) => w.replace(HARAKAT, ""));
-// The letters of a word; the Alif of a Tanwin -an (جُنَيْهًا) does not count.
-const skeleton = (w: string) => w.replace(/ًا$/, "").replace(/اً$/, "").replace(HARAKAT, "");
+// The letters of a word; the Alif of a Tanwin -an (جُنَيْهاً) does not count.
+const skeleton = (w: string) => w.replace(/اً$/, "").replace(/اً$/, "").replace(HARAKAT, "");
 const ENDING: Record<string, string> = { "ً": "an", "ٌ": "un", "ٍ": "in" };
 
 type Mismatch = { key: string; word: string; shown: string };

@@ -92,11 +92,12 @@ describe.each(Object.keys(WORDS))("the letter %s", (slug) => {
   });
 
   it("steps in book order: Wörter, Formen, Schreiben (١), Ergänzen (٢), Hören (٣), (٤), Diktat (٨), then (٩)", () => {
-    const labels = lesson.steps.map((s) => s.navLabel);
+    const book = lesson.steps.filter((s) => s.kind !== "picture-test");
+    const labels = book.map((s) => s.navLabel);
     expect(labels.slice(0, 5)).toEqual(["Wörter", "Formen", "Schreiben", "Ergänzen", "Hören"]);
     expect(labels).toContain("Diktat");
     expect(labels.at(-1)).toBe(slug === "ghain" ? "Alle Buchstaben" : "Unterschied");
-    expect(lesson.steps.find((s) => s.navLabel?.startsWith("Nachsprechen"))!.instruction?.note ?? "").not.toMatch(/Buch/);
+    expect(book.find((s) => s.navLabel?.startsWith("Nachsprechen"))!.instruction?.note ?? "").not.toMatch(/Buch/);
   });
 
   it("تدريب ٨: the dictation words of „حل تدريب ٨“, every letter a gap", () => {

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Loader2, Volume2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { speakArabic } from "@/lib/tts/player";
+import { speakArabic, speakLocal } from "@/lib/tts/player";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/use-locale";
 
@@ -20,6 +20,7 @@ export function ListenButton({
   className,
   compact = false,
   testId,
+  local = false,
 }: {
   text: string;
   /** Accessible name, e.g. "Anhören: دُولَاب". */
@@ -29,6 +30,8 @@ export function ListenButton({
   /** Icon only (for tight rows). */
   compact?: boolean;
   testId?: string;
+  /** `text` is a German text of Alif's own, spoken in the learner's language. */
+  local?: boolean;
 }) {
   const t = useT();
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
@@ -36,7 +39,7 @@ export function ListenButton({
   async function play() {
     setState("loading");
     try {
-      await speakArabic(text);
+      await (local ? speakLocal(text) : speakArabic(text));
       setState("idle");
       onPlayed?.();
     } catch {

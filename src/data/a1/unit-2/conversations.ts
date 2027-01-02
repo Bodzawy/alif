@@ -27,6 +27,11 @@ export const wajdiDialogue: Dialogue = {
     sp("walid", "Walid", "male-2", "Walid, ein junger Mann mit Hemd"),
     sp("wajdi", "Wagdi", "male-2", "Wagdi, ein Mann mit kariertem Hemd und Mantel"),
   ],
+  // Role-play: the learner answers as Walid AND Wagdi (first choice), or asks as Schadi.
+  roles: [
+    { id: "answers", name: "Walid und Wagdi", speakers: ["walid", "wajdi"], avatar: { src: `${IMG}/wajdi.svg`, alt: "Wagdi, ein Mann mit kariertem Hemd und Mantel" } },
+    { id: "shadi", name: "Schadi", speakers: ["shadi"], avatar: { src: `${IMG}/shadi.svg`, alt: "Schadi, ein Mann mit dunkler Jacke" } },
+  ],
   lines: lines([
     ["u2-1-shadi-1", "shadi", "هَلْ أَنْتَ وَجْدِي؟", "هل أنت وجدي", "Hal anta Wajdī?", "Bist du Wagdi?"],
     ["u2-1-walid", "walid", "لَا. أَنَا وَلِيد.", "لا أنا وليد", "Lā. Ana Walīd.", "Nein. Ich bin Walid."],
@@ -44,6 +49,10 @@ export const suziDialogue: Dialogue = {
     sp("teriz", "Teresa", "female-1", "Teresa, eine Frau mit Locken und Brille"),
     sp("ester", "Esther", "female-2", "Esther, eine junge Frau mit langen Haaren"),
     sp("suzi", "Susi", "female-2", "Susi, eine Frau mit dunklen Haaren"),
+  ],
+  roles: [
+    { id: "answers", name: "Esther und Susi", speakers: ["ester", "suzi"], avatar: { src: `${IMG}/suzi.svg`, alt: "Susi, eine Frau mit dunklen Haaren" } },
+    { id: "teriz", name: "Teresa", speakers: ["teriz"], avatar: { src: `${IMG}/teriz.svg`, alt: "Teresa, eine Frau mit Locken und Brille" } },
   ],
   lines: lines([
     ["u2-2-teriz-1", "teriz", "هَلْ أَنْتِ سُوزِي؟", "هل أنت سوزي", "Hal anti Sūzī?", "Bist du Susi?"],
@@ -133,12 +142,12 @@ export const a1Wajdi: A1Lesson = {
       navLabel: "Rollenspiel 1",
       instruction: {
         arabic: "تَدْرِيبٌ (١): اِقْرَأْ كُلَّ حِوَارٍ مَعَ زَمِيلِكَ وَكَرِّرْهُ.",
-        german: "Übung 1: Lies jede Unterhaltung mit deinem Lernpartner und wiederhole sie. Hier spricht Alif die anderen Rollen.",
+        german: "Übung 1: Lies jede Unterhaltung mit deinem Lernpartner und wiederhole sie. Hier spricht Arabisan die anderen Rollen.",
         note: "Übe die Rollenspiele mit verschiedenen Rollen.",
       },
       dialogue: wajdiDialogue,
     },
-    { kind: "dialogue", mode: "roleplay", slug: "step-7", title: "Rollenspiel 2: Übung 1 – Teresa, Esther, Susi", navLabel: "Rollenspiel 2", instruction: { arabic: "تَدْرِيبٌ (١): اِقْرَأْ كُلَّ حِوَارٍ مَعَ زَمِيلِكَ وَكَرِّرْهُ.", german: "Übung 1: die zweite Unterhaltung. Alif spricht die anderen Rollen." }, dialogue: suziDialogue },
+    { kind: "dialogue", mode: "roleplay", slug: "step-7", title: "Rollenspiel 2: Übung 1 – Teresa, Esther, Susi", navLabel: "Rollenspiel 2", instruction: { arabic: "تَدْرِيبٌ (١): اِقْرَأْ كُلَّ حِوَارٍ مَعَ زَمِيلِكَ وَكَرِّرْهُ.", german: "Übung 1: die zweite Unterhaltung. Arabisan spricht die anderen Rollen." }, dialogue: suziDialogue },
     {
       kind: "quiz",
       slug: "step-8",
@@ -455,13 +464,13 @@ export const a1ManAnta: A1Lesson = {
       slug: "step-6",
       title: "Rollenspiel: Übung 1 – Präsentation (أ)",
       navLabel: "Rollenspiel (أ)",
-      instruction: { arabic: "تَدْرِيبٌ (١): اِقْرَأْ وَكَرِّرِ الْحِوَارَ فِي تَقْدِيمِ (أ) مَعَ زَمِيلِكَ.", german: "Übung 1: Lies und wiederhole die Unterhaltung aus (أ) mit deinem Lernpartner. Wähle: Du fragst – oder du antwortest. Alif spricht die anderen." },
+      instruction: { arabic: "تَدْرِيبٌ (١): اِقْرَأْ وَكَرِّرِ الْحِوَارَ فِي تَقْدِيمِ (أ) مَعَ زَمِيلِكَ.", german: "Übung 1: Lies und wiederhole die Unterhaltung aus (أ) mit deinem Lernpartner. Wähle: Du fragst – oder du antwortest. Arabisan spricht die anderen." },
       dialogue: manAntaA,
     },
     { kind: "match", slug: "step-7", title: "Übung 2: Pronomen und Frage", navLabel: "Übung 2", instruction: { arabic: "تَدْرِيبٌ (٢): صِلِ الضَّمِيرَ بِالسُّؤَالِ الْمُنَاسِبِ.", german: "Übung 2: Welche Frage passt zu welchem Pronomen?" }, match: PRONOUN_MATCH },
     { kind: "match", slug: "step-8", title: "Übung 3: Pronomen und Antwort", navLabel: "Übung 3", instruction: { arabic: "تَدْرِيبٌ (٣): صِلِ الضَّمِيرَ بِالْإِجَابَةِ الْمُنَاسِبَةِ.", german: "Übung 3: Welche Antwort passt zu welchem Pronomen?" }, match: ANSWER_MATCH },
     { kind: "cloze", slug: "step-9", title: "Übung 4: die fehlende Frage", navLabel: "Übung 4", instruction: { arabic: "تَدْرِيبٌ (٤): اُكْتُبِ السُّؤَالَ النَّاقِصَ بِضَمِيرِ الْمُخَاطَبِ.", german: "Übung 4: Ergänze die fehlende Frage – mit der passenden Form für die Person(en)." }, items: MISSING_QUESTIONS },
-    { kind: "cloze", slug: "step-10", title: "Übung 5: Frage und Antwort zum Bild", navLabel: "Übung 5", instruction: { arabic: "تَدْرِيبٌ (٥): اُكْتُبْ سُؤَالًا وَإِجَابَةً تَحْتَ كُلِّ صُورَةٍ. اِسْتَخْدِمْ بَعْضَ الْأَسْمَاءِ الَّتِي دَرَسْتَهَا.", german: "Übung 5: Schreib zu jedem Bild eine Frage und eine Antwort. Nimm Namen, die du schon kennst.", note: "Du kannst jede richtige Zeile anhören." }, items: PICTURES },
+    { kind: "cloze", slug: "step-10", title: "Übung 5: Frage und Antwort zum Bild", navLabel: "Übung 5", instruction: { arabic: "تَدْرِيبٌ (٥): اُكْتُبْ سُؤَالاً وَإِجَابَةً تَحْتَ كُلِّ صُورَةٍ. اِسْتَخْدِمْ بَعْضَ الْأَسْمَاءِ الَّتِي دَرَسْتَهَا.", german: "Übung 5: Schreib zu jedem Bild eine Frage und eine Antwort. Nimm Namen, die du schon kennst.", note: "Du kannst jede richtige Zeile anhören." }, items: PICTURES },
     { kind: "cloze", slug: "step-11", title: "Übung 6: die fehlenden Teile", navLabel: "Übung 6", instruction: { arabic: "تَدْرِيبٌ (٦): اُكْتُبِ الْحِوَارَ النَّاقِصَ.", german: "Übung 6: Ergänze die fehlenden Teile der Unterhaltungen.", note: "Jeder passende Name ist richtig." }, items: MISSING_DIALOGUE },
     {
       kind: "dialogue",
@@ -471,7 +480,7 @@ export const a1ManAnta: A1Lesson = {
       navLabel: "Rollenspiel (ب)",
       instruction: {
         arabic: "تَدْرِيبٌ (٧): كَرِّرِ الْحِوَارَ فِي تَقْدِيمِ (ب) مَعَ زُمَلَائِكَ.",
-        german: "Übung 7: Wiederhole die Unterhaltung aus (ب). Wähle eine Rolle – Alif spricht die anderen.",
+        german: "Übung 7: Wiederhole die Unterhaltung aus (ب). Wähle eine Rolle – Arabisan spricht die anderen.",
         note: "Eigene Namen kann die Bewertung nicht prüfen – sprich die Namen aus dem Dialog.",
       },
       dialogue: manAntaB,

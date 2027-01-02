@@ -64,7 +64,7 @@ export function QuizStep({ items, progressKey }: { items: QuizItem[]; progressKe
               const chosen = answers[key];
               return (
                 <div key={key} className="mt-3" data-testid={`quiz-${item.id}-${n}`} data-correct={chosen === undefined ? "" : chosen === q.answer ? "true" : "false"}>
-                  <p className="text-sm font-semibold">{q.prompt}</p>
+                  <p className="text-sm font-semibold">{t(q.prompt)}</p>
                   <div dir="rtl" className="mt-1 flex flex-wrap gap-2">
                     {q.options.map((option, o) => (
                       <button
@@ -81,7 +81,7 @@ export function QuizStep({ items, progressKey }: { items: QuizItem[]; progressKe
                         {option.startsWith("/images/") ? (
                           <Image src={option} alt={`Bild ${o + 1}`} width={96} height={72} unoptimized />
                         ) : (
-                          <span lang="ar">{option}</span>
+                          <span lang="ar" dir="auto">{t(option)}</span>
                         )}
                       </button>
                     ))}

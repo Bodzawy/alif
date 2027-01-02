@@ -135,7 +135,7 @@ export const a1ManHuwa: A1Lesson = {
       navLabel: "Rollenspiel (أ)",
       instruction: {
         arabic: "١) كَرِّرِ الْحِوَارَ مَعَ زَمِيلِكَ ثُمَّ أَجِبْ: مَنْ فِي الصُّورَةِ؟ مَنْ هُوَ؟ مَا اسْمُهُ؟ ٢) مَنْ فِي الصُّورَةِ؟ مَنْ هُمَا؟ مَا اسْمَاهُمَا؟ ٣) كَرِّرِ النَّشَاطَ مَعَ بَاقِي الصُّوَرِ.",
-        german: "Wiederhole die Unterhaltung mit deinem Lernpartner: Du fragst – oder du antwortest. Alif spricht die andere Rolle.",
+        german: "Wiederhole die Unterhaltung mit deinem Lernpartner: Du fragst – oder du antwortest. Arabisan spricht die andere Rolle.",
       },
       dialogue: manHuwaA,
     },

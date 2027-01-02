@@ -29,7 +29,7 @@ export const a1Waw = lesson2Letter({
   },
   positions: {
     rule: {
-      arabic: "يُلَاحَظُ: يُكْتَبُ الْحَرْفُ مُنْفَصِلًا فِي الْأَوَّلِ أَوْ فِي الْآخِرِ، وَيَتَّصِلُ مِنَ الْيَمِينِ فَقَطْ.",
+      arabic: "يُلَاحَظُ: يُكْتَبُ الْحَرْفُ مُنْفَصِلاً فِي الْأَوَّلِ أَوْ فِي الْآخِرِ، وَيَتَّصِلُ مِنَ الْيَمِينِ فَقَطْ.",
       german: "Beachte: Das Waw verbindet sich nur mit dem Buchstaben rechts davor – nie mit dem nächsten.",
     },
     items: [

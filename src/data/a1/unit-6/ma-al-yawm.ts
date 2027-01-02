@@ -93,12 +93,12 @@ export const raifMuna: Dialogue = {
     ["u6-rm-1", "raif", "يَا آنِسَة مُنَى، مَا مَوْعِدُ قِيَامِ الْقِطَارِ؟", "يا آنسة منى ما موعد قيام القطار", "Yā ānisa Munā, mā mawʿidu qiyāmi l-qiṭār?", "Fräulein Muna, wann fährt der Zug ab?"],
     ["u6-rm-2", "muna", "مَوْعِدُ قِيَامِ الْقِطَارِ السَّاعَةُ السَّابِعَةُ مَسَاءً.", "موعد قيام القطار الساعة السابعة مساء", "Mawʿidu qiyāmi l-qiṭāri s-sāʿatu s-sābiʿatu masāʾan.", "Der Zug fährt um sieben Uhr abends ab."],
   ]),
-  question: { prompt: "مَا مَوْعِدُ قِيَامِ الْقِطَارِ؟", options: ["السَّابِعَةُ مَسَاءً", "السَّابِعَةُ صَبَاحًا", "السَّادِسَةُ مَسَاءً"], answer: 0 },
+  question: { prompt: "مَا مَوْعِدُ قِيَامِ الْقِطَارِ؟", options: ["السَّابِعَةُ مَسَاءً", "السَّابِعَةُ صَبَاحاً", "السَّادِسَةُ مَسَاءً"], answer: 0 },
 };
 
 /** The two tickets: (ب) Alexandria → Cairo (pages 201 and 203), (أ) Sohag → Cairo (page 203). */
-const TICKET_B = { from: "الْإِسْكَنْدَرِيَّة", to: "الْقَاهِرَة", train: "٩٢٦", coach: "٦", seat: "٥٥", time: "السَّابِعَة مَسَاءً (١٩,٠٠)", cls: "أُولَى مُكَيَّفَة", price: "٤٦ جُنَيْهًا", serial: "١٣٩٨٤٥٦١١٣", date: "٦/٩/٢٠٠٨" };
-const TICKET_A = { from: "سُوهَاج", to: "الْقَاهِرَة", train: "٩٨٣", coach: "٧", seat: "٣٠", time: "الثَّالِثَة عَصْرًا (١٥,٠٠)", cls: "ثَانِيَة مُكَيَّفَة", price: "٣٨ جُنَيْهًا" };
+const TICKET_B = { from: "الْإِسْكَنْدَرِيَّة", to: "الْقَاهِرَة", train: "٩٢٦", coach: "٦", seat: "٥٥", time: "السَّابِعَة مَسَاءً (١٩,٠٠)", cls: "أُولَى مُكَيَّفَة", price: "٤٦ جُنَيْهاً", serial: "١٣٩٨٤٥٦١١٣", date: "٦/٩/٢٠٠٨" };
+const TICKET_A = { from: "سُوهَاج", to: "الْقَاهِرَة", train: "٩٨٣", coach: "٧", seat: "٣٠", time: "الثَّالِثَة عَصْراً (١٥,٠٠)", cls: "ثَانِيَة مُكَيَّفَة", price: "٣٨ جُنَيْهاً" };
 
 const TICKET_QUESTIONS: ClozeItem[] = [
   { id: "train", image: TICKET_PIC, lines: [{ label: "١", parts: ["مَا رَقْمُ الْقِطَارِ؟ ", gap([TICKET_B.train], [TICKET_B.train, "٠٥٥", "٠٦"])] }] },
@@ -108,21 +108,21 @@ const TICKET_QUESTIONS: ClozeItem[] = [
   { id: "serial", image: TICKET_PIC, lines: [{ label: "٥", parts: ["مُسَلْسَلُ التَّذْكِرَةِ: ", gap([TICKET_B.serial], [TICKET_B.serial, "١٣٩٨٤٥٦١٣١", "٠٠٠٠٠٨٣٩٧٩٩٥٨٢"])] }] },
   { id: "date", image: TICKET_PIC, lines: [{ label: "٦", parts: ["تَارِيخُ الْإِصْدَارِ: ", gap([TICKET_B.date], [TICKET_B.date, "٧/١١/٢٠٠٨", "٩/٦/٢٠٠٨"])] }] },
   { id: "class", image: TICKET_PIC, lines: [{ label: "٧", parts: ["الدَّرَجَةُ: ", gap([TICKET_B.cls], [TICKET_B.cls, "ثَانِيَة مُكَيَّفَة", "ثَالِثَة"])] }] },
-  { id: "price", image: TICKET_PIC, lines: [{ label: "٨", parts: ["السِّعْرُ: ", gap([TICKET_B.price], [TICKET_B.price, "٣٨ جُنَيْهًا", "٥٥ جُنَيْهًا"])] }] },
+  { id: "price", image: TICKET_PIC, lines: [{ label: "٨", parts: ["السِّعْرُ: ", gap([TICKET_B.price], [TICKET_B.price, "٣٨ جُنَيْهاً", "٥٥ جُنَيْهاً"])] }] },
 ];
 
 /** المحادثة · تدريب ١: Majid Ziyad's diary – student (أ) asks about the appointments on student (ب)'s page. */
 const DIARY_B: Array<[day: number, date: number, what: string, time: string, de: string]> = [
   [0, 1, "النَّادِي", "٨,٣٠ مَسَاءً", "Klub"],
-  [4, 5, "مَكْتَب الْمُحَامِي", "٢,٣٠ ظُهْرًا", "Anwaltsbüro"],
-  [6, 7, "تِنِس", "٦,١٥ صَبَاحًا", "Tennis"],
+  [4, 5, "مَكْتَب الْمُحَامِي", "٢,٣٠ ظُهْراً", "Anwaltsbüro"],
+  [6, 7, "تِنِس", "٦,١٥ صَبَاحاً", "Tennis"],
   [3, 11, "طَبِيب الْأَسْنَان", "٩,١٥ مَسَاءً", "Zahnarzt"],
   [5, 13, "زِيَارَة", "٥,٣٠ مَسَاءً", "Besuch"],
   [0, 15, "سِينِمَا", "٧ مَسَاءً", "Kino"],
-  [3, 18, "مَكْتَب الشَّرِكَة", "١٢ ظُهْرًا", "Firmenbüro"],
-  [5, 20, "شَرِكَة السَّلَام", "١,٣٠ ظُهْرًا", "Firma as-Salam"],
-  [6, 21, "أَسْوَان", "٦ صَبَاحًا", "Assuan"],
-  [2, 24, "الْبَنْك", "١٢ ظُهْرًا", "Bank"],
+  [3, 18, "مَكْتَب الشَّرِكَة", "١٢ ظُهْراً", "Firmenbüro"],
+  [5, 20, "شَرِكَة السَّلَام", "١,٣٠ ظُهْراً", "Firma as-Salam"],
+  [6, 21, "أَسْوَان", "٦ صَبَاحاً", "Assuan"],
+  [2, 24, "الْبَنْك", "١٢ ظُهْراً", "Bank"],
 ];
 const WHATS = DIARY_B.map((d) => d[2]);
 const DIARY_QUIZ: QuizItem[] = DIARY_B.map(([day, date, what, time], n) => {
@@ -255,7 +255,7 @@ export const a1MaAlYawm: A1Lesson = {
     },
     { kind: "cloze", slug: "step-11", title: "Übung 5 (3): die Fahrkarte", navLabel: "Übung 5 (Karte)", instruction: { arabic: "٣) اِقْرَأْ مَرَّةً أُخْرَى ثُمَّ أَجِبْ.", german: "Lies die Fahrkarte noch einmal: Zug, Wagen, Sitz, Strecke, Seriennummer, Ausgabedatum, Klasse, Preis.", note: "Die Fahrkarte: Zug ٠٩٢٦, Wagen ٠٦, Sitz ٠٥٥, Abfahrt ١٩,٠٠." }, items: TICKET_QUESTIONS },
     { kind: "dialogue", mode: "roleplay", slug: "step-12", title: "Übung 5: Rollenspiel", navLabel: "Rollenspiel", instruction: { arabic: "الْأُسْتَاذُ رَائِف وَالْآنِسَةُ مُنَى", german: "Spiel die kurze Unterhaltung als Raif oder Muna." }, dialogue: raifMuna },
-    { kind: "quiz", slug: "step-13", title: "Gespräch 1: Majid Ziyads Termine", navLabel: "Terminkalender", instruction: { arabic: "الْمُحَادَثَةُ · تَدْرِيبٌ (١): هَذِهِ أَجِنْدَةُ السَّيِّدِ مَاجِد زِيَاد، اِسْأَلْ عَنِ الْمَوَاعِيدِ وَاكْتُبْهَا فِي الْيَوْمِ الْمُنَاسِبِ كَالْمِثَالِ: طَالِب (أ): مَا الْمَوْعِدُ يَوْمَ الْأَرْبِعَاءِ؟ طَالِب (ب): الْأَرْبِعَاء ١١ مَوْعِدٌ مَعَ طَبِيبِ الْأَسْنَانِ السَّاعَةَ التَّاسِعَةَ وَالرُّبْعَ مَسَاءً.", german: "Du bist Student (أ): Frag nach den Terminen, die auf der Seite deines Partners (ب) stehen, und hör seine Antwort.", note: "Nützliche Wörter: صَبَاحًا (morgens) – ظُهْرًا (mittags) – مَسَاءً (abends) – النَّادِي (der Klub)." }, items: DIARY_QUIZ },
+    { kind: "quiz", slug: "step-13", title: "Gespräch 1: Majid Ziyads Termine", navLabel: "Terminkalender", instruction: { arabic: "الْمُحَادَثَةُ · تَدْرِيبٌ (١): هَذِهِ أَجِنْدَةُ السَّيِّدِ مَاجِد زِيَاد، اِسْأَلْ عَنِ الْمَوَاعِيدِ وَاكْتُبْهَا فِي الْيَوْمِ الْمُنَاسِبِ كَالْمِثَالِ: طَالِب (أ): مَا الْمَوْعِدُ يَوْمَ الْأَرْبِعَاءِ؟ طَالِب (ب): الْأَرْبِعَاء ١١ مَوْعِدٌ مَعَ طَبِيبِ الْأَسْنَانِ السَّاعَةَ التَّاسِعَةَ وَالرُّبْعَ مَسَاءً.", german: "Du bist Student (أ): Frag nach den Terminen, die auf der Seite deines Partners (ب) stehen, und hör seine Antwort.", note: "Nützliche Wörter: صَبَاحاً (morgens) – ظُهْراً (mittags) – مَسَاءً (abends) – النَّادِي (der Klub)." }, items: DIARY_QUIZ },
     { kind: "quiz", slug: "step-14", title: "Gespräch 2: die Fahrkarte des Partners", navLabel: "Fahrkarten", instruction: { arabic: "تَدْرِيبٌ (٢): هَذِهِ تَذَاكِرُ قِطَارٍ. طَالِب (ب): اِسْأَلْ طَالِب (أ) عَنْ مَوْعِدِ قِطَارِهِ، وَرَقْمِ الْمَقْعَدِ، وَالْقِطَارِ، وَالْعَرَبَةِ.", german: "Du bist Student (ب): Frag nach der Fahrkarte von Student (أ) (Sohag → Kairo) und hör die Antworten.", note: "Die Fahrkarte von Student (أ): Zug ٠٩٨٣, Wagen ٠٧, Sitz ٠٣٠, ١٥,٠٠ Uhr, ٧/١١/٢٠٠٨, ثانية مكيفة, ٣٨ Pfund." }, items: TICKET_GAP },
     {
       kind: "table",

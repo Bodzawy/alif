@@ -16,6 +16,9 @@ import { localNarration } from "@/lib/audio/local-narration";
 import { createNarrator, readMuted, type Narrator } from "@/lib/audio/narration";
 import { getLessonProgress, markLessonCompleted, subscribeProgress } from "@/lib/progress";
 import { speechUrl } from "@/lib/tts/player";
+import { letterForm } from "@/lib/arabic/letter-form";
+import { isVowelTiles, mixedChoices, mixedKey, shaped } from "@/lib/arabic/shaped-choices";
+import { asWritten } from "@/lib/arabic/written-meaning";
 import { cn } from "@/lib/utils";
 
 import { GAPS_FALLBACK_MS, GAPS_NARRATION, GAPS_TEXT, gapStars } from "./content";
@@ -34,6 +37,9 @@ type Phase = "ask" | "correct" | "result";
 type Result = { id: string; firstTry: boolean };
 
 const noop = () => () => undefined;
+
+/** The sound was right, the shape was not. */
+const SHAPE_HINT = "Der Laut stimmt. Schau, wo der Buchstabe im Wort steht, und wähle die passende Form.";
 
 /** The Alif lesson's clips (GapsContent.clips is not set there). */
 const ALIF_CLIPS: GapsClips = {
@@ -89,6 +95,14 @@ export function GapsStep({ gaps, availableAudio, progressKey }: { gaps: GapsCont
   const clips = gaps.clips ?? ALIF_CLIPS;
   const texts = gaps.texts ?? GAPS_TEXT;
   const revealed = wrong >= 2;
+  // The signs of one letter are offered in the shape the gap needs; with `repeat`, shape and sound are mixed.
+  const vowelGap = !current.item.gapChoices && isVowelTiles(choices, gap.answer);
+  const form = vowelGap ? letterForm(current.task.tiles, gap.index) : "separate";
+  const mixed = vowelGap && Boolean(gaps.repeat);
+  const offered = mixed
+    ? mixedChoices(choices, gap.answer, form, `${current.item.id}-${filled}`)
+    : choices.map((tile) => (vowelGap ? shaped(tile, form) : { key: tile, tile, form, label: tile }));
+  const rightKey = mixed ? mixedKey(gap.answer, form) : gap.answer;
   const listen = gaps.mode === "listen";
   /** The finished word: the letter lessons highlight their (first) gap; Alif its Hamza-Alif. */
   const target = current.item.pattern ? current.task.gaps[0]!.index : undefined;
@@ -161,7 +175,7 @@ export function GapsStep({ gaps, availableAudio, progressKey }: { gaps: GapsCont
   function answer(choice: string) {
     if (phase !== "ask" || !narrator.current) return;
     const nr = narrator.current;
-    if (choice === gap.answer) {
+    if (choice === rightKey) {
       // More gaps in this word: on to the next one (right to left).
       if (filled < current.task.gaps.length - 1) {
         flow.current?.abort();
@@ -190,7 +204,9 @@ export function GapsStep({ gaps, availableAudio, progressKey }: { gaps: GapsCont
     setWrong(count);
     setMissed(true);
     setShake(choice);
-    if (count === 1) {
+    if (count === 1 && mixed && choice.startsWith(`${gap.answer}|`)) {
+      setCaption(SHAPE_HINT);
+    } else if (count === 1) {
       setCaption(clips.hint);
       const signal = newFlow();
       void (async () => {
@@ -326,7 +342,7 @@ export function GapsStep({ gaps, availableAudio, progressKey }: { gaps: GapsCont
                       done ? "border-primary/30 bg-primary-soft" : !active ? "border-dashed border-border bg-muted/40" : selectedKey ? "border-dashed border-primary bg-primary-soft/60" : "border-dashed border-primary bg-card"
                     )}
                   >
-                    {done && <span lang="ar">{answer}</span>}
+                    {done && <span lang="ar">{vowelGap ? shaped(answer, letterForm(current.task.tiles, current.task.gaps[piece.gap]!.index)).label : answer}</span>}
                   </button>
                 );
               })}
@@ -338,7 +354,7 @@ export function GapsStep({ gaps, availableAudio, progressKey }: { gaps: GapsCont
             )}
           </div>
           <p className="font-semibold" data-testid="gap-german">
-            {t(current.item.german)}
+            {asWritten(t(current.item.german), current.item.arabic)}
           </p>
 
           {gaps.repeat && (
@@ -354,8 +370,8 @@ export function GapsStep({ gaps, availableAudio, progressKey }: { gaps: GapsCont
           </div>
 
           <ul className="mt-5 flex flex-wrap justify-center gap-3" aria-label={t("Buchstaben")}>
-            {choices.map((choice, i) => {
-              const isAnswer = choice === gap.answer;
+            {offered.map(({ key: choice, label }, i) => {
+              const isAnswer = choice === rightKey;
               return (
                 <li key={choice}>
                   <button
@@ -365,7 +381,7 @@ export function GapsStep({ gaps, availableAudio, progressKey }: { gaps: GapsCont
                     data-testid={`choice-${i}`}
                     data-choice={choice}
                     data-reveal={revealed && isAnswer ? "true" : undefined}
-                    aria-label={`${t("Buchstabe")} ${choice}${revealed && isAnswer ? ` – ${t("der richtige")}` : ""}`}
+                    aria-label={`${t("Buchstabe")} ${label}${revealed && isAnswer ? ` – ${t("der richtige")}` : ""}`}
                     className={cn(
                       "flex h-16 min-w-14 cursor-grab select-none items-center justify-center rounded-2xl border bg-card px-3 font-arabic text-4xl font-bold shadow-sm transition focus-ring active:cursor-grabbing disabled:cursor-default sm:h-20 sm:min-w-16",
                       selectedKey === choice && "border-primary ring-2 ring-primary",
@@ -373,7 +389,7 @@ export function GapsStep({ gaps, availableAudio, progressKey }: { gaps: GapsCont
                       shake === choice && "animate-shake border-destructive"
                     )}
                   >
-                    <span lang="ar">{choice}</span>
+                    <span lang="ar">{label}</span>
                   </button>
                 </li>
               );
@@ -381,7 +397,7 @@ export function GapsStep({ gaps, availableAudio, progressKey }: { gaps: GapsCont
           </ul>
 
           <p aria-live="polite" data-testid="gap-caption" data-key={caption ?? ""} className="mx-auto mt-5 min-h-12 max-w-md rounded-2xl bg-muted/60 px-4 py-3 text-sm leading-relaxed">
-            {caption ? t(texts[caption] ?? "") : ""}
+            {caption ? t(caption === SHAPE_HINT ? SHAPE_HINT : (texts[caption] ?? "")) : ""}
           </p>
 
           {phase === "correct" && (
@@ -423,7 +439,7 @@ function ResultScreen({ items, results, onRestart }: { items: Array<{ item: Gaps
               </span>
               <ShapedWord tiles={task.tiles} target={item.pattern ? task.gaps[0]!.index : undefined} highlight className="text-4xl leading-[1.8] text-foreground" />
               <span dir="ltr" className="text-sm font-medium">
-                {t(item.german)}
+                {asWritten(t(item.german), item.arabic)}
               </span>
             </li>
           );

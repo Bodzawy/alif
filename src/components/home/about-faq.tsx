@@ -1,9 +1,10 @@
+import { BrandName } from "@/components/ui/logo";
 import { ChevronDown } from "lucide-react";
 import { T } from "@/i18n/use-locale";
 
 import { OrnamentBand, StarMark } from "./ornament";
 
-// "Über Alif" and "Häufige Fragen" – what the header links to. Only facts
+// "Über Arabisan" and "Häufige Fragen" – what the header links to. Only facts
 // about the app as it is today.
 
 export function AboutAlif({ letters, wordLessons }: { letters: number; wordLessons: number }) {
@@ -16,18 +17,19 @@ export function AboutAlif({ letters, wordLessons }: { letters: number; wordLesso
           <div aria-hidden className="absolute inset-2.5 rounded-b-[1.2rem] rounded-t-[calc(7rem_-_10px)] border-2 border-brand-gold/70 lg:rounded-t-[calc(8.5rem_-_10px)]" />
           <div className="relative flex h-full flex-col items-center justify-center pt-6">
             <span aria-hidden lang="ar" className="font-arabic text-[8.5rem] leading-none drop-shadow-[0_6px_14px_rgb(0_0_0/0.25)] lg:text-[10rem]">أ</span>
+            <BrandName className="mt-1 text-2xl lg:text-3xl" />
             <p lang="ar" dir="rtl" className="mt-2 font-arabic text-2xl text-brand-gold-soft lg:text-[1.7rem]">تَعَلَّمِ العَرَبِيَّة</p>
           </div>
         </div>
         <div className="reveal">
           <p className="flex items-center gap-2 text-sm font-medium uppercase tracking-[0.28em] text-brand-gold">
             <StarMark className="h-3.5 w-3.5" />
-            <T>Über Alif</T>
+            <T>Über Arabisan</T>
           </p>
           <h2 id="ueber-heading" className="mt-3 text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl"><T>Arabisch – Buchstabe für Buchstabe</T></h2>
           <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-brand-navy/80">
             <p>
-              <T params={{ letters, lessons: wordLessons }}>{"Alif bringt Deutschsprachigen Arabisch bei. Du beginnst mit den {letters} Buchstaben und den ersten Wörtern ({lessons} Lektionen in A0) und gehst dann mit A1 weiter – mit Lauten, Formen, Schreiben und ersten Gesprächen."}</T>
+              <T params={{ letters, lessons: wordLessons }}>{"Arabisan bringt Deutschsprachigen Arabisch bei. Du beginnst mit den {letters} Buchstaben und den ersten Wörtern ({lessons} Lektionen in A0) und gehst dann mit A1 weiter – mit Lauten, Formen, Schreiben und ersten Gesprächen."}</T>
             </p>
             <p><T>Du hörst jedes Wort, sprichst es nach und bekommst sofort eine Rückmeldung zu deiner Aussprache – direkt im Browser, ohne App.</T></p>
           </div>
@@ -38,11 +40,11 @@ export function AboutAlif({ letters, wordLessons }: { letters: number; wordLesso
 }
 
 const FAQ = [
-  { q: "Brauche ich ein Konto?", a: "Ja, ein kostenloses Konto. Damit speichert Alif deinen Fortschritt und deine Ergebnisse. Die ersten beiden Buchstaben sind kostenlos, weitere Stufen schaltest du gegen eine einmalige Zahlung frei." },
-  { q: "Wie bekomme ich Feedback zu meiner Aussprache?", a: "Du sprichst ins Mikrofon. Alif prüft die Aufnahme und sagt dir sofort, ob es richtig klang und worauf du achten solltest." },
-  { q: "Für wen ist Alif?", a: "Für alle, die Deutsch sprechen und Arabisch von Anfang an lernen möchten – Kinder, Jugendliche und Erwachsene." },
+  { q: "Brauche ich ein Konto?", a: "Ja, ein kostenloses Konto. Damit speichert Arabisan deinen Fortschritt und deine Ergebnisse. Die ersten beiden Buchstaben sind kostenlos, weitere Stufen schaltest du gegen eine einmalige Zahlung frei." },
+  { q: "Wie bekomme ich Feedback zu meiner Aussprache?", a: "Du sprichst ins Mikrofon. Arabisan prüft die Aufnahme und sagt dir sofort, ob es richtig klang und worauf du achten solltest." },
+  { q: "Für wen ist Arabisan?", a: "Für alle, die Deutsch sprechen und Arabisch von Anfang an lernen möchten – Kinder, Jugendliche und Erwachsene." },
   { q: "Welche Stufen gibt es schon?", a: "A0 (Buchstaben und erste Wörter) und A1 (Lektionen). Die weiteren Stufen sind in Arbeit." },
-  { q: "Brauche ich eine App?", a: "Nein. Alif läuft im Browser auf Handy, Tablet und Computer. Für das Nachsprechen braucht dein Gerät ein Mikrofon." },
+  { q: "Brauche ich eine App?", a: "Nein. Arabisan läuft im Browser auf Handy, Tablet und Computer. Für das Nachsprechen braucht dein Gerät ein Mikrofon." },
 ] as const;
 
 export function Faq() {

@@ -28,7 +28,7 @@ import { A1_UNIT_SLUGS } from "../support/a1-units";
 
 const PUBLIC = path.join(process.cwd(), "public");
 const bookUnits = A1_LEVEL.units.filter((unit) => unit.number >= 5);
-const steps = bookUnits.flatMap((unit) => unit.lessons.flatMap((lesson) => lesson.steps.map((step) => [`${unit.slug}/${lesson.slug}/${step.slug}`, unit.slug, lesson.slug, step] as const)));
+const steps = bookUnits.flatMap((unit) => unit.lessons.flatMap((lesson) => lesson.steps.filter((step) => step.kind !== "picture-test").map((step) => [`${unit.slug}/${lesson.slug}/${step.slug}`, unit.slug, lesson.slug, step] as const)));
 const exists = (src: string) => existsSync(path.join(PUBLIC, src));
 
 afterEach(cleanup);
@@ -41,7 +41,8 @@ describe("the book's lessons", () => {
       expect(unit.bookLabel).toMatch(/^الْوَحْدَةُ .+ – تَقْدِيمٌ \([١٢]\)$/);
       expect(unit.lessons.length).toBeGreaterThan(0);
       for (const lesson of unit.lessons) {
-        expect(lesson.steps.map((s) => s.slug)).toEqual(lesson.steps.map((_, n) => `step-${n + 1}`));
+        const own = lesson.steps.filter((s) => s.kind !== "picture-test"); // (a1-picture-test.test.tsx)
+        expect(own.map((s) => s.slug)).toEqual(own.map((_, n) => `step-${n + 1}`));
         expect(lesson.labelGerman).toBeTruthy();
       }
     });

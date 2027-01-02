@@ -187,7 +187,7 @@ describe("A0 hands-free letter drill", () => {
     render(<LetterPractice letterId="baa" nextLevelHref="/a1" />);
 
     await speak();
-    await waitFor(() => expect(screen.getByTestId("drill-diagnosis")).toHaveTextContent("بدل «باء»: حرف ب سُمع «ت». لو نطقته صحيحًا فأعد المحاولة."));
+    await waitFor(() => expect(screen.getByTestId("drill-diagnosis")).toHaveTextContent("بدل «باء»: حرف ب سُمع «ت». لو نطقته صحيحاً فأعد المحاولة."));
     // It stays while the next attempt listens.
     await waitFor(() => expect(screen.getByTestId("drill")).toHaveAttribute("data-state", "listening"));
     expect(screen.getByTestId("drill-diagnosis")).toBeInTheDocument();

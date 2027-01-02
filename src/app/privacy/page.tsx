@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { T } from "@/i18n/use-locale";
 
-export const metadata: Metadata = { title: "Datenschutz · Alif" };
+export const metadata: Metadata = { title: "Datenschutz · Arabisan" };
 
 const h2 = "mt-8 text-xl font-bold";
 
@@ -33,7 +33,7 @@ export default function PrivacyPage() {
       <h2 className={h2}>
         <T>Wofür wir sie verwenden</T>
       </h2>
-      <p className="mt-2"><T>Um dein Konto zu führen, deinen Lernfortschritt zu speichern und dir deine Ergebnisse zu zeigen. Die Lehrenden von Alif sehen deine Angaben und deinen Lernfortschritt, um dich zu begleiten und das Angebot zu verbessern.</T></p>
+      <p className="mt-2"><T>Um dein Konto zu führen, deinen Lernfortschritt zu speichern und dir deine Ergebnisse zu zeigen. Die Lehrenden von Arabisan sehen deine Angaben und deinen Lernfortschritt, um dich zu begleiten und das Angebot zu verbessern.</T></p>
 
       <h2 className={h2}>
         <T>Aufnahmen deiner Stimme</T>

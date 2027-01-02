@@ -127,8 +127,8 @@ export const spellingDialogue: Dialogue = {
     ["u4-sp-2", "muwazzafa", "هَذِهِ دَبَّاسَةٌ.", "هذه دباسة", "Hādhihi dabbāsa.", "Das ist ein Hefter."],
     ["u4-sp-3", "amil", "مَا الْهِجَاءُ؟", "ما الهجاء", "Ma l-hijāʾ?", "Wie schreibt man das?"],
     ["u4-sp-4", "muwazzafa", "دَال – بَاء – أَلِف – سِين – تَاء مَرْبُوطَة.", "دال باء ألف سين تاء مربوطة", "Dāl – bāʾ – alif – sīn – tāʾ marbūṭa.", "D – B – A – S – T (marbuta)."],
-    ["u4-sp-5", "amil", "شُكْرًا.", "شكرا", "Shukran.", "Danke."],
-    ["u4-sp-6", "muwazzafa", "عَفْوًا.", "عفوا", "ʿAfwan.", "Bitte."],
+    ["u4-sp-5", "amil", "شُكْراً.", "شكرا", "Shukran.", "Danke."],
+    ["u4-sp-6", "muwazzafa", "عَفْواً.", "عفوا", "ʿAfwan.", "Bitte."],
   ]),
   question: { prompt: "عَمَّ يَسْأَلُ الْعَمِيلُ؟ – Wonach fragt der Kunde?", options: ["Nach dem Namen und der Schreibung (dem „Hefter“).", "Nach dem Preis.", "Nach dem Land."], answer: 0 },
 };
@@ -363,7 +363,7 @@ export const a1Hujrati: A1Lesson = {
       items: SHOP_ITEMS,
     },
     { kind: "dialogue", mode: "listen", slug: "step-14", title: "Übung 3: Wie schreibt man das? – Anhören", navLabel: "Hören: Hefter", instruction: { arabic: "تَدْرِيبٌ (٣): مَا الْهِجَاءُ؟ ١) اِسْمَعِ الْحِوَارَ ثُمَّ قُلْ: عَمَّ يَسْأَلُ الْمُوَظَّفَ؟", german: "Übung 3: Hör die Unterhaltung: Wonach fragt der Kunde?", note: "Nützliche Wörter: دَبَّاسَة (Hefter) – سَمَّاعَة (Kopfhörer) – فَتَّاحَة (Brieföffner) – ظَرْف (Umschlag) – كَيْفَ تَقُولُ بِالْعَرَبِيَّةِ؟ (Wie sagt man auf Arabisch?) – مَا هُوَ الْهِجَاءُ؟ (Wie schreibt man es?) – مِمْحَاة (Radiergummi)." }, dialogue: spellingDialogue },
-    { kind: "dialogue", mode: "roleplay", slug: "step-15", title: "Übung 3: Rollenspiel", navLabel: "Rollenspiel", instruction: { arabic: "٢) اِقْرَأْ وَكَرِّرِ الْحِوَارَ مَعَ زَمِيلِكَ.", german: "Lies und wiederhole die Unterhaltung – du sprichst eine Rolle, Alif die andere." }, dialogue: spellingDialogue },
+    { kind: "dialogue", mode: "roleplay", slug: "step-15", title: "Übung 3: Rollenspiel", navLabel: "Rollenspiel", instruction: { arabic: "٢) اِقْرَأْ وَكَرِّرِ الْحِوَارَ مَعَ زَمِيلِكَ.", german: "Lies und wiederhole die Unterhaltung – du sprichst eine Rolle, Arabisan die andere." }, dialogue: spellingDialogue },
     {
       kind: "spell",
       slug: "step-16",
@@ -380,7 +380,7 @@ export const a1Hujrati: A1Lesson = {
       slug: "step-17",
       title: "Übung 4: Was ist auf dem Schreibtisch?",
       navLabel: "Übung 4",
-      instruction: { arabic: "تَدْرِيبٌ (٤): ١ – اِسْمَعْ وَاكْتُبِ الِاسْمَ. ٢ – اِخْتَرْ بَلَدًا لِكُلِّ صُورَةٍ، اِسْأَلْ زَمِيلَكَ كَالْمِثَالِ: «مَا هَذَا؟» «هَذَا تِلِيفُونٌ مِنَ الْيَابَانِ. هَذَا تِلِيفُونٌ يَابَانِيٌّ.»", german: "Übung 4: Welches Ding zeigt jeder Buchstabe im Bild? Das erste (أ – صُورَة) ist das Beispiel.", note: "Übung 5 – die Dinge in deiner Klasse und ihr Herkunftsland – braucht deine Klasse." },
+      instruction: { arabic: "تَدْرِيبٌ (٤): ١ – اِسْمَعْ وَاكْتُبِ الِاسْمَ. ٢ – اِخْتَرْ بَلَداً لِكُلِّ صُورَةٍ، اِسْأَلْ زَمِيلَكَ كَالْمِثَالِ: «مَا هَذَا؟» «هَذَا تِلِيفُونٌ مِنَ الْيَابَانِ. هَذَا تِلِيفُونٌ يَابَانِيٌّ.»", german: "Übung 4: Welches Ding zeigt jeder Buchstabe im Bild? Das erste (أ – صُورَة) ist das Beispiel.", note: "Übung 5 – die Dinge in deiner Klasse und ihr Herkunftsland – braucht deine Klasse." },
       items: LABELS.map(([letter, arabic, german], n) => ({
         id: `label-${n + 1}`,
         hint: german,

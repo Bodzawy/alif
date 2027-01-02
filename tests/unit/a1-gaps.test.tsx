@@ -285,13 +285,13 @@ describe("navigation and progress keys", () => {
     expect(screen.getByTestId("step-next")).toHaveTextContent("Weiter: Ergänzen");
     cleanup();
     await renderStep("step-4");
-    expect(screen.getByTestId("step-position")).toHaveTextContent("Schritt 4 von 5");
+    expect(screen.getByTestId("step-position")).toHaveTextContent("Schritt 5 von 6");
     expect(screen.getByTestId("step-prev")).toHaveTextContent("Zurück: Schreiben");
     expect(screen.getByTestId("step-next")).toHaveTextContent("Weiter: Hören");
     expect(screen.getByTestId("step-next")).toHaveAttribute("href", "/a1/lesson-1/alif/step-5");
     cleanup();
     await renderStep("step-5");
-    expect(screen.getByTestId("step-position")).toHaveTextContent("Schritt 5 von 5");
+    expect(screen.getByTestId("step-position")).toHaveTextContent("Schritt 6 von 6");
     expect(screen.getByTestId("step-prev")).toHaveTextContent("Zurück: Ergänzen");
     expect(screen.getByTestId("back-to-unit-end")).toHaveAttribute("href", "/a1/lesson-1");
     expect(screen.getByTestId("next-entry")).toHaveAttribute("href", "/a1/lesson-1/ba");
